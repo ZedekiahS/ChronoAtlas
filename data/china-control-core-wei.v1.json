@@ -1,0 +1,711 @@
+{
+  "sources": [
+    {
+      "id": "wei-core-w1",
+      "title": "《三国志·武帝纪》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷01",
+      "summary": "建安十八年魏公封土诏列冀州十郡，记曹氏政权在河朔的早期辖境。"
+    },
+    {
+      "id": "wei-core-w2",
+      "title": "《三国志·文帝纪》及裴注引《魏略》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷02",
+      "summary": "黄初初年的都城、广平与阳平分郡，以及文帝巡幸和派人慰问许昌至沛郡。"
+    },
+    {
+      "id": "wei-core-w3",
+      "title": "《三国志·明帝纪》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷03",
+      "summary": "明帝征蜀时驻长安，平时以洛阳为朝廷驻地。"
+    },
+    {
+      "id": "wei-core-w4",
+      "title": "《三国志·三少帝纪》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷04",
+      "summary": "正始八年从河东汾北十县置平阳、正始十年高平陵事、甘露五年高贵乡公死与咸熙末魏主禅位。"
+    },
+    {
+      "id": "wei-core-w19",
+      "title": "《三国志·任城陈萧王传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷19",
+      "summary": "任城王曹彰与陈思王曹植等封国、徙邑的经过。"
+    },
+    {
+      "id": "wei-core-w20",
+      "title": "《三国志·武文世王公传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷20",
+      "summary": "陈留、沛、中山、赵、东平、乐陵等王国先后授封、徙封和继嗣。"
+    },
+    {
+      "id": "wei-core-w28",
+      "title": "《三国志·王毌丘诸葛邓锺传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷28",
+      "summary": "毌丘俭与文钦进屯项城，魏军向南顿、乐嘉及谯宋之间集结；载邓艾以兖州刺史督泰山军。"
+    },
+    {
+      "id": "wei-core-j3",
+      "title": "《晋书·武帝纪》",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷003",
+      "summary": "记司马炎于泰始元年冬十二月在洛阳受禅，改元后分封宗室、安顿魏主。"
+    },
+    {
+      "id": "wei-core-j14",
+      "title": "《晋书·地理志上》",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷014",
+      "summary": "司、豫、冀、兖等州郡列县和魏晋分并建置，部分户县数是太康时期的记录。"
+    },
+    {
+      "id": "wei-core-xiang",
+      "title": "复旦时空地名库·项县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_82047",
+      "summary": "故治在今沈丘槐店，北纬33.39749°、东经115.06371°。记魏嘉平末入陈郡。"
+    },
+    {
+      "id": "wei-core-nandun",
+      "title": "复旦时空地名库·南顿县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_82040",
+      "summary": "南顿故治在今项城南顿镇北，北纬33.44423°、东经114.83670°。东汉及魏属汝南郡。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "河南尹"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "洛阳是魏都，驻有朝廷、河南尹和京畿官署。高平陵政变及高贵乡公之死改变朝中权力，河南仍在魏朝建制之内。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初元年营洛阳宫、二年五都裴注、五年往返许昌与洛阳。"
+        },
+        {
+          "sourceId": "wei-core-w4",
+          "locator": "正始十年、甘露五年。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "司州、河南郡及洛阳县条。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "颍川郡"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "许县改称许昌，魏朝保有行宫和武库；文帝曾在许昌驻跸，又令司马懿掌许昌后方军务。长社、颍阴等旧县据其所在郡推定。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初二年改许昌，五至六年驻跸、部署许昌。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "豫州颍川郡，许昌、长社、颍阴。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "京兆郡"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "长安是魏五都之一。诸葛亮北伐时，魏明帝到长安督军。祁山、街亭等战地远在其西，未见长安失守。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初二年裴注引《魏略》列长安。"
+        },
+        {
+          "sourceId": "wei-core-w3",
+          "locator": "太和二年明帝西至长安。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "雍州京兆郡，长安。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "谯郡"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "谯是魏武帝的乡里，文帝所立五都之一。魏从沛郡分出谯，正元二年魏军又在谯与宋之间布防。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初二年注引《魏略》，黄初六年自许昌以东至沛。"
+        },
+        {
+          "sourceId": "wei-core-w28",
+          "locator": "毌丘俭传，正元二年胡遵进兵谯宋之间。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "豫州，魏武分沛立谯，谯郡列县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "魏郡"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "邺是魏王国故都，曹丕称帝后仍列为五都。黄初二年魏朝把魏郡东、西部另设二郡，邺所在的魏郡仍由魏统辖。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初二年，五都、分魏郡。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "司州魏郡邺县及魏郡分置沿革。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广平郡",
+        "阳平郡"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "黄初二年魏文帝分魏郡东部为阳平、西部为广平。设郡以前两地已经由魏郡管辖。两郡后列入晋郡县名籍，作为这段管辖延续的下端依据。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初二年，分魏郡东部为阳平、西部为广平。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "司州阳平、广平二郡及属县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河内郡",
+        "河东郡",
+        "弘农郡"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "《晋书》追记魏设司州，明列河内、河东、弘农。河内山阳邑封给退位的汉献帝，河东也曾置曹魏宗室王国。根据魏州制及晋初县邑承接，推定三郡受魏朝管辖。",
+      "citations": [
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "司州沿革及河内、河东、弘农郡条。"
+        },
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初元年河内山阳奉汉帝，三年封曹霖为河东王。"
+        },
+        {
+          "sourceId": "wei-core-w4",
+          "locator": "正始八年分河东汾北置郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "平阳郡"
+      ],
+      "startYear": 247,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "正始八年五月，魏朝从河东汾北十县另置平阳郡。设郡前后的实际政权相同，县籍隶属在本年改变。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w4",
+          "locator": "齐王纪正始八年。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "司州平阳郡，平阳、襄陵、杨等县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "沛国"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "魏文帝派使者从许昌向东直到沛郡赈贷问疾；曹林等宗室曾获封沛王。郡国称号和封户数多次调整，首府周围仍在魏朝名籍之内。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初六年二月遣使至沛郡。"
+        },
+        {
+          "sourceId": "wei-core-w20",
+          "locator": "沛穆王林传。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "豫州沛国、魏武分沛立谯。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "梁国",
+        "鲁郡"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "魏朝经营许昌至沛郡一线；征毌丘俭时又在谯、宋之间布防。宋都睢阳属梁，鲁、邹在其东北。两块据豫州旧县及晋初仍承接梁、鲁的记载推定魏朝的名义管辖。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初六年许昌至沛遣使。"
+        },
+        {
+          "sourceId": "wei-core-w28",
+          "locator": "毌丘俭传，谯、宋之间。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "豫州梁国、鲁郡沿革与属县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汝南郡"
+      ],
+      "startYear": 221,
+      "endYear": 254,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "正元二年毌丘俭、文钦起兵，魏军在汝阳、南顿集结。县邑先后由魏、晋郡府承接，推定这段时间的名义管辖。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w28",
+          "locator": "正元二年，司马师屯汝阳、王基据南顿。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "豫州汝南沿革、陈郡并入梁国。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汝南郡"
+      ],
+      "startYear": 256,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "正元二年毌丘俭、文钦起兵，魏军在汝阳、南顿集结。县邑先后由魏、晋郡府承接，推定这段时间的名义管辖。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w28",
+          "locator": "正元二年，司马师屯汝阳、王基据南顿。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "豫州汝南沿革、陈郡并入梁国。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "陈郡"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "曹植曾以陈为封国。郡中项县在正元二年短暂为毌丘俭据守，项县故治落在更南侧的地块。陈县周围依据魏王封国及晋初郡县沿革推定魏朝名义辖境。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w28",
+          "locator": "正元二年，毌丘俭等渡淮军项。"
+        },
+        {
+          "sourceId": "wei-core-w19",
+          "locator": "陈思王植传。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "豫州汝南沿革、陈郡并入梁国。"
+        },
+        {
+          "sourceId": "wei-core-xiang",
+          "locator": "项县故治位置及嘉平末隶陈郡的地望考证。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "陈留国",
+        "任城郡",
+        "东平国",
+        "乐陵国"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "曹魏封宗室为陈留、任城、东平、乐陵诸王。各封国在郡县制中可追踪，爵位继嗣、食邑调整与对外易手分别看待。按所封郡县及晋初名籍推定管辖延续。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w19",
+          "locator": "任城威王彰传。"
+        },
+        {
+          "sourceId": "wei-core-w20",
+          "locator": "陈留恭王峻、东平灵王徽、乐陵王茂传。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "兖州陈留、任城、东平；冀州乐陵。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东郡",
+        "济阴郡",
+        "山阳郡",
+        "济北国",
+        "泰山郡"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "黄初年间曹植先封鄄城、后封东阿；正元二年魏以兖州刺史邓艾督泰山军。旧东郡、济阴、山阳、济北各郡县处在魏兖州一带，晋初又有原东郡、山阳的分并记录。据此推定州郡隶属。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初三年封鄄城王。"
+        },
+        {
+          "sourceId": "wei-core-w19",
+          "locator": "陈思王植传，鄄城及东阿。"
+        },
+        {
+          "sourceId": "wei-core-w28",
+          "locator": "毌丘俭传，邓艾督泰山诸军。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "兖州濮阳、高平、济阴、济北、泰山。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "赵国",
+        "常山郡",
+        "中山国",
+        "巨鹿郡",
+        "安平郡",
+        "清河郡",
+        "平原郡"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "建安十八年魏公封土明列赵、中山、常山、钜鹿、安平、甘陵、平原；甘陵是清河旧称。曹丕时朝廷能遣使在冀州开仓，并封平原王，另有赵、中山诸王世系。晋初相应郡县仍可对应，推定其间受魏统辖。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w1",
+          "locator": "建安十八年，封魏公诏。"
+        },
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初三年封平原王、遣杜畿往冀州赈饥。"
+        },
+        {
+          "sourceId": "wei-core-w20",
+          "locator": "中山恭王衮、赵王幹等传。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "冀州，清河、巨鹿等郡国。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河间郡",
+        "渤海郡"
+      ],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "曹操平定河北后控制河间、勃海；魏文帝时朝廷在冀州开仓赈济。晋初河间、勃海仍属冀州。结合郡县承接，推定两地在魏朝名义管辖之下。",
+      "citations": [
+        {
+          "sourceId": "wei-core-w1",
+          "locator": "建安九、十年，袁谭取河间、勃海，后败于南皮。"
+        },
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初三年七月冀州赈济。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "冀州河间国、勃海郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河南尹",
+        "河内郡",
+        "河东郡",
+        "弘农郡",
+        "平阳郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "晋承魏都，司隶校尉、河南尹等官署在洛阳。安邑、怀、弘农、平阳等县列入晋司州。晋初部分县另立荥阳、汲等郡，郡界调整不改变晋朝的管辖。",
+      "citations": [
+        {
+          "sourceId": "wei-core-j3",
+          "locator": "泰始元年冬受禅、封诸王。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "司州沿革，河南、河内、河东、弘农、平阳及汲、荥阳诸郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "颍川郡",
+        "谯郡",
+        "沛国",
+        "鲁郡",
+        "汝南郡",
+        "梁国",
+        "陈郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "晋承魏豫州故地，分颍川立襄城、分汝南立汝阴，陈郡旧县后来并入梁。许昌、谯、沛、鲁、陈等地在晋朝郡县名籍可考，郡界沿革另计。",
+      "citations": [
+        {
+          "sourceId": "wei-core-j3",
+          "locator": "泰始元年冬受禅、封诸王。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "豫州沿革，颍川、汝南、梁、鲁、沛、谯属县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "魏郡",
+        "广平郡",
+        "阳平郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "邺、广平、馆陶等县列晋司州魏郡、广平和阳平。各郡与魏末所置旧县相承，晋官署所在州别已有调整。",
+      "citations": [
+        {
+          "sourceId": "wei-core-j3",
+          "locator": "泰始元年冬受禅、封诸王。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "司州魏、广平、阳平三郡县籍。"
+        },
+        {
+          "sourceId": "wei-core-w2",
+          "locator": "黄初二年分魏郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "京兆郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "长安仍是京兆重镇。晋将京兆重属雍州，泰始二年分其南部设上洛郡。两处均受晋廷管辖。",
+      "citations": [
+        {
+          "sourceId": "wei-core-j3",
+          "locator": "泰始元年冬受禅、封诸王。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "司州上洛、雍州京兆及长安。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东郡",
+        "陈留国",
+        "济阴郡",
+        "山阳郡",
+        "任城郡",
+        "东平国",
+        "济北国",
+        "泰山郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "晋初以东郡旧县另建诸郡国，山阳旧地转高平。曹奂受封陈留王，居于邺。定陶、任城、卢、奉高等县见晋兖州郡国名籍，分别按旧县推定晋朝名义管辖。",
+      "citations": [
+        {
+          "sourceId": "wei-core-j3",
+          "locator": "泰始元年冬受禅、封诸王。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "司州顿丘及兖州濮阳、高平、济阴、陈留、任城、济北、泰山。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "赵国",
+        "清河郡",
+        "巨鹿郡",
+        "安平郡",
+        "河间郡",
+        "渤海郡",
+        "乐陵国",
+        "中山国",
+        "常山郡",
+        "平原郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "晋承魏冀州旧地，分封宗室，并调整部分封国和属县。邯郸、信都、南皮、乐陵、卢奴等地仍能对应到晋郡国，故以晋廷名义辖境表示。",
+      "citations": [
+        {
+          "sourceId": "wei-core-j3",
+          "locator": "泰始元年冬受禅、封诸王。"
+        },
+        {
+          "sourceId": "wei-core-j14",
+          "locator": "冀州赵、钜鹿、安平、平原、乐陵、勃海、河间、清河、中山、常山各条。"
+        }
+      ]
+    }
+  ],
+  "factionHolds": [],
+  "changes": [
+    {
+      "featureId": "汝南郡",
+      "year": 255,
+      "place": "项城、南顿",
+      "phases": [
+        {
+          "when": "正元二年正月，双方相持",
+          "summary": "毌丘俭据项城，文钦在城外游动。司马师调魏军东征，王基率前锋据南顿。项城与南顿当时分属陈、汝南两郡，两个据点都在此片地内。",
+          "sourceIds": [
+            "wei-core-w28",
+            "wei-core-xiang",
+            "wei-core-nandun"
+          ]
+        },
+        {
+          "when": "魏军进至乐嘉后",
+          "summary": "文钦出击受挫，毌丘俭闻讯后弃军逃走，部众溃散。毌丘俭被杀，文钦逃入吴，魏廷平定此次起兵。",
+          "sourceIds": [
+            "wei-core-w28",
+            "wei-core-w4"
+          ]
+        }
+      ]
+    }
+  ],
+  "shared": [],
+  "localAccounts": [
+    {
+      "featureId": "河南尹",
+      "year": 249,
+      "place": "洛阳、高平陵",
+      "phases": [
+        {
+          "when": "正始十年正月",
+          "summary": "曹芳与曹爽兄弟前往高平陵，司马懿留在洛阳发动政变。",
+          "sourceIds": [
+            "wei-core-w4"
+          ]
+        },
+        {
+          "when": "曹爽交出兵权后",
+          "summary": "魏廷收捕并处死曹爽等人，司马氏掌握朝政，洛阳仍为曹魏国都。",
+          "sourceIds": [
+            "wei-core-w4",
+            "wei-core-j14"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "河南尹",
+      "year": 260,
+      "place": "洛阳",
+      "phases": [
+        {
+          "when": "甘露五年五月",
+          "summary": "高贵乡公曹髦在洛阳率宿卫出兵，交战中遇害。",
+          "sourceIds": [
+            "wei-core-w4"
+          ]
+        },
+        {
+          "when": "同年六月",
+          "summary": "曹奂在洛阳即帝位。魏朝尚存，司马昭继续掌政。",
+          "sourceIds": [
+            "wei-core-w4"
+          ]
+        }
+      ]
+    }
+  ]
+}

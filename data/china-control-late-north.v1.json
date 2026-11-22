@@ -1,0 +1,1027 @@
+{
+  "sources": [
+    {
+      "id": "ln-garrisons",
+      "title": "《晋书》卷六十三《邵续、李矩、郭默、段匹磾传》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷063",
+      "summary": "邵续屯厌次，郭默在怀聚众，李矩守新郑，段匹磾镇蓟。各军据点和所受州郡官号可分别考察。"
+    },
+    {
+      "id": "ln-xu",
+      "title": "《晋书》卷八十一《刘遐、蔡豹传》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷081",
+      "summary": "晋王任刘遐为下邳内史，蔡豹传载后来徐州诸军的部署。"
+    },
+    {
+      "id": "ln-su",
+      "title": "《晋书》卷一百《苏峻传》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷100",
+      "summary": "苏峻在本县结垒，活动于海边青山，拒绝曹嶷所表县令，后来率部渡海。"
+    },
+    {
+      "id": "ln-z91",
+      "title": "《资治通鉴》卷九十一《晋纪十三》",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷091",
+      "summary": "载大兴年间陈川在浚仪、苏峻渡海、淮北周氏两郡的后续；十二月追述东莱鞠彭抗曹嶷而后渡海。"
+    },
+    {
+      "id": "ln-gaz-pu",
+      "title": "中国历史地名查询系统《蒲阪县》",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_95493",
+      "summary": "蒲阪故城位于今永济一带，点位在本图河东郡内。"
+    },
+    {
+      "id": "ln-gaz-huai",
+      "title": "中国历史地名查询系统《怀县》",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_82504",
+      "summary": "怀县故地在今河南武陟一带，落在本图河内郡内。"
+    },
+    {
+      "id": "ln-gaz-wang",
+      "title": "中国历史地名查询系统《望都县》",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_44764",
+      "summary": "望都故县位于今河北望都一带，落在本图中山国。"
+    },
+    {
+      "id": "ln-gaz-gao",
+      "title": "中国历史地名查询系统《高阳县》",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_87286",
+      "summary": "高阳故县位于河间旧境，一些晋末文献单称高阳；图上仍以旧郡界显示。"
+    },
+    {
+      "id": "ln-donglai-study",
+      "title": "《龙口晋墓砖铭与太元廿年青齐情势》",
+      "url": "https://xbzs.ecnu.edu.cn/CN/html/2017-2-73.htm",
+      "summary": "据《晋书》校点及青州郡县讨论苏峻籍贯，指出“长广掖人”的掖字或为挺字之误。"
+    },
+    {
+      "id": "ln-donglai-seat",
+      "title": "《晋书斠注》卷十五《地理志下》东莱国条",
+      "url": "https://zh.wikisource.org/wiki/晉書斠注/卷015",
+      "summary": "东莱郡治曾在黄县。《晋地理志新补正》引《太平寰宇记》，记太康四年复治掖。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "jin-280-317:河东郡"
+      ],
+      "startYear": 312,
+      "endYear": 317,
+      "controller": "汉赵",
+      "status": "regional-influence",
+      "note": "蒲阪在今永济一带。汉军311年取城，刘曜随后驻蒲阪。317年晋将一度从河内侵入河东，318年刘曜仍能驻蒲阪，据此推定黄河渡口及河东腹地延续在汉军势力之下。",
+      "citations": [
+        {
+          "sourceId": "ja-z88",
+          "locator": "永嘉末、建兴初刘曜在蒲阪驻军。"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "建武元年，郭默、赵固侵汉河东。"
+        },
+        {
+          "sourceId": "ln-gaz-pu",
+          "locator": "蒲阪故县坐标与河东旧界。"
+        },
+        {
+          "sourceId": "ja-shi",
+          "locator": "靳准之乱，刘曜自长安驻蒲阪。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:河间郡"
+      ],
+      "startYear": 316,
+      "endYear": 317,
+      "controller": "石勒集团",
+      "status": "regional-influence",
+      "note": "章武一带坞众败后，石勒用张夷为河间太守，并有邻郡太守驻守。石勒的郡府及河间腹地有据，高阳一带另有地方坞众活动。",
+      "citations": [
+        {
+          "sourceId": "ja-shi",
+          "locator": "石勒载记上，科斗垒后署张夷为河间太守，后勒巡冀州诸县。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "河间、高阳国旧县条。"
+        },
+        {
+          "sourceId": "ln-gaz-gao",
+          "locator": "高阳县故地。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:安平郡"
+      ],
+      "startYear": 316,
+      "endYear": 317,
+      "controller": "石勒集团",
+      "status": "regional-influence",
+      "note": "图中的安平郡在晋代改称长乐国，治信都。石勒任用长乐太守程遐，命其屯昌亭。依据所辖郡名与信都旧县，推定石勒势力延续至317年。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "冀州安平国，首县信都。"
+        },
+        {
+          "sourceId": "ja-shi",
+          "locator": "石勒载记上，长乐太守程遐屯昌亭及巡冀州。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:渤海郡"
+      ],
+      "startYear": 316,
+      "endYear": 317,
+      "controller": "石勒集团",
+      "status": "regional-influence",
+      "note": "王浚旧属离开渤海后，石勒任临深为渤海太守。317年邵续的侄子袭击石勒所辖渤海，随后退走，由此可推郡府仍属石勒。",
+      "citations": [
+        {
+          "sourceId": "ja-shi",
+          "locator": "临深为渤海太守；邵济袭渤海而还。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "冀州渤海郡，南皮等县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:中山国"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "石勒集团",
+      "status": "regional-influence",
+      "note": "刘琨方面逐走石勒所置中山太守后，石勒在望都关反击。316年翟鼠反叛，攻击中山、常山后退走代郡。由郡守、望都关与叛军撤离推定317年中山腹地仍受石勒影响。",
+      "citations": [
+        {
+          "sourceId": "ja-shi",
+          "locator": "王旦逐中山太守秦固、望都关之战；翟鼠叛走。"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "建兴四年，刘琨并州军溃散。"
+        },
+        {
+          "sourceId": "ln-gaz-wang",
+          "locator": "望都故县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:常山郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "石勒集团",
+      "status": "regional-influence",
+      "note": "石勒曾在常山置守，刘琨方面杀其太守。316年叛将翟鼠又攻常山和中山，后来奔代。结合石勒在冀中的驻军，推定317年常山腹地仍在其势力内。",
+      "citations": [
+        {
+          "sourceId": "ja-shi",
+          "locator": "焦球杀常山太守邢泰；翟鼠攻中山、常山，走代郡。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "常山郡真定、石邑等县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:巨鹿郡"
+      ],
+      "startYear": 315,
+      "endYear": 317,
+      "controller": "石勒集团",
+      "status": "regional-influence",
+      "note": "石勒由襄国北进时经过柏人并杀游纶。柏人当时列赵国，故城却在图中巨鹿这一块的西缘。结合近在襄国的军府与冀中驻军，推定这一带延续在石勒势力之下。",
+      "citations": [
+        {
+          "sourceId": "ja-shi",
+          "locator": "袭王浚途中经柏人，杀游纶。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "冀州赵国柏人县及巨鹿郡旧县条。"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴二年石勒由襄国发兵袭蓟。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:赵国"
+      ],
+      "startYear": 315,
+      "endYear": 317,
+      "controller": "石勒集团",
+      "status": "regional-influence",
+      "note": "赵国房子、中丘旧县在襄国以北、常山以南。石勒往返这条通路并击破沿路据点，后来受封的旧有郡国中亦列赵国，故按地理关系推定赵国腹地延续。",
+      "citations": [
+        {
+          "sourceId": "ja-shi",
+          "locator": "柏人、望都两段及襄国驻军。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "赵国房子、中丘与柏人旧县。"
+        },
+        {
+          "sourceId": "ja-shi",
+          "locator": "石勒载记上，石勒称赵王时列二十四郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:清河郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "石勒集团",
+      "status": "regional-influence",
+      "note": "清河、东武城所在的清河腹地介于石勒的阳平、长乐、渤海诸郡之间，稍后石勒的赵国又明确列清河。依据两侧驻军、旧县位置和后续郡属推定317年的主要势力，乡坞归属仍有缺载。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "清河国领清河、东武城等县。"
+        },
+        {
+          "sourceId": "ja-shi",
+          "locator": "长乐、渤海置守及攻取东武阳。"
+        },
+        {
+          "sourceId": "ja-shi",
+          "locator": "石勒载记上，石勒称赵王时列二十四郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:阳平郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "石勒集团",
+      "status": "regional-influence",
+      "note": "石勒诸将攻取宁黑守的东武阳，迁其部众入襄国。东武阳落在阳平旧块，319年的封郡也包括阳平，故推定317年旧县周边仍受石勒影响。",
+      "citations": [
+        {
+          "sourceId": "ja-shi",
+          "locator": "支雄、逯明攻宁黑于东武阳，迁其众。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "司州阳平郡领东武阳。"
+        },
+        {
+          "sourceId": "ja-shi",
+          "locator": "石勒载记上，石勒称赵王时列二十四郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:河内郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "石勒集团",
+      "status": "regional-influence",
+      "note": "晋将赵固与郭默曾侵掠河内、汲郡，石勒后来所领郡亦列河内。郭默原是河内人，此前已离开在怀的据点。依据建武前后的交战和后续领郡，推定河内东部主要受石勒影响。",
+      "citations": [
+        {
+          "sourceId": "ja-shi",
+          "locator": "赵固归晋后，与郭默攻掠河内、汲郡；其后列河内为赵国所属。"
+        },
+        {
+          "sourceId": "ln-garrisons",
+          "locator": "郭默传，受刘曜围困后出走投李矩。"
+        },
+        {
+          "sourceId": "ln-gaz-huai",
+          "locator": "怀县故城与河内东部的位置。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:东郡"
+      ],
+      "startYear": 314,
+      "endYear": 314,
+      "controller": "西晋",
+      "status": "regional-influence",
+      "note": "刘演从邺奔守廪丘。石勒进攻失利，晋方仍能从廪丘出兵；濮阳的晋太守到315年才遇害。以这两处旧城推定314年的地方军政。",
+      "citations": [
+        {
+          "sourceId": "ja-shi",
+          "locator": "支雄攻廪丘，刘演还击。"
+        },
+        {
+          "sourceId": "ja-huai",
+          "locator": "建兴三年，石勒陷濮阳。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "兖州濮阳国领濮阳、廪丘等县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:东郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "石勒集团",
+      "status": "regional-influence",
+      "note": "濮阳于315年、廪丘于316年相继被石勒一方攻下，两座旧城都在这一地块内。以两处据点推定317年的主要势力。",
+      "citations": [
+        {
+          "sourceId": "ja-huai",
+          "locator": "建兴三年濮阳、四年廪丘条。"
+        },
+        {
+          "sourceId": "ja-shi",
+          "locator": "石季龙攻廪丘，刘演出走。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "濮阳国县目。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:范阳郡"
+      ],
+      "startYear": 310,
+      "endYear": 313,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "王浚据蓟时派司马游统镇守范阳。至314年石勒袭杀王浚，游统亦死。按跨越这段时间的幽州晋方郡府推定，范阳各坞与鲜卑部众各有归属。",
+      "citations": [
+        {
+          "sourceId": "ja-shi",
+          "locator": "王浚司马游统镇范阳、遭石勒诛杀。"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴二年，王浚与游统。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "范阳国旧县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:右北平郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "段部鲜卑",
+      "status": "regional-influence",
+      "note": "右北平在蓟与段氏辽西本部之间。317年段氏各支在这条东西通道上往来，次年段匹磾自蓟赴辽西，行至右北平与段末波军相遇。由相邻两年及通路推定段部的区域影响，各支营地仍难细分。",
+      "citations": [
+        {
+          "sourceId": "ln-garrisons",
+          "locator": "段匹磾传，赴辽西丧，至右北平与末杯军相遇。"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "建武元年段氏军议及次年内争。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "幽州右北平、辽西及燕国旧县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:渔阳郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "段部鲜卑",
+      "status": "regional-influence",
+      "note": "此地在蓟城以东、右北平以西，潞、安乐等旧县此时隶属燕国。段匹磾据蓟，段氏诸支经右北平往来，故推定这条通道受段部影响。石勒后来所称渔阳封郡，尚无317年驻守此处的记载。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "燕国领潞、安乐、狐奴等县。"
+        },
+        {
+          "sourceId": "ln-garrisons",
+          "locator": "段匹磾自蓟东行，经右北平。"
+        },
+        {
+          "sourceId": "ja-shi",
+          "locator": "石勒称赵王时所列前封渔阳。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:新兴郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "石勒集团",
+      "status": "regional-influence",
+      "note": "316年刘琨以广牧为援军驻地。兵败后，长史李弘向石勒交出并州，刘琨北走。广牧本属新兴郡，晋改新兴为晋昌。以晋方军府瓦解、石勒在邻近阳曲置守推定南部主要势力，山北部落未详。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "并州新兴、晋昌郡及广牧县沿革。"
+        },
+        {
+          "sourceId": "ja-shi",
+          "locator": "刘琨次广牧，李弘降，石勒在阳曲、乐平置守。"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴四年石勒破刘琨，刘琨奔幽州。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:西河郡"
+      ],
+      "startYear": 309,
+      "endYear": 317,
+      "controller": "汉赵",
+      "status": "regional-influence",
+      "note": "刘渊迁往平阳后，离石仍有其幽州刺史驻镇。《晋书·地理志》另记离石县曾荒废，后来石勒在旧址设永石郡。结合迁都后仍有驻军及平阳周边形势，推定这段时期离石旧境延续在汉势力内，沿汾各县的守备未详。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "并州西河国县目及篇末所记刘渊时平阳、离石两镇，离石旧县荒废。"
+        },
+        {
+          "sourceId": "ja-han",
+          "locator": "刘渊自离石转往蒲子、平阳。"
+        },
+        {
+          "sourceId": "ja-shi",
+          "locator": "平阳之乱后汉、石两军沿汾河会师。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:陈留国"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "陈川部",
+      "status": "regional-influence",
+      "note": "陈川在蓬陂结坞，自称陈留太守。祖逖与樊雅争谯时，陈川曾派李头相助；319年又以浚仪降石勒。由前后两件事推定317年浚仪一带仍由陈川部自行据守。",
+      "citations": [
+        {
+          "sourceId": "ln-z91",
+          "locator": "陈川遣李头助祖逖攻樊雅；大兴二年以浚仪降石勒。"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "建武元年祖逖取谯。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "陈留国领浚仪。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:下邳郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "司马睿为晋王时授刘遐下邳内史，随后数年刘遐在淮北用兵。按这项可断年的郡官任命标示晋方的名义管辖，尚不能确定刘遐当年已进驻下邳郡城。",
+      "citations": [
+        {
+          "sourceId": "ln-xu",
+          "locator": "刘遐传，晋王时任下邳内史；蔡豹传，徐州军部署。"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "建武元年司马睿为晋王。"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "下邳国，首县下邳。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:彭城国",
+        "jin-280-317:沛国"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "彭城内史周抚与沛国内史周默原为淮北相邻坞主，周默更早归附祖逖。318年周抚杀周默、率部降石勒。依据变局前的两郡官号与当地坞众，推定317年属晋方名义范围，任命月份未载。",
+      "citations": [
+        {
+          "sourceId": "ja-z90",
+          "locator": "大兴元年末周抚杀周默、率众降石勒。"
+        },
+        {
+          "sourceId": "ln-z91",
+          "locator": "大兴二年二月，刘遐、徐龛击周抚于寒山。"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "徐州彭城国及旧县。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "豫州沛国及旧县。"
+        },
+        {
+          "sourceId": "ln-xu",
+          "locator": "刘遐传，周抚、周默本为坞主，周默降祖逖。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:东莱郡"
+      ],
+      "startYear": 311,
+      "endYear": 317,
+      "controller": "鞠彭部",
+      "status": "regional-influence",
+      "note": "鞠羡战死后，苟晞任其子鞠彭为东莱太守，具体年月未载。郡人随鞠彭守御，曹嶷未能攻克。到319年崔毖败时，鞠彭一行才抵辽东。根据这段前后经过及掖、黄两处郡治的位置，推定东莱郡府一带延续受鞠彭部控制，沿海各坞另有守主。",
+      "citations": [
+        {
+          "sourceId": "ja-z86",
+          "locator": "永嘉元年二月，鞠羡讨王弥而死。"
+        },
+        {
+          "sourceId": "ln-z91",
+          "locator": "大兴二年十二月，追述鞠彭接任东莱、抗曹嶷及率乡里渡海。"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "青州东莱国列掖、黄等县。"
+        },
+        {
+          "sourceId": "ln-donglai-seat",
+          "locator": "东莱国条，郡治黄、掖之沿革。"
+        }
+      ]
+    }
+  ],
+  "factionHolds": [
+    {
+      "featureIds": [
+        "jin-280-317:范阳郡"
+      ],
+      "startYear": 315,
+      "endYear": 317,
+      "note": "石勒袭破王浚后，段匹磾与刘琨能进驻固安，随后还蓟。易水以北另有石勒的守将及地方坞众。固安短暂驻军与各方在易北的活动，仍不足以划定这一年范阳全块的主控。",
+      "sourceIds": [
+        "ln-garrisons",
+        "ja-shi",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:上谷郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "上谷在蓟的西北。两年后段匹磾曾打算移守上谷，被代王拓跋郁律出兵阻止。旧县沮阳、居庸在317年由谁驻守仍缺记载，不能从两年后的行军倒推交割。",
+      "sourceIds": [
+        "ln-z91",
+        "ja-gu",
+        "ja-z90"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:代郡"
+      ],
+      "startYear": 316,
+      "endYear": 317,
+      "note": "315年代、常山曾封作拓跋猗卢食邑；316年刘琨部将兵败奔代，石勒追兵入郡。翌年代郡各故县如何分守未明。后来所见代郡太守辟闾嵩在段匹磾一方活动，也未留下其在代郡的驻地。",
+      "sourceIds": [
+        "ja-z89",
+        "ja-z90",
+        "ja-shi",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:平原郡"
+      ],
+      "startYear": 316,
+      "endYear": 317,
+      "note": "晋方曾授刘遐平原内史，邵续亦领平原太守，但邵续所据厌次在乐陵旧境。石勒治下亦有当地人户，部分曾奔邵续。两方所据县城的位置尚不足以还原旧图上的平原郡。",
+      "sourceIds": [
+        "ja-shi",
+        "ln-garrisons",
+        "ja-gu",
+        "ln-xu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:梁国"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "石虎曾越长寿津攻梁，杀内史荀阖；史书未载其留兵接收郡城。319年祖逖战败时又能退屯梁国。夹在两条记载之间，317年郡内各处由谁持续驻守尚难确定。",
+      "sourceIds": [
+        "ja-shi",
+        "ja-gu",
+        "ln-z91"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:弘农郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "晋廷在长安失守前任命华辑督弘农等郡军事，但他所屯霸上在京兆。华阴亦有晋将宋哲驻守的较早记载。长安降汉后，陕、弘农、湖县诸旧城是否随之交割，尚无同年的地方记载。",
+      "sourceIds": [
+        "ja-z89",
+        "ja-z90",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:颍川郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "李矩在新郑一带抗汉有实载。新郑以及他后来活动的阳翟虽与当时的颍川郡政有关，故城都位于图上河南尹一侧。现图这片颍川的许昌、长社一带尚缺317年据守资料。",
+      "sourceIds": [
+        "ln-garrisons",
+        "ja-z90",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:汝南郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "祖逖于317年在谯取得立足点，其部属后来在豫州诸郡活动。汝南与谯、新蔡、汝阴另有郡界，现有战事未交代当年平舆等汝南旧县的守主。",
+      "sourceIds": [
+        "ja-z90",
+        "ln-z91",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:陈郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "史书可定位祖逖在谯，与蓬陂的陈川也有往来；陈川在陈留活动。陈郡的陈县、阳夏是另外的地点，当年未见二人或石勒军在这两处留守的记录。",
+      "sourceIds": [
+        "ja-z90",
+        "ln-z91",
+        "ja-shi",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:城阳郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "莒、东武等旧县曾随晋代东莞、东安等郡分合。曹嶷据广固，苏峻在胶东沿海结众，其所据旧县有掖、挺两说。这些记载都未能定位城阳旧境内317年的守军。",
+      "sourceIds": [
+        "ja-gd",
+        "ln-su",
+        "ja-z89",
+        "ln-donglai-study"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:琅琊国"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "司马睿此前的琅邪王封号，以及曹嶷后来受封琅邪公，都不能单独证明控制开阳、临沂等旧县。徐州晋军、青州曹氏在两侧的据点之内，仍缺这片郡境的驻守记载。",
+      "sourceIds": [
+        "ja-z90",
+        "ja-yuan",
+        "ja-gd"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:东海国"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "司马越的东海王封号及徐州南迁后沿用的东海官号，都不能落实郯、兰陵诸旧城317年的归属。相邻下邳有晋方任官，但两郡并非一处。",
+      "sourceIds": [
+        "ja-gd",
+        "ln-xu",
+        "ja-z90"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:东莞郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "319年东莞太守侯史旄与泰山徐龛发生冲突，可见这一带有单独的地方守军。317年侯史旄是否已在任、是否确实驻东莞旧境，都未有足够早的本地记载。",
+      "sourceIds": [
+        "ln-z91",
+        "ja-gd",
+        "ja-z90",
+        "ln-xu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:济北国"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "济北旧县卢、临邑在泰山以西，邻近曹嶷所据齐地与泰山徐龛势力。两方活动均有记载，但尚未找到可定位在这块济北旧境的317年守军。",
+      "sourceIds": [
+        "ja-gu",
+        "ja-z89",
+        "ln-z91"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:东平国"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "东平的须昌、寿张等旧县隔在石勒已得的廪丘和泰山诸坞之间。史书分别记载东西两处军队，未说明哪一方接收东平郡府。",
+      "sourceIds": [
+        "ja-gu",
+        "ja-shi",
+        "ln-z91"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:任城郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "郗鉴据守的邹山在任城以东，落在鲁郡旧境；泰山徐龛与青州曹嶷的驻地也在别处。任城、亢父等旧县未查到同年守军。",
+      "sourceIds": [
+        "ja-gu",
+        "ja-z90",
+        "ln-z91"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:山阳郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "这一带的大部分旧县在晋志中另列高平国。晋将郗鉴据守的邹山位于更东的鲁郡，不能据此推定昌邑、巨野一带也同属晋方。",
+      "sourceIds": [
+        "ja-gu",
+        "ja-z90",
+        "ln-z91"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:济阴郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "鄄城早年见于晋、石勒军往来的记载，315至316年间的濮阳和廪丘之战却在邻近东郡。济阴腹地定陶、乘氏缺少延续到317年的驻守资料。",
+      "sourceIds": [
+        "ja-gu",
+        "ja-huai",
+        "ja-shi"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "featureId": "jin-280-317:东郡",
+      "year": 315,
+      "place": "濮阳、廪丘",
+      "phases": [
+        {
+          "when": "旧历七月",
+          "summary": "石勒攻陷濮阳，杀太守韩弘。濮阳这一据点由晋转入石勒之手。",
+          "sourceIds": [
+            "ja-huai"
+          ]
+        },
+        {
+          "when": "濮阳失守后",
+          "summary": "晋将刘演仍守廪丘，直到次年才退走。这段时间濮阳和廪丘分属两方。",
+          "sourceIds": [
+            "ja-shi",
+            "ja-z89",
+            "ja-gu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:东郡",
+      "year": 316,
+      "place": "濮阳、廪丘",
+      "phases": [
+        {
+          "when": "年初",
+          "summary": "濮阳此前已被石勒攻下，晋将刘演仍据廪丘。",
+          "sourceIds": [
+            "ja-huai",
+            "ja-shi"
+          ]
+        },
+        {
+          "when": "旧历四月",
+          "summary": "石虎攻下廪丘，刘演退入援军。此后濮阳、廪丘两处均在石勒一方。",
+          "sourceIds": [
+            "ja-huai",
+            "ja-z89",
+            "ja-shi"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:范阳郡",
+      "year": 314,
+      "place": "范阳郡",
+      "phases": [
+        {
+          "when": "石勒赴蓟前",
+          "summary": "王浚派司马游统镇守范阳，游统曾派人私下与石勒联系。",
+          "sourceIds": [
+            "ja-z89",
+            "ja-shi"
+          ]
+        },
+        {
+          "when": "王浚被执后",
+          "summary": "石勒杀游统。原有郡府失去主将，随后在范阳各县由谁接收未详。",
+          "sourceIds": [
+            "ja-z89",
+            "ja-shi"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:东莱郡",
+      "year": 307,
+      "place": "东莱郡府",
+      "phases": [
+        {
+          "when": "永嘉元年二月",
+          "summary": "王弥起兵于青、徐一带，东海王越任鞠羡为东莱太守，出兵讨伐。鞠羡战死。",
+          "sourceIds": [
+            "ja-z86"
+          ]
+        },
+        {
+          "when": "鞠羡死后",
+          "summary": "苟晞任其子鞠彭为东莱太守，郡人后来随他守御。史书没有注明鞠彭接任的年月。",
+          "sourceIds": [
+            "ln-z91"
+          ]
+        }
+      ]
+    }
+  ],
+  "localAccounts": [
+    {
+      "featureId": "jin-280-317:河东郡",
+      "year": 317,
+      "place": "河东、绛",
+      "phases": [
+        {
+          "when": "建武元年",
+          "summary": "晋将赵固、郭默向汉军河东境内进兵，抵绛后掠户而还。史书未载晋军留守蒲阪。",
+          "sourceIds": [
+            "ja-z90",
+            "ln-gaz-pu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:渤海郡",
+      "year": 317,
+      "place": "渤海郡",
+      "phases": [
+        {
+          "when": "建武元年前后",
+          "summary": "邵济从厌次一方袭击石勒所辖渤海，带走户口后返回。史书未载邵氏接管郡府。",
+          "sourceIds": [
+            "ja-shi",
+            "ln-garrisons"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:范阳郡",
+      "year": 317,
+      "place": "固安",
+      "phases": [
+        {
+          "when": "建武元年",
+          "summary": "段匹磾、刘琨进屯固安等候援军。段氏其他首领撤军后，两人退还蓟城。",
+          "sourceIds": [
+            "ln-garrisons",
+            "ja-z90"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:代郡",
+      "year": 316,
+      "place": "代郡、桑干",
+      "phases": [
+        {
+          "when": "并州战败后",
+          "summary": "刘琨部将箕澹等败走代郡，石勒遣孔苌追至桑干。",
+          "sourceIds": [
+            "ja-shi",
+            "ja-z89"
+          ]
+        },
+        {
+          "when": "追击之后",
+          "summary": "孔苌进攻，箕澹死。史书未说明代郡各县随后由谁接收。",
+          "sourceIds": [
+            "ja-shi",
+            "ja-z89"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:东莱郡",
+      "year": 317,
+      "place": "胶东沿海",
+      "phases": [
+        {
+          "when": "永嘉乱后",
+          "summary": "苏峻在本县聚众自保，曾活动于海边青山。晋方授他将军号，他辞去曹嶷所表县令，后来由海路南下。",
+          "sourceIds": [
+            "ln-su",
+            "ln-z91"
+          ]
+        },
+        {
+          "when": "旧县位置",
+          "summary": "本传称长广掖人，地理志却分别列东莱掖县、长广挺县。苏氏坞垒的确切位置有争议。",
+          "sourceIds": [
+            "ja-gd",
+            "ln-donglai-study"
+          ]
+        }
+      ]
+    }
+  ],
+  "shared": []
+}

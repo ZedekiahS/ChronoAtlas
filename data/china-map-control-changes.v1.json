@@ -1,0 +1,145 @@
+{
+  "sources": [
+    {
+      "id": "sgz01",
+      "title": "《三国志·武帝纪》建安十三年",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷01"
+    },
+    {
+      "id": "hhs09",
+      "title": "《后汉书·孝献帝纪》建安十三年",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷9"
+    },
+    {
+      "id": "sgz32",
+      "title": "《三国志·先主传》南征四郡段及裴注",
+      "url": "https://zh.wikisource.org/zh/三國志/卷32"
+    },
+    {
+      "id": "sgz47",
+      "title": "《三国志·吴主传》建安十三年",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2602668&title=三國志/卷47#孫權"
+    },
+    {
+      "id": "sgz55",
+      "title": "《三国志·甘宁传》取夷陵段",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷55#甘寧"
+    },
+    {
+      "id": "sgz60",
+      "title": "《三国志·贺齐传》建安十三年",
+      "url": "https://ctext.org/text.pl?if=gb&node=604484&remap=gb"
+    },
+    {
+      "id": "zztj65",
+      "title": "《资治通鉴》卷六十五·建安十三年",
+      "url": "https://zh.wikisource.org/zh-hans/資治通鑑_(胡三省音注)/卷065"
+    }
+  ],
+  "records": [
+    {
+      "featureId": "襄阳郡",
+      "year": 208,
+      "place": "襄阳",
+      "phases": [
+        {
+          "when": "建安十三年八月",
+          "summary": "刘表去世，刘琮继任，驻在襄阳。刘备当时屯兵樊城。",
+          "sourceIds": ["sgz01"]
+        },
+        {
+          "when": "九月（《武帝纪》）",
+          "summary": "曹操到新野，刘琮向曹操投降。《后汉书》将刘琮投降一事记在八月条下。",
+          "sourceIds": ["sgz01", "hhs09"]
+        },
+        {
+          "when": "赤壁战后",
+          "summary": "曹操北还，留下乐进守襄阳。",
+          "sourceIds": ["sgz47"]
+        }
+      ]
+    },
+    {
+      "featureId": "宜都郡",
+      "year": 208,
+      "place": "夷陵城",
+      "phases": [
+        {
+          "when": "赤壁战后",
+          "summary": "周瑜与曹仁在南郡交兵。孙权部将甘宁先行夺取夷陵城，率兵入城驻守。",
+          "sourceIds": ["sgz55", "zztj65"]
+        },
+        {
+          "when": "甘宁入城后",
+          "summary": "曹仁派兵围城。甘宁向周瑜求援，周瑜采纳吕蒙的建议，率军解围。",
+          "sourceIds": ["sgz47", "sgz55"]
+        }
+      ]
+    },
+    {
+      "featureId": "新都郡",
+      "year": 208,
+      "place": "黟、歙",
+      "phases": [
+        {
+          "when": "贺齐进军时",
+          "summary": "孙权派贺齐进攻黟、歙。叶乡等四乡先降，金奇、毛甘、陈仆等仍各据山地。",
+          "sourceIds": ["sgz60"]
+        },
+        {
+          "when": "林历山之战后",
+          "summary": "贺齐击败陈仆等人。孙权以黟、歙等六县设新都郡，由贺齐任太守，在始新设府。",
+          "sourceIds": ["sgz60", "sgz47"]
+        }
+      ]
+    },
+    {
+      "featureId": "长沙郡",
+      "year": 208,
+      "place": "长沙郡",
+      "phases": [
+        {
+          "when": "赤壁战后（《通鉴》系于本年）",
+          "summary": "刘备向荆州南部进军，长沙太守韩玄向刘备归降。",
+          "sourceIds": ["sgz32", "zztj65"]
+        }
+      ]
+    },
+    {
+      "featureId": "桂阳郡",
+      "year": 208,
+      "place": "桂阳郡",
+      "phases": [
+        {
+          "when": "赤壁战后（《通鉴》系于本年）",
+          "summary": "刘备南征，桂阳太守赵范向刘备归降，赵云随后领桂阳太守。",
+          "sourceIds": ["sgz32", "zztj65"]
+        }
+      ]
+    },
+    {
+      "featureId": "零陵郡",
+      "year": 208,
+      "place": "零陵郡",
+      "phases": [
+        {
+          "when": "赤壁战后（《通鉴》系于本年）",
+          "summary": "刘备南征，零陵太守刘度向刘备归降。",
+          "sourceIds": ["sgz32", "zztj65"]
+        }
+      ]
+    },
+    {
+      "featureId": "武陵郡",
+      "year": 208,
+      "place": "武陵郡",
+      "phases": [
+        {
+          "when": "赤壁战后（《通鉴》系于本年）",
+          "summary": "刘备取得武陵。关于太守金旋，《先主传》正文记他归降，裴注引《三辅决录注》则记他在刘备进攻时身死。",
+          "sourceIds": ["sgz32", "zztj65"]
+        }
+      ]
+    }
+  ]
+}

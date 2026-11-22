@@ -1,0 +1,1066 @@
+{
+  "sources": [
+    {
+      "id": "lw-z82",
+      "title": "《资治通鉴》卷八十二《晋纪四》",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷082",
+      "summary": "元康六年关中起兵，北地太守被杀、冯翊太守兵败；杨茂搜自略阳率部保仇池。"
+    },
+    {
+      "id": "lw-z91",
+      "title": "《资治通鉴》卷九十一《晋纪十三》",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷091",
+      "summary": "太兴二年至三年路松多起兵，司马保将领据陈仓、阴密，刘曜攻取各城。"
+    },
+    {
+      "id": "lw-qu",
+      "title": "《晋书》卷八十九《刘沈传》《麴允传》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷089",
+      "summary": "刘沈起兵时新平、安定、冯翊各有郡守。麴允传记贾疋、竺恢、梁氏、焦嵩及救北地战事。"
+    },
+    {
+      "id": "lw-fu",
+      "title": "《晋书》卷一百十二《苻洪载记》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷112",
+      "summary": "临渭的蒲洪在永嘉间为部众盟主，刘曜称帝后才归附。其家起初姓蒲。"
+    },
+    {
+      "id": "lw-yao",
+      "title": "《晋书》卷一百十六《姚弋仲载记》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷116",
+      "summary": "姚弋仲由南安赤亭东徙榆眉。刘曜平陈安以后才授其官爵、置邑陇上。"
+    },
+    {
+      "id": "lw-hu88",
+      "title": "《资治通鉴》胡三省注·卷八十八",
+      "url": "https://zh.wikisource.org/wiki/資治通鑒_(胡三省音注)/卷088",
+      "summary": "永嘉六年姚弋仲条考榆眉为汉隃麋故地。"
+    },
+    {
+      "id": "lw-song98",
+      "title": "《宋书》卷九十八《氐胡传》",
+      "url": "https://zh.wikisource.org/wiki/宋書/卷98",
+      "summary": "仇池杨氏的承袭，杨难敌、杨坚头分驻下辨与河池，及后来丧还仇池的经过。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "jin-280-317:西海郡"
+      ],
+      "startYear": 280,
+      "endYear": 300,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "居延属于西海郡，一郡仅领一县。依晋凉州所领郡县推定居延泽周边郡府的名义归属，沙碛的实际辖界未明。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "凉州·西海郡仅领居延县；与张掖、酒泉分列。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:西海郡"
+      ],
+      "startYear": 301,
+      "endYear": 317,
+      "controller": "张氏凉州",
+      "status": "nominal-control",
+      "note": "居延是西海郡唯一属县，地在居延泽一带。张轨出任凉州刺史，张寔继治；长安危急时，其叔张肃即以西海太守身份请援。据州、郡两端记录推定居延郡府沿属张氏凉州。张肃始任年月不详，沙漠诸部的活动范围另考。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "凉州·西海领居延；张氏治河西，张骏分州时亦列西海。"
+        },
+        {
+          "sourceId": "ja-zhang",
+          "locator": "张轨、张寔相继主凉州。"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "建武元年·张肃以西海太守请入援。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:武都郡"
+      ],
+      "startYear": 297,
+      "endYear": 306,
+      "controller": "仇池杨氏",
+      "status": "regional-influence",
+      "note": "杨茂搜在元康六年十二月回守仇池百顷，收容流民。《华阳国志》将仇池山险记在武都境内。势力范围据仇池据点推定，山外诸县当时由谁驻守仍难逐一查明。",
+      "citations": [
+        {
+          "sourceId": "lw-z82",
+          "locator": "元康六年十二月·自略阳还保仇池。"
+        },
+        {
+          "sourceId": "cs-hy2",
+          "locator": "汉中志·武都郡，仇池山与氐部据险。"
+        },
+        {
+          "sourceId": "lw-song98",
+          "locator": "氐胡传·杨氏还保百顷。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:武都郡"
+      ],
+      "startYear": 307,
+      "endYear": 317,
+      "controller": "仇池杨氏",
+      "status": "regional-influence",
+      "note": "《华阳国志》记永嘉初杨茂搜据武都，向长安输贡。杨氏后来受晋号，军众与险垒仍自掌。317 年难敌与坚头分驻下辨、河池，两县都在原武都地块内，属同一杨氏家族分领部众。",
+      "citations": [
+        {
+          "sourceId": "cs-hy2",
+          "locator": "汉中志·武都，杨茂搜据郡，诸子受官及承袭。"
+        },
+        {
+          "sourceId": "lw-song98",
+          "locator": "建兴五年杨茂搜卒，难敌屯下辨、坚头屯河池。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "梁州武都郡列下辨、河池等县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:冯翊郡",
+        "jin-280-317:北地郡",
+        "jin-280-317:安定郡",
+        "jin-280-317:新平郡",
+        "jin-280-317:扶风郡"
+      ],
+      "startYear": 300,
+      "endYear": 310,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "平齐万年后，晋朝所置关中郡府再见于实录。冯翊的临晋、内迁北地的泥阳和富平、安定的临泾、新平的漆县及扶风的雍与陈仓均可定位。河间王等调兵、郡守各有政治取向，名义上的郡府仍属晋；山中坞壁未必听命。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "雍州·冯翊、北地、安定、新平、扶风郡所属县。"
+        },
+        {
+          "sourceId": "ja-hui",
+          "locator": "元康九年孟观擒齐万年。"
+        },
+        {
+          "sourceId": "lw-qu",
+          "locator": "刘沈传·安定、新平太守助沈，冯翊太守助颙。"
+        },
+        {
+          "sourceId": "ja-z86",
+          "locator": "光熙元年·安定太守贾疋起兵，牵秀奉命屯冯翊。"
+        },
+        {
+          "sourceId": "ja-z87",
+          "locator": "永嘉五年兵起前后再见关中诸郡太守。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:北地郡"
+      ],
+      "startYear": 311,
+      "endYear": 315,
+      "controller": "西晋",
+      "status": "regional-influence",
+      "note": "这里指魏晋时已内迁的泥阳、富平一带。刘曜、赵染先后进攻，晋军至迟在 316 年失守前仍以北地太守守郡。结合 314—315 年的攻守与此前郡府，推定北地郡城归晋；郡外羌胡所据没有一概列入。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "雍州·北地，泥阳与富平。"
+        },
+        {
+          "sourceId": "m209-fdny",
+          "locator": "北地泥阳县故地与内迁考。"
+        },
+        {
+          "sourceId": "lw-qu",
+          "locator": "麴允传·赵染、刘曜进攻，麴昌守北地城。"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴二年至四年·攻击、解围和失陷的先后。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:北地郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "汉赵",
+      "status": "regional-influence",
+      "note": "316 年刘曜取得北地郡城，晋守将麴昌离城，随后汉军取长安。晋地理志又记刘曜用北地驻镇。由两端史实推定本年内迁北地郡治附近仍在刘氏汉势力范围内。",
+      "citations": [
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴四年七月·汉取北地。"
+        },
+        {
+          "sourceId": "ja-huai",
+          "locator": "愍帝纪·麴昌奔京师，渭北诸城溃。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "雍州北地郡；后刘曜置州牧镇北地。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:冯翊郡"
+      ],
+      "startYear": 312,
+      "endYear": 314,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "秦王入关后，冯翊太守梁氏参与雍州军政；至 315 年汉军攻陷郡城，梁肃逃往万年。以临晋等县及次年的败守推定郡府此前奉晋。",
+      "citations": [
+        {
+          "sourceId": "ja-z88",
+          "locator": "永嘉六年·秦王入长安、梁肃参与攻阎鼎。"
+        },
+        {
+          "sourceId": "ja-huai",
+          "locator": "建兴三年冬·冯翊陷，梁肃奔万年。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "冯翊郡列临晋、郃阳等县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:冯翊郡"
+      ],
+      "startYear": 316,
+      "endYear": 317,
+      "controller": "汉赵",
+      "status": "regional-influence",
+      "note": "315 年冬冯翊陷于刘聪之汉，晋太守奔万年。次年仍有奉晋的冯翊郡兵随华辑屯霸上，霸上在京兆境内；没有记载他们夺回临晋。结合渭北、长安相继失守，推定本郡治仍在汉军势力范围。",
+      "citations": [
+        {
+          "sourceId": "ja-huai",
+          "locator": "愍帝纪·建兴三年冬冯翊失守，四年华辑屯霸上。"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴四年·华辑统各郡兵及汉军破长安。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "雍州·冯翊领临晋等县，与京兆分列。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:安定郡"
+      ],
+      "startYear": 312,
+      "endYear": 314,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "贾疋以安定太守在临泾聚兵奉晋。其后仍有晋太守赵班执掌安定，315 年遇害。依前后郡守及临泾旧治推定郡府名义上奉晋，各部送质或自守的情况另计。",
+      "citations": [
+        {
+          "sourceId": "ja-z87",
+          "locator": "永嘉五年·安定太守贾疋还临泾起兵。"
+        },
+        {
+          "sourceId": "ja-huai",
+          "locator": "建兴三年末·安定太守赵班被杀。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "雍州安定郡·临泾、鹑觚、阴密等。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:新平郡"
+      ],
+      "startYear": 311,
+      "endYear": 315,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "永嘉五年竺恢守新平，刘雅、赵染来攻未下。麴允掌兵后仍以竺恢为新平太守。由漆县一带郡治与两端守军推定，长安失陷前当地郡府属晋。",
+      "citations": [
+        {
+          "sourceId": "ja-z87",
+          "locator": "永嘉五年·刘雅等攻新平不克，索綝来救。"
+        },
+        {
+          "sourceId": "lw-qu",
+          "locator": "麴允传·新平太守竺恢仍领晋军。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "雍州新平郡·漆、汾邑。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:扶风郡"
+      ],
+      "startYear": 311,
+      "endYear": 311,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "长安失陷时，扶风太守梁综仍率众响应贾疋、竺恢。依扶风郡兵与原属的雍、陈仓等旧县，推定郡府继续奉晋。",
+      "citations": [
+        {
+          "sourceId": "ja-z87",
+          "locator": "永嘉五年·扶风太守梁综会贾疋军。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "雍州·扶风郡，雍、汧、陈仓诸县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:广魏郡",
+        "jin-280-317:陇西郡",
+        "jin-280-317:南安郡"
+      ],
+      "startYear": 300,
+      "endYear": 304,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "齐万年之乱既平，秦州晋郡府继续见于当时记载。广魏此时已改称略阳，领临渭、平襄等县；陇西领襄武等县，南安有豲道、新兴、中陶。颜色只据郡县名籍与晋廷任守推定。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "秦州·陇西、南安及广魏更名略阳的县目。"
+        },
+        {
+          "sourceId": "ja-hui",
+          "locator": "元康九年·平齐万年。"
+        },
+        {
+          "sourceId": "ja-z85",
+          "locator": "太安二年·秦州刺史皇甫重、陇西太守韩稚及各郡兵。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:广魏郡"
+      ],
+      "startYear": 305,
+      "endYear": 309,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "略阳原为魏的广魏郡，以临渭等县定位。秦州郡政在晋宗室、郡守及凉州军之间反复，310 年又有临渭氐众另推盟主；此前沿用晋郡名义，实际能控制的山地不详。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "秦州·略阳郡四县。"
+        },
+        {
+          "sourceId": "ja-zhang",
+          "locator": "张轨传·秦州郡将与河西间的军政往来。"
+        },
+        {
+          "sourceId": "ja-z87",
+          "locator": "永嘉四年·临渭氐众推蒲洪。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:广魏郡"
+      ],
+      "startYear": 311,
+      "endYear": 317,
+      "controller": "蒲洪部",
+      "status": "regional-influence",
+      "note": "蒲洪在略阳临渭为当地氐部盟主，310 年拒刘聪所授官号。其后至刘曜称帝才受部众要求归附。以临渭旧县及这段关系推定本年蒲部仍有独立势力，郡东平襄、陇城等县不据此判定。",
+      "citations": [
+        {
+          "sourceId": "ja-z87",
+          "locator": "永嘉四年·蒲洪于略阳临渭拒受刘聪所授官号。"
+        },
+        {
+          "sourceId": "lw-fu",
+          "locator": "苻洪载记·父辈酋长，宗人推为盟主，刘曜称帝后归附。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "秦州·略阳郡原名广魏，领临渭。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:陇西郡"
+      ],
+      "startYear": 306,
+      "endYear": 315,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "韩稚归服张轨后，陇西仍见晋内史张越，秦州与河西的郡政来往延续。参照长安晋廷对秦、凉将领的任命，推定晋郡府名义延续；陇右军权分散，不能据此确定每座堡城的守军。",
+      "citations": [
+        {
+          "sourceId": "ja-zhang",
+          "locator": "张轨传·韩稚降、陇西内史张越。"
+        },
+        {
+          "sourceId": "ja-huai",
+          "locator": "建兴元年·司马保都督陕西诸军事。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "秦州·陇西郡县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:陇西郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "张氏凉州",
+      "status": "regional-influence",
+      "note": "张寔部署救晋之兵时，陇西太守吴绍受命统本郡兵为前驱，军队同时与上邽的司马保相协调。结合襄武、狄道等旧县在地块的位置，推定本郡兵政在张寔军令所及；洮、渭河谷间各部的实际辖界未详。",
+      "citations": [
+        {
+          "sourceId": "ja-z90",
+          "locator": "建武元年·张寔令吴绍各统郡兵。"
+        },
+        {
+          "sourceId": "ja-zhang",
+          "locator": "张寔传·陇西太守吴绍参与军令。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "秦州·陇西郡襄武等县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:阴平郡"
+      ],
+      "startYear": 296,
+      "endYear": 311,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "元康六年阴平还隶梁州，阴平县为郡治。永嘉末当地人逐太守、相率降成，说明此前晋有本郡官署。两端据以推定名义隶属，黑水、白水等羌部及山中实际辖界未明。",
+      "citations": [
+        {
+          "sourceId": "cs-hy2",
+          "locator": "汉中志·阴平郡，元康六年还属梁州，永嘉末逐王鉴降成。"
+        },
+        {
+          "sourceId": "ja-z88",
+          "locator": "永嘉六年·阴平太守降成。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "梁州·阴平及流民后来侨置的郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:南安郡"
+      ],
+      "startYear": 305,
+      "endYear": 311,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "南安属晋秦州。南安赤亭的姚氏世为羌酋，曾受魏军号，至永嘉六年姚弋仲才率民东徙。郡籍所能支持的是晋方名义隶属，羌部的寨落与编户区域界线不清。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "秦州·南安郡的豲道、新兴、中陶。"
+        },
+        {
+          "sourceId": "lw-yao",
+          "locator": "姚弋仲载记·赤亭姚氏世系与东徙。"
+        },
+        {
+          "sourceId": "ja-z88",
+          "locator": "永嘉六年·由南安赤亭徙榆眉。"
+        }
+      ]
+    }
+  ],
+  "factionHolds": [
+    {
+      "featureIds": [
+        "jin-280-317:南安郡"
+      ],
+      "startYear": 312,
+      "endYear": 317,
+      "note": "南安赤亭姚氏于 312 年率众迁榆眉，317 年凉军又被当地羌众阻路百余日。记载可见不同群体活动，交锋地点没有细到两处可分别定位的县城，南安全年守方仍待考。",
+      "sourceIds": [
+        "ja-z88",
+        "ja-z90",
+        "ja-zhang",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:陇西郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "note": "长安陷落；张寔翌年能令陇西太守吴绍统本郡兵。吴绍何时就职、在本年何月受张氏节度，均未见确切记载。",
+      "sourceIds": [
+        "ja-z90",
+        "ja-zhang",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:安定郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "上一年安定太守焦嵩出兵救长安，其早期本据扶风的雍城。临泾后由谁守、何时交接不详；319 年司马保部将据阴密，不能推作 317 年整个安定已归司马保。",
+      "sourceIds": [
+        "lw-qu",
+        "ja-z89",
+        "lw-z91",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:新平郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "长安失守前新平太守竺恢曾出援。319 年路松多在新平、扶风起兵附司马保，相关晋将随后据阴密。317 年漆县等处守方和由谁接收的时间仍不清楚。",
+      "sourceIds": [
+        "ja-z89",
+        "lw-z91",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:扶风郡"
+      ],
+      "startYear": 313,
+      "endYear": 315,
+      "note": "姚弋仲已率部迁居榆眉。奉晋的扶风、始平将吏也在关中活动；槐里有晋军退屯的直接记载到 316 年才出现，双方在本年各据何城仍待考。",
+      "sourceIds": [
+        "ja-z88",
+        "ja-z89",
+        "lw-yao",
+        "lw-hu88"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:扶风郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "note": "榆眉仍能推定是姚弋仲的据点。司马保将胡崧上一年退军槐里，但长安降汉后其驻军能否延续到本年不详；陈仓另有晋将驻守的记录到 319 年才出现。整个旧扶风地块保留待考。",
+      "sourceIds": [
+        "lw-yao",
+        "ja-z89",
+        "ja-z90",
+        "lw-z91",
+        "lw-hu88"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "featureId": "jin-280-317:武都郡",
+      "year": 296,
+      "place": "仇池百顷",
+      "phases": [
+        {
+          "when": "元康六年，关陇乱起",
+          "summary": "武都受兵，晋人向汉中、蜀地徙避。",
+          "sourceIds": [
+            "cs-hy2",
+            "lw-z82"
+          ]
+        },
+        {
+          "when": "十二月",
+          "summary": "杨茂搜自略阳率众回到仇池，据险自守。这里能定位仇池山，其他县邑归附的时间未详。",
+          "sourceIds": [
+            "lw-z82",
+            "lw-song98"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:冯翊郡",
+      "year": 296,
+      "place": "冯翊郡境",
+      "phases": [
+        {
+          "when": "元康六年夏",
+          "summary": "冯翊、北地的马兰羌、卢水胡等起兵，冯翊太守欧阳建败。",
+          "sourceIds": [
+            "lw-z82"
+          ]
+        },
+        {
+          "when": "入秋",
+          "summary": "秦雍氐羌相继响应，齐万年被推为首领。临晋郡治是否随兵败而失陷，史书没有明言。",
+          "sourceIds": [
+            "lw-z82",
+            "ja-gu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:北地郡",
+      "year": 296,
+      "place": "内迁北地郡境",
+      "phases": [
+        {
+          "when": "元康六年夏",
+          "summary": "郝度元及马兰羌、卢水胡等起兵，北地太守张损被杀。",
+          "sourceIds": [
+            "lw-z82"
+          ]
+        },
+        {
+          "when": "其后",
+          "summary": "齐万年被推为首领，军队向泾阳一带进兵。泥阳、富平各城的守方没有随郡守之死一并记下。",
+          "sourceIds": [
+            "lw-z82",
+            "ja-gu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:冯翊郡",
+      "year": 311,
+      "place": "冯翊郡府与下邽",
+      "phases": [
+        {
+          "when": "八月至九月",
+          "summary": "赵染投刘聪后攻晋，至下邽，长安相继陷落。",
+          "sourceIds": [
+            "ja-z87"
+          ]
+        },
+        {
+          "when": "长安陷后",
+          "summary": "冯翊太守索綝、频阳令梁肃等奔安定，参与贾疋举兵。临晋及各县郡府恢复的具体月日未详。",
+          "sourceIds": [
+            "ja-z87"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:安定郡",
+      "year": 311,
+      "place": "临泾、阴密",
+      "phases": [
+        {
+          "when": "长安初陷",
+          "summary": "安定太守贾疋等送子弟给刘氏汉为质。",
+          "sourceIds": [
+            "ja-z87"
+          ]
+        },
+        {
+          "when": "索綝等到来后",
+          "summary": "索綝、麴允等与贾疋在阴密会合，回到安定郡治临泾，以之为基地起兵，重新奉晋。",
+          "sourceIds": [
+            "ja-z87",
+            "ja-gu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:扶风郡",
+      "year": 312,
+      "place": "榆眉（隃麋旧地）",
+      "phases": [
+        {
+          "when": "秦王入长安前后",
+          "summary": "扶风与始平等郡的将领仍参与奉晋的关中军府。",
+          "sourceIds": [
+            "ja-z87",
+            "ja-z88"
+          ]
+        },
+        {
+          "when": "永嘉六年",
+          "summary": "南安羌帅姚弋仲东徙榆眉，带领多户定居，自称扶风公。此名号所及的范围与晋朝扶风郡并不相等。",
+          "sourceIds": [
+            "ja-z88",
+            "lw-yao",
+            "lw-hu88"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:广魏郡",
+      "year": 310,
+      "place": "略阳临渭",
+      "phases": [
+        {
+          "when": "永嘉四年",
+          "summary": "临渭氐众推蒲洪为盟主。刘聪遣使授其军号，蒲洪不受，自行号为护氐校尉、秦州刺史、略阳公。",
+          "sourceIds": [
+            "ja-z87",
+            "lw-fu"
+          ]
+        },
+        {
+          "when": "其后",
+          "summary": "临渭一带有蒲部据点，未见其取得略阳全郡各县的记载。",
+          "sourceIds": [
+            "lw-fu",
+            "ja-gu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:陇西郡",
+      "year": 305,
+      "place": "陇西与秦州郡兵",
+      "phases": [
+        {
+          "when": "永兴二年",
+          "summary": "陇西郡将韩氏与新任秦州刺史张辅冲突。张辅被杀。纪、传对韩氏的姓名与官职写法有异。",
+          "sourceIds": [
+            "ja-hui",
+            "ja-zhang"
+          ]
+        },
+        {
+          "when": "事后",
+          "summary": "《张轨传》记河西遣兵并致书韩稚，韩稚降。此处只据陇西郡兵的行动，张轨并未因此取得全秦州各县。",
+          "sourceIds": [
+            "ja-zhang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:冯翊郡",
+      "year": 315,
+      "place": "冯翊郡府",
+      "phases": [
+        {
+          "when": "汉军再攻关中前",
+          "summary": "秦王奉晋在长安，冯翊太守梁肃曾参预雍州军务。",
+          "sourceIds": [
+            "ja-z88"
+          ]
+        },
+        {
+          "when": "建兴三年冬十月",
+          "summary": "刘聪军攻陷冯翊，梁肃逃往万年。郡治一带的守方至此改变。",
+          "sourceIds": [
+            "ja-huai",
+            "ja-gu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:北地郡",
+      "year": 316,
+      "place": "北地郡城",
+      "phases": [
+        {
+          "when": "七月",
+          "summary": "刘曜围晋守的北地。麴允赴援，中途军溃。",
+          "sourceIds": [
+            "ja-z89",
+            "lw-qu"
+          ]
+        },
+        {
+          "when": "救兵败后",
+          "summary": "北地太守麴昌突围往长安，汉军取得郡城，继而逼近泾阳。此处按魏晋已内迁的北地郡定位。",
+          "sourceIds": [
+            "ja-z89",
+            "ja-huai",
+            "m209-fdny"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:安定郡",
+      "year": 315,
+      "place": "安定郡府",
+      "phases": [
+        {
+          "when": "建兴三年十二月",
+          "summary": "晋安定太守赵班被杀。",
+          "sourceIds": [
+            "ja-huai"
+          ]
+        },
+        {
+          "when": "到次年时",
+          "summary": "焦嵩见称安定太守，本已率部据雍。是否就在临泾接收了郡府、何月接任，都没有明确记载。",
+          "sourceIds": [
+            "lw-qu",
+            "ja-z89"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:安定郡",
+      "year": 316,
+      "place": "临泾一带的郡府",
+      "phases": [
+        {
+          "when": "长安受围前后",
+          "summary": "焦嵩以安定太守领兵。麴允所授军号未能把诸将统一调度。",
+          "sourceIds": [
+            "lw-qu",
+            "ja-z89"
+          ]
+        },
+        {
+          "when": "十一月",
+          "summary": "长安降汉，史书载留京的部分郡守被杀。本郡旧县与各坞的接收日期没有记载。",
+          "sourceIds": [
+            "ja-z89",
+            "ja-huai"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:新平郡",
+      "year": 316,
+      "place": "漆县一带的郡府",
+      "phases": [
+        {
+          "when": "长安受围前后",
+          "summary": "竺恢以新平太守领兵。麴允所授军号未能把诸将统一调度。",
+          "sourceIds": [
+            "lw-qu",
+            "ja-z89"
+          ]
+        },
+        {
+          "when": "十一月",
+          "summary": "长安降汉，史书载留京的部分郡守被杀。本郡旧县与各坞的接收日期没有记载。",
+          "sourceIds": [
+            "ja-z89",
+            "ja-huai"
+          ]
+        }
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "featureIds": [
+        "jin-280-317:扶风郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "controllers": [
+        "姚弋仲部",
+        "秦州晋室"
+      ],
+      "note": "永嘉六年姚弋仲率部东驻榆眉，后来刘曜平陈安才授他陇上之邑。建兴四年八月以后，南阳王司马保的部将胡崧领兵退屯槐里。榆眉在今千阳一带，槐里在今兴平一带，两个据点都在本图旧扶风地块内。同期分据据此推定，两军各守到何月及其间的分界不详。",
+      "sourceIds": [
+        "ja-z88",
+        "ja-z89",
+        "lw-yao",
+        "lw-hu88",
+        "ja-gu"
+      ]
+    }
+  ],
+  "localAccounts": [
+    {
+      "featureId": "jin-280-317:西海郡",
+      "year": 317,
+      "place": "居延、西海郡府",
+      "phases": [
+        {
+          "when": "长安被围时",
+          "summary": "西海太守张肃请领前锋赴援。张寔以他年长，未许出征。",
+          "sourceIds": [
+            "ja-z90"
+          ]
+        },
+        {
+          "when": "长安失守的消息传到凉州后",
+          "summary": "张肃闻讯悲愤而卒。史书没有记载居延郡府因其身故而易主。",
+          "sourceIds": [
+            "ja-z90",
+            "ja-gu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:武都郡",
+      "year": 317,
+      "place": "下辨、河池",
+      "phases": [
+        {
+          "when": "建兴五年",
+          "summary": "《宋书》将杨茂搜去世纪于本年，未记月份。《华阳国志》也记其二子接掌部众。",
+          "sourceIds": [
+            "lw-song98",
+            "cs-hy2"
+          ]
+        },
+        {
+          "when": "兄弟分领部曲",
+          "summary": "杨难敌为左贤王，屯下辨；其弟杨坚头为右贤王，屯河池。两处守军同出仇池杨氏。",
+          "sourceIds": [
+            "lw-song98"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:新平郡",
+      "year": 311,
+      "place": "新平城",
+      "phases": [
+        {
+          "when": "长安已陷",
+          "summary": "竺恢等未降，刘雅、赵染奉刘粲命攻城。",
+          "sourceIds": [
+            "ja-z87"
+          ]
+        },
+        {
+          "when": "索綝来援后",
+          "summary": "汉军未能取得新平，战后退去。",
+          "sourceIds": [
+            "ja-z87"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:北地郡",
+      "year": 314,
+      "place": "北地郡境",
+      "phases": [
+        {
+          "when": "秋",
+          "summary": "赵染攻北地，麴允出兵拒战。",
+          "sourceIds": [
+            "ja-z89"
+          ]
+        },
+        {
+          "when": "交战后",
+          "summary": "赵染中弩死，未记此次攻拔郡城。",
+          "sourceIds": [
+            "ja-z89",
+            "lw-qu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:北地郡",
+      "year": 315,
+      "place": "北地、青白城",
+      "phases": [
+        {
+          "when": "九月",
+          "summary": "刘曜再攻北地，麴允奉命出兵。",
+          "sourceIds": [
+            "ja-huai"
+          ]
+        },
+        {
+          "when": "冬十月",
+          "summary": "麴允进兵青白城。郡治真正失陷在次年七月。",
+          "sourceIds": [
+            "ja-huai",
+            "ja-z89"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:抚夷护军",
+      "year": 312,
+      "place": "抚夷护军索綝",
+      "phases": [
+        {
+          "when": "阎鼎与梁综争权后",
+          "summary": "《通鉴》记抚夷护军索綝与麴允、梁肃合兵攻阎鼎。",
+          "sourceIds": [
+            "ja-z88"
+          ]
+        },
+        {
+          "when": "当地驻防",
+          "summary": "该条可核官号与出兵，未列索綝所守诸县及军府辖界。",
+          "sourceIds": [
+            "ja-z88"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:南安郡",
+      "year": 317,
+      "place": "凉军经南安",
+      "phases": [
+        {
+          "when": "建武元年",
+          "summary": "张寔令韩璞等东行，联络南阳王司马保。",
+          "sourceIds": [
+            "ja-z90",
+            "ja-zhang"
+          ]
+        },
+        {
+          "when": "路经南安",
+          "summary": "当地羌众截断归路，彼此相持百余日。张阆率金城军接应，羌众兵败。史料没有说凉军就此留守南安郡治。",
+          "sourceIds": [
+            "ja-z90",
+            "ja-zhang"
+          ]
+        }
+      ]
+    }
+  ]
+}

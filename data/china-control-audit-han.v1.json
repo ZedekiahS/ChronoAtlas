@@ -1,0 +1,3834 @@
+{
+  "sources": [
+    {
+      "id": "han-audit-cangting",
+      "title": "《水经注》卷五《河水》仓亭津",
+      "url": "https://zh.wikisource.org/wiki/水經注/05",
+      "summary": "记仓亭津在范县界，黄河再向东北经东阿。可与《郡国志》的东郡范县互核。"
+    },
+    {
+      "id": "han-audit-g1",
+      "title": "《续汉书·郡国志》司隶",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷109",
+      "summary": "据志中郡国与县名定位东汉郡县。志的户口、建置有特定年代，中平、初平的变动另参本纪。"
+    },
+    {
+      "id": "han-audit-g2",
+      "title": "《续汉书·郡国志》豫州、冀州",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷110",
+      "summary": "据志中郡国与县名定位东汉郡县。志的户口、建置有特定年代，中平、初平的变动另参本纪。"
+    },
+    {
+      "id": "han-audit-g3",
+      "title": "《续汉书·郡国志》兖州、徐州",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷111",
+      "summary": "据志中郡国与县名定位东汉郡县。志的户口、建置有特定年代，中平、初平的变动另参本纪。"
+    },
+    {
+      "id": "han-audit-g4",
+      "title": "《续汉书·郡国志》青州、荆州、扬州",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷112",
+      "summary": "据志中郡国与县名定位东汉郡县。志的户口、建置有特定年代，中平、初平的变动另参本纪。"
+    },
+    {
+      "id": "han-audit-g5",
+      "title": "《续汉书·郡国志》益州、凉州、并州、幽州、交州",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷113",
+      "summary": "据志中郡国与县名定位东汉郡县。志的户口、建置有特定年代，中平、初平的变动另参本纪。"
+    },
+    {
+      "id": "han-audit-ling",
+      "title": "《后汉书·孝灵帝纪》中平年间",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷8",
+      "summary": "记黄巾、凉州举兵、张纯之乱、置州牧与各地官军。"
+    },
+    {
+      "id": "han-audit-xian",
+      "title": "《后汉书·孝献帝纪》",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷9",
+      "summary": "记董卓迁都、李傕等陷长安、献帝东归与各地战事。"
+    },
+    {
+      "id": "han-audit-fu",
+      "title": "《后汉书·皇甫嵩朱儁列传》",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷71",
+      "summary": "载长社之战、广宗及下曲阳攻守，详述南阳黄巾据宛经过。"
+    },
+    {
+      "id": "han-audit-liu",
+      "title": "《三国志·刘二牧传》及裴注",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷31",
+      "summary": "刘焉入益州、治绵竹、贾龙与任岐起兵，刘焉死后刘璋承接。"
+    },
+    {
+      "id": "han-audit-wu",
+      "title": "《三国志·武帝纪》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷01",
+      "summary": "东汉末诸军起兵、官渡、河北及壶关诸战，张绣归降与曹操经营关中。"
+    },
+    {
+      "id": "han-audit-dong",
+      "title": "《三国志·董二袁刘传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷06",
+      "summary": "董卓与其部将行事、袁绍及诸子经营河北、袁术由南阳转入淮南。"
+    },
+    {
+      "id": "han-audit-hou",
+      "title": "《三国志·二公孙陶四张传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷08",
+      "summary": "载公孙瓒与刘虞、公孙度据辽东，以及张绣据宛、张杨守河内。"
+    },
+    {
+      "id": "han-audit-yv",
+      "title": "《后汉书·刘虞公孙瓒陶谦列传》",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷73",
+      "summary": "载幽州州牧、蓟城、居庸等地及征讨张纯、两军冲突。"
+    },
+    {
+      "id": "han-audit-jian",
+      "title": "《三国志·孙破虏讨逆传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷46",
+      "summary": "孙坚讨长沙区星，起兵北上，杀南阳太守张咨；孙策渡江入吴、会稽。"
+    },
+    {
+      "id": "han-audit-yao",
+      "title": "《三国志·刘繇太史慈士燮传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷49",
+      "summary": "曲阿守军及孙策渡江，士氏兄弟所领郡名及其家族在交趾的势力。"
+    },
+    {
+      "id": "han-audit-wang",
+      "title": "《三国志·王朗传》及裴注",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷13",
+      "summary": "王朗受命为会稽太守，守郡数年，孙策攻至，王朗败走东冶。"
+    },
+    {
+      "id": "han-audit-xianzhu",
+      "title": "《三国志·先主传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷32",
+      "summary": "215年和议规定孙、刘双方分领荆州诸郡。"
+    },
+    {
+      "id": "han-audit-master",
+      "title": "《三国志·吴主传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷47",
+      "summary": "载分长沙立汉昌郡及其太守，记215年荆州议和，另载230年出使夷洲。"
+    },
+    {
+      "id": "han-audit-liao",
+      "title": "《三国志·廖立传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷40",
+      "summary": "廖立受刘备任命为长沙太守，215年吕蒙袭取荆南时归还刘备。"
+    },
+    {
+      "id": "han-audit-lu",
+      "title": "《三国志·周瑜鲁肃吕蒙传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷54",
+      "summary": "孙权所给周瑜的奉邑包括刘阳，鲁肃继周瑜后受命领汉昌太守。"
+    },
+    {
+      "id": "han-audit-chen",
+      "title": "《后汉书·孝明八王列传》陈敬王羡条",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷50",
+      "summary": "陈王宠与国相骆俊守陈，黄巾时期得保其国，后为袁术所杀。"
+    },
+    {
+      "id": "han-audit-chang",
+      "title": "《三国志·钟繇传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷15",
+      "summary": "献帝在长安与东归后，钟繇持节治关中，联系马腾韩遂；官渡之役输送军马。"
+    },
+    {
+      "id": "han-audit-xia",
+      "title": "《三国志·荀彧荀攸贾诩传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷10",
+      "summary": "贾诩往依段煨、转从张绣，载其建议张绣归曹。"
+    },
+    {
+      "id": "han-audit-nant",
+      "title": "《后汉书·南蛮西南夷列传》",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷86",
+      "summary": "记交阯各郡、海南珠崖郡的建置及元帝时罢郡。"
+    },
+    {
+      "id": "han-audit-jia",
+      "title": "《后汉书·贾琮传》",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷31",
+      "summary": "交阯屯兵举事。贾琮到任招抚，部内复定。"
+    },
+    {
+      "id": "han-audit-h6",
+      "title": "《资治通鉴》卷六十",
+      "url": "https://zh.wikisource.org/zh-hans/資治通鑑/卷060",
+      "summary": "初平二年至四年，袁绍、曹操、袁术、刘虞诸方。"
+    },
+    {
+      "id": "han-audit-h61",
+      "title": "《资治通鉴》卷六十一",
+      "url": "https://zh.wikisource.org/zh-hans/資治通鑑/卷061",
+      "summary": "兴平元年至二年，刘焉死与刘璋继任，献帝离开长安。"
+    },
+    {
+      "id": "han-audit-h62",
+      "title": "《资治通鉴》卷六十二",
+      "url": "https://zh.wikisource.org/zh-hans/資治通鑑/卷062",
+      "summary": "建安初年，孙策经营江东与张绣在南阳的动向。"
+    },
+    {
+      "id": "han-audit-liuyang",
+      "title": "复旦时空地名库·刘阳县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41729",
+      "summary": "汉昌郡的刘阳县治在今浏阳一带。"
+    },
+    {
+      "id": "han-audit-linxiang",
+      "title": "复旦时空地名库·长沙郡治临湘",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_32819",
+      "summary": "东汉长沙郡治临湘，故城在今长沙老城区。"
+    },
+    {
+      "id": "han-audit-xiangnan",
+      "title": "复旦时空地名库·湘南县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41779",
+      "summary": "湘南故治在今湘潭石潭附近，旧属长沙郡。"
+    },
+    {
+      "id": "han-audit-xiangxiang",
+      "title": "复旦时空地名库·湘乡县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41740",
+      "summary": "湘乡故治在今湘乡市，旧属零陵郡。"
+    },
+    {
+      "id": "han-audit-jj",
+      "title": "《汉书·贾捐之传》",
+      "url": "https://zh.wikisource.org/wiki/漢書/卷064下",
+      "summary": "贾捐之议弃珠厓，元帝下诏罢郡。"
+    },
+    {
+      "id": "han-audit-zhu",
+      "title": "《三国志·朱治传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷56",
+      "summary": "朱治破许贡，进入吴郡，领郡府事。"
+    },
+    {
+      "id": "han-audit-lukang",
+      "title": "《后汉书·陆康传》",
+      "url": "https://zh.wikisource.org/zh-hans/後漢書/卷31#陸康",
+      "summary": "陆康守庐江、遣吏奉贡，拒袁术征索，孙策奉袁术命围其郡城。"
+    },
+    {
+      "id": "han-audit-h63",
+      "title": "《资治通鉴》卷六十三",
+      "url": "https://zh.wikisource.org/zh-hans/資治通鑑/卷063",
+      "summary": "建安四至五年，孙策取皖城、豫章，孙权继领江东。"
+    },
+    {
+      "id": "han-audit-bu",
+      "title": "《三国志·吕布张邈传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷07",
+      "summary": "吕布受迎入兖、投刘备、袭下邳及兵败。"
+    },
+    {
+      "id": "han-audit-zang",
+      "title": "《三国志·臧霸传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷18",
+      "summary": "臧霸、孙观等在开阳一带聚众，与吕布及曹操的关系。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "河南尹"
+      ],
+      "startYear": 184,
+      "endYear": 188,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "洛阳为东汉京师。中平元年何进屯洛阳都亭，朝廷置八关都尉守京畿。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g1",
+          "locator": "河南尹列雒阳、成皋、荥阳等县。"
+        },
+        {
+          "sourceId": "han-audit-ling",
+          "locator": "中平元年三月，何进任大将军并设置八关都尉。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河内郡",
+        "弘农郡",
+        "京兆郡",
+        "冯翊郡",
+        "扶风郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "汉廷设河内、弘农和三辅郡府。京兆尹、左冯翊、右扶风的称号与后世地块名略异。凉州军曾入关，县城交战不会自动改变其他县的名义隶属。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g1",
+          "locator": "司隶部各条所列怀、弘农、长安、高陵、槐里等县。"
+        },
+        {
+          "sourceId": "han-audit-ling",
+          "locator": "中平二年张温等在美阳、四年至六年凉州军及陈仓战事。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河东郡",
+        "平阳郡"
+      ],
+      "startYear": 184,
+      "endYear": 187,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "安邑与平阳都属汉河东郡。后来平阳郡的汾水沿岸县邑在东汉郡府名籍中。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g1",
+          "locator": "河东郡条列安邑、平阳、临汾等县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "梁国",
+        "沛国",
+        "谯郡",
+        "鲁郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "这些地块可定位到汉豫州的郡国。谯、城父当时属沛国，鲁地当时为鲁国。颍川长社等地有守城、追击的记载，图色仅指汉朝郡国体系。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g2",
+          "locator": "颍川、梁国、沛国、鲁国及其属县。"
+        },
+        {
+          "sourceId": "han-audit-fu",
+          "locator": "皇甫嵩守长社，破波才，追击至阳翟。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "颍川郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "颍川长社在今长葛老城一带。184年波才围攻皇甫嵩所部，汉军守住长社，随后出击。依据守城及汉颍川郡县名籍推定汉廷名义管辖，城外另有黄巾营地。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g2",
+          "locator": "豫州颍川郡，长社、阳翟等县。"
+        },
+        {
+          "sourceId": "han-audit-fu",
+          "locator": "皇甫嵩守长社，破波才，追击至阳翟。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "陈郡"
+      ],
+      "startYear": 184,
+      "endYear": 196,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "陈王刘宠与国相骆俊守陈，黄巾起时招纳流民。陈国在汉朝封国体系中仍有自身守军；袁术后来杀陈王和国相。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g2",
+          "locator": "陈国列陈、阳夏等县。"
+        },
+        {
+          "sourceId": "han-audit-chen",
+          "locator": "陈愍王宠、国相骆俊守陈及死亡。"
+        },
+        {
+          "sourceId": "han-audit-xian",
+          "locator": "建安二年袁术杀陈王宠。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汝南郡"
+      ],
+      "startYear": 185,
+      "endYear": 187,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "汝南为汉郡，邵陵、西华之战均见官军出战。图色指汉郡的名义管辖。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g2",
+          "locator": "汝南郡条。"
+        },
+        {
+          "sourceId": "han-audit-fu",
+          "locator": "皇甫嵩、朱儁破汝南黄巾于西华。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "魏郡",
+        "河间郡",
+        "赵国",
+        "渤海郡",
+        "广平郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "都可据汉冀州旧县定位。邺当时属魏郡，易阳、曲梁也在冀州；后来的广平郡尚未分设。图色据郡国制度推定。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g2",
+          "locator": "魏郡邺，赵国易阳、襄国等，钜鹿郡曲梁与渤海、河间诸县。"
+        },
+        {
+          "sourceId": "han-audit-ling",
+          "locator": "中平元年朝廷遣将平冀州黄巾。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "安平郡",
+        "清河郡",
+        "巨鹿郡"
+      ],
+      "startYear": 185,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "安平、甘陵和钜鹿均为汉郡国；甘陵国旧为清河。184年的举兵与汉军收复另列。图色表示汉郡县名义归属。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g2",
+          "locator": "冀州安平、清河、钜鹿诸条。"
+        },
+        {
+          "sourceId": "han-audit-ling",
+          "locator": "中平元年安平、甘陵响应黄巾，皇甫嵩平冀州军。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "中山国",
+        "常山郡"
+      ],
+      "startYear": 184,
+      "endYear": 184,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "中山、常山国列入汉冀州。各地对汉廷响应强弱不一，后来的黑山诸部另有自己的首领。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g2",
+          "locator": "中山国、常山国。"
+        },
+        {
+          "sourceId": "han-audit-fu",
+          "locator": "张燕在黄巾起后联络太行山诸部。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "陈留国",
+        "任城郡",
+        "山阳郡",
+        "东平国",
+        "济北国",
+        "泰山郡",
+        "济阴郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "陈留、东郡、山阳等汉郡与任城、东平、济北诸国分属兖州。后图保留不同年代的郡、国称号；图色依据汉朝郡国名籍。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g3",
+          "locator": "兖州八郡国与各县。"
+        },
+        {
+          "sourceId": "han-audit-ling",
+          "locator": "中平元年东郡仓亭与兖州刺史任职条。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "濮阳等旧县属于汉兖州东郡。184年史书记东郡黄巾在仓亭战败，仓亭津在范县境，今图落点推定在东平一带。此战未见叛军接收濮阳郡府的记载，故按汉朝名义管辖标示。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g3",
+          "locator": "兖州东郡，濮阳、范等县。"
+        },
+        {
+          "sourceId": "han-audit-ling",
+          "locator": "中平元年秋八月，皇甫嵩破黄巾于仓亭。"
+        },
+        {
+          "sourceId": "han-audit-cangting",
+          "locator": "河水在范县界经过仓亭津，渡口的确切位置待考。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广陵郡",
+        "下邳郡",
+        "彭城国",
+        "东海国",
+        "琅琊国"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "汉徐州五郡国均有郡国官署。青、徐黄巾再起时只笼统记寇郡县，未列攻据城邑；名义汉色与具体部众活动分开。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g3",
+          "locator": "东海郡、琅邪国、彭城国、广陵郡、下邳国。"
+        },
+        {
+          "sourceId": "han-audit-ling",
+          "locator": "中平五年青、徐黄巾复起。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "齐国",
+        "济南国",
+        "平原郡",
+        "乐安郡",
+        "北海国",
+        "东莱郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "齐、济南、平原、乐安、北海、东莱列入汉青州。青州黄巾的攻掠不详及每一县，此处只指汉郡国名义隶属。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "青州六郡国。"
+        },
+        {
+          "sourceId": "han-audit-ling",
+          "locator": "中平五年青、徐黄巾复起。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "阳平郡",
+        "乐陵国"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "后来的阳平、乐陵横跨汉州界。馆陶、阳平以及乐陵、阳信等旧县分属不同汉郡，同在汉郡国制度之内。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g2",
+          "locator": "魏郡馆陶、渤海郡阳信。"
+        },
+        {
+          "sourceId": "han-audit-g3",
+          "locator": "东郡阳平。"
+        },
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "平原郡乐陵。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南郡",
+        "江夏郡",
+        "武陵郡",
+        "长沙郡",
+        "零陵郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "东汉荆州诸郡设有太守。长沙区星及零陵、桂阳诸部起兵时，孙坚受命为长沙太守，出兵讨平。图色指汉官任命所及，山谷及部众的实际控守另考。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "荆州南郡、江夏、武陵、长沙、桂阳、零陵条。"
+        },
+        {
+          "sourceId": "han-audit-jian",
+          "locator": "孙坚以长沙太守平区星并越境讨周朝、郭石。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "桂阳郡"
+      ],
+      "startYear": 184,
+      "endYear": 186,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "东汉荆州诸郡设有太守。长沙区星及零陵、桂阳诸部起兵时，孙坚受命为长沙太守，出兵讨平。图色指汉官任命所及，山谷及部众的实际控守另考。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "荆州南郡、江夏、武陵、长沙、桂阳、零陵条。"
+        },
+        {
+          "sourceId": "han-audit-jian",
+          "locator": "孙坚以长沙太守平区星并越境讨周朝、郭石。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "桂阳郡"
+      ],
+      "startYear": 188,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "东汉荆州诸郡设有太守。长沙区星及零陵、桂阳诸部起兵时，孙坚受命为长沙太守，出兵讨平。图色指汉官任命所及，山谷及部众的实际控守另考。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "荆州南郡、江夏、武陵、长沙、桂阳、零陵条。"
+        },
+        {
+          "sourceId": "han-audit-jian",
+          "locator": "孙坚以长沙太守平区星并越境讨周朝、郭石。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南阳郡"
+      ],
+      "startYear": 185,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "朱儁收复宛城后，南阳郡府仍由汉太守治理。关东起兵时太守张咨被孙坚所杀。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "南阳郡宛县。"
+        },
+        {
+          "sourceId": "han-audit-fu",
+          "locator": "朱儁传，收复宛城。"
+        },
+        {
+          "sourceId": "han-audit-jian",
+          "locator": "北上杀南阳太守张咨。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "襄阳郡",
+        "宜都郡",
+        "建平郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "襄阳、夷陵、巫、秭归当时是汉南郡县邑。后世这三个郡的地块借旧县定位。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "南郡襄阳、夷陵、巫、秭归。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "湘东郡",
+        "衡阳郡",
+        "南乡郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "酃、茶陵、湘南属长沙，湘乡属零陵，筑阳等属南阳。三个后世地块中的已知旧县均由东汉郡府名义管辖。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "长沙、零陵、南阳诸郡的属县条。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "会稽郡",
+        "丹阳郡",
+        "吴郡",
+        "豫章郡",
+        "庐江郡",
+        "淮南郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "会稽、丹阳、吴、豫章、庐江设汉郡，寿春属九江郡，后图称淮南。史书以汉刺史、郡守募兵征讨；图色只据汉廷名义职权。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "扬州六郡，九江郡寿春县。"
+        },
+        {
+          "sourceId": "han-audit-jian",
+          "locator": "孙坚募淮、泗兵讨黄巾，及在江东的早期任职。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "毗陵典农校尉",
+        "临海郡",
+        "鄱阳郡",
+        "临川郡",
+        "安丰郡",
+        "新都郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "这些地块分别据汉毗陵、章安、鄱阳、南城、安丰与蓼、黟与歙诸县定位；屯田官署和后来分出的诸郡当年尚未以图中名号统治这些县。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "吴、会稽、豫章、庐江、丹阳郡旧县条。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南海郡",
+        "郁林郡",
+        "苍梧郡",
+        "九真郡",
+        "日南郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "这些汉郡分属交阯刺史部。灵帝命贾琮任刺史，安抚郡县；此色表名义隶属，实际政令所达尤其远县仍有差异。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "交州七郡。"
+        },
+        {
+          "sourceId": "han-audit-jia",
+          "locator": "贾琮出任交阯刺史，询问反叛缘由并安抚地方。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "交趾郡",
+        "合浦郡",
+        "朱崖郡",
+        "高凉郡",
+        "临贺郡"
+      ],
+      "startYear": 185,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "中平元年贾琮平定交阯兵乱。徐闻、高凉属汉合浦；临贺、富川等当时属苍梧。半岛上的徐闻与海峡对岸的岛屿分别判断。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "交阯、合浦、苍梧及其属县。"
+        },
+        {
+          "sourceId": "han-audit-jia",
+          "locator": "贾琮传载中平元年交阯屯兵拘执刺史与合浦太守，随后卒安。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "蜀郡",
+        "广汉郡",
+        "巴郡",
+        "犍为郡"
+      ],
+      "startYear": 184,
+      "endYear": 187,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "成都、雒、江州、武阳等县分别属于汉益州各郡。马相起事与刘焉入蜀发生在中平五年。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "益州蜀郡、广汉、巴郡、犍为条。"
+        },
+        {
+          "sourceId": "han-audit-liu",
+          "locator": "刘焉领益州牧以前州府由刺史管理。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汉中郡",
+        "永昌郡",
+        "牂柯郡",
+        "越嶲郡",
+        "武都郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "南郑、不韦、且兰、邛都、下辨分别是汉治下的郡县。西南郡有当地首领和诸部，汉色只指郡府的名义管辖。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "汉中、永昌、牂牁、越巂、武都诸郡属县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建宁郡",
+        "江阳郡",
+        "涪陵郡",
+        "魏兴郡",
+        "上庸郡",
+        "东广汉郡",
+        "梓潼郡",
+        "汉嘉郡",
+        "朱提郡",
+        "云南郡",
+        "兴古郡",
+        "阴平郡"
+      ],
+      "startYear": 184,
+      "endYear": 187,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "旧县分别可检得滇池、江阳、涪陵、西城、上庸、郪、梓潼与葭萌、严道、朱提、云南、宛温及阴平道。分属汉益州各郡及属国；后世郡名与县邑分开识读。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "益州郡县与广汉、蜀郡、犍为属国条。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "代郡",
+        "上谷郡",
+        "渔阳郡",
+        "燕国",
+        "范阳郡",
+        "右北平郡",
+        "辽西郡",
+        "辽东郡"
+      ],
+      "startYear": 184,
+      "endYear": 186,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "代、上谷、渔阳、右北平、辽西、辽东及广阳、涿郡等旧县属汉幽州。后图的燕、范阳用来定位蓟、涿一带。张纯等叛乱始于中平四年。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "幽州诸郡，广阳蓟、涿郡涿县。"
+        },
+        {
+          "sourceId": "han-audit-ling",
+          "locator": "中平四年张纯、张举起事。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "玄菟郡",
+        "乐浪郡",
+        "带方郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "东汉置玄菟、乐浪郡。带方是乐浪旧县，后来公孙康才从屯有县以南地区分出带方郡；此色只及汉县邑与郡府名义辖境。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "幽州玄菟、乐浪；乐浪郡带方县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "太原郡",
+        "西河郡",
+        "上党郡",
+        "雁门郡"
+      ],
+      "startYear": 184,
+      "endYear": 187,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "汉太原、上党、雁门、西河为并州郡。西河后来辖界内的兹氏、界休等县汉时属太原。边地郡县与山谷诸部并存。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "并州郡县，太原郡兹氏、界休与上党、雁门诸县。"
+        },
+        {
+          "sourceId": "han-audit-ling",
+          "locator": "中平五年并州刺史张懿遇害、白波军举事。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "酒泉郡",
+        "敦煌郡",
+        "张掖郡",
+        "武威郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "河西四郡列入东汉凉州；图色仅及记名郡县。金城、陇西、汉阳和关中有明确的反复战事，不能由河西郡名推及。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "凉州武威、张掖、酒泉、敦煌。"
+        },
+        {
+          "sourceId": "han-audit-ling",
+          "locator": "中平年间凉州战事。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广汉郡"
+      ],
+      "startYear": 189,
+      "endYear": 193,
+      "controller": "刘焉",
+      "status": "regional-influence",
+      "note": "刘焉受汉廷任命为益州牧，治绵竹；马相败后从本地建立州府。献帝初年与朝廷交通受阻，军事、任吏更由州牧自主。",
+      "citations": [
+        {
+          "sourceId": "han-audit-liu",
+          "locator": "刘焉传及裴注，绵竹州治、治军与平定反抗。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "蜀郡",
+        "巴郡",
+        "犍为郡"
+      ],
+      "startYear": 189,
+      "endYear": 193,
+      "controller": "刘焉",
+      "status": "nominal-control",
+      "note": "益州牧刘焉治绵竹；其人事、用兵涉及蜀郡和犍为，贾龙与犍为太守任岐还曾起兵反攻。各郡以州牧名义管辖表示。",
+      "citations": [
+        {
+          "sourceId": "han-audit-liu",
+          "locator": "刘焉传记入蜀、署吏及击任岐贾龙。"
+        },
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "蜀郡、犍为、巴郡为益州郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东广汉郡",
+        "梓潼郡",
+        "巴西郡",
+        "巴东郡",
+        "江阳郡",
+        "汉嘉郡",
+        "涪陵郡",
+        "汶山郡"
+      ],
+      "startYear": 189,
+      "endYear": 193,
+      "controller": "刘焉",
+      "status": "nominal-control",
+      "note": "按汉广汉、巴、犍为、蜀诸郡与属国定位，郪、梓潼、阆中、鱼复、江阳、严道、涪陵、汶江一带列入刘焉的益州州牧辖境。这里表示官署所及。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "益州巴郡、广汉、犍为、蜀郡及属国各县。"
+        },
+        {
+          "sourceId": "han-audit-liu",
+          "locator": "刘焉领益州牧，治理广汉、蜀等地；至兴平元年由刘璋继任。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "牂柯郡",
+        "越嶲郡",
+        "朱提郡",
+        "建宁郡",
+        "云南郡",
+        "兴古郡",
+        "永昌郡"
+      ],
+      "startYear": 190,
+      "endYear": 193,
+      "controller": "刘焉",
+      "status": "nominal-control",
+      "note": "牂牁、越巂、永昌、益州郡和犍为属国属益州牧。地图上的朱提、滇池、云南、宛温均可定位到旧县。各部族自行治理之处不能从州牧名号推出。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "牂牁、越巂、永昌、益州郡及犍为属国各条。"
+        },
+        {
+          "sourceId": "han-audit-liu",
+          "locator": "刘焉、刘璋任职先后。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河南尹"
+      ],
+      "startYear": 190,
+      "endYear": 190,
+      "controller": "董卓",
+      "status": "nominal-control",
+      "note": "董卓迁献帝和百官至长安，留兵洛阳、焚毁宫室。这里标董卓在京畿的军事支配，皇帝和国号仍属东汉。",
+      "citations": [
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "初平元年迁都，卓留屯雒阳。"
+        },
+        {
+          "sourceId": "han-audit-xian",
+          "locator": "献帝初平元年条。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "京兆郡"
+      ],
+      "startYear": 191,
+      "endYear": 191,
+      "controller": "董卓",
+      "status": "regional-influence",
+      "note": "董卓西入长安，控制京师，以太师总揽政务。图中标的是实际掌兵者；献帝朝廷仍在长安。",
+      "citations": [
+        {
+          "sourceId": "han-audit-xian",
+          "locator": "初平二年董卓入长安。"
+        },
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "董卓传，西入关。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "京兆郡"
+      ],
+      "startYear": 193,
+      "endYear": 194,
+      "controller": "李傕郭汜",
+      "status": "regional-influence",
+      "note": "李傕、郭汜等董卓旧将占据长安，控制朝政。马腾、韩遂进攻长平观战败，并未因此取得长安。",
+      "citations": [
+        {
+          "sourceId": "han-audit-xian",
+          "locator": "初平四年及兴平元年三月。"
+        },
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "李傕、郭汜据京师。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "京兆郡"
+      ],
+      "startYear": 199,
+      "endYear": 210,
+      "controller": "曹操",
+      "status": "nominal-control",
+      "note": "曹操表钟繇以司隶校尉督关中军，钟繇到长安，致书马腾、韩遂，官渡用兵时从关中输送军马。此色指长安汉官与曹操政权的联络、督军关系；关中诸将仍拥有军队。",
+      "citations": [
+        {
+          "sourceId": "han-audit-chang",
+          "locator": "钟繇初至长安、移书马韩及送马助官渡。"
+        },
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "建安十六年关中诸将起兵。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河内郡"
+      ],
+      "startYear": 192,
+      "endYear": 197,
+      "controller": "张杨",
+      "status": "nominal-control",
+      "note": "汉廷任张杨为河内太守，张杨据野王，河东迎驾、洛阳输粮后都回到自己的驻地。",
+      "citations": [
+        {
+          "sourceId": "han-audit-hou",
+          "locator": "张杨传，任河内太守与还野王。"
+        },
+        {
+          "sourceId": "han-audit-h6",
+          "locator": "初平二年董卓任张杨为河内太守。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河内郡"
+      ],
+      "startYear": 190,
+      "endYear": 190,
+      "controller": "王匡",
+      "status": "nominal-control",
+      "note": "河内太守王匡举兵讨董，袁绍也屯河内。王匡与董卓军交战后兵败。图色表河内太守的名义辖境。",
+      "citations": [
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "初平元年关东起兵，列王匡及其郡职。"
+        },
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "董卓传，王匡屯河阳津。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南阳郡"
+      ],
+      "startYear": 191,
+      "endYear": 192,
+      "controller": "袁术",
+      "status": "regional-influence",
+      "note": "袁术据南阳，孙坚自鲁阳出兵。袁术与荆州刘表不睦，南阳一郡不宜并作刘表所辖。",
+      "citations": [
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "初平间袁术屯南阳。"
+        },
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "袁术传，据南阳至为刘表所逼。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南阳郡"
+      ],
+      "startYear": 200,
+      "endYear": 207,
+      "controller": "曹操",
+      "status": "regional-influence",
+      "note": "张绣于建安四年冬率众归曹。其部此后随曹操作战，宛、叶一带成为曹操南方军防所及。南缘刘表另有部将驻守，区域推定以宛城为据。",
+      "citations": [
+        {
+          "sourceId": "han-audit-hou",
+          "locator": "张绣举众降曹及此后从征。"
+        },
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "张绣来降、南征刘表前后。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "魏郡",
+        "巨鹿郡",
+        "安平郡",
+        "清河郡",
+        "河间郡",
+        "赵国"
+      ],
+      "startYear": 190,
+      "endYear": 190,
+      "controller": "韩馥",
+      "status": "nominal-control",
+      "note": "关东起兵时韩馥为冀州牧，驻邺，袁绍当时驻河内。此处据州牧治所和汉郡国的州属推定名义归属。",
+      "citations": [
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "初平元年正月。"
+        },
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "袁绍传，韩馥任冀州牧。"
+        },
+        {
+          "sourceId": "han-audit-g2",
+          "locator": "冀州诸郡国。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "魏郡"
+      ],
+      "startYear": 192,
+      "endYear": 201,
+      "controller": "袁绍",
+      "status": "regional-influence",
+      "note": "冀州牧袁绍以邺为中心。官渡兵败后袁绍回河北重新收集部众，直到建安七年死于邺。",
+      "citations": [
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "袁绍传，领冀州、官渡败后平叛至病卒。"
+        },
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "建安五年至七年。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "清河郡",
+        "安平郡",
+        "河间郡",
+        "渤海郡",
+        "巨鹿郡",
+        "赵国",
+        "常山郡",
+        "中山国",
+        "广平郡"
+      ],
+      "startYear": 200,
+      "endYear": 201,
+      "controller": "袁绍",
+      "status": "nominal-control",
+      "note": "官渡战后袁绍退回河北，平定冀州反叛的郡县。按冀州旧辖和后来袁氏诸子争夺的地点推定名义范围；部分县邑一度叛离，山地另有黑山部众。广平一带按当时旧县处理。",
+      "citations": [
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "袁绍传，官渡既败后收散卒、定诸叛郡县。"
+        },
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "建安九年记曹操攻邺与袁谭取甘陵等郡。"
+        },
+        {
+          "sourceId": "han-audit-g2",
+          "locator": "冀州、魏郡、钜鹿诸郡县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "魏郡"
+      ],
+      "startYear": 203,
+      "endYear": 203,
+      "controller": "袁尚",
+      "status": "regional-influence",
+      "note": "袁尚以邺为据点；袁谭兵败后退保平原，二人相攻。",
+      "citations": [
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "袁绍传，袁谭攻尚、尚还攻谭。"
+        },
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "建安八年条。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "平原郡"
+      ],
+      "startYear": 203,
+      "endYear": 203,
+      "controller": "袁谭",
+      "status": "regional-influence",
+      "note": "袁谭与袁尚交战失利，退保平原，派辛毗向曹操求援。",
+      "citations": [
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "袁绍传，谭败走平原。"
+        },
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "建安八年。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "上党郡",
+        "太原郡",
+        "雁门郡"
+      ],
+      "startYear": 200,
+      "endYear": 203,
+      "controller": "高干",
+      "status": "nominal-control",
+      "note": "袁绍任高干为并州牧。按上党、太原、雁门的汉代州属推定州府的名义管辖，边郡各城实际守兵未详。",
+      "citations": [
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "建安十至十一年追记高干受任并州牧及降曹。"
+        },
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "并州郡县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "燕国",
+        "上谷郡",
+        "范阳郡",
+        "代郡"
+      ],
+      "startYear": 189,
+      "endYear": 192,
+      "controller": "刘虞",
+      "status": "nominal-control",
+      "note": "汉廷以刘虞牧幽州。州治在蓟，公孙瓒另领兵屯右北平。这里按汉幽州所辖旧郡标示州牧的名义职权。",
+      "citations": [
+        {
+          "sourceId": "han-audit-hou",
+          "locator": "公孙瓒传附刘虞，州牧招抚、以瓒屯右北平。"
+        },
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "幽州、涿郡、广阳及上谷、代郡。"
+        },
+        {
+          "sourceId": "han-audit-yv",
+          "locator": "刘虞为幽州牧。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "燕国",
+        "范阳郡",
+        "上谷郡",
+        "代郡"
+      ],
+      "startYear": 200,
+      "endYear": 204,
+      "controller": "袁熙",
+      "status": "nominal-control",
+      "note": "袁绍以次子袁熙领幽州。袁熙在官渡战后仍据幽州，故安亦接纳败走的袁尚。除个别据点外按幽州牧职权推定，各郡的实际兵力未详。",
+      "citations": [
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "袁绍传，分诸子领州及袁尚奔熙。"
+        },
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "建安九、十年，故安与焦触、张南叛袁。"
+        },
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "幽州郡县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "弘农郡"
+      ],
+      "startYear": 190,
+      "endYear": 191,
+      "controller": "董卓",
+      "status": "regional-influence",
+      "note": "董卓西迁，安排诸将分驻洛阳以西。牛辅屯陕、董越屯渑池等据点扼守东向道路。",
+      "citations": [
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "董卓传，牛辅屯陕、董越屯渑池。"
+        },
+        {
+          "sourceId": "han-audit-g1",
+          "locator": "弘农郡陕、黾池。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "弘农郡"
+      ],
+      "startYear": 193,
+      "endYear": 194,
+      "controller": "张济",
+      "status": "regional-influence",
+      "note": "李傕、郭汜掌长安时，张济在弘农驻军。只能循其驻地推定郡内影响范围。",
+      "citations": [
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "董卓传，张济屯弘农。"
+        },
+        {
+          "sourceId": "han-audit-h61",
+          "locator": "兴平二年张济自陕赴长安。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "会稽郡"
+      ],
+      "startYear": 194,
+      "endYear": 195,
+      "controller": "王朗",
+      "status": "nominal-control",
+      "note": "王朗受汉廷命任会稽太守，在郡数年，孙策到来时领兵抵抗。按郡府驻地及任职先后推定。",
+      "citations": [
+        {
+          "sourceId": "han-audit-wang",
+          "locator": "王朗传，拜会稽太守、在郡四年。"
+        },
+        {
+          "sourceId": "han-audit-h62",
+          "locator": "建安元年，孙策取会稽。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "会稽郡",
+        "吴郡"
+      ],
+      "startYear": 197,
+      "endYear": 199,
+      "controller": "孙策",
+      "status": "regional-influence",
+      "note": "孙策平定吴、会稽后，自领会稽太守，任朱治督吴郡。山区豪帅仍各有部曲。",
+      "citations": [
+        {
+          "sourceId": "han-audit-jian",
+          "locator": "讨逆传，入会稽、以朱治为吴郡太守。"
+        },
+        {
+          "sourceId": "han-audit-zhu",
+          "locator": "朱治传，破许贡、入郡领太守事。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "丹阳郡"
+      ],
+      "startYear": 197,
+      "endYear": 199,
+      "controller": "孙策",
+      "status": "nominal-control",
+      "note": "孙策入江东后以吴景等镇丹阳，太史慈等相继归附。山区和边缘各县控制程度有别。",
+      "citations": [
+        {
+          "sourceId": "han-audit-jian",
+          "locator": "讨逆传，进据江东、丹杨人事。"
+        },
+        {
+          "sourceId": "han-audit-yao",
+          "locator": "太史慈传，奔泾县、自称丹杨太守及降策。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "毗陵典农校尉"
+      ],
+      "startYear": 197,
+      "endYear": 199,
+      "controller": "孙策",
+      "status": "regional-influence",
+      "note": "毗陵旧属吴郡。孙策渡江后留江东，孙氏任朱治督吴郡，按毗陵县邻近郡治的位置推定。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "吴郡毗陵。"
+        },
+        {
+          "sourceId": "han-audit-zhu",
+          "locator": "朱治传，吴郡。"
+        },
+        {
+          "sourceId": "han-audit-jian",
+          "locator": "讨逆传，平吴郡、会稽。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "朱崖郡",
+        "高凉郡",
+        "临贺郡"
+      ],
+      "startYear": 184,
+      "endYear": 184,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "徐闻、高凉属合浦，临贺、富川属苍梧。交阯屯兵扣押合浦太守，具体受兵县份未详。半岛及沿海县邑的汉色只指名义隶属。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "合浦、苍梧旧县。"
+        },
+        {
+          "sourceId": "han-audit-jia",
+          "locator": "贾琮传，中平元年。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "燕国",
+        "上谷郡",
+        "范阳郡",
+        "代郡"
+      ],
+      "startYear": 188,
+      "endYear": 188,
+      "controller": "刘虞",
+      "status": "nominal-control",
+      "note": "朝廷起用刘虞为幽州牧，刘虞到蓟，招抚乌桓。他对幽州的名义职权与公孙瓒等地方军队并存。",
+      "citations": [
+        {
+          "sourceId": "han-audit-yv",
+          "locator": "刘虞复拜幽州牧，到蓟招抚。"
+        },
+        {
+          "sourceId": "han-audit-hou",
+          "locator": "公孙瓒传附刘虞。"
+        },
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "幽州郡县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "右北平郡"
+      ],
+      "startYear": 189,
+      "endYear": 191,
+      "controller": "公孙瓒",
+      "status": "regional-influence",
+      "note": "刘虞平定张纯之乱后，奏罢各处屯兵，保留公孙瓒步骑屯右北平，故可确定郡内有公孙瓒的军事据点。",
+      "citations": [
+        {
+          "sourceId": "han-audit-hou",
+          "locator": "公孙瓒传附刘虞，屯右北平。"
+        },
+        {
+          "sourceId": "han-audit-yv",
+          "locator": "刘虞、公孙瓒事迹。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴东郡",
+        "巴西郡",
+        "汶山郡"
+      ],
+      "startYear": 184,
+      "endYear": 187,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "鱼复、阆中属汉巴郡，汶江、绵虒等在蜀郡北部。后来的巴东、巴西、汶山郡以这些旧县归属推定汉朝名义辖境。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "巴郡鱼复、阆中，蜀郡北部诸县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建安郡",
+        "庐陵郡",
+        "蕲春郡",
+        "弋阳郡",
+        "东莞郡",
+        "城阳郡"
+      ],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "这些后起地块取汉旧县定位。会稽东南部、豫章庐陵、江夏蕲春与西阳、汝南弋阳，以及琅琊的东莞、莒等均有汉郡名籍。各县虽分属不同郡国，同有东汉郡县的名义管辖。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "会稽东冶，豫章庐陵，江夏蕲春、西阳。"
+        },
+        {
+          "sourceId": "han-audit-g2",
+          "locator": "汝南弋阳。"
+        },
+        {
+          "sourceId": "han-audit-g3",
+          "locator": "琅琊国东莞、莒。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "魏兴郡",
+        "上庸郡",
+        "阴平郡",
+        "朱提郡",
+        "云南郡",
+        "兴古郡",
+        "建宁郡"
+      ],
+      "startYear": 188,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "西城、上庸属汉中，阴平道属广汉属国，朱提、云南、宛温、滇池也见益州汉郡名籍。中平五年马相之乱明确涉及的广汉、蜀、犍为、巴另案记载。",
+      "citations": [
+        {
+          "sourceId": "han-audit-g5",
+          "locator": "汉中郡、广汉属国、犍为属国、益州郡、永昌郡。"
+        },
+        {
+          "sourceId": "han-audit-liu",
+          "locator": "刘焉入州。"
+        },
+        {
+          "sourceId": "han-audit-ling",
+          "locator": "中平五年马相等事。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "淮南郡"
+      ],
+      "startYear": 194,
+      "endYear": 198,
+      "controller": "袁术",
+      "status": "regional-influence",
+      "note": "袁术据九江郡的寿春，后来在此僭号。其淮南核心据点可定，周边县域距离和守军有别。",
+      "citations": [
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "袁术传，走九江、据寿春及僭号。"
+        },
+        {
+          "sourceId": "han-audit-g4",
+          "locator": "九江郡寿春。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "庐江郡"
+      ],
+      "startYear": 190,
+      "endYear": 193,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "庐江太守陆康遣计吏向汉廷奉贡，朝廷下诏慰劳。袁术到寿春后向陆康索要物资，陆康拒绝，仍在郡中自守。",
+      "citations": [
+        {
+          "sourceId": "han-audit-lukang",
+          "locator": "陆康传，献帝即位至袁术使孙策攻郡。"
+        },
+        {
+          "sourceId": "han-audit-dong",
+          "locator": "袁术传，退走九江。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "下邳郡",
+        "东海国",
+        "彭城国"
+      ],
+      "startYear": 195,
+      "endYear": 195,
+      "controller": "蜀汉",
+      "status": "nominal-control",
+      "note": "陶谦死后，麋竺、陈登等迎刘备领徐州。吕布从兖州败来投奔刘备，次年才夺下邳。此处按徐州牧的名义管辖，并保留曹操此前攻入部分县城的背景。",
+      "citations": [
+        {
+          "sourceId": "han-audit-xianzhu",
+          "locator": "陶谦死、刘备领徐州及吕布袭下邳。"
+        },
+        {
+          "sourceId": "han-audit-wu",
+          "locator": "兴平元至二年、建安元年。"
+        },
+        {
+          "sourceId": "han-audit-g3",
+          "locator": "徐州下邳、东海、彭城诸郡国。"
+        }
+      ]
+    }
+  ],
+  "factionHolds": [
+    {
+      "featureIds": [
+        "河东郡",
+        "平阳郡",
+        "太原郡",
+        "西河郡"
+      ],
+      "startYear": 188,
+      "endYear": 189,
+      "note": "白波军起于白波谷，史书明记太原、河东受兵。白波谷有不同定位，所经各县何时恢复郡府管理也未详。",
+      "sourceIds": [
+        "han-audit-ling",
+        "han-audit-xian"
+      ]
+    },
+    {
+      "featureIds": [
+        "汝南郡"
+      ],
+      "startYear": 188,
+      "endYear": 188,
+      "note": "葛陂黄巾攻没汝南郡县，朝廷派鲍鸿进讨。所陷城邑和战后各地守方未载。",
+      "sourceIds": [
+        "han-audit-ling"
+      ]
+    },
+    {
+      "featureIds": [
+        "安平郡",
+        "清河郡"
+      ],
+      "startYear": 184,
+      "endYear": 184,
+      "note": "中平元年安平、甘陵有人拘执本国国王，响应黄巾。史书未列是哪一方守住各县或何时交还。",
+      "sourceIds": [
+        "han-audit-ling",
+        "han-audit-g2"
+      ]
+    },
+    {
+      "featureIds": [
+        "中山国",
+        "常山郡",
+        "乐平郡"
+      ],
+      "startYear": 185,
+      "endYear": 189,
+      "note": "张燕与中山、常山、赵郡、上党等地山谷部众联络。郡国仍有汉官，但未见足以把山地据点与郡县稳定分给两方的同期县名。",
+      "sourceIds": [
+        "han-audit-fu",
+        "han-audit-g2",
+        "han-audit-g5"
+      ]
+    },
+    {
+      "featureIds": [
+        "夷洲",
+        "朱崖洲"
+      ],
+      "startYear": 184,
+      "endYear": 207,
+      "note": "海中夷洲的地望有异说；珠崖郡在汉元帝时已罢。汉合浦的徐闻位于海峡北面。既不能把大陆太守士燮的职权延至这两座岛，也缺可覆盖全岛的县治证据。",
+      "sourceIds": [
+        "han-audit-nant",
+        "han-audit-g5",
+        "han-audit-master",
+        "han-audit-jj"
+      ]
+    },
+    {
+      "featureIds": [
+        "夷洲",
+        "朱崖洲"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "note": "孙权令步骘往交州、士燮兄弟归附，所载为大陆郡县。海中夷洲、珠崖全岛的当年驻守与管辖尚难落实。",
+      "sourceIds": [
+        "han-audit-yao",
+        "han-audit-master",
+        "han-audit-nant",
+        "han-audit-jj"
+      ]
+    },
+    {
+      "featureIds": [
+        "蜀郡",
+        "犍为郡",
+        "巴郡"
+      ],
+      "startYear": 188,
+      "endYear": 188,
+      "note": "马相等攻入蜀郡、犍为；《灵帝纪》还记入巴郡杀郡守。贾龙击败马相后刘焉到任。所攻城邑及各县接管日期未详。",
+      "sourceIds": [
+        "han-audit-liu",
+        "han-audit-ling"
+      ]
+    },
+    {
+      "featureIds": [
+        "巴郡",
+        "犍为郡",
+        "东广汉郡",
+        "梓潼郡",
+        "巴西郡",
+        "巴东郡",
+        "江阳郡",
+        "汉嘉郡",
+        "涪陵郡",
+        "汶山郡",
+        "牂柯郡",
+        "越嶲郡",
+        "朱提郡",
+        "建宁郡",
+        "云南郡",
+        "兴古郡",
+        "永昌郡"
+      ],
+      "startYear": 194,
+      "endYear": 194,
+      "note": "益州牧刘焉卒，州府迎刘璋继任。州牧继承可考，当年各地服从新州府的时间、接收程度未详。",
+      "sourceIds": [
+        "han-audit-liu",
+        "han-audit-h61"
+      ]
+    },
+    {
+      "featureIds": [
+        "河南尹"
+      ],
+      "startYear": 191,
+      "endYear": 195,
+      "note": "孙坚曾入洛阳整治宗庙，朱儁又与董卓所置河南尹争洛阳、屯中牟。废都及沿河县邑的守军反复；李傕、郭汜掌长安不能推出两人领有全部河南。",
+      "sourceIds": [
+        "han-audit-jian",
+        "han-audit-fu",
+        "han-audit-xian"
+      ]
+    },
+    {
+      "featureIds": [
+        "京兆郡"
+      ],
+      "startYear": 196,
+      "endYear": 198,
+      "note": "李傕、郭汜势力离散，献帝已东去。郭汜遇害、李傕被诛，官修史书对李傕死亡年份有出入。未见马腾、韩遂全年独占长安的依据。",
+      "sourceIds": [
+        "han-audit-xian",
+        "han-audit-dong",
+        "han-audit-chang"
+      ]
+    },
+    {
+      "featureIds": [
+        "河内郡"
+      ],
+      "startYear": 191,
+      "endYear": 191,
+      "note": "王匡兵败离开河内；董卓任命张杨为河内太守。王匡被杀及张杨接管各县的具体先后未明。",
+      "sourceIds": [
+        "han-audit-wu",
+        "han-audit-hou",
+        "han-audit-h6"
+      ]
+    },
+    {
+      "featureIds": [
+        "清河郡"
+      ],
+      "startYear": 202,
+      "endYear": 203,
+      "note": "袁绍死后袁谭、袁尚争权，曹操又渡河北进。两袁仍在河北活动，各郡分别受谁节制、从何时起转手，未能逐县确定。",
+      "sourceIds": [
+        "han-audit-dong",
+        "han-audit-wu"
+      ]
+    },
+    {
+      "featureIds": [
+        "安平郡"
+      ],
+      "startYear": 202,
+      "endYear": 203,
+      "note": "袁绍死后袁谭、袁尚争权，曹操又渡河北进。两袁仍在河北活动，各郡分别受谁节制、从何时起转手，未能逐县确定。",
+      "sourceIds": [
+        "han-audit-dong",
+        "han-audit-wu"
+      ]
+    },
+    {
+      "featureIds": [
+        "河间郡"
+      ],
+      "startYear": 202,
+      "endYear": 203,
+      "note": "袁绍死后袁谭、袁尚争权，曹操又渡河北进。两袁仍在河北活动，各郡分别受谁节制、从何时起转手，未能逐县确定。",
+      "sourceIds": [
+        "han-audit-dong",
+        "han-audit-wu"
+      ]
+    },
+    {
+      "featureIds": [
+        "渤海郡"
+      ],
+      "startYear": 202,
+      "endYear": 203,
+      "note": "袁绍死后袁谭、袁尚争权，曹操又渡河北进。两袁仍在河北活动，各郡分别受谁节制、从何时起转手，未能逐县确定。",
+      "sourceIds": [
+        "han-audit-dong",
+        "han-audit-wu"
+      ]
+    },
+    {
+      "featureIds": [
+        "中山国"
+      ],
+      "startYear": 202,
+      "endYear": 203,
+      "note": "袁绍死后袁谭、袁尚争权，曹操又渡河北进。两袁仍在河北活动，各郡分别受谁节制、从何时起转手，未能逐县确定。",
+      "sourceIds": [
+        "han-audit-dong",
+        "han-audit-wu"
+      ]
+    },
+    {
+      "featureIds": [
+        "巨鹿郡"
+      ],
+      "startYear": 202,
+      "endYear": 203,
+      "note": "袁绍死后袁谭、袁尚争权，曹操又渡河北进。两袁仍在河北活动，各郡分别受谁节制、从何时起转手，未能逐县确定。",
+      "sourceIds": [
+        "han-audit-dong",
+        "han-audit-wu"
+      ]
+    },
+    {
+      "featureIds": [
+        "广平郡"
+      ],
+      "startYear": 202,
+      "endYear": 203,
+      "note": "袁绍死后袁谭、袁尚争权，曹操又渡河北进。两袁仍在河北活动，各郡分别受谁节制、从何时起转手，未能逐县确定。",
+      "sourceIds": [
+        "han-audit-dong",
+        "han-audit-wu"
+      ]
+    },
+    {
+      "featureIds": [
+        "赵国"
+      ],
+      "startYear": 202,
+      "endYear": 203,
+      "note": "袁绍死后袁谭、袁尚争权，曹操又渡河北进。两袁仍在河北活动，各郡分别受谁节制、从何时起转手，未能逐县确定。",
+      "sourceIds": [
+        "han-audit-dong",
+        "han-audit-wu"
+      ]
+    },
+    {
+      "featureIds": [
+        "常山郡"
+      ],
+      "startYear": 202,
+      "endYear": 203,
+      "note": "袁绍死后袁谭、袁尚争权，曹操又渡河北进。两袁仍在河北活动，各郡分别受谁节制、从何时起转手，未能逐县确定。",
+      "sourceIds": [
+        "han-audit-dong",
+        "han-audit-wu"
+      ]
+    },
+    {
+      "featureIds": [
+        "太原郡",
+        "雁门郡"
+      ],
+      "startYear": 204,
+      "endYear": 206,
+      "note": "并州刺史高干先降曹、继而在上党反叛。史料明载争夺壶关，在太原、雁门两郡分别获得多少县邑响应仍不清楚。",
+      "sourceIds": [
+        "han-audit-wu",
+        "han-audit-g5"
+      ]
+    },
+    {
+      "featureIds": [
+        "渔阳郡",
+        "右北平郡",
+        "辽西郡"
+      ],
+      "startYear": 195,
+      "endYear": 199,
+      "note": "刘虞旧部、乌桓与公孙瓒争雄，渔阳太守邹丹在潞北败亡。公孙瓒后来退守易京，不能以其生存至建安四年推定仍独占幽州东部。",
+      "sourceIds": [
+        "han-audit-hou",
+        "han-audit-yv",
+        "han-audit-dong"
+      ]
+    },
+    {
+      "featureIds": [
+        "燕国",
+        "范阳郡",
+        "上谷郡",
+        "代郡"
+      ],
+      "startYear": 205,
+      "endYear": 205,
+      "note": "袁熙部将焦触、张南叛变，袁熙、袁尚逃奔乌桓。焦触等携所辖县归曹，史文没有逐一列出这些县名。",
+      "sourceIds": [
+        "han-audit-wu",
+        "han-audit-dong"
+      ]
+    },
+    {
+      "featureIds": [
+        "河东郡",
+        "平阳郡"
+      ],
+      "startYear": 190,
+      "endYear": 194,
+      "note": "白波部众起自河东附近，河东仍设汉太守。李傕、郭汜掌长安的事迹不足以把汾河沿线的旧县一并归于两人。",
+      "sourceIds": [
+        "han-audit-xian",
+        "han-audit-dong",
+        "han-audit-g1"
+      ]
+    },
+    {
+      "featureIds": [
+        "平阳郡"
+      ],
+      "startYear": 195,
+      "endYear": 195,
+      "note": "献帝驻安邑，平阳一带后从河东分出。今能考到河东南部的行在和助驾势力，汾河中游各城的守军未详。",
+      "sourceIds": [
+        "han-audit-xian",
+        "han-audit-h61",
+        "han-audit-g1"
+      ]
+    },
+    {
+      "featureIds": [
+        "毗陵典农校尉",
+        "吴郡"
+      ],
+      "startYear": 190,
+      "endYear": 194,
+      "note": "吴郡太守盛宪、许贡先后任事，地方豪强亦各有部众；孙策随袁术时尚未渡江。二位太守交接和毗陵县的守方未详。",
+      "sourceIds": [
+        "han-audit-jian",
+        "han-audit-yao",
+        "han-audit-g4"
+      ]
+    },
+    {
+      "featureIds": [
+        "扬州-吴"
+      ],
+      "startYear": 190,
+      "endYear": 200,
+      "note": "长江沙洲的位置和归属随河道变化。建安初年曲阿、江北各有不同守方，江东六郡的记载不足以落实到这一小块。",
+      "sourceIds": [
+        "han-audit-g4",
+        "han-audit-jian",
+        "han-audit-master"
+      ]
+    },
+    {
+      "featureIds": [
+        "丹阳郡",
+        "会稽郡",
+        "豫章郡",
+        "淮南郡"
+      ],
+      "startYear": 190,
+      "endYear": 192,
+      "note": "袁术早期驻南阳，初平四年才入九江。江南与淮南各郡原属汉扬州，郡守和地方部众各有辖区，不能按袁术在南阳的活动推定其占领这些郡。",
+      "sourceIds": [
+        "han-audit-dong",
+        "han-audit-wu",
+        "han-audit-g4"
+      ]
+    },
+    {
+      "featureIds": [
+        "临海郡",
+        "建安郡",
+        "临川郡",
+        "新都郡",
+        "庐陵郡",
+        "鄱阳郡",
+        "蕲春郡"
+      ],
+      "startYear": 190,
+      "endYear": 198,
+      "note": "这些后置郡对应会稽、丹阳、豫章或江夏等旧郡的部分县域。孙策渡江后逐地征战，豫章更有宗部与郡府并立，各片何时进入袁术或孙氏势力范围须落实到旧县。",
+      "sourceIds": [
+        "han-audit-g4",
+        "han-audit-yao",
+        "han-audit-jian",
+        "han-audit-master"
+      ]
+    },
+    {
+      "featureIds": [
+        "建安郡",
+        "临海郡",
+        "临川郡",
+        "新都郡",
+        "庐陵郡",
+        "鄱阳郡",
+        "蕲春郡"
+      ],
+      "startYear": 199,
+      "endYear": 200,
+      "note": "会稽、丹阳、豫章等郡陆续归于孙氏；各地山越、宗帅与郡府并存，庐陵另有僮芝拥众。后置郡界内哪些旧县已归孙氏仍待核实。",
+      "sourceIds": [
+        "han-audit-g4",
+        "han-audit-yao",
+        "han-audit-jian",
+        "han-audit-master"
+      ]
+    },
+    {
+      "featureIds": [
+        "会稽郡"
+      ],
+      "startYear": 193,
+      "endYear": 193,
+      "note": "王朗被任命为会稽太守，在郡四年后遇孙策进兵。朝命、到任的具体月份不详。",
+      "sourceIds": [
+        "han-audit-wang",
+        "han-audit-h62"
+      ]
+    },
+    {
+      "featureIds": [
+        "毗陵典农校尉",
+        "吴郡"
+      ],
+      "startYear": 195,
+      "endYear": 195,
+      "note": "孙策渡江攻刘繇，郡内仍有许贡、严白虎等势力。毗陵与各县守方更替时间不详。",
+      "sourceIds": [
+        "han-audit-jian",
+        "han-audit-yao",
+        "han-audit-zhu"
+      ]
+    },
+    {
+      "featureIds": [
+        "毗陵典农校尉"
+      ],
+      "startYear": 196,
+      "endYear": 196,
+      "note": "孙氏在吴郡进兵，朱治入郡。毗陵县当地的接管月份未详。",
+      "sourceIds": [
+        "han-audit-jian",
+        "han-audit-zhu",
+        "han-audit-g4"
+      ]
+    },
+    {
+      "featureIds": [
+        "渔阳郡",
+        "辽西郡"
+      ],
+      "startYear": 188,
+      "endYear": 189,
+      "note": "张纯与乌桓部众往来辽西、渔阳之间，公孙瓒率军讨击。张纯死、部分部众归降后，县邑仍缺逐地守军记录。",
+      "sourceIds": [
+        "han-audit-ling",
+        "han-audit-yv",
+        "han-audit-hou"
+      ]
+    },
+    {
+      "featureIds": [
+        "广陵郡",
+        "琅琊国",
+        "东莞郡"
+      ],
+      "startYear": 195,
+      "endYear": 195,
+      "note": "刘备领徐州后，广陵曾有笮融杀太守，开阳另有臧霸等聚众。新州牧对这些旧县的实际控制尚难定；吕布此时刚从兖州败走。",
+      "sourceIds": [
+        "han-audit-xianzhu",
+        "han-audit-zang",
+        "han-audit-yao",
+        "han-audit-g3"
+      ]
+    },
+    {
+      "featureIds": [
+        "泰山郡",
+        "任城郡",
+        "东平国",
+        "济北国"
+      ],
+      "startYear": 195,
+      "endYear": 195,
+      "note": "吕布与曹操在兖州交战，到年底曹操平定兖州。任城、泰山等各县的归附日程不详；部分地区另有地方部众。",
+      "sourceIds": [
+        "han-audit-wu",
+        "han-audit-bu",
+        "han-audit-zang"
+      ]
+    },
+    {
+      "featureIds": [
+        "东郡"
+      ],
+      "startYear": 195,
+      "endYear": 195,
+      "note": "曹操与吕布在定陶、钜野等处反复交战，吕布东走后，曹操到年末才平定兖州。原东郡各处接收时间未详。",
+      "sourceIds": [
+        "han-audit-wu",
+        "han-audit-bu"
+      ]
+    },
+    {
+      "featureIds": [
+        "梁国",
+        "鲁郡",
+        "颍川郡",
+        "汝南郡",
+        "谯郡"
+      ],
+      "startYear": 190,
+      "endYear": 195,
+      "note": "袁术前期驻南阳，派孙坚领豫州刺史，后来退入九江；此项任命与他在南阳、淮南的驻地，不能确定豫州各旧郡的实际驻守。鲁、梁诸国、谯与颍川等县分别核对。",
+      "sourceIds": [
+        "han-audit-dong",
+        "han-audit-jian",
+        "han-audit-wu",
+        "han-audit-g2"
+      ]
+    },
+    {
+      "featureIds": [
+        "沛国"
+      ],
+      "startYear": 190,
+      "endYear": 193,
+      "note": "汉沛国设国相，袁术驻南阳。沛与谯诸县的守军未有按年记录，不能仅据袁术任命孙坚领豫州而定归属。",
+      "sourceIds": [
+        "han-audit-g2",
+        "han-audit-dong",
+        "han-audit-jian"
+      ]
+    },
+    {
+      "featureIds": [
+        "沛国"
+      ],
+      "startYear": 195,
+      "endYear": 195,
+      "note": "刘备此前受陶谦之命驻小沛，后领徐州；吕布此年自兖州来投。小沛以外，未见袁术或刘备控制整个沛国各县的依据。",
+      "sourceIds": [
+        "han-audit-xianzhu",
+        "han-audit-g2",
+        "han-audit-wu"
+      ]
+    },
+    {
+      "featureIds": [
+        "东海国"
+      ],
+      "startYear": 194,
+      "endYear": 194,
+      "note": "曹操攻入东海，陶谦、刘备等部在郯以东交战，襄贲也被攻取。沿海的朐、赣榆等旧县各由谁驻守未详。陶谦死后，州人迎刘备领徐州。",
+      "sourceIds": [
+        "han-audit-wu",
+        "han-audit-xianzhu",
+        "han-audit-g3"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "featureId": "巨鹿郡",
+      "year": 184,
+      "place": "广宗、下曲阳",
+      "phases": [
+        {
+          "when": "起兵后",
+          "summary": "张角等率众起事，卢植围广宗。汉军与黄巾分别据守、进攻。",
+          "sourceIds": [
+            "han-audit-fu",
+            "han-audit-ling"
+          ]
+        },
+        {
+          "when": "秋冬",
+          "summary": "张角病死后，皇甫嵩在广宗击破张梁，又与钜鹿太守郭典在下曲阳击破张宝。",
+          "sourceIds": [
+            "han-audit-fu",
+            "han-audit-ling"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南阳郡",
+      "year": 184,
+      "place": "宛城",
+      "phases": [
+        {
+          "when": "三月至夏",
+          "summary": "张曼成杀汉太守，屯宛城下。张曼成死后，赵弘据宛城。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-fu"
+          ]
+        },
+        {
+          "when": "围城与收复",
+          "summary": "韩忠、孙夏相继统领部众。十一月汉军收复宛，继而追击孙夏。诸县的交接未必与郡城同日。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-fu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "河南尹",
+      "year": 189,
+      "place": "洛阳",
+      "phases": [
+        {
+          "when": "灵帝末",
+          "summary": "何进以大将军掌兵。灵帝去世，少帝即位，何太后临朝。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-xian"
+          ]
+        },
+        {
+          "when": "秋",
+          "summary": "何进被杀，董卓入洛阳并兼并丁原部众，废少帝而立献帝。汉朝国号继续，京师军政转入董卓之手。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-xian",
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "广汉郡",
+      "year": 188,
+      "place": "绵竹、雒县",
+      "phases": [
+        {
+          "when": "起事",
+          "summary": "马相、赵祗在绵竹聚兵，攻破雒县，益州刺史郤俭被杀。",
+          "sourceIds": [
+            "han-audit-liu",
+            "han-audit-ling"
+          ]
+        },
+        {
+          "when": "平乱后",
+          "summary": "州从事贾龙击败马相，迎接汉廷任命的益州牧刘焉。刘焉迁州治到绵竹。",
+          "sourceIds": [
+            "han-audit-liu",
+            "han-audit-ling"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "广汉郡",
+      "year": 194,
+      "place": "绵竹、益州州府",
+      "phases": [
+        {
+          "when": "绵竹遭火",
+          "summary": "州府建筑焚毁，刘焉迁治成都。",
+          "sourceIds": [
+            "han-audit-liu",
+            "han-audit-h61"
+          ]
+        },
+        {
+          "when": "州牧更替",
+          "summary": "刘焉病死，州中大吏迎其子刘璋，刘璋继领益州。",
+          "sourceIds": [
+            "han-audit-liu",
+            "han-audit-h61"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "蜀郡",
+      "year": 194,
+      "place": "成都",
+      "phases": [
+        {
+          "when": "刘焉迁入",
+          "summary": "绵竹遭火后，刘焉移州治成都。",
+          "sourceIds": [
+            "han-audit-liu"
+          ]
+        },
+        {
+          "when": "刘焉病死后",
+          "summary": "州吏迎刘璋领益州，朝廷随后授官。成都的州牧权力自刘焉转入刘璋。",
+          "sourceIds": [
+            "han-audit-liu",
+            "han-audit-h61"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "河南尹",
+      "year": 196,
+      "place": "洛阳",
+      "phases": [
+        {
+          "when": "七月",
+          "summary": "汉献帝在杨奉、韩暹等护送下回到洛阳；宫室残毁，张杨输送粮食。",
+          "sourceIds": [
+            "han-audit-xian",
+            "han-audit-hou"
+          ]
+        },
+        {
+          "when": "其后",
+          "summary": "曹操迎献帝并东迁许县。洛阳与许分属河南、颍川，不能把迁都当成两地全年同时属曹。",
+          "sourceIds": [
+            "han-audit-xian",
+            "han-audit-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "京兆郡",
+      "year": 190,
+      "place": "长安",
+      "phases": [
+        {
+          "when": "迁都以前",
+          "summary": "长安是京兆尹治下的汉都城旧址，朝廷在洛阳。",
+          "sourceIds": [
+            "han-audit-g1",
+            "han-audit-xian"
+          ]
+        },
+        {
+          "when": "二月至三月",
+          "summary": "董卓令汉帝西迁，献帝抵达长安，董卓仍留屯洛阳。长安成为其控制下的汉廷驻地。",
+          "sourceIds": [
+            "han-audit-xian",
+            "han-audit-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "京兆郡",
+      "year": 192,
+      "place": "长安",
+      "phases": [
+        {
+          "when": "四月",
+          "summary": "王允与吕布谋杀董卓，长安汉廷一度由王允等主持。",
+          "sourceIds": [
+            "han-audit-xian",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "六月",
+          "summary": "李傕、郭汜等攻破长安，吕布出奔，王允被杀。",
+          "sourceIds": [
+            "han-audit-xian",
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "京兆郡",
+      "year": 195,
+      "place": "长安、新丰",
+      "phases": [
+        {
+          "when": "二月至春末",
+          "summary": "李傕、郭汜内讧，分别劫持天子与公卿；李傕将献帝移入军营。",
+          "sourceIds": [
+            "han-audit-xian",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "七月后",
+          "summary": "献帝离开长安，先后经新丰、霸陵一带向东。部将和留驻军队互相冲突，整郡守方没有同步更替。",
+          "sourceIds": [
+            "han-audit-xian",
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "京兆郡",
+      "year": 211,
+      "place": "潼关、渭南与长安一带",
+      "phases": [
+        {
+          "when": "关中诸将起兵",
+          "summary": "马超、韩遂等会兵于潼关，曹操西征，双方隔河相持。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "入秋",
+          "summary": "曹军渡河并在渭南击破关中军。马超等西走，曹军随后继续进击关中诸部。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "河内郡",
+      "year": 198,
+      "place": "野王与河内郡府",
+      "phases": [
+        {
+          "when": "吕布被围时",
+          "summary": "河内太守张杨欲救吕布，出兵为之声援。",
+          "sourceIds": [
+            "han-audit-hou"
+          ]
+        },
+        {
+          "when": "冬",
+          "summary": "张杨为部将杨丑所杀，眭固又杀杨丑，接掌部众。",
+          "sourceIds": [
+            "han-audit-hou",
+            "han-audit-xian"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "河内郡",
+      "year": 199,
+      "place": "射犬、犬城",
+      "phases": [
+        {
+          "when": "初",
+          "summary": "眭固屯射犬，欲与袁绍联合。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-hou"
+          ]
+        },
+        {
+          "when": "四月",
+          "summary": "史涣等击杀眭固，薛洪、缪尚率众归曹操。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-hou"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南阳郡",
+      "year": 190,
+      "place": "南阳郡治宛",
+      "phases": [
+        {
+          "when": "举兵时",
+          "summary": "南阳太守张咨仍在任，孙坚北上，因军粮等事杀张咨。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-xian"
+          ]
+        },
+        {
+          "when": "其后",
+          "summary": "袁术据鲁阳、以南阳为基地，孙坚与袁术相合。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong",
+            "han-audit-jian"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南阳郡",
+      "year": 193,
+      "place": "南阳至陈留、九江",
+      "phases": [
+        {
+          "when": "北进",
+          "summary": "袁术为刘表所逼，从南阳引军入陈留。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "败退",
+          "summary": "曹操击败袁术，袁术转向九江。此后南阳各县是否同日归刘表，史书未详。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南阳郡",
+      "year": 196,
+      "place": "穰、宛一带",
+      "phases": [
+        {
+          "when": "张济入南阳",
+          "summary": "董卓旧将张济率部南下，攻穰时死去。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-hou"
+          ]
+        },
+        {
+          "when": "张绣接掌部众",
+          "summary": "张绣接收张济部众，与刘表相合。次年曹操到宛时，张绣仍能独立率众降而复反。",
+          "sourceIds": [
+            "han-audit-hou",
+            "han-audit-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南阳郡",
+      "year": 197,
+      "place": "宛、穰、湖阳、舞阴",
+      "phases": [
+        {
+          "when": "春",
+          "summary": "张绣降曹操，随后复反，曹军自宛撤至舞阴。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-hou"
+          ]
+        },
+        {
+          "when": "冬",
+          "summary": "曹操再攻张绣，取刘表部将所守的湖阳，并攻下舞阴；张绣据穰，与刘表相援。不同县邑的得失先后有别。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-hou"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南阳郡",
+      "year": 199,
+      "place": "张绣部与南阳",
+      "phases": [
+        {
+          "when": "归附前",
+          "summary": "张绣曾与刘表相援，数度抵御曹操。袁绍遣使招之。",
+          "sourceIds": [
+            "han-audit-hou",
+            "han-audit-xia"
+          ]
+        },
+        {
+          "when": "冬十一月",
+          "summary": "张绣听从贾诩建议，率众归曹操。宛地此后纳入曹操的防务。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-hou",
+            "han-audit-xia"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "魏郡",
+      "year": 191,
+      "place": "邺",
+      "phases": [
+        {
+          "when": "初平二年",
+          "summary": "邺是冀州牧韩馥的驻地。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "韩馥让州后",
+          "summary": "袁绍领冀州牧，控制州治。",
+          "sourceIds": [
+            "han-audit-dong",
+            "han-audit-h6"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "魏郡",
+      "year": 202,
+      "place": "邺",
+      "phases": [
+        {
+          "when": "建安七年五月以前",
+          "summary": "袁绍据邺。",
+          "sourceIds": [
+            "han-audit-dong",
+            "han-audit-wu"
+          ]
+        },
+        {
+          "when": "袁绍死后",
+          "summary": "袁尚在邺接掌州府，袁谭与袁尚争立。",
+          "sourceIds": [
+            "han-audit-dong",
+            "han-audit-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "魏郡",
+      "year": 204,
+      "place": "邺",
+      "phases": [
+        {
+          "when": "春夏",
+          "summary": "曹操进围袁尚的邺城，审配等守城。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "八月",
+          "summary": "审荣开门，曹军入城，袁尚失去冀州州治。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "清河郡",
+      "year": 204,
+      "place": "甘陵",
+      "phases": [
+        {
+          "when": "曹操围邺期间",
+          "summary": "袁氏兄弟相争，袁谭乘势夺取甘陵。各县归附的次序未详。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "同年冬",
+          "summary": "曹操与袁谭决裂，曹军取平原，袁谭退保勃海郡南皮。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "安平郡",
+      "year": 204,
+      "place": "安平",
+      "phases": [
+        {
+          "when": "曹操围邺期间",
+          "summary": "袁氏兄弟相争，袁谭乘势夺取安平。各县归附的次序未详。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "同年冬",
+          "summary": "曹操与袁谭决裂，曹军取平原，袁谭退保勃海郡南皮。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "河间郡",
+      "year": 204,
+      "place": "河间",
+      "phases": [
+        {
+          "when": "曹操围邺期间",
+          "summary": "袁氏兄弟相争，袁谭乘势夺取河间。各县归附的次序未详。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "同年冬",
+          "summary": "曹操与袁谭决裂，曹军取平原，袁谭退保勃海郡南皮。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "渤海郡",
+      "year": 204,
+      "place": "勃海",
+      "phases": [
+        {
+          "when": "曹操围邺期间",
+          "summary": "袁氏兄弟相争，袁谭乘势夺取勃海。各县归附的次序未详。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "同年冬",
+          "summary": "曹操与袁谭决裂，曹军取平原，袁谭退保勃海郡南皮。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "中山国",
+      "year": 204,
+      "place": "中山",
+      "phases": [
+        {
+          "when": "邺城陷落后",
+          "summary": "袁尚退回中山。",
+          "sourceIds": [
+            "han-audit-wu"
+          ]
+        },
+        {
+          "when": "袁谭追击后",
+          "summary": "袁尚逃到故安投奔袁熙，袁谭收其部众。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "渤海郡",
+      "year": 205,
+      "place": "南皮",
+      "phases": [
+        {
+          "when": "建安十年正月",
+          "summary": "袁谭据南皮迎击曹操。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "曹军破南皮",
+          "summary": "袁谭战死，曹操平定冀州。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "平原郡",
+      "year": 204,
+      "place": "平原",
+      "phases": [
+        {
+          "when": "建安九年",
+          "summary": "袁谭以平原为据点。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "十二月",
+          "summary": "袁谭退守南皮，曹操入平原，陆续平定县邑。",
+          "sourceIds": [
+            "han-audit-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "上党郡",
+      "year": 204,
+      "place": "上党",
+      "phases": [
+        {
+          "when": "曹操拔邺以前",
+          "summary": "高干原由袁绍任为并州牧。",
+          "sourceIds": [
+            "han-audit-wu"
+          ]
+        },
+        {
+          "when": "曹操拔邺后",
+          "summary": "高干归降，曹操仍让他以刺史身份治理并州。",
+          "sourceIds": [
+            "han-audit-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "上党郡",
+      "year": 205,
+      "place": "壶关",
+      "phases": [
+        {
+          "when": "年初",
+          "summary": "高干以曹操任命的并州刺史身份领州。",
+          "sourceIds": [
+            "han-audit-wu"
+          ]
+        },
+        {
+          "when": "反叛后",
+          "summary": "高干扣押上党太守，派兵守壶关口。曹操遣乐进、李典进攻。",
+          "sourceIds": [
+            "han-audit-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "上党郡",
+      "year": 206,
+      "place": "壶关",
+      "phases": [
+        {
+          "when": "正月至春",
+          "summary": "曹操亲自进兵。高干留下部将守壶关城，自己外出求援。",
+          "sourceIds": [
+            "han-audit-wu"
+          ]
+        },
+        {
+          "when": "围城三月后",
+          "summary": "曹军攻克壶关，高干在向南逃亡途中被杀。",
+          "sourceIds": [
+            "han-audit-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "燕国",
+      "year": 193,
+      "place": "蓟",
+      "phases": [
+        {
+          "when": "初平四年",
+          "summary": "刘虞任幽州牧，与公孙瓒在蓟城附近对峙。刘虞举兵攻瓒未胜。",
+          "sourceIds": [
+            "han-audit-hou",
+            "han-audit-yv"
+          ]
+        },
+        {
+          "when": "居庸陷落后",
+          "summary": "公孙瓒执刘虞还蓟并杀之。刘虞旧部后来集兵反攻公孙瓒。",
+          "sourceIds": [
+            "han-audit-hou",
+            "han-audit-yv"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "上谷郡",
+      "year": 193,
+      "place": "居庸",
+      "phases": [
+        {
+          "when": "初平四年",
+          "summary": "刘虞兵败后退往上谷的居庸。",
+          "sourceIds": [
+            "han-audit-hou",
+            "han-audit-g5"
+          ]
+        },
+        {
+          "when": "公孙瓒追击后",
+          "summary": "公孙瓒攻下居庸，俘获刘虞。其他县邑由谁驻守未详。",
+          "sourceIds": [
+            "han-audit-hou"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "陈郡",
+      "year": 197,
+      "place": "陈国",
+      "phases": [
+        {
+          "when": "建安二年",
+          "summary": "陈王刘宠与国相骆俊曾聚兵保境，袁术向骆俊求粮未得。",
+          "sourceIds": [
+            "han-audit-chen"
+          ]
+        },
+        {
+          "when": "二人遇刺后",
+          "summary": "袁术遣人刺杀骆俊、刘宠，陈国瓦解。各县继任守方不详。",
+          "sourceIds": [
+            "han-audit-chen",
+            "han-audit-xian"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "弘农郡",
+      "year": 192,
+      "place": "陕县",
+      "phases": [
+        {
+          "when": "董卓死前",
+          "summary": "董卓部将牛辅屯陕。",
+          "sourceIds": [
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "董卓、牛辅相继死后",
+          "summary": "李傕等合兵西攻长安，陕一带驻军重组。",
+          "sourceIds": [
+            "han-audit-dong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "弘农郡",
+      "year": 195,
+      "place": "陕县、曹阳",
+      "phases": [
+        {
+          "when": "献帝东行前",
+          "summary": "张济原屯陕，在李傕、郭汜之间调解。",
+          "sourceIds": [
+            "han-audit-dong",
+            "han-audit-h61"
+          ]
+        },
+        {
+          "when": "献帝东行后",
+          "summary": "护驾各军与追兵交战于弘农东涧、曹阳，献帝后渡河往安邑。",
+          "sourceIds": [
+            "han-audit-xian",
+            "han-audit-h61"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "河东郡",
+      "year": 195,
+      "place": "安邑",
+      "phases": [
+        {
+          "when": "献帝东返途中",
+          "summary": "护驾兵马与李傕等交战，胡才、李乐、韩暹等参加救援。",
+          "sourceIds": [
+            "han-audit-xian",
+            "han-audit-h61"
+          ]
+        },
+        {
+          "when": "十二月",
+          "summary": "献帝到安邑，河东太守王邑向行在提供物资。朝廷与白波诸军往来密切。",
+          "sourceIds": [
+            "han-audit-xian",
+            "han-audit-h61"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "会稽郡",
+      "year": 196,
+      "place": "山阴、固陵",
+      "phases": [
+        {
+          "when": "建安元年",
+          "summary": "太守王朗率兵拒孙策。",
+          "sourceIds": [
+            "han-audit-wang",
+            "han-audit-jian",
+            "han-audit-h62"
+          ]
+        },
+        {
+          "when": "孙策得郡后",
+          "summary": "王朗沿海逃至东冶，后到孙策处请降；孙策自领会稽太守。",
+          "sourceIds": [
+            "han-audit-wang",
+            "han-audit-jian",
+            "han-audit-h62"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "吴郡",
+      "year": 196,
+      "place": "吴县",
+      "phases": [
+        {
+          "when": "建安元年",
+          "summary": "吴郡有许贡、严白虎等势力，郡中并有豪族部曲。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-h62"
+          ]
+        },
+        {
+          "when": "孙策进兵后",
+          "summary": "孙策讨白虎等，占领吴、会稽一带，任亲信治理吴郡。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master",
+            "han-audit-h62"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "豫章郡",
+      "year": 199,
+      "place": "南昌、椒丘",
+      "phases": [
+        {
+          "when": "孙策西征前",
+          "summary": "豫章太守华歆治郡，太史慈曾受命过江南察看刘繇旧部。海昏等另有宗部。",
+          "sourceIds": [
+            "han-audit-yao",
+            "han-audit-jian"
+          ]
+        },
+        {
+          "when": "孙策进军后",
+          "summary": "孙策取皖城并向豫章进兵，华歆迎降。孙氏任孙贲为豫章太守。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-h63"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "庐江郡",
+      "year": 199,
+      "place": "皖城",
+      "phases": [
+        {
+          "when": "建安四年",
+          "summary": "庐江太守刘勋据皖，收纳袁术死后离散的部众。",
+          "sourceIds": [
+            "han-audit-jian"
+          ]
+        },
+        {
+          "when": "刘勋出兵后",
+          "summary": "孙策、周瑜袭取皖城。刘勋败走，孙氏取得皖一带。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-lu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "吴郡",
+      "year": 200,
+      "place": "吴郡",
+      "phases": [
+        {
+          "when": "建安五年春",
+          "summary": "孙策统领江东，在吴、会稽、丹阳、豫章、庐陵、庐江六郡已有据点。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master"
+          ]
+        },
+        {
+          "when": "孙策死后",
+          "summary": "孙权承接兄长部众，张昭、周瑜率众拥护。六郡边远地区尚有未归附的势力。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master",
+            "han-audit-lu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "会稽郡",
+      "year": 200,
+      "place": "会稽郡",
+      "phases": [
+        {
+          "when": "建安五年春",
+          "summary": "孙策统领江东，在吴、会稽、丹阳、豫章、庐陵、庐江六郡已有据点。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master"
+          ]
+        },
+        {
+          "when": "孙策死后",
+          "summary": "孙权承接兄长部众，张昭、周瑜率众拥护。六郡边远地区尚有未归附的势力。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master",
+            "han-audit-lu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "丹阳郡",
+      "year": 200,
+      "place": "丹阳郡",
+      "phases": [
+        {
+          "when": "建安五年春",
+          "summary": "孙策统领江东，在吴、会稽、丹阳、豫章、庐陵、庐江六郡已有据点。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master"
+          ]
+        },
+        {
+          "when": "孙策死后",
+          "summary": "孙权承接兄长部众，张昭、周瑜率众拥护。六郡边远地区尚有未归附的势力。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master",
+            "han-audit-lu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "毗陵典农校尉",
+      "year": 200,
+      "place": "吴郡毗陵",
+      "phases": [
+        {
+          "when": "建安五年春",
+          "summary": "孙策统领江东，在吴、会稽、丹阳、豫章、庐陵、庐江六郡已有据点。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master"
+          ]
+        },
+        {
+          "when": "孙策死后",
+          "summary": "孙权承接兄长部众，张昭、周瑜率众拥护。六郡边远地区尚有未归附的势力。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master",
+            "han-audit-lu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "豫章郡",
+      "year": 200,
+      "place": "豫章郡",
+      "phases": [
+        {
+          "when": "建安五年春",
+          "summary": "孙策统领江东，在吴、会稽、丹阳、豫章、庐陵、庐江六郡已有据点。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master"
+          ]
+        },
+        {
+          "when": "孙策死后",
+          "summary": "孙权承接兄长部众，张昭、周瑜率众拥护。六郡边远地区尚有未归附的势力。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master",
+            "han-audit-lu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "庐江郡",
+      "year": 200,
+      "place": "庐江郡",
+      "phases": [
+        {
+          "when": "建安五年春",
+          "summary": "孙策统领江东，在吴、会稽、丹阳、豫章、庐陵、庐江六郡已有据点。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master"
+          ]
+        },
+        {
+          "when": "孙策死后",
+          "summary": "孙权承接兄长部众，张昭、周瑜率众拥护。六郡边远地区尚有未归附的势力。",
+          "sourceIds": [
+            "han-audit-jian",
+            "han-audit-master",
+            "han-audit-lu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "汝南郡",
+      "year": 184,
+      "place": "召陵、西华",
+      "phases": [
+        {
+          "when": "中平元年夏",
+          "summary": "汝南黄巾活动于召陵、西华，西华一部首领名彭脱。",
+          "sourceIds": [
+            "han-audit-fu",
+            "han-audit-ling"
+          ]
+        },
+        {
+          "when": "汉军进击后",
+          "summary": "皇甫嵩、朱儁等击败当地部众；史书记载汝南等三郡恢复平定。",
+          "sourceIds": [
+            "han-audit-fu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "交趾郡",
+      "year": 184,
+      "place": "交阯",
+      "phases": [
+        {
+          "when": "中平元年",
+          "summary": "交阯屯兵举事，拘执交阯刺史和合浦太守。汉灵帝选贾琮为新刺史。",
+          "sourceIds": [
+            "han-audit-jia"
+          ]
+        },
+        {
+          "when": "贾琮到任后",
+          "summary": "贾琮减免徭役、招抚流散百姓、重新选任县官。传称地方在一年左右安定。",
+          "sourceIds": [
+            "han-audit-jia"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "桂阳郡",
+      "year": 187,
+      "place": "桂阳",
+      "phases": [
+        {
+          "when": "中平四年十月",
+          "summary": "零陵人观鹄自号平天将军，进攻桂阳。",
+          "sourceIds": [
+            "han-audit-ling"
+          ]
+        },
+        {
+          "when": "孙坚出兵后",
+          "summary": "长沙太守孙坚击败观鹄。史载进兵、平叛，未记观鹄长期据有桂阳各县。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-jian"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "辽西郡",
+      "year": 187,
+      "place": "肥如",
+      "phases": [
+        {
+          "when": "中平四年",
+          "summary": "张纯、张举与乌桓部众联兵后，以汉辽西郡肥如为营。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-yv"
+          ]
+        },
+        {
+          "when": "举兵后",
+          "summary": "部众又向幽州、冀州等地进兵。地方太守对辽西其余各县的实际控守未详。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-yv",
+            "han-audit-g5"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "燕国",
+      "year": 187,
+      "place": "蓟",
+      "phases": [
+        {
+          "when": "中平四年",
+          "summary": "幽州州治在蓟。张纯、张举等率军袭击蓟城周围。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-yv"
+          ]
+        },
+        {
+          "when": "举兵后",
+          "summary": "所过城郭遭破坏，张纯等转屯肥如。蓟城本身的驻守交接未见确载。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-yv",
+            "han-audit-g5"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "右北平郡",
+      "year": 187,
+      "place": "右北平",
+      "phases": [
+        {
+          "when": "中平四年",
+          "summary": "张纯、张举等举兵。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-yv"
+          ]
+        },
+        {
+          "when": "举兵后",
+          "summary": "右北平太守刘政遇害，史书未详各县何时恢复郡府管辖。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-yv",
+            "han-audit-g5"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "辽东郡",
+      "year": 187,
+      "place": "辽东",
+      "phases": [
+        {
+          "when": "中平四年",
+          "summary": "张纯、张举与乌桓部众起兵。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-yv"
+          ]
+        },
+        {
+          "when": "举兵后",
+          "summary": "辽东太守阳终遇害，记载未交代具体地点及其继任者如何接掌郡府。",
+          "sourceIds": [
+            "han-audit-ling",
+            "han-audit-yv",
+            "han-audit-g5"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "淮南郡",
+      "year": 193,
+      "place": "寿春",
+      "phases": [
+        {
+          "when": "初平四年春",
+          "summary": "袁术离开南阳，在陈留等地为曹操所败，退往九江。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-dong"
+          ]
+        },
+        {
+          "when": "到寿春后",
+          "summary": "袁术在九江领扬州，以寿春为活动中心。陈温死因在各传记载中有异，不能定为袁术所杀。寿春后属淮南。",
+          "sourceIds": [
+            "han-audit-dong",
+            "han-audit-g4"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "淮南郡",
+      "year": 199,
+      "place": "寿春、江亭",
+      "phases": [
+        {
+          "when": "建安四年",
+          "summary": "袁术留在淮南，部众离散，投奔雷薄、陈兰未成。",
+          "sourceIds": [
+            "han-audit-dong",
+            "han-audit-wu"
+          ]
+        },
+        {
+          "when": "夏季",
+          "summary": "袁术试图北投袁谭，受阻后病死。其旧部又分别投向刘勋、孙策等方。",
+          "sourceIds": [
+            "han-audit-dong",
+            "han-audit-jian",
+            "han-audit-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "合浦郡",
+      "year": 184,
+      "place": "合浦郡",
+      "phases": [
+        {
+          "when": "中平元年",
+          "summary": "合浦太守与交阯刺史被起事屯兵扣押。具体被执地点未载。",
+          "sourceIds": [
+            "han-audit-jia"
+          ]
+        },
+        {
+          "when": "贾琮到任后",
+          "summary": "贾琮减免徭役、招抚流散百姓、重新选任县官。传称地方在一年左右安定。",
+          "sourceIds": [
+            "han-audit-jia"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "下邳郡",
+      "year": 196,
+      "place": "下邳",
+      "phases": [
+        {
+          "when": "建安元年",
+          "summary": "刘备领徐州，出兵在盱眙、淮阴一带抵御袁术。",
+          "sourceIds": [
+            "han-audit-xianzhu",
+            "han-audit-wu"
+          ]
+        },
+        {
+          "when": "吕布乘虚来袭",
+          "summary": "吕布占领下邳，俘刘备家属。刘备退往广陵海西，此后重新与吕布求和。",
+          "sourceIds": [
+            "han-audit-xianzhu",
+            "han-audit-bu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "陈留国",
+      "year": 194,
+      "place": "陈留",
+      "phases": [
+        {
+          "when": "年初",
+          "summary": "张邈任陈留太守，起兵之初曾与曹操合作。",
+          "sourceIds": [
+            "han-audit-bu",
+            "han-audit-wu"
+          ]
+        },
+        {
+          "when": "兴平元年夏",
+          "summary": "曹操再征徐州时，张邈、陈宫迎吕布为兖州牧，兖州多县响应。",
+          "sourceIds": [
+            "han-audit-bu",
+            "han-audit-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "陈留国",
+      "year": 195,
+      "place": "雍丘",
+      "phases": [
+        {
+          "when": "吕布东走后",
+          "summary": "张邈跟随吕布离开兖州，让弟弟张超带家属守陈留的雍丘。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-bu",
+            "han-audit-g3"
+          ]
+        },
+        {
+          "when": "八月至十二月",
+          "summary": "曹操围雍丘，十二月城破。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-bu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "济阴郡",
+      "year": 195,
+      "place": "定陶",
+      "phases": [
+        {
+          "when": "兴平二年春",
+          "summary": "曹操袭定陶，济阴太守吴资仍守南城，吕布率军来援。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-g3"
+          ]
+        },
+        {
+          "when": "夏季",
+          "summary": "吕布军战败，曹操攻下定陶，派兵占领附近诸县。",
+          "sourceIds": [
+            "han-audit-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "山阳郡",
+      "year": 195,
+      "place": "钜野",
+      "phases": [
+        {
+          "when": "兴平二年夏",
+          "summary": "吕布部将薛兰、李封驻守钜野，汉时隶山阳郡。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-g3"
+          ]
+        },
+        {
+          "when": "曹军进攻后",
+          "summary": "吕布出兵救援未成，薛兰、李封兵败身死，吕布随后东走。",
+          "sourceIds": [
+            "han-audit-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "东郡",
+      "year": 194,
+      "place": "兖州西部",
+      "phases": [
+        {
+          "when": "兴平元年夏",
+          "summary": "张邈等迎吕布，曹操部众仍守鄄城、范县、东阿。吕布与曹操在濮阳一带相持百余日。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-bu"
+          ]
+        },
+        {
+          "when": "秋季",
+          "summary": "饥蝗导致两军撤离战场，史书未交代各县随后的具体驻军。后来东郡与阳平、济北的地块划法不同于本年。",
+          "sourceIds": [
+            "han-audit-wu",
+            "han-audit-g3"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "沛国",
+      "year": 194,
+      "place": "小沛",
+      "phases": [
+        {
+          "when": "曹操东征徐州时",
+          "summary": "刘备原与田楷一道援救陶谦，后受陶谦所给兵马，离开田楷。",
+          "sourceIds": [
+            "han-audit-xianzhu",
+            "han-audit-wu"
+          ]
+        },
+        {
+          "when": "屯小沛后",
+          "summary": "陶谦上表以刘备为豫州刺史，令屯小沛。刘备在陶谦死后又继领徐州，其驻军所及与整个沛国并不等同。",
+          "sourceIds": [
+            "han-audit-xianzhu",
+            "han-audit-g2"
+          ]
+        }
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "featureIds": [
+        "长沙郡"
+      ],
+      "startYear": 211,
+      "endYear": 214,
+      "controllers": [
+        "蜀汉",
+        "孙吴"
+      ],
+      "note": "临湘是长沙郡治，长沙太守廖立由刘备任命。刘阳属于孙权所置汉昌郡，其太守是鲁肃。两地都在这片区域内，两方所守各县之间的界线未详。",
+      "sourceIds": [
+        "han-audit-liao",
+        "han-audit-master",
+        "han-audit-lu",
+        "han-audit-liuyang",
+        "han-audit-linxiang"
+      ]
+    },
+    {
+      "featureIds": [
+        "衡阳郡"
+      ],
+      "startYear": 216,
+      "endYear": 218,
+      "controllers": [
+        "蜀汉",
+        "孙吴"
+      ],
+      "note": "建安二十年和议后，长沙归孙权，零陵归刘备。这片后来划为衡阳郡的土地内，湘南县属于长沙，湘乡县属于零陵，两处县治分属双方。",
+      "sourceIds": [
+        "han-audit-xianzhu",
+        "han-audit-master",
+        "han-audit-g4",
+        "han-audit-xiangnan",
+        "han-audit-xiangxiang"
+      ]
+    }
+  ]
+}

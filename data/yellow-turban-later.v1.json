@@ -1,0 +1,166 @@
+{
+  "sources": [
+    {"id": "yt-later-ling", "title": "《后汉书》卷八《孝灵帝纪》", "url": "https://zh.wikisource.org/wiki/後漢書/卷8"},
+    {"id": "yt-later-xian", "title": "《后汉书》卷九《孝献帝纪》", "url": "https://zh.wikisource.org/wiki/後漢書/卷9"},
+    {"id": "yt-later-dongzhuo", "title": "《后汉书》卷七十二《董卓列传》", "url": "https://zh.wikisource.org/wiki/後漢書/卷72"},
+    {"id": "yt-later-gongsun", "title": "《后汉书》卷七十三《公孙瓒传》", "url": "https://zh.wikisource.org/wiki/後漢書/卷73"},
+    {"id": "yt-later-wudi", "title": "《三国志》卷一《武帝纪》", "url": "https://zh.wikisource.org/wiki/三國志/卷01"},
+    {"id": "yt-later-zhangyan", "title": "《三国志》卷八《张燕传》", "url": "https://zh.wikisource.org/wiki/三國志/卷08#張燕"},
+    {"id": "yt-later-yujin", "title": "《三国志》卷十七《于禁传》", "url": "https://zh.wikisource.org/wiki/三國志/卷17#于禁"},
+    {"id": "yt-later-liuyan", "title": "《三国志》卷三十一《刘焉传》", "url": "https://zh.wikisource.org/wiki/三國志/卷31"},
+    {"id": "yt-later-xianzhu", "title": "《三国志》卷三十二《先主传》", "url": "https://zh.wikisource.org/wiki/三國志/卷32"},
+    {"id": "yt-later-kongrong", "title": "《后汉书》卷七十《孔融传》", "url": "https://zh.wikisource.org/zh-hant/後漢書/卷70#孔融"},
+    {"id": "yt-later-taishici", "title": "《三国志》卷四十九《太史慈传》", "url": "https://zh.wikisource.org/wiki/三國志/卷49#太史慈"},
+    {"id": "yt-later-tongjian60", "title": "《资治通鉴》卷六十·初平二年", "url": "https://zh.wikisource.org/wiki/資治通鑑/卷060"},
+    {"id": "yt-later-tongjian61", "title": "《资治通鉴》卷六十一·兴平元年", "url": "https://zh.wikisource.org/wiki/資治通鑑/卷061"}
+  ],
+  "groups": [
+    {"id": "gebei", "label": "葛陂黄巾", "color": "#b98a20", "description": "188年在汝南葛陂起兵，史书没有留下首领姓名。"},
+    {"id": "baibo", "label": "白波军", "color": "#747cb1", "description": "郭太等从白波谷起兵，《董卓传》称他们为黄巾余党。后来白波诸帅分兵活动，胡才、李乐、韩暹曾率兵迎护汉献帝。"},
+    {"id": "ma-xiang", "label": "马相、赵祗部", "color": "#c26935", "description": "马相、赵祗在益州绵竹招聚苦于徭役的百姓，自号黄巾。"},
+    {"id": "qing-xu", "label": "青、徐黄巾", "color": "#3c9081", "description": "188年冬，青、徐两州黄巾再起。191年北上渤海的人马见于《公孙瓒传》，首领未载。次年进入兖州的队伍中有多少是旧众，史无明文。"},
+    {"id": "qingzhou", "label": "青州黄巾", "color": "#248b64", "description": "192年，这支青州黄巾携家属入兖州，至济北请降。曹操从降卒中挑选精锐编为青州兵。"},
+    {"id": "guan-hai", "label": "北海管亥部", "color": "#57849a", "description": "管亥曾围攻孔融驻守的都昌。史书没有说明他与在济北向曹操投降的青州黄巾有何隶属关系。"},
+    {"id": "ru-ying", "label": "汝南、颍川黄巾诸部", "color": "#bb5a63", "description": "《武帝纪》合记何仪、刘辟、黄邵、何曼，各人各领部众。史书没有逐一交代四人的驻地。"},
+    {"id": "liu-pi", "label": "汝南刘辟部", "color": "#99628d", "description": "《先主传》记官渡之战时，汝南黄巾刘辟响应袁绍。这和《武帝纪》关于196年刘辟之死的记载有出入。"}
+  ],
+  "records": [
+    {
+      "year": 188, "featureId": "汝南郡", "groupId": "gebei", "place": "葛陂", "kind": "攻城",
+      "phases": [
+        {"when": "四月", "summary": "葛陂黄巾攻陷汝南境内的郡县，具体城名未载。李贤注将葛陂定位在当时新蔡县西北。", "sourceIds": ["yt-later-ling"]},
+        {"when": "十一月", "summary": "朝廷派下军校尉鲍鸿来讨。此条没有记下战果。", "sourceIds": ["yt-later-ling"]}
+      ]
+    },
+    {
+      "year": 188, "featureId": "太原郡", "groupId": "baibo", "place": "太原郡境", "kind": "进兵",
+      "phases": [
+        {"when": "二月起", "summary": "郭太等起于白波谷，随后进攻太原、河东。《灵帝纪》记首领为郭大，《董卓传》作郭太。史书只记太原郡名。", "sourceIds": ["yt-later-ling", "yt-later-dongzhuo"]}
+      ]
+    },
+    {
+      "year": 188, "featureId": "河东郡", "groupId": "baibo", "place": "河东郡境", "kind": "进兵",
+      "phases": [
+        {"when": "二月起", "summary": "白波军由太原转入河东。《董卓传》记他们攻破河东，百姓流徙到三辅，未列所占城邑。", "sourceIds": ["yt-later-ling", "yt-later-dongzhuo"]},
+        {"when": "九月", "summary": "《灵帝纪》另记南匈奴单于与白波军一同进入河东。", "sourceIds": ["yt-later-ling"]}
+      ]
+    },
+    {
+      "year": 188, "featureId": "广汉郡", "groupId": "ma-xiang", "place": "绵竹、雒县", "kind": "攻城",
+      "phases": [
+        {"when": "绵竹起事", "summary": "马相、赵祗自号黄巾，招聚受徭役之苦的人，杀绵竹令李升。", "sourceIds": ["yt-later-liuyan"]},
+        {"when": "攻破雒县", "summary": "部众进破雒县，杀益州刺史郤俭，继而进兵蜀郡、犍为。马相自称天子。", "sourceIds": ["yt-later-liuyan", "yt-later-ling"]},
+        {"when": "贾龙反击", "summary": "益州从事贾龙集结吏民击败马相部，随后迎益州牧刘焉。刘焉把州治迁到绵竹。", "sourceIds": ["yt-later-liuyan", "yt-later-ling"]}
+      ]
+    },
+    {
+      "year": 188, "featureId": "蜀郡", "groupId": "ma-xiang", "place": "蜀郡境", "kind": "进兵",
+      "phases": [
+        {"when": "绵竹起事后", "summary": "马相等攻破雒县后进兵蜀郡、犍为。《刘焉传》只列郡名，具体城邑未详。", "sourceIds": ["yt-later-liuyan", "yt-later-ling"]}
+      ]
+    },
+    {
+      "year": 188, "featureId": "犍为郡", "groupId": "ma-xiang", "place": "犍为郡境", "kind": "交战",
+      "phases": [
+        {"when": "起事后不久", "summary": "马相等进兵犍为。贾龙原带兵驻在犍为东界，又集结当地吏民，数日间击败马相部。", "sourceIds": ["yt-later-liuyan", "yt-later-ling"]}
+      ]
+    },
+    {
+      "year": 188, "featureId": "巴郡", "groupId": "ma-xiang", "place": "巴郡境", "kind": "进兵",
+      "phases": [
+        {"when": "六月", "summary": "《灵帝纪》记马相部进攻巴郡，巴郡太守赵部遇害。史书没有注明交战县名。", "sourceIds": ["yt-later-ling"]}
+      ]
+    },
+    {
+      "year": 189, "featureId": "河东郡", "groupId": "baibo", "place": "河东郡境", "kind": "交战",
+      "phases": [
+        {"when": "十月", "summary": "白波军再次攻入河东。董卓遣牛辅迎击，未能将其击退。", "sourceIds": ["yt-later-xian", "yt-later-dongzhuo"]}
+      ]
+    },
+    {
+      "year": 190, "featureId": "东郡", "groupId": "baibo", "place": "东郡境", "kind": "进兵",
+      "phases": [
+        {"when": "正月", "summary": "《献帝纪》记白波军进入东郡，所到城邑以及此后在郡内停留多久均未详。", "sourceIds": ["yt-later-xian"]}
+      ]
+    },
+    {
+      "year": 191, "featureId": "泰山郡", "groupId": "qing-xu", "place": "泰山郡境", "kind": "交战",
+      "phases": [
+        {"when": "十一月", "summary": "《献帝纪》记青州黄巾在泰山被太守应劭击败，随后转向渤海。同次渤海战事，《公孙瓒传》称参战者为青、徐黄巾。", "sourceIds": ["yt-later-xian", "yt-later-gongsun"]},
+        {"when": "此前", "summary": "自188年冬已有青、徐黄巾再次起兵的记载，当时受攻的郡县没有逐一具名。", "sourceIds": ["yt-later-ling"]}
+      ]
+    },
+    {
+      "year": 191, "featureId": "渤海郡", "groupId": "qing-xu", "place": "东光县南", "kind": "交战",
+      "phases": [
+        {"when": "十一月", "summary": "青、徐黄巾进入渤海，准备与黑山军会合。黑山各部以张燕等为首，另有自己的首领。", "sourceIds": ["yt-later-xian", "yt-later-gongsun", "yt-later-zhangyan"]},
+        {"when": "渡河时", "summary": "公孙瓒在东光南击败这支队伍，趁其渡河再次进击。两书均未记黄巾占据东光县城。", "sourceIds": ["yt-later-gongsun", "yt-later-xian"]}
+      ]
+    },
+    {
+      "year": 192, "featureId": "任城郡", "groupId": "qingzhou", "place": "任城国", "kind": "进兵",
+      "phases": [
+        {"when": "入兖州", "summary": "青州黄巾进入兖州，杀任城相郑遂，随后转入东平。", "sourceIds": ["yt-later-wudi"]}
+      ]
+    },
+    {
+      "year": 192, "featureId": "东平国", "groupId": "qingzhou", "place": "东平、寿张县东", "kind": "交战",
+      "phases": [
+        {"when": "四月", "summary": "青州黄巾从任城转入东平。兖州刺史刘岱出战，兵败身亡。", "sourceIds": ["yt-later-xian", "yt-later-wudi"]},
+        {"when": "寿张交战", "summary": "曹操领兖州牧，与鲍信进兵寿张县东。鲍信战死，曹操击退黄巾，追至济北。", "sourceIds": ["yt-later-wudi"]}
+      ]
+    },
+    {
+      "year": 192, "featureId": "济北国", "groupId": "qingzhou", "place": "济北", "kind": "归降",
+      "phases": [
+        {"when": "寿张战后", "summary": "曹操追至济北，这支青州黄巾请求投降。", "sourceIds": ["yt-later-wudi"]},
+        {"when": "冬", "summary": "曹操接受部众投降。军人之外还有随行家属，曹操从降卒中挑选精锐，编为青州兵。", "sourceIds": ["yt-later-wudi"]}
+      ]
+    },
+    {
+      "year": 195, "featureId": "弘农郡", "groupId": "baibo", "place": "曹阳、陕县", "kind": "护驾",
+      "phases": [
+        {"when": "十一月", "summary": "汉献帝东归受阻，驻在曹阳。杨奉、董承邀白波帅胡才、李乐、韩暹和南匈奴左贤王去卑迎护，合兵击退李傕等。", "sourceIds": ["yt-later-xian"]},
+        {"when": "十二月", "summary": "护驾队伍再战失利。献帝进至陕县，夜渡黄河，前往河东安邑。", "sourceIds": ["yt-later-xian"]}
+      ]
+    },
+    {
+      "year": 196, "featureId": "汝南郡", "groupId": "ru-ying", "place": "汝南、颍川", "kind": "交战",
+      "phases": [
+        {"when": "二月", "summary": "曹操征讨汝南、颍川黄巾。何仪、刘辟、黄邵、何曼各领部众，曾响应袁术，又依附孙坚。何仪率众降曹，黄邵被杀，何曼的下落未详。", "sourceIds": ["yt-later-wudi"]},
+        {"when": "刘辟的记载", "summary": "《武帝纪》将刘辟列在此次被杀者中。《先主传》却记200年汝南还有黄巾刘辟，是否同一人存疑。", "sourceIds": ["yt-later-wudi", "yt-later-xianzhu"]}
+      ]
+    },
+    {
+      "year": 196, "featureId": "颍川郡", "groupId": "ru-ying", "place": "颍川、汝南", "kind": "交战",
+      "phases": [
+        {"when": "二月", "summary": "曹操在颍川、汝南征讨何仪、刘辟、黄邵、何曼各部。《武帝纪》合记两郡，四位首领各自的驻县未详。", "sourceIds": ["yt-later-wudi"]},
+        {"when": "黄邵夜袭", "summary": "《于禁传》记曹军屯版梁，黄邵等夜袭曹营，于禁反击，黄邵被杀。版梁的具体位置尚待核对。何仪则率部投降。", "sourceIds": ["yt-later-yujin", "yt-later-wudi"]}
+      ]
+    },
+    {
+      "year": 200, "featureId": "汝南郡", "groupId": "liu-pi", "place": "汝南郡境", "kind": "响应",
+      "phases": [
+        {"when": "官渡相持时", "summary": "据《先主传》，汝南黄巾刘辟等起兵响应袁绍。袁绍派刘备领兵相助，刘备与刘辟进军许县一带。", "sourceIds": ["yt-later-xianzhu"]},
+        {"when": "此后", "summary": "曹仁击退刘备。刘备另一次回到汝南时与龚都会合，《先主传》只称龚都为当地武装首领，其与刘辟的关系未详。", "sourceIds": ["yt-later-xianzhu", "yt-later-wudi"]}
+      ]
+    },
+    {
+      "year": 200, "featureId": "颍川郡", "groupId": "liu-pi", "place": "许县一带", "kind": "进兵",
+      "phases": [
+        {"when": "官渡相持时", "summary": "袁绍派刘备配合汝南黄巾刘辟等进攻许县一带。曹操遣曹仁出战，刘备退还袁绍军中。", "sourceIds": ["yt-later-xianzhu"]}
+      ]
+    }
+  ],
+  "undatedRecords": [
+    {
+      "featureId": "北海国", "groupId": "guan-hai", "place": "都昌县", "kind": "围城",
+      "periodLabel": "刘备任平原相时，确年未详", "startYear": 191, "endYear": 194,
+      "phases": [
+        {"when": "都昌被围", "summary": "北海相孔融出屯都昌，被管亥部包围。太史慈由辽东归来，入城见孔融，随后突围向平原相刘备求援。", "sourceIds": ["yt-later-kongrong", "yt-later-taishici"]},
+        {"when": "援军将至", "summary": "刘备遣三千人援救。管亥部听说援军到来，解围而去，孔融守住都昌。", "sourceIds": ["yt-later-taishici"]},
+        {"when": "年代依据", "summary": "两传都称刘备为平原相。《资治通鉴》在191年叙其领平原相，194年记其赴徐州救陶谦、改领豫州刺史。都昌之围可放在两者之间，具体年份未载。", "sourceIds": ["yt-later-taishici", "yt-later-tongjian60", "yt-later-tongjian61"]}
+      ]
+    }
+  ]
+}

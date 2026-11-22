@@ -1,0 +1,1011 @@
+{
+  "format": "chronoatlas-province-affiliations/1",
+  "reviewedOn": "2026-11-21",
+  "scope": "只表达所列年份的行政州属，不发布逐年精确郡界或势力控制",
+  "sources": [
+    {
+      "id": "jin15-jing",
+      "title": "《晋书》卷十五·荆州",
+      "url": "https://zh.wikisource.org/w/index.php?title=晉書/卷015&oldid=2666085",
+      "summary": "荆州沿革：汉七郡、建安分郡、吴魏各置荆州及平吴后沿革。",
+      "reviewedOn": "2026-11-16",
+      "edition": "维基文库固定数字转写版本；据古代原文沿革记载整理，未宣称完成底本影像校勘"
+    },
+    {
+      "id": "jin15-yang",
+      "title": "《晋书》卷十五·扬州",
+      "url": "https://zh.wikisource.org/w/index.php?title=晉書/卷015&oldid=2666085",
+      "summary": "扬州沿革：后汉六郡及孙吴分郡；行政州名与南北控制方分别记录。",
+      "reviewedOn": "2026-11-16",
+      "edition": "维基文库固定数字转写版本；据古代原文沿革记载整理，未宣称完成底本影像校勘"
+    },
+    {
+      "id": "jin15-xu",
+      "title": "《晋书》卷十五·徐州",
+      "url": "https://zh.wikisource.org/w/index.php?title=晉書/卷015&oldid=2666085",
+      "summary": "徐州沿革及彭城、下邳、东海、琅邪、广陵条。",
+      "reviewedOn": "2026-11-16",
+      "edition": "维基文库固定数字转写版本；据古代原文沿革记载整理，未宣称完成底本影像校勘"
+    },
+    {
+      "id": "jin14-yi",
+      "title": "《晋书》卷十四·益州",
+      "url": "https://zh.wikisource.org/w/index.php?title=晉書/卷014&oldid=2646777",
+      "summary": "益州设郡与分州沿革；不将晋代全部名录倒推为早年郡名。",
+      "reviewedOn": "2026-11-16",
+      "edition": "维基文库固定数字转写版本；据古代原文沿革记载整理，未宣称完成底本影像校勘"
+    },
+    {
+      "id": "jin14-liang",
+      "title": "《晋书》卷十四·梁州",
+      "url": "https://zh.wikisource.org/w/index.php?title=晉書/卷014&oldid=2646777",
+      "summary": "梁州沿革及汉中、梓潼、广汉、涪陵、巴、巴西、巴东条；两节对分州年份记载不同。",
+      "reviewedOn": "2026-11-16",
+      "edition": "维基文库固定数字转写版本；据古代原文沿革记载整理，未宣称完成底本影像校勘"
+    },
+    {
+      "id": "jin14-ning",
+      "title": "《晋书》卷十四·宁州",
+      "url": "https://zh.wikisource.org/w/index.php?title=晉書/卷014&oldid=2646777",
+      "summary": "泰始七年分置宁州，太康三年并入益州，太安二年复置；只采用已明确的区间，变化当年暂不整年赋色。",
+      "reviewedOn": "2026-11-16",
+      "edition": "维基文库固定数字转写版本；据古代原文沿革记载整理，未宣称完成底本影像校勘"
+    },
+    {
+      "id": "jin15-jiao",
+      "title": "《晋书》卷十五·交州、广州",
+      "url": "https://zh.wikisource.org/w/index.php?title=晉書/卷015&oldid=2666085",
+      "summary": "建安八年立交州；黄武五年分而复合；再分广州的年份在两节分别作永安六年、七年。",
+      "reviewedOn": "2026-11-16",
+      "edition": "维基文库固定数字转写版本；据古代原文沿革记载整理，未宣称完成底本影像校勘"
+    },
+    {
+      "id": "sgz48",
+      "title": "《三国志》卷四十八·孙亮传",
+      "url": "https://zh.wikisource.org/w/index.php?title=三國志/卷48&oldid=2085142",
+      "summary": "太平二年分长沙为湘东、衡阳，分会稽为临海，分豫章为临川。",
+      "reviewedOn": "2026-11-16",
+      "edition": "维基文库固定数字转写版本；据古代原文沿革记载整理，未宣称完成底本影像校勘"
+    },
+    {
+      "id": "sgz15-bing",
+      "title": "《三国志》卷十五·梁习传",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷15#梁習",
+      "summary": "记并州合入冀州，以及曹丕即帝位后复置并州。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "hhs118-nine",
+      "title": "《后汉书·百官志》注引《献帝起居注》",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷118#州",
+      "summary": "建安十八年九州诏制列太原、上党入冀州；南方另有孙氏所任交州刺史。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "jin14-bing",
+      "title": "《晋书》卷十四·并州",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷014#并州",
+      "summary": "记汉末并州省入冀州、曹魏复置及所属太原、上党诸郡。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "sgz48-guang",
+      "title": "《三国志》卷四十八·孙休传",
+      "url": "https://www.shidianguji.com/mid-page/7267625882624409661",
+      "summary": "永安七年秋七月再分交州置广州。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "sgz49-hepu",
+      "title": "《三国志》卷四十九·士燮传",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷49#士燮",
+      "summary": "黄武五年南、北分置交州和广州，合浦在分界记述中。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "sgz60-hepu",
+      "title": "《三国志》卷六十·吕岱传",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷60#呂岱",
+      "summary": "记首次分州的郡数、吕岱任广州刺史及随后撤州。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "hygz1-liang",
+      "title": "《华阳国志·巴志》",
+      "url": "https://www.shidianguji.com/book/7520038061103644711/chapter/1lvu7j0d2hfrv",
+      "summary": "将分巴汉七郡为梁州及首任刺史系于魏咸熙元年。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "hygz4-ning",
+      "title": "《华阳国志·南中志》",
+      "url": "https://toyoshi.lit.nagoya-u.ac.jp/maruha/siryo/nanzhongzhi.html",
+      "summary": "记西晋宁州置废，与《晋书》所系年份有别。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "tongjian81-ning",
+      "title": "《资治通鉴》卷八十一",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑_(四庫全書本)/卷081",
+      "summary": "记太康五年省宁州，归并益州。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "tongjian84-ning",
+      "title": "《资治通鉴》卷八十四",
+      "url": "https://ctext.org/wiki.pl?chapter=331962&if=gb",
+      "summary": "记太安年间复置宁州。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "wu47-xindu",
+      "title": "《三国志》卷四十七·吴主传",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷47",
+      "summary": "建安十三年孙权遣贺齐讨黟、歙，以六县立新都郡。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "huanyu95-xindu",
+      "title": "《太平寰宇记》卷九十五·歙州",
+      "url": "https://zh.wikisource.org/wiki/太平寰宇記/卷095",
+      "summary": "记吴新都郡隶扬州，及晋平吴后改名新安的沿革。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "fudan-xindu",
+      "title": "复旦时空地名库·新都郡",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_32221",
+      "summary": "江南新都郡治始新。其地点可与巴蜀同名郡区别。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦时空地名库"
+    },
+    {
+      "id": "nq14-jiang",
+      "title": "《南齐书》卷十四·江州",
+      "url": "https://zh.wikisource.org/wiki/南齊書/卷14#江州",
+      "summary": "引晋惠帝元康元年诏，列由荆、扬划入江州的十郡，桂阳在内。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "song37-xiang",
+      "title": "《宋书》卷三十七·湘州",
+      "url": "https://zh.wikisource.org/wiki/宋書/卷37#湘州",
+      "summary": "记晋怀帝以江州桂阳等郡置湘州，成帝时省州。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    },
+    {
+      "id": "jin5-xiang",
+      "title": "《晋书》卷五·怀帝纪",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷005",
+      "summary": "永嘉元年八月分荆、江二州八郡为湘州。",
+      "reviewedOn": "2026-11-21",
+      "edition": "古籍数字转写"
+    }
+  ],
+  "provinces": [
+    {
+      "id": "jing",
+      "name": "荆州",
+      "color": "#b18a55"
+    },
+    {
+      "id": "yang",
+      "name": "扬州",
+      "color": "#5b9687"
+    },
+    {
+      "id": "xu",
+      "name": "徐州",
+      "color": "#829db9"
+    },
+    {
+      "id": "yi",
+      "name": "益州",
+      "color": "#899758"
+    },
+    {
+      "id": "jiao",
+      "name": "交州",
+      "color": "#b27b93"
+    },
+    {
+      "id": "guang",
+      "name": "广州",
+      "color": "#bc9f63"
+    },
+    {
+      "id": "ning",
+      "name": "宁州",
+      "color": "#897bb0"
+    },
+    {
+      "id": "liang",
+      "name": "梁州",
+      "color": "#659fa7"
+    },
+    {
+      "id": "ji",
+      "name": "冀州",
+      "color": "#866c9f"
+    },
+    {
+      "id": "bing",
+      "name": "并州",
+      "color": "#a16c59"
+    },
+    {
+      "id": "jiang",
+      "name": "江州",
+      "color": "#4689a2"
+    },
+    {
+      "id": "xiang",
+      "name": "湘州",
+      "color": "#c17761"
+    }
+  ],
+  "records": [
+    {
+      "id": "jing-core",
+      "featureIds": [
+        "南郡",
+        "南阳郡",
+        "零陵郡",
+        "桂阳郡",
+        "武陵郡",
+        "长沙郡",
+        "江夏郡",
+        "江夏郡-补片"
+      ],
+      "provinceId": "jing",
+      "startYear": 190,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin15-jing"
+      ],
+      "note": "东汉荆州七郡。三国时期，吴、魏各自设有荆州。"
+    },
+    {
+      "id": "jing-split-208",
+      "featureIds": [
+        "襄阳郡",
+        "南乡郡"
+      ],
+      "provinceId": "jing",
+      "startYear": 209,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin15-jing"
+      ],
+      "note": "建安十三年（208），曹操分南郡置襄阳，分南阳置南乡，均属荆州。"
+    },
+    {
+      "id": "yang-core",
+      "featureIds": [
+        "会稽郡",
+        "丹阳郡",
+        "吴郡",
+        "豫章郡",
+        "庐江郡",
+        "庐江郡-补片"
+      ],
+      "provinceId": "yang",
+      "startYear": 190,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin15-yang"
+      ],
+      "note": "东汉扬州辖会稽、丹阳、吴、豫章、庐江等郡，三国时江淮两侧分属不同政权。"
+    },
+    {
+      "id": "xu-core",
+      "featureIds": [
+        "彭城国",
+        "下邳郡",
+        "东海国",
+        "琅琊国",
+        "广陵郡"
+      ],
+      "provinceId": "xu",
+      "startYear": 190,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin15-xu"
+      ],
+      "note": "东海、琅邪、彭城、下邳与广陵先后见于徐州郡国名录。"
+    },
+    {
+      "id": "yi-core",
+      "featureIds": [
+        "蜀郡",
+        "犍为郡",
+        "汶山郡",
+        "越嶲郡",
+        "牂柯郡"
+      ],
+      "provinceId": "yi",
+      "startYear": 190,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin14-yi"
+      ],
+      "note": "巴蜀一带的汉郡及其后续建置列于益州。"
+    },
+    {
+      "id": "yi-before-liang",
+      "featureIds": [
+        "巴郡",
+        "广汉郡"
+      ],
+      "provinceId": "yi",
+      "startYear": 190,
+      "endYear": 263,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "hygz1-liang",
+        "jin14-liang",
+        "jin14-yi"
+      ],
+      "note": "巴郡、广汉原属益州。关于梁州的设立，《华阳国志》记在264年，《晋书》另记在西晋初年。"
+    },
+    {
+      "id": "liang-after-split",
+      "featureIds": [
+        "汉中郡",
+        "梓潼郡",
+        "广汉郡",
+        "涪陵郡",
+        "巴郡",
+        "巴西郡",
+        "巴东郡"
+      ],
+      "provinceId": "liang",
+      "startYear": 268,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "hygz1-liang",
+        "jin14-liang",
+        "jin14-yi"
+      ],
+      "note": "巴郡、汉中等七郡已分属梁州，分州纪年在《华阳国志》和《晋书》中略异。"
+    },
+    {
+      "id": "jiao-before-split",
+      "featureIds": [
+        "南海郡",
+        "苍梧郡",
+        "郁林郡"
+      ],
+      "provinceId": "jiao",
+      "startYear": 204,
+      "endYear": 225,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin15-jiao",
+        "sgz49-hepu"
+      ],
+      "note": "建安八年（203）立交州，黄武五年（226）孙吴首次分置广州。"
+    },
+    {
+      "id": "jiao-reunited",
+      "featureIds": [
+        "南海郡",
+        "苍梧郡",
+        "郁林郡"
+      ],
+      "provinceId": "jiao",
+      "startYear": 227,
+      "endYear": 263,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "sgz48-guang",
+        "jin15-jiao"
+      ],
+      "note": "孙吴撤销第一次设置的广州后，这三郡归交州，至264年秋七月再分。"
+    },
+    {
+      "id": "guang-after-split",
+      "featureIds": [
+        "南海郡",
+        "苍梧郡",
+        "郁林郡"
+      ],
+      "provinceId": "guang",
+      "startYear": 265,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "sgz48-guang",
+        "jin15-jiao"
+      ],
+      "note": "永安七年（264）秋七月，孙吴再次分交州置广州，南海、苍梧、郁林入广州。"
+    },
+    {
+      "id": "jiao-south",
+      "featureIds": [
+        "交趾郡",
+        "九真郡",
+        "日南郡"
+      ],
+      "provinceId": "jiao",
+      "startYear": 204,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin15-jiao"
+      ],
+      "note": "孙吴交、广分合期间，交趾、九真、日南仍属交州。"
+    },
+    {
+      "id": "yi-before-ning",
+      "featureIds": [
+        "建宁郡",
+        "兴古郡",
+        "云南郡"
+      ],
+      "provinceId": "yi",
+      "startYear": 226,
+      "endYear": 269,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin14-ning",
+        "hygz4-ning"
+      ],
+      "note": "蜀汉在南中分设建宁、兴古、云南，属益州，西晋初再分置宁州。"
+    },
+    {
+      "id": "ning-first",
+      "featureIds": [
+        "建宁郡",
+        "兴古郡",
+        "云南郡",
+        "永昌郡"
+      ],
+      "provinceId": "ning",
+      "startYear": 272,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin14-ning",
+        "hygz4-ning"
+      ],
+      "note": "西晋初置宁州，建宁、兴古、云南、永昌四郡同属其下。"
+    },
+    {
+      "id": "yi-after-ning",
+      "featureIds": [
+        "jin-280-317:建宁郡",
+        "jin-280-317:兴古郡",
+        "jin-280-317:云南郡",
+        "jin-280-317:永昌郡"
+      ],
+      "provinceId": "yi",
+      "startYear": 285,
+      "endYear": 301,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin14-ning",
+        "tongjian81-ning",
+        "hygz4-ning"
+      ],
+      "note": "宁州撤销后并入益州，南夷校尉留镇当地。"
+    },
+    {
+      "id": "jing-257-split",
+      "featureIds": [
+        "衡阳郡",
+        "湘东郡"
+      ],
+      "provinceId": "jing",
+      "startYear": 258,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "sgz48",
+        "jin15-jing"
+      ],
+      "note": "太平二年（257），孙吴分长沙置湘东、衡阳二郡，属荆州。"
+    },
+    {
+      "id": "yang-257-split",
+      "featureIds": [
+        "临海郡",
+        "临川郡"
+      ],
+      "provinceId": "yang",
+      "startYear": 258,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "sgz48",
+        "jin15-yang"
+      ],
+      "note": "太平二年（257），孙吴分会稽置临海、分豫章置临川，属扬州。"
+    },
+    {
+      "id": "hepu-before",
+      "featureIds": [
+        "合浦郡"
+      ],
+      "provinceId": "jiao",
+      "startYear": 204,
+      "endYear": 225,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin15-jiao",
+        "sgz49-hepu",
+        "sgz60-hepu"
+      ],
+      "note": "黄武五年第一次分交、广之前，合浦属交州。"
+    },
+    {
+      "id": "hepu-after",
+      "featureIds": [
+        "合浦郡"
+      ],
+      "provinceId": "jiao",
+      "startYear": 227,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin15-jiao",
+        "sgz49-hepu",
+        "sgz60-hepu"
+      ],
+      "note": "首次分州撤销后合浦属交州。永安七年（264）再分广州后，合浦仍在交州。"
+    },
+    {
+      "id": "ning-first-jin",
+      "featureIds": [
+        "jin-280-317:建宁郡",
+        "jin-280-317:兴古郡",
+        "jin-280-317:云南郡",
+        "jin-280-317:永昌郡"
+      ],
+      "provinceId": "ning",
+      "startYear": 280,
+      "endYear": 281,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin14-ning",
+        "hygz4-ning"
+      ],
+      "note": "建宁、兴古、云南、永昌在西晋宁州四郡之列。"
+    },
+    {
+      "id": "ning-restored",
+      "featureIds": [
+        "jin-280-317:建宁郡",
+        "jin-280-317:兴古郡",
+        "jin-280-317:云南郡",
+        "jin-280-317:永昌郡"
+      ],
+      "provinceId": "ning",
+      "startYear": 304,
+      "endYear": 307,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin14-ning",
+        "hygz4-ning",
+        "tongjian84-ning"
+      ],
+      "note": "太安年间西晋复置宁州，建宁、兴古、云南、永昌再属宁州。"
+    },
+    {
+      "id": "bing-before-merger",
+      "featureIds": [
+        "上党郡",
+        "太原郡"
+      ],
+      "provinceId": "bing",
+      "startYear": 209,
+      "endYear": 212,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "sgz15-bing",
+        "hhs118-nine",
+        "jin14-bing"
+      ],
+      "note": "上党、太原原属并州，至建安十八年（213）省并州入冀州。"
+    },
+    {
+      "id": "ji-during-merger",
+      "featureIds": [
+        "上党郡",
+        "太原郡"
+      ],
+      "provinceId": "ji",
+      "startYear": 214,
+      "endYear": 219,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "sgz15-bing",
+        "hhs118-nine",
+        "jin14-bing"
+      ],
+      "note": "汉廷将并州并入冀州后，上党、太原列入冀州的郡目。"
+    },
+    {
+      "id": "bing-restored",
+      "featureIds": [
+        "上党郡",
+        "太原郡"
+      ],
+      "provinceId": "bing",
+      "startYear": 221,
+      "endYear": 264,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "sgz15-bing",
+        "hhs118-nine",
+        "jin14-bing"
+      ],
+      "note": "曹丕即帝位后复置并州，梁习再次出任并州刺史，上党、太原归并州。"
+    },
+    {
+      "id": "yang-xindu",
+      "featureIds": [
+        "新都郡"
+      ],
+      "provinceId": "yang",
+      "startYear": 209,
+      "endYear": 279,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "wu47-xindu",
+        "huanyu95-xindu",
+        "jin15-yang",
+        "fudan-xindu"
+      ],
+      "note": "孙权以黟、歙等六县置新都郡，治始新，属扬州。"
+    },
+    {
+      "id": "yang-xinan",
+      "featureIds": [
+        "jin-280-317:新都郡"
+      ],
+      "provinceId": "yang",
+      "startYear": 280,
+      "endYear": 317,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin15-yang",
+        "huanyu95-xindu",
+        "nq14-jiang"
+      ],
+      "note": "晋平吴后，新都郡改名新安郡，仍属扬州。"
+    },
+    {
+      "id": "guiyang-jing",
+      "featureIds": [
+        "jin-280-317:桂阳郡"
+      ],
+      "provinceId": "jing",
+      "startYear": 280,
+      "endYear": 290,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "nq14-jiang",
+        "jin15-jing"
+      ],
+      "note": "晋平吴后桂阳郡属荆州，至元康元年（291）转属江州。"
+    },
+    {
+      "id": "guiyang-jiang",
+      "featureIds": [
+        "jin-280-317:桂阳郡"
+      ],
+      "provinceId": "jiang",
+      "startYear": 292,
+      "endYear": 306,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "nq14-jiang",
+        "jin15-jing"
+      ],
+      "note": "晋惠帝分荆、扬二州置江州，桂阳由荆州转入江州。"
+    },
+    {
+      "id": "guiyang-xiang",
+      "featureIds": [
+        "jin-280-317:桂阳郡"
+      ],
+      "provinceId": "xiang",
+      "startYear": 308,
+      "endYear": 317,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": [
+        "jin5-xiang",
+        "song37-xiang"
+      ],
+      "note": "永嘉元年（307）设湘州，桂阳由江州转入湘州。"
+    }
+  ],
+  "pending": [
+    {
+      "featureIds": [
+        "南海郡",
+        "苍梧郡",
+        "郁林郡"
+      ],
+      "startYear": 226,
+      "endYear": 226,
+      "sourceIds": [
+        "jin15-jiao",
+        "sgz49-hepu",
+        "sgz60-hepu"
+      ],
+      "note": "孙吴初分交州、广州，旋即撤销广州，三郡年内先分后合。",
+      "label": "年内改属"
+    },
+    {
+      "featureIds": [
+        "南海郡",
+        "苍梧郡",
+        "郁林郡"
+      ],
+      "startYear": 264,
+      "endYear": 264,
+      "sourceIds": [
+        "sgz48-guang",
+        "jin15-jiao"
+      ],
+      "note": "本年秋七月，孙吴分交州置广州，三郡从交州转入广州。",
+      "label": "交州 → 广州"
+    },
+    {
+      "featureIds": [
+        "合浦郡"
+      ],
+      "startYear": 226,
+      "endYear": 226,
+      "sourceIds": [
+        "jin15-jiao",
+        "sgz49-hepu",
+        "sgz60-hepu"
+      ],
+      "note": "首次分交、广时，《士燮传》《吕岱传》与《晋书》记载的分界和郡数有异。",
+      "label": "州属有异说"
+    },
+    {
+      "featureIds": [
+        "汉中郡",
+        "梓潼郡",
+        "广汉郡",
+        "涪陵郡",
+        "巴郡",
+        "巴西郡",
+        "巴东郡"
+      ],
+      "startYear": 264,
+      "endYear": 267,
+      "sourceIds": [
+        "hygz1-liang",
+        "jin14-liang",
+        "jin14-yi"
+      ],
+      "note": "《华阳国志》记魏咸熙元年（264）置梁州，《晋书》分记在泰始二年（266）与三年（267）。",
+      "label": "分州年代有异说"
+    },
+    {
+      "featureIds": [
+        "建宁郡",
+        "兴古郡",
+        "云南郡",
+        "永昌郡"
+      ],
+      "startYear": 270,
+      "endYear": 271,
+      "sourceIds": [
+        "jin14-ning",
+        "hygz4-ning"
+      ],
+      "note": "宁州初置在泰始六年（270）或七年（271），两书纪年有别。",
+      "label": "分州年代有异说"
+    },
+    {
+      "featureIds": [
+        "jin-280-317:建宁郡",
+        "jin-280-317:兴古郡",
+        "jin-280-317:云南郡",
+        "jin-280-317:永昌郡"
+      ],
+      "startYear": 282,
+      "endYear": 284,
+      "sourceIds": [
+        "jin14-ning",
+        "tongjian81-ning"
+      ],
+      "note": "《晋书》记282年撤宁州并入益州，《资治通鉴》系于284年。",
+      "label": "撤州年代有异说"
+    },
+    {
+      "featureIds": [
+        "jin-280-317:建宁郡",
+        "jin-280-317:兴古郡",
+        "jin-280-317:云南郡",
+        "jin-280-317:永昌郡"
+      ],
+      "startYear": 302,
+      "endYear": 303,
+      "sourceIds": [
+        "jin14-ning",
+        "hygz4-ning",
+        "tongjian84-ning"
+      ],
+      "note": "宁州复置，有太安元年（302）和二年（303）两说。",
+      "label": "复置年代有异说"
+    },
+    {
+      "featureIds": [
+        "永昌郡"
+      ],
+      "startYear": 210,
+      "endYear": 269,
+      "sourceIds": [
+        "jin14-ning",
+        "jin14-yi",
+        "hygz4-ning"
+      ],
+      "note": "永昌原为益州郡。西晋初年分置宁州前的记录又见交州之说，须辨各时段的州属。"
+    },
+    {
+      "featureIds": [
+        "新都郡"
+      ],
+      "startYear": 190,
+      "endYear": 207,
+      "sourceIds": [
+        "wu47-xindu",
+        "fudan-xindu"
+      ],
+      "note": "江南的新都郡在208年由黟、歙等县分置。",
+      "label": "尚未设郡",
+      "laterName": true,
+      "withholdFaction": true
+    },
+    {
+      "featureIds": [
+        "上党郡",
+        "太原郡"
+      ],
+      "startYear": 213,
+      "endYear": 213,
+      "sourceIds": [
+        "sgz15-bing",
+        "hhs118-nine",
+        "jin14-bing"
+      ],
+      "note": "建安十八年汉廷调整州制，上党、太原由并州入冀州。",
+      "label": "并州 → 冀州"
+    },
+    {
+      "featureIds": [
+        "上党郡",
+        "太原郡"
+      ],
+      "startYear": 220,
+      "endYear": 220,
+      "sourceIds": [
+        "sgz15-bing",
+        "hhs118-nine",
+        "jin14-bing"
+      ],
+      "note": "曹丕即帝位后复置并州，上党、太原由冀州还属并州。",
+      "label": "冀州 → 并州"
+    },
+    {
+      "featureIds": [
+        "jin-280-317:桂阳郡"
+      ],
+      "startYear": 291,
+      "endYear": 291,
+      "sourceIds": [
+        "nq14-jiang",
+        "jin15-jing"
+      ],
+      "note": "元康元年，晋惠帝分荆、扬二州置江州，桂阳由荆州转入江州。",
+      "label": "荆州 → 江州"
+    },
+    {
+      "featureIds": [
+        "jin-280-317:桂阳郡"
+      ],
+      "startYear": 307,
+      "endYear": 307,
+      "sourceIds": [
+        "jin5-xiang",
+        "song37-xiang"
+      ],
+      "note": "永嘉元年八月，晋怀帝分荆、江二州置湘州，桂阳由江州转入湘州。",
+      "label": "江州 → 湘州"
+    }
+  ],
+  "names": [
+    {
+      "featureIds": ["jin-280-317:扬州-吴"],
+      "startYear": 304,
+      "endYear": 317,
+      "name": "历阳沿江一带",
+      "sourceIds": ["jin15-yang"],
+      "reviewStatus": "verified",
+      "note": "历阳、乌江在永兴元年分置为郡。沿江轮廓还包括邻近旧县。"
+    },
+    {
+      "featureIds": [
+        "jin-280-317:新都郡"
+      ],
+      "startYear": 280,
+      "endYear": 280,
+      "name": "新都郡／新安郡",
+      "sourceIds": [
+        "jin15-yang",
+        "huanyu95-xindu"
+      ],
+      "reviewStatus": "verified",
+      "note": "280年晋平吴后，新都郡改名新安郡。"
+    },
+    {
+      "featureIds": [
+        "jin-280-317:新都郡"
+      ],
+      "startYear": 281,
+      "endYear": 317,
+      "name": "新安郡",
+      "sourceIds": [
+        "jin15-yang",
+        "huanyu95-xindu"
+      ],
+      "reviewStatus": "verified",
+      "note": "原为孙吴新都郡，晋平吴后改名新安。"
+    }
+  ]
+}

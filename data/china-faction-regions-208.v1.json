@@ -1,0 +1,72 @@
+{
+  "year": 208,
+  "sources": [
+    { "id": "f208-w31", "title": "《三国志·刘璋传》及裴注引《英雄记》", "url": "https://zh.wikisource.org/zh-hans/三國志/卷31#劉璋" },
+    { "id": "f208-huangquan", "title": "《三国志·黄权传》", "url": "https://www.shidianguji.com/book/LS0004/chapter/1j7fnuwmy252w_255" },
+    { "id": "f208-qi", "title": "四川省地方志工作办公室《郪江古镇》", "url": "https://www.thepaper.cn/newsDetail_forward_8329411" },
+    { "id": "f208-w55", "title": "《三国志·董袭传》", "url": "https://zh.wikisource.org/zh-hans/三國志/卷55#董襲" },
+    { "id": "f208-poyang", "title": "复旦时空地名库·鄱阳县", "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41165" },
+    { "id": "f208-lean", "title": "复旦时空地名库·乐安县", "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41174" }
+  ],
+  "records": [
+    {
+      "featureIds": ["阳平郡", "广平郡"],
+      "controller": "曹操",
+      "note": "曹操攻取邺城后平定冀州，208 年正月回到邺。阳平、广平两郡到 221 年才从魏郡分出。",
+      "citations": [
+        { "sourceId": "m208-w1", "locator": "建安九年至十年、十三年正月。" },
+        { "sourceId": "m208-h110", "locator": "魏郡条注载 212 年周边诸县划入魏郡。" },
+        { "sourceId": "m208-w2", "locator": "黄初二年，以魏郡东、西部分置阳平、广平。" }
+      ]
+    },
+    {
+      "featureIds": ["乐陵国"],
+      "controller": "曹操",
+      "note": "乐陵原为平原郡属县。曹操在 204 年末进入平原，取下诸县，次年击败退守南皮的袁谭。",
+      "citations": [
+        { "sourceId": "m208-h112", "locator": "青州平原郡所领九县列有乐陵。" },
+        { "sourceId": "m208-w1", "locator": "建安九年十二月至十年正月，曹操入平原、破袁谭。" }
+      ]
+    },
+    {
+      "featureIds": ["平阳郡"],
+      "controller": "曹操",
+      "note": "208 年，后来划入平阳郡的汾北诸县仍属河东。在曹操任命的太守杜畿主持下，河东平定了卫固等人的叛乱。",
+      "citations": [
+        { "sourceId": "m208-w16", "locator": "杜畿出任河东太守及平定卫固、范先等人的经过。" },
+        { "sourceId": "m208-w4", "locator": "正始八年（247），分河东汾北十县设平阳郡。" }
+      ]
+    },
+    {
+      "featureIds": ["梓潼郡"],
+      "controller": "刘璋",
+      "note": "梓潼、葭萌、白水当时都属广汉。刘璋派将领镇守白水关，刘备入蜀后，这一带才从广汉分出，设梓潼郡。",
+      "citations": [
+        { "sourceId": "m208-hyh", "locator": "梓潼郡白水县条记载刘璋将领杨怀、高沛屯守白水关。" },
+        { "sourceId": "m208-j14", "locator": "梁州条列出从广汉划入梓潼的葭萌、涪城、梓潼、白水四县。" }
+      ]
+    },
+    {
+      "featureIds": ["东广汉郡"],
+      "controller": "刘璋",
+      "note": "这里包括广汉郡东部的郪县一带。刘璋击败赵韪后仍掌广汉，后来迎刘备入蜀时，还任命黄权治理广汉县。郪县故治在今三台郪江古镇一带。",
+      "citations": [
+        { "sourceId": "m208-h113", "locator": "益州广汉郡所领十一城列有郪、广汉、德阳。" },
+        { "sourceId": "f208-w31", "locator": "裴注记刘璋击败响应赵韪的广汉等地叛军。正文记刘璋遣张肃给曹操送兵，曹操授张肃广汉太守。" },
+        { "sourceId": "f208-huangquan", "locator": "刘璋迎刘备入蜀时，任黄权为广汉长。" },
+        { "sourceId": "f208-qi", "locator": "郪县故治可定位至今三台郪江古镇一带，古镇约在东经 105.09°、北纬 30.77°。" }
+      ]
+    },
+    {
+      "featureIds": ["鄱阳郡"],
+      "controller": "孙吴",
+      "note": "孙权在 203 年遣吕范平鄱阳，程普讨乐安。这两处县治都在这里。当地山地曾有彭虎等部活动，各处的控制范围仍难细分。鄱阳到 210 年才单独设郡。",
+      "citations": [
+        { "sourceId": "m208-w47", "locator": "建安八年孙权遣将平鄱阳、讨乐安，十五年分豫章置鄱阳郡。" },
+        { "sourceId": "f208-w55", "locator": "董袭与凌统等分兵征讨鄱阳的彭虎等部。" },
+        { "sourceId": "f208-poyang", "locator": "当时鄱阳县属豫章郡，县治在今古县渡，约东经 116.86°、北纬 29.09°。" },
+        { "sourceId": "f208-lean", "locator": "当时乐安县也属豫章郡，故治在今德兴银城畈一带，约东经 117.94°、北纬 29.11°。" }
+      ]
+    }
+  ]
+}

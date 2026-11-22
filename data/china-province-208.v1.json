@@ -1,0 +1,1675 @@
+{
+  "format": "chronoatlas-province-affiliations/1",
+  "reviewedOn": "2026-11-21",
+  "scope": "建安十三至十四年州属考订、郡国名称及设郡沿革",
+  "sources": [
+    {
+      "id": "m208-h9",
+      "title": "《后汉书·孝献帝纪》",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷9",
+      "summary": "兴平元年分置河西雍州及新平郡，建安年间的州制和封国沿革。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-h14",
+      "title": "《后汉书·宗室四王三侯列传》",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷14",
+      "summary": "齐王、北海王两支王国的置废。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-h42",
+      "title": "《后汉书·光武十王列传》",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷42",
+      "summary": "任城王系、东平王系与中山王系的沿革。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-h55",
+      "title": "《后汉书·章帝八王列传》",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷55",
+      "summary": "甘陵、济北、河间及济南王系的承袭与国除。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-h86",
+      "title": "《后汉书·南蛮西南夷列传》",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷86",
+      "summary": "灵帝时期蜀郡属国与汉嘉的沿革。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-h109",
+      "title": "《后汉书·郡国志一》",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷109",
+      "summary": "司隶校尉部及三辅名录。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-h110",
+      "title": "《后汉书·郡国志二》",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷110",
+      "summary": "豫州、冀州郡国名录。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-h111",
+      "title": "《后汉书·郡国志三》",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷111",
+      "summary": "兖州、徐州郡国名录。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-h112",
+      "title": "《后汉书·郡国志四》",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷112",
+      "summary": "青州、荆州、扬州郡国名录。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-h113",
+      "title": "《后汉书·郡国志五》",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷113",
+      "summary": "益、凉、并、幽、交州郡国名录。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-h118",
+      "title": "《后汉书·百官志五》注引《献帝起居注》",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷118#州",
+      "summary": "建安十八年州郡调整及各州郡目。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w1",
+      "title": "《三国志·武帝纪》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷01",
+      "summary": "平定袁氏、分置诸郡、复汉宁为汉中等建安年间纪事。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w2",
+      "title": "《三国志·文帝纪》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷02",
+      "summary": "黄初二年析魏郡为阳平、广平郡。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w4",
+      "title": "《三国志·三少帝纪》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷04",
+      "summary": "正始八年分河东汾北十县置平阳郡。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w7",
+      "title": "《三国志·吕布张邈臧洪传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷07",
+      "summary": "陈留、东郡太守的任官及汉末局势。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w8",
+      "title": "《三国志·二公孙陶四张传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷08",
+      "summary": "公孙度设置州官及其越海控制的县，汉廷授张鲁汉宁太守。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w11",
+      "title": "《三国志·王脩传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷11",
+      "summary": "袁谭任管统为乐安太守。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w15",
+      "title": "《三国志·梁习传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷15#梁習",
+      "summary": "梁习治并州及并州的撤并、恢复。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w16",
+      "title": "《三国志·杜畿传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷16",
+      "summary": "杜畿早年领西平太守。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w18",
+      "title": "《三国志·臧霸传、庞淯传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷18",
+      "summary": "青徐两地太守任命及河西雍州的记载。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w30",
+      "title": "《三国志·乌丸鲜卑东夷传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷30",
+      "summary": "公孙康分置带方郡及汉末辽东诸地。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w40",
+      "title": "《三国志·刘封传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷40",
+      "summary": "刘封、孟达与上庸、西城、房陵三郡。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w41",
+      "title": "《三国志·霍峻传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷41",
+      "summary": "刘备定益州后分广汉置梓潼。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w47",
+      "title": "《三国志·吴主传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷47",
+      "summary": "建安年间新都、鄱阳等郡的设置。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w48",
+      "title": "《三国志·孙亮、孙休传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷48",
+      "summary": "太平二年、永安三年诸郡设置。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-w51",
+      "title": "《三国志·宗室传·孙辅》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷51",
+      "summary": "孙辅任庐陵太守。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-j14",
+      "title": "《晋书·地理志上》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷014",
+      "summary": "北方、西南诸州的郡县沿革。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-j15",
+      "title": "《晋书·地理志下》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷015",
+      "summary": "荆、扬、交等州的郡县沿革。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-s37",
+      "title": "《宋书·州郡志三》",
+      "url": "https://zh.wikisource.org/wiki/宋書/卷37",
+      "summary": "临江与宜都、汉阳与广魏等郡的沿革。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-hyb",
+      "title": "《华阳国志·巴志》",
+      "url": "https://zh.wikisource.org/wiki/華陽國志/卷一",
+      "summary": "刘璋分三巴及涪陵的沿革。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-hyh",
+      "title": "《华阳国志·汉中志》",
+      "url": "https://zh.wikisource.org/wiki/華陽國志/卷二",
+      "summary": "汉中、魏兴、上庸、新城、阴平沿革。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-hys",
+      "title": "《华阳国志·蜀志》",
+      "url": "https://zh.wikisource.org/wiki/華陽國志/卷三",
+      "summary": "东汉末年蜀地各郡的置废。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-hyn",
+      "title": "《华阳国志·南中志》",
+      "url": "https://zh.wikisource.org/wiki/華陽國志/卷四",
+      "summary": "益州南部诸郡在汉末、蜀汉的建置。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-tp70",
+      "title": "《太平寰宇记》卷七十",
+      "url": "https://zh.wikisource.org/wiki/太平寰宇記/卷070",
+      "summary": "雁门郡的治所与范围。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-sq6",
+      "title": "《水经注》卷六",
+      "url": "https://zh.wikisource.org/wiki/水經注/卷06",
+      "summary": "西河郡内迁与魏初重置郡治的证据。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-ds2",
+      "title": "《读史方舆纪要·历代州域形势二》",
+      "url": "https://zh.wikisource.org/wiki/讀史方輿紀要/卷二",
+      "summary": "三国州郡沿革及安丰、淮南等郡的来历。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-jj23",
+      "title": "《后汉书集解·续汉志第二十三》",
+      "url": "https://zh.wikisource.org/wiki/後漢書集解/續漢志第二十三",
+      "summary": "河西另置雍州的郡目与异文。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-jq",
+      "title": "《三国郡县表》谯郡条",
+      "url": "https://ctext.org/wiki.pl?chapter=171246&if=gb",
+      "summary": "谯郡设立年代的不同说法。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-jf",
+      "title": "《三国郡县表》卷七",
+      "url": "https://www.shidianguji.com/book/CADAL02032629/chapter/1lmfcwdcmj704",
+      "summary": "据孙权征黄祖等事推考蕲春设郡年份。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-fdch",
+      "title": "复旦时空地名库·长平县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_82032",
+      "summary": "县属沿革考释引陈王宠被杀后陈国改郡。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
+      "id": "m208-fdyc",
+      "title": "复旦时空地名库·永昌郡",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_80753",
+      "summary": "汉末永昌郡治不韦的考释。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
+      "id": "m208-fddh",
+      "title": "复旦时空地名库·东海郡",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_91298",
+      "summary": "206 至 211 年徐州东海郡的郡名与沿革。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
+      "id": "m208-fdzl",
+      "title": "复旦时空地名库·珠官县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_42445",
+      "summary": "徐闻一带的珠崖郡治考释。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
+      "id": "m208-fdgl",
+      "title": "复旦时空地名库·高凉郡",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_34238",
+      "summary": "高凉与合浦的分郡年代考释。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
+      "id": "m208-w20",
+      "title": "《三国志·武文世王公传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷20",
+      "summary": "曹峻黄初三年始封陈留王，以及魏诸王的徙封。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-fq-yan",
+      "title": "《三国疆域志补注》卷四·兖州",
+      "url": "https://www.shidianguji.com/zh/book/CADAL02030991/chapter/1lmngzbjwuko6",
+      "summary": "曹魏兖州辖郡、陈留郡国沿革。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-wx63",
+      "title": "《文献通考·职官考》卷六十三",
+      "url": "https://zh.wikisource.org/wiki/文獻通考_(四庫全書本)/卷063",
+      "summary": "东京沿用三辅之称与魏晋以后改制。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m208-tp30",
+      "title": "《太平寰宇记》卷三十",
+      "url": "https://zh.wikisource.org/wiki/太平寰宇記/卷030",
+      "summary": "魏文帝改右扶风为扶风郡。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m209-pingyuan",
+      "title": "《平原县志·建置隶属》",
+      "url": "https://shandong-chorography.org/database/ce5/section/1/article/9/",
+      "summary": "平原于 206 年由国改郡，至 213 年由青州改属冀州。",
+      "reviewedOn": "2026-11-21",
+      "edition": "地方志在线文字本"
+    },
+    {
+      "id": "m209-gansu",
+      "title": "《大清一统志》卷一百九十七·甘肃统部",
+      "url": "https://zh.wikisource.org/wiki/欽定大清一統志_(四庫全書本)/卷197",
+      "summary": "据两汉地志和《献帝起居注》梳理河西另立雍州、凉州并入雍州的年代与郡目。",
+      "reviewedOn": "2026-11-21",
+      "edition": "四库全书本"
+    },
+    {
+      "id": "m209-fazheng",
+      "title": "《三国志·法正传》",
+      "url": "https://www.shidianguji.com/zh/book/LS0004/chapter/1j7fnuwbzhh6g_213",
+      "summary": "刘备攻益州时，法正致刘璋书分别叙及巴东、巴西。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m209-wei106",
+      "title": "《魏书·地形志二下》北地郡条",
+      "url": "https://zidian.donglishuzhai.net/chapter/1638.html",
+      "summary": "魏文帝从冯翊的祋祤划地置北地郡。",
+      "reviewedOn": "2026-11-21",
+      "edition": "在线文字本"
+    },
+    {
+      "id": "m209-fdny",
+      "title": "复旦时空地名库·汉泥阳县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_70613",
+      "summary": "考释对照汉泥阳县故地和魏晋北地郡治，列出县治内迁时间的不同说法。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
+      "id": "m209-fdqixian",
+      "title": "复旦时空地名库·郪县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_96341",
+      "summary": "地名点在今四川三台郪江，可对读汉广汉郡郪县的位置。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
+      "id": "m209-fdjiameng",
+      "title": "复旦时空地名库·葭明县（葭萌）",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_44586",
+      "summary": "县治在今四川广元南，汉代属广汉郡。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
+      "id": "m209-fdpy",
+      "title": "复旦时空地名库·河东平阳县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_95415",
+      "summary": "东汉平阳县属河东郡，治所在今山西临汾西南。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
+      "id": "m209-fdnancheng",
+      "title": "复旦时空地名库·南城县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_40980",
+      "summary": "南城县在今江西南城洪门一带，先属豫章，257 年转属临川。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
+      "id": "m209-fdpoyang",
+      "title": "复旦时空地名库·鄱阳县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41165",
+      "summary": "汉鄱阳县治古县渡，210 年以前属豫章郡。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
+      "id": "m209-fdzhangan",
+      "title": "复旦时空地名库·章安县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_40655",
+      "summary": "章安在今浙江台州章安一带，汉时属会稽郡，257 年转属临海郡。",
+      "reviewedOn": "2026-11-21",
+      "edition": "复旦大学时空地名库在线地名考释"
+    }
+  ],
+  "provinces": [
+    {
+      "id": "yu",
+      "name": "豫州",
+      "color": "#ba785a"
+    },
+    {
+      "id": "yan",
+      "name": "兖州",
+      "color": "#a89664"
+    },
+    {
+      "id": "qing",
+      "name": "青州",
+      "color": "#508e8d"
+    },
+    {
+      "id": "you",
+      "name": "幽州",
+      "color": "#7b8db2"
+    },
+    {
+      "id": "sili",
+      "name": "司隶校尉部",
+      "color": "#b37f9f"
+    },
+    {
+      "id": "liang-han",
+      "name": "凉州",
+      "color": "#8da9a1"
+    },
+    {
+      "id": "yong",
+      "name": "雍州",
+      "color": "#a591b2"
+    }
+  ],
+  "records": [
+    {
+      "id": "province-208-庐陵郡",
+      "featureIds": ["庐陵郡"],
+      "provinceId": "yang",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h112", "m208-w47", "m208-w51", "m208-j15"],
+      "note": "孙策从扬州豫章郡分置庐陵，孙辅曾任太守。孙权继任时，庐陵仍与豫章等江东诸郡并列。"
+    },
+    {
+      "id": "province-208-汝南郡",
+      "featureIds": ["汝南郡", "梁国", "颍川郡", "沛国"],
+      "provinceId": "yu",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h110", "m208-h118"],
+      "note": "东汉将这片地方列在豫州。《献帝起居注》叙述 213 年改制时，仍把它列作豫州原有的郡国。"
+    },
+    {
+      "id": "province-208-陈郡",
+      "featureIds": ["陈郡"],
+      "provinceId": "yu",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h110", "m208-h118", "m208-fdch"],
+      "note": "197 年陈王宠遇害，地名考释据此称陈郡。213 年的州郡名录仍称陈国，州属均为豫州。"
+    },
+    {
+      "id": "province-208-陈留国",
+      "featureIds": ["陈留国"],
+      "provinceId": "yan",
+      "startYear": 208,
+      "endYear": 221,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h111", "m208-w7", "m208-fq-yan", "m208-w20"],
+      "note": "陈留隶兖州。曹峻到 222 年才封陈留王。"
+    },
+    {
+      "id": "province-208-济阴郡",
+      "featureIds": ["济阴郡", "山阳郡", "泰山郡"],
+      "provinceId": "yan",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h111", "m208-fq-yan"],
+      "note": "东汉的济阴、山阳、泰山同属兖州。汉末至曹魏，三郡仍列在兖州辖下。"
+    },
+    {
+      "id": "province-208-东郡",
+      "featureIds": ["东郡"],
+      "provinceId": "yan",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h111", "m208-h110", "m208-fq-yan"],
+      "note": "东郡隶兖州。直到 212 年，卫国、顿丘等县才从东郡划入魏郡。"
+    },
+    {
+      "id": "province-208-任城郡",
+      "featureIds": ["任城郡"],
+      "provinceId": "yan",
+      "startYear": 208,
+      "endYear": 212,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h111", "m208-h42"],
+      "note": "任城国属兖州。任城王刘佗在曹魏代汉后降为列侯。"
+    },
+    {
+      "id": "province-208-东平国",
+      "featureIds": ["东平国"],
+      "provinceId": "yan",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h111", "m208-h42", "m208-fq-yan"],
+      "note": "东平国隶兖州，汉魏易代时东平王降为崇德侯。"
+    },
+    {
+      "id": "province-208-鲁郡",
+      "featureIds": ["鲁郡"],
+      "provinceId": "yu",
+      "startYear": 208,
+      "endYear": 213,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h110", "m208-h118"],
+      "note": "豫州鲁国见于汉代郡国名录，213 年记载也列作豫州原有的鲁国。"
+    },
+    {
+      "id": "province-208-济北国",
+      "featureIds": ["济北国"],
+      "provinceId": "yan",
+      "startYear": 208,
+      "endYear": 211,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h111", "m208-h55", "m208-h9"],
+      "note": "济北隶兖州。206 年济北王系国除，212 年皇子受封济北王。"
+    },
+    {
+      "id": "province-208-东莞郡",
+      "featureIds": ["东莞郡", "城阳郡"],
+      "provinceId": "xu",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-w18", "m208-h118"],
+      "note": "曹操平吕布后分别任命东莞、城阳太守。213 年的郡目将两郡列入徐州，据以考订此前的州属。"
+    },
+    {
+      "id": "province-208-北海国",
+      "featureIds": ["北海国"],
+      "provinceId": "qing",
+      "startYear": 208,
+      "endYear": 212,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h112", "m208-h14", "m208-w1"],
+      "note": "北海属青州。《后汉书》记北海王无后，206 年国除。"
+    },
+    {
+      "id": "province-208-齐国",
+      "featureIds": ["齐国"],
+      "provinceId": "qing",
+      "startYear": 208,
+      "endYear": 212,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h112", "m208-h14", "m208-h118"],
+      "note": "齐属青州。《后汉书》齐王传记 206 年国除，213 年州郡名目仍沿称齐国。"
+    },
+    {
+      "id": "province-208-济南国",
+      "featureIds": ["济南国"],
+      "provinceId": "qing",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h112", "m208-h55", "m208-h118"],
+      "note": "济南属青州。207 年济南王遇害后，其子刘开继位。213 年的青州郡目仍列有济南。"
+    },
+    {
+      "id": "province-208-平原郡",
+      "featureIds": ["平原郡"],
+      "provinceId": "qing",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h112", "m208-w1", "m208-h118", "m209-pingyuan"],
+      "note": "平原本属青州，至 213 年改隶冀州。"
+    },
+    {
+      "id": "province-208-乐安郡",
+      "featureIds": ["乐安郡"],
+      "provinceId": "qing",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h112", "m208-w11", "m208-h118"],
+      "note": "袁谭任管统为乐安太守。东汉和 213 年的名录均将乐安列入青州。"
+    },
+    {
+      "id": "province-208-清河郡",
+      "featureIds": ["清河郡"],
+      "provinceId": "ji",
+      "startYear": 208,
+      "endYear": 213,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h55", "m208-w1", "m208-h118"],
+      "note": "甘陵在冀州。206 年甘陵王系国除，213 年册命仍称甘陵。同年另一郡目并列清河与甘陵。"
+    },
+    {
+      "id": "province-208-渤海郡",
+      "featureIds": ["渤海郡", "巨鹿郡", "常山郡"],
+      "provinceId": "ji",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h110", "m208-h118"],
+      "note": "东汉郡国名录列在冀州，213 年冀州郡目也见其名。"
+    },
+    {
+      "id": "province-208-河间郡",
+      "featureIds": ["河间郡"],
+      "provinceId": "ji",
+      "startYear": 208,
+      "endYear": 219,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h110", "m208-h55"],
+      "note": "河间属冀州。河间王刘陔至曹魏代汉时才降侯。"
+    },
+    {
+      "id": "province-208-安平郡",
+      "featureIds": ["安平郡", "魏郡", "赵国"],
+      "provinceId": "ji",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h110", "m208-w1"],
+      "note": "东汉郡国名录及建安十八年册命均记其属冀州。"
+    },
+    {
+      "id": "province-208-中山国",
+      "featureIds": ["中山国"],
+      "provinceId": "ji",
+      "startYear": 208,
+      "endYear": 213,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h110", "m208-h42", "m208-w1"],
+      "note": "中山属冀州。中山节王死后国除，具体年份未载；213 年册命用地名中山。"
+    },
+    {
+      "id": "province-208-太原郡",
+      "featureIds": ["太原郡", "上党郡"],
+      "provinceId": "bing",
+      "startYear": 208,
+      "endYear": 208,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h113", "m208-w15", "m208-h118"],
+      "note": "高干败后梁习治并州。太原、上党在 213 年并州并入冀州以前属并州。"
+    },
+    {
+      "id": "province-208-河内郡",
+      "featureIds": ["河内郡", "河南尹", "弘农郡", "河东郡"],
+      "provinceId": "sili",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h109", "m208-h118"],
+      "note": "汉廷以司隶校尉监察京师附近诸郡。213 年改制时分别划入其他州。"
+    },
+    {
+      "id": "province-208-京兆郡",
+      "featureIds": ["京兆郡", "冯翊郡", "扶风郡"],
+      "provinceId": "sili",
+      "startYear": 208,
+      "endYear": 212,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h109", "m208-h9", "m208-h118"],
+      "note": "京兆尹、左冯翊、右扶风合称三辅，213 年汉廷撤并司隶以前属司隶校尉部。"
+    },
+    {
+      "id": "province-208-安定郡",
+      "featureIds": ["安定郡"],
+      "provinceId": "liang-han",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h113", "m208-h9", "m208-h118", "m209-gansu"],
+      "note": "东汉安定郡属凉州。194 年河西另设雍州，213 年撤并凉州时，安定才列入雍州。"
+    },
+    {
+      "id": "province-208-天水郡",
+      "featureIds": ["天水郡"],
+      "provinceId": "liang-han",
+      "startYear": 208,
+      "endYear": 212,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h113", "m208-h118"],
+      "note": "东汉时称汉阳郡，属凉州。213 年的郡目仍作汉阳。"
+    },
+    {
+      "id": "province-208-南安郡",
+      "featureIds": ["南安郡"],
+      "provinceId": "liang-han",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h9", "m208-h113", "m208-j14", "m209-gansu"],
+      "note": "灵帝时从凉州汉阳郡分置南安郡。194 年另置雍州时，划出的是河西诸郡。"
+    },
+    {
+      "id": "province-208-陇西郡",
+      "featureIds": ["陇西郡", "武都郡"],
+      "provinceId": "liang-han",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h113", "m208-h9", "m208-h118"],
+      "note": "陇西、武都原属凉州。194 年另置雍州时划出的是河西诸郡。213 年凉州才并入雍州。"
+    },
+    {
+      "id": "province-208-张掖郡",
+      "featureIds": ["张掖郡", "酒泉郡", "敦煌郡"],
+      "provinceId": "yong",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h9", "m208-j14", "m208-jj23", "m208-h118"],
+      "note": "194 年汉廷在河西另置雍州。各书记载的郡数不同，张掖、酒泉、敦煌均在其中。213 年撤并凉州时，三郡仍列雍州。"
+    },
+    {
+      "id": "province-208-代郡",
+      "featureIds": ["代郡", "上谷郡", "辽西郡", "右北平郡"],
+      "provinceId": "you",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h113", "m208-h118"],
+      "note": "依东汉郡国名录，此郡属幽州。213 年汉廷撤并幽州。"
+    },
+    {
+      "id": "province-208-燕国",
+      "featureIds": ["燕国", "范阳郡"],
+      "provinceId": "you",
+      "startYear": 208,
+      "endYear": 212,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h113", "m208-h118", "m208-j14"],
+      "note": "广阳、涿郡均为汉幽州旧郡，213 年州郡名录仍用这两个名称。"
+    },
+    {
+      "id": "province-208-汉中郡",
+      "featureIds": ["汉中郡"],
+      "provinceId": "yi",
+      "startYear": 208,
+      "endYear": 212,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h113", "m208-w8", "m208-w1"],
+      "note": "汉制属益州，此时由张鲁据地。汉廷授张鲁汉宁太守，215 年曹操复称汉中郡。"
+    },
+    {
+      "id": "province-208-巴东郡",
+      "featureIds": ["巴东郡", "巴西郡"],
+      "provinceId": "yi",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-hyb", "m208-j14", "m209-fazheng"],
+      "note": "201 年益州牧刘璋分定三巴，巴东、巴西列为两郡。后来刘备入蜀，法正写给刘璋的信仍分别提到这两郡。"
+    },
+    {
+      "id": "province-208-永昌郡",
+      "featureIds": ["永昌郡"],
+      "provinceId": "yi",
+      "startYear": 208,
+      "endYear": 209,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h113", "m208-h118", "m208-fdyc"],
+      "note": "永昌属益州，郡治不韦。213 年的改制名录仍将永昌列为益州原辖郡。"
+    },
+    {
+      "id": "province-214-范阳郡",
+      "featureIds": ["范阳郡", "燕国"],
+      "provinceId": "ji",
+      "startYear": 214,
+      "endYear": 219,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h9", "m208-h118"],
+      "note": "《献帝起居注》将涿郡、广阳列入改制后的冀州。"
+    },
+    {
+      "id": "province-214-京兆郡",
+      "featureIds": ["京兆郡", "冯翊郡", "扶风郡"],
+      "provinceId": "yong",
+      "startYear": 214,
+      "endYear": 219,
+      "reviewStatus": "verified",
+      "basis": "historical-sequence",
+      "sourceIds": ["m208-h9", "m208-h118"],
+      "note": "213 年撤并司隶，三辅列入改制后的雍州。"
+    }
+  ],
+  "territorialAffiliations": [
+    {
+      "featureIds": ["东广汉郡"],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yi",
+      "note": "今四川三台郪江一带是汉代郪县，当时属益州广汉郡。刘禅时才从广汉分置东广汉郡。",
+      "sourceIds": ["m208-h113", "m208-j14", "m209-fdqixian"]
+    },
+    {
+      "featureIds": ["梓潼郡"],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yi",
+      "note": "葭萌当时是益州广汉郡属县。刘备取得蜀地后，才从广汉分出葭萌、涪、梓潼、白水等县置梓潼郡。",
+      "sourceIds": ["m208-h113", "m208-j14", "m209-fdjiameng"]
+    },
+    {
+      "featureIds": ["平阳郡"],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "sili",
+      "note": "平阳县当时属司隶校尉部河东郡。247 年，曹魏从河东汾北分出十县设平阳郡。",
+      "sourceIds": ["m208-h109", "m208-h118", "m208-w4", "m209-fdpy"]
+    },
+    {
+      "featureIds": ["临川郡"],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yang",
+      "note": "南城县当时属扬州豫章郡，县治在今江西南城洪门一带。257 年，孙吴以豫章东部设临川郡。",
+      "sourceIds": ["m208-h112", "m208-w48", "m209-fdnancheng"]
+    },
+    {
+      "featureIds": ["鄱阳郡"],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yang",
+      "note": "鄱阳县当时属扬州豫章郡，县治在古县渡。《吴主传》记孙权于 210 年从豫章分置鄱阳郡。",
+      "sourceIds": ["m208-h112", "m208-w47", "m209-fdpoyang"]
+    },
+    {
+      "featureIds": ["临海郡"],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yang",
+      "note": "章安县当时属扬州会稽郡，县治在今浙江台州章安一带。257 年，孙吴以会稽东部设临海郡。",
+      "sourceIds": ["m208-h112", "m208-w48", "m209-fdzhangan"]
+    }
+  ],
+  "pending": [
+    {
+      "featureIds": ["北地郡"],
+      "startYear": 208,
+      "endYear": 209,
+      "label": "辖区待考",
+      "sourceIds": ["m208-h113", "m209-wei106", "m209-fdny"],
+      "note": "汉北地郡原属凉州。图中耀州一带的北地郡是魏文帝从冯翊分地所置。汉末县治迁移的年代有异说，这里的郡界尚难确定。"
+    },
+    {
+      "featureIds": ["朱崖郡"],
+      "startYear": 208,
+      "endYear": 241,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-j15", "m208-fdzl"],
+      "note": "孙吴到 242 年才复置朱崖郡。其郡治在徐闻一带。"
+    },
+    {
+      "featureIds": ["建安郡"],
+      "startYear": 208,
+      "endYear": 259,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-w48", "m208-j15"],
+      "note": "208 年建安仍为会稽属县。孙休在 260 年分会稽设建安郡。"
+    },
+    {
+      "featureIds": ["临海郡"],
+      "startYear": 208,
+      "endYear": 256,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-w48", "m208-j15"],
+      "note": "孙吴在 257 年从会稽郡分置临海郡。"
+    },
+    {
+      "featureIds": ["新都郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "本年设郡",
+      "withholdFaction": true,
+      "sourceIds": ["m208-w47", "m208-j15"],
+      "note": "这一年孙权取黟、歙，以六县置新都郡，郡治始新。设郡后属扬州。"
+    },
+    {
+      "featureIds": ["鄱阳郡"],
+      "startYear": 208,
+      "endYear": 209,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-w47", "m208-j15"],
+      "note": "《吴主传》记孙权在 210 年分豫章郡立鄱阳郡。"
+    },
+    {
+      "featureIds": ["临川郡"],
+      "startYear": 208,
+      "endYear": 256,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-w48", "m208-j15"],
+      "note": "孙吴在 257 年从豫章郡分置临川郡。"
+    },
+    {
+      "featureIds": ["蕲春郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属待考",
+      "sourceIds": ["m208-jf", "m208-w47"],
+      "note": "有考证据孙权征黄祖推定在本年置郡。最初的州属与设郡月份尚难确定。"
+    },
+    {
+      "featureIds": ["衡阳郡", "湘东郡"],
+      "startYear": 208,
+      "endYear": 256,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-w48", "m208-j15"],
+      "note": "孙吴在 257 年从长沙郡分置衡阳、湘东二郡。"
+    },
+    {
+      "featureIds": ["临贺郡"],
+      "startYear": 208,
+      "endYear": 209,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-h113", "m208-j15"],
+      "note": "临贺此时为苍梧郡属县，至孙权时才分置为郡。"
+    },
+    {
+      "featureIds": ["宜都郡"],
+      "startYear": 208,
+      "endYear": 209,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-s37"],
+      "note": "据习凿齿记载，208 年由南郡分置临江郡，210 年刘备将临江改名宜都。"
+    },
+    {
+      "featureIds": ["建平郡"],
+      "startYear": 208,
+      "endYear": 259,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-j15", "m208-s37"],
+      "note": "《宋书·州郡志》记孙休永安三年（260 年）从宜都分置建平郡。此前可按巫、秭归等旧县辨认这片地方。"
+    },
+    {
+      "featureIds": ["高凉郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "州属待考",
+      "sourceIds": ["m208-fdgl", "m208-j15"],
+      "note": "有考证认为 220 年才从合浦郡分置高凉。《晋书》另载汉桓帝、灵帝时期已有相关建置。"
+    },
+    {
+      "featureIds": ["淮南郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属待考",
+      "sourceIds": ["m208-w47", "m208-j15", "m208-ds2"],
+      "note": "寿春在汉扬州九江郡内。《吴主传》沿称九江，另有袁术改称淮南的记载。"
+    },
+    {
+      "featureIds": ["安丰郡"],
+      "startYear": 208,
+      "endYear": 219,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-ds2"],
+      "note": "魏黄初年间从庐江郡分置安丰郡。汉代安丰县与后来同名郡的范围不同。"
+    },
+    {
+      "featureIds": ["弋阳郡"],
+      "startYear": 208,
+      "endYear": 219,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-j14"],
+      "note": "魏文帝从汝南郡分置弋阳郡。"
+    },
+    {
+      "featureIds": ["谯郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "州属待考",
+      "sourceIds": ["m208-j14", "m208-jq"],
+      "note": "谯本为沛国属县。记载将设郡系于建安年间，具体在 208 年之前还是之后尚有分歧。"
+    },
+    {
+      "featureIds": ["东莱郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "辖区待考",
+      "withholdFaction": true,
+      "sourceIds": ["m208-w8", "m208-h112"],
+      "note": "汉制东莱属青州。公孙度越海取得东莱部分县并自置营州刺史，涉及哪些县尚难确定。"
+    },
+    {
+      "featureIds": ["乐陵国"],
+      "startYear": 208,
+      "endYear": 209,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-h112", "m208-j14"],
+      "note": "乐陵原为平原属县，建安年间分置郡。乐陵国为后来的称谓，郡在本年是否已立仍待考。"
+    },
+    {
+      "featureIds": ["阳平郡", "广平郡"],
+      "startYear": 208,
+      "endYear": 220,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-w2"],
+      "note": "221 年魏从魏郡东、西部分出阳平、广平二郡。"
+    },
+    {
+      "featureIds": ["乐平郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属待考",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-j14"],
+      "note": "《晋书》并州条与郡下注对乐平设郡的时间记载不同，均晚于 208 年。"
+    },
+    {
+      "featureIds": ["雁门郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "辖区待考",
+      "withholdFaction": true,
+      "sourceIds": ["m208-h113", "m208-h118", "m208-tp70"],
+      "note": "汉代雁门属并州。郡治曾南迁，后来以陉南为主的辖境难以直接与本年的雁门相合。"
+    },
+    {
+      "featureIds": ["新兴郡"],
+      "startYear": 208,
+      "endYear": 214,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-w1"],
+      "note": "曹操在 215 年整合塞下诸郡余民，另设新兴郡。"
+    },
+    {
+      "featureIds": ["西河郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "辖区待考",
+      "withholdFaction": true,
+      "sourceIds": ["m208-h113", "m208-sq6"],
+      "note": "汉代西河属并州，郡治曾内迁。魏初又以太原四县组成西河郡，两者范围不同。"
+    },
+    {
+      "featureIds": ["襄阳郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "本年设郡",
+      "withholdFaction": true,
+      "sourceIds": ["m208-j15"],
+      "note": "曹操在这一年从南郡北部分置襄阳郡，属荆州。"
+    },
+    {
+      "featureIds": ["南乡郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "本年设郡",
+      "withholdFaction": true,
+      "sourceIds": ["m208-j15"],
+      "note": "曹操在这一年从南阳西部析置南乡郡，属荆州。"
+    },
+    {
+      "featureIds": ["新城郡"],
+      "startYear": 208,
+      "endYear": 219,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-w40", "m208-hyh"],
+      "note": "房陵、上庸、西城至曹丕时才合为新城郡。"
+    },
+    {
+      "featureIds": ["上庸郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "州属待考",
+      "sourceIds": ["m208-h113", "m208-w40", "m208-hyh"],
+      "note": "汉制上庸为汉中属县。219 年已有上庸太守，现存记载尚不能确定 208 年是否已经设郡。"
+    },
+    {
+      "featureIds": ["魏兴郡"],
+      "startYear": 208,
+      "endYear": 214,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-w1", "m208-hyh"],
+      "note": "215 年由汉中分置西城郡。到 221 年，《华阳国志》记载申仪转任魏兴太守。"
+    },
+    {
+      "featureIds": ["平阳郡"],
+      "startYear": 208,
+      "endYear": 246,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-w4"],
+      "note": "247 年从河东分出汾北十县，设平阳郡。"
+    },
+    {
+      "featureIds": ["新平郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属待考",
+      "sourceIds": ["m208-h9", "m208-h118"],
+      "note": "194 年从安定、右扶风析置新平。两处原本分属不同的州部，尚缺本年隶属哪一州的直接记载。"
+    },
+    {
+      "featureIds": ["广魏郡"],
+      "startYear": 208,
+      "endYear": 219,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-s37"],
+      "note": "曹魏后来从汉阳郡分置广魏郡。"
+    },
+    {
+      "featureIds": ["金城郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属待考",
+      "sourceIds": ["m208-h9", "m208-jj23", "m208-j14"],
+      "note": "194 年河西分置雍州。各书记载的郡目有异，金城是否划入雍州尚难确定。"
+    },
+    {
+      "featureIds": ["西平郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属待考",
+      "sourceIds": ["m208-w16", "m208-j14", "m208-h9", "m208-jj23"],
+      "note": "杜畿早年已领西平太守。西平从金城析置，河西分州时二郡的隶属仍有异说。"
+    },
+    {
+      "featureIds": ["武威郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属待考",
+      "sourceIds": ["m208-w18", "m208-h9", "m208-j14", "m208-jj23"],
+      "note": "雍州刺史治所与武威太守治所相近，但河西分州的郡目记载不同。"
+    },
+    {
+      "featureIds": ["西海郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属待考",
+      "sourceIds": ["m208-j14", "m208-jj23"],
+      "note": "195 年有奏请设置西海郡的记载，实际建郡也有建安末年之说。"
+    },
+    {
+      "featureIds": ["渔阳郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "辖区待考",
+      "sourceIds": ["m208-h113", "m208-h118", "m208-j14"],
+      "note": "汉制渔阳属幽州。建安年间仍有太守、郡名的记载，也有省郡之说，郡域难定。"
+    },
+    {
+      "featureIds": ["昌黎郡"],
+      "startYear": 208,
+      "endYear": 219,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-h118", "m208-j14"],
+      "note": "汉廷称辽东属国，213 年州郡名录仍用此称。昌黎郡是魏代的建置。"
+    },
+    {
+      "featureIds": ["玄菟郡", "乐浪郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "辖区待考",
+      "sourceIds": ["m208-h113", "m208-w8", "m208-j14"],
+      "note": "东汉名录列在幽州。公孙氏在辽东另设州官，本年当地州府的实际辖区尚难确定。"
+    },
+    {
+      "featureIds": ["辽东郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "辖区待考",
+      "sourceIds": ["m208-h113", "m208-w8"],
+      "note": "东汉制度列辽东于幽州，公孙度另自称平州牧。两套州制的实际管辖范围各有待考。"
+    },
+    {
+      "featureIds": ["带方郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属待考",
+      "sourceIds": ["m208-w30"],
+      "note": "《三国志》记公孙康在建安年间分乐浪南部设郡，未载确年。"
+    },
+    {
+      "featureIds": ["涪陵郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "州属待考",
+      "sourceIds": ["m208-j14", "m208-hyb"],
+      "note": "《晋书》记 201 年置郡，《华阳国志》记先为巴东属国、后为涪陵郡。208 年的身份有待考证。"
+    },
+    {
+      "featureIds": ["江阳郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "州属待考",
+      "sourceIds": ["m208-hys", "m208-j14"],
+      "note": "江阳设郡有 203、213、221 年等说。若采用较晚的记载，本年仍属犍为旧地。"
+    },
+    {
+      "featureIds": ["东广汉郡"],
+      "startYear": 208,
+      "endYear": 222,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-j14"],
+      "note": "《晋书》记蜀汉刘禅时设东广汉郡。"
+    },
+    {
+      "featureIds": ["梓潼郡"],
+      "startYear": 208,
+      "endYear": 213,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-w41"],
+      "note": "刘备在 214 年定蜀后，从广汉郡分置梓潼郡。"
+    },
+    {
+      "featureIds": ["阴平郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "州属待考",
+      "sourceIds": ["m208-j14", "m208-hyh"],
+      "note": "阴平郡前身为广汉属国，史籍对何时改为郡的记载不一。"
+    },
+    {
+      "featureIds": ["汉嘉郡"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "州属待考",
+      "sourceIds": ["m208-h86", "m208-j14"],
+      "note": "《后汉书》记汉灵帝时已有汉嘉，《晋书》记 221 年由蜀郡属国改称。其间是否废复尚难确定。"
+    },
+    {
+      "featureIds": ["兴古郡"],
+      "startYear": 208,
+      "endYear": 222,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-hyn", "m208-j14"],
+      "note": "蜀汉建兴初年从南中诸郡分置兴古郡。"
+    },
+    {
+      "featureIds": ["建宁郡"],
+      "startYear": 208,
+      "endYear": 222,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-hyn", "m208-j14"],
+      "note": "蜀汉建兴初年将益州郡改称建宁郡。"
+    },
+    {
+      "featureIds": ["云南郡"],
+      "startYear": 208,
+      "endYear": 222,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-hyn", "m208-j14"],
+      "note": "蜀汉建兴初年划分南中诸郡，始置云南郡。"
+    },
+    {
+      "featureIds": ["朱提郡"],
+      "startYear": 208,
+      "endYear": 214,
+      "label": "当时尚无此郡名",
+      "laterName": true,
+      "withholdFaction": true,
+      "sourceIds": ["m208-hyn", "m208-j14"],
+      "note": "208 年的前身为犍为属国。升为朱提郡有 215 年、221 年两种记载。"
+    },
+    {
+      "featureIds": ["夷洲", "朱崖洲"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属未定",
+      "sourceIds": [],
+      "note": "此处为海岛。尚无依据将全岛归入本年的某一州。"
+    },
+    {
+      "featureIds": ["抚夷护军", "西域长史府"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属未定",
+      "sourceIds": [],
+      "note": "此名指官署，辖区与同年州郡的对应关系尚待考证。"
+    },
+    {
+      "featureIds": ["毗陵典农校尉"],
+      "startYear": 208,
+      "endYear": 208,
+      "countyBasisAllowed": true,
+      "label": "屯田官署",
+      "sourceIds": ["m208-j15"],
+      "note": "毗陵典农校尉是管理屯田的官署，辖区边缘仍难划定。"
+    },
+    {
+      "featureIds": ["乌孙", "濊貊", "鲜卑", "羌胡", "扶余、高句丽、挹娄、", "羌、马儿敢、邓麻、象"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属未定",
+      "sourceIds": [],
+      "note": "此处标示族群或地域。其范围与汉廷州府的辖区不能直接对应。"
+    },
+    {
+      "featureIds": ["扬州-吴"],
+      "startYear": 208,
+      "endYear": 208,
+      "label": "州属未定",
+      "sourceIds": [],
+      "note": "这里沿用孙吴时期的区域名称，208 年的具体辖区尚难确定。"
+    },
+    {
+      "featureIds": ["范阳郡", "燕国"],
+      "startYear": 213,
+      "endYear": 213,
+      "label": "本年转隶",
+      "sourceIds": ["m208-h9", "m208-h118"],
+      "note": "汉廷在这一年撤并幽州，涿郡、广阳转入冀州。"
+    },
+    {
+      "featureIds": ["京兆郡", "冯翊郡", "扶风郡"],
+      "startYear": 213,
+      "endYear": 213,
+      "label": "本年转隶",
+      "sourceIds": ["m208-h9", "m208-h118"],
+      "note": "汉廷在这一年撤并司隶，三辅转入雍州。"
+    }
+  ],
+  "names": [
+    {
+      "featureIds": ["陈留国"],
+      "startYear": 208,
+      "endYear": 221,
+      "name": "陈留郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h111", "m208-w7", "m208-w20"],
+      "note": "汉末沿称陈留郡。魏黄初三年（222），曹峻始封陈留王。"
+    },
+    {
+      "featureIds": ["任城郡"],
+      "startYear": 208,
+      "endYear": 219,
+      "name": "任城国",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h42", "m208-h111"],
+      "note": "任城王刘佗直到魏受禅才降为侯。"
+    },
+    {
+      "featureIds": ["鲁郡"],
+      "startYear": 208,
+      "endYear": 213,
+      "name": "鲁国",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h110", "m208-h118"],
+      "note": "汉代郡国名录及建安十八年旧部名录皆称鲁国。"
+    },
+    {
+      "featureIds": ["清河郡"],
+      "startYear": 208,
+      "endYear": 213,
+      "name": "甘陵郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h55", "m208-w1", "m208-h118"],
+      "note": "206 年甘陵国除；213 年册命仍用甘陵名。"
+    },
+    {
+      "featureIds": ["京兆郡"],
+      "startYear": 208,
+      "endYear": 219,
+      "name": "京兆尹",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h109", "m208-h118", "m208-wx63"],
+      "note": "京兆尹为汉三辅之一。"
+    },
+    {
+      "featureIds": ["冯翊郡"],
+      "startYear": 208,
+      "endYear": 219,
+      "name": "左冯翊",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h109", "m208-h118", "m208-wx63"],
+      "note": "左冯翊为汉三辅之一。"
+    },
+    {
+      "featureIds": ["扶风郡"],
+      "startYear": 208,
+      "endYear": 219,
+      "name": "右扶风",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h109", "m208-h118", "m208-wx63", "m208-tp30"],
+      "note": "右扶风为汉三辅之一。"
+    },
+    {
+      "featureIds": ["天水郡"],
+      "startYear": 208,
+      "endYear": 213,
+      "name": "汉阳郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h113", "m208-h118"],
+      "note": "汉代郡国志及建安十八年诏目称汉阳。"
+    },
+    {
+      "featureIds": ["燕国"],
+      "startYear": 208,
+      "endYear": 219,
+      "name": "广阳郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h113", "m208-h118", "m208-j14"],
+      "note": "汉幽州所属，建安十八年诏目仍作广阳。"
+    },
+    {
+      "featureIds": ["范阳郡"],
+      "startYear": 208,
+      "endYear": 219,
+      "name": "涿郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h113", "m208-h118", "m208-j14"],
+      "note": "汉为涿郡，曹魏时改范阳。"
+    },
+    {
+      "featureIds": ["汉中郡"],
+      "startYear": 208,
+      "endYear": 214,
+      "name": "汉宁郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-w8", "m208-w1"],
+      "note": "此时张鲁受汉廷任命为汉宁太守，215 年复称汉中郡。"
+    },
+    {
+      "featureIds": ["魏兴郡"],
+      "startYear": 216,
+      "endYear": 219,
+      "name": "西城郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-w1", "m208-w40", "m208-hyh"],
+      "note": "215 年曹操置西城郡。219 年刘备任申仪为西城太守，魏兴是后来的郡名。"
+    },
+    {
+      "featureIds": ["新城郡"],
+      "startYear": 219,
+      "endYear": 219,
+      "name": "房陵郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-w40", "m208-hyh"],
+      "note": "孟达北攻时的郡名可由房陵太守蒯祺的记载确认。图上沿用后世地块的轮廓。"
+    },
+    {
+      "featureIds": ["东海国"],
+      "startYear": 206,
+      "endYear": 211,
+      "name": "东海郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-fddh", "m208-h9"],
+      "note": "据复旦地名考释，206 至 211 年的徐州行政郡称东海郡，212 年立皇子敦为东海王。"
+    },
+    {
+      "featureIds": ["齐国"],
+      "startYear": 208,
+      "endYear": 212,
+      "name": "齐郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h14", "m208-h118"],
+      "note": "《齐武王传》记 206 年国除。213 年州郡名目则沿称齐国。"
+    },
+    {
+      "featureIds": ["北海国"],
+      "startYear": 208,
+      "endYear": 212,
+      "name": "北海郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h14", "m208-h112"],
+      "note": "《北海靖王传》记建安十一年国除。"
+    },
+    {
+      "featureIds": ["河间郡"],
+      "startYear": 208,
+      "endYear": 219,
+      "name": "河间国",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h55", "m208-h110"],
+      "note": "河间王刘陔在位四十一年，魏受禅时降侯。"
+    },
+    {
+      "featureIds": ["济北国"],
+      "startYear": 207,
+      "endYear": 211,
+      "name": "济北郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h55", "m208-h9"],
+      "note": "206 年国除，212 年另立皇子为济北王。"
+    },
+    {
+      "featureIds": ["中山国"],
+      "startYear": 208,
+      "endYear": 213,
+      "name": "中山",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h42", "m208-w1"],
+      "note": "中山节王死后国除，具体年份未载。建安年间的册书直称中山。"
+    }
+  ]
+}

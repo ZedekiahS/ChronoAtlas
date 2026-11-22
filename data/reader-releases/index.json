@@ -1,0 +1,11 @@
+{
+  "format": "chronoatlas-reader-release-index/1",
+  "releases": [
+    {
+      "id": "red-cliffs-208-209.v1",
+      "file": "red-cliffs-208-209.v1.json",
+      "sha256": "169381bee977fc2fc8ac19c2f107434707d3e0966de25a7f9501f5cf98d8a5c3",
+      "status": "active"
+    }
+  ]
+}

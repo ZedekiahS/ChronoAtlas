@@ -1,0 +1,2913 @@
+{
+  "sources": [
+    {
+      "id": "slider-shu-xianzhu",
+      "title": "《三国志·先主传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷32",
+      "summary": "建安十六至十九年记刘备入蜀、驻葭萌、与刘璋决裂及成都受降。其后记刘备称汉中王及成都即位。"
+    },
+    {
+      "id": "slider-shu-huojun",
+      "title": "《三国志·霍峻传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷41#霍峻",
+      "summary": "霍峻守葭萌，拒绝张鲁部将，并击退刘璋围军。定蜀后受命为梓潼太守。"
+    },
+    {
+      "id": "slider-shu-liyan",
+      "title": "《三国志·李严传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷40#李嚴",
+      "summary": "建安二十三年马秦、高胜自郪起兵，李严自犍为出兵平定，部众解散，复归民籍。"
+    },
+    {
+      "id": "slider-shu-qi-geography",
+      "title": "《太平寰宇记》卷八十二·梓州",
+      "url": "https://zh.wikisource.org/wiki/太平寰宇記/卷082",
+      "summary": "梓州沿革引《蜀志》，记刘备取蜀期间诸葛亮部队行至郪，未载到达月份。"
+    },
+    {
+      "id": "slider-shu-shehong",
+      "title": "《射洪县志》卷二·沿革",
+      "url": "https://www.shidianguji.com/zh/book/NLG311998003294/chapter/1l2bxr25n1p2b",
+      "summary": "县志考汉时涪水以东属广汉县，以西属郪县，今射洪境跨两县。"
+    },
+    {
+      "id": "slider-shu-zitong-date",
+      "title": "《三国疆域志补注》卷十·梓潼郡",
+      "url": "https://www.shidianguji.com/zh/book/CADAL02030991/chapter/1lmngzqglbh1l",
+      "summary": "据《霍峻传》《先主传》推建安十九年置郡，与《华阳国志》建安二十二年的记载不同。"
+    },
+    {
+      "id": "slider-zhoufang",
+      "title": "《三国志·周鲂传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷60#周魴",
+      "summary": "彭绮攻陷鄱阳属城后，孙权任周鲂为鄱阳太守。周鲂和胡综擒彭绮，送往武昌。"
+    },
+    {
+      "id": "slider-wu-calendar",
+      "title": "《魏蜀吴朔闰异同表》",
+      "url": "https://www.chengxua.com/lishi/ThreeKingdoms_calendars_chinese.html",
+      "summary": "黄武四年闰四月，十二月朔在公元 226 年 1 月。"
+    },
+    {
+      "id": "jin-xianbei-murong",
+      "title": "《晋书·慕容廆载记》",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷108#慕容廆",
+      "summary": "记慕容廆与宇文、段部的往来和战事，以及慕容部在辽西的迁徙。"
+    },
+    {
+      "id": "jin-xianbei-wudi",
+      "title": "《晋书·武帝纪》",
+      "url": "https://zh.wikisource.org/zh-hans/晉書/卷003",
+      "summary": "太康年间记慕容廆侵辽东及其后向晋归附。"
+    },
+    {
+      "id": "wei-xianbei-tuoba",
+      "title": "《魏书·序纪》",
+      "url": "https://zh.wikisource.org/zh-hans/魏書/卷1",
+      "summary": "禄官时拓跋诸部分居三地。后来猗卢受晋封，所领为拓跋一部。"
+    },
+    {
+      "id": "rc219-tongjian68",
+      "title": "《资治通鉴》卷六十八·建安二十四年",
+      "url": "https://zh.wikisource.org/zh-hans/資治通鑑/卷068",
+      "summary": "襄樊之战中，荆州刺史胡修、南乡太守傅方降关羽。徐晃攻破围垒，二人战死。"
+    },
+    {
+      "id": "rc219-xiling",
+      "title": "复旦时空地名库·西陵县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_43503",
+      "summary": "汉西陵县的治所位置，可与江夏旧县及今图中的蕲春地块对照。"
+    },
+    {
+      "id": "rc219-jing-chengpu",
+      "title": "《三国志·程普传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷55#程普",
+      "summary": "程普领江夏太守，治沙羡。周瑜死后接任南郡太守，孙权分地给刘备以后复领江夏。"
+    },
+    {
+      "id": "rc219-jing-tongjian66",
+      "title": "《资治通鉴》卷六十六·汉纪五十八",
+      "url": "https://zh.wikisource.org/zh-hans/資治通鑑/卷066",
+      "summary": "建安十四年叙周瑜屯江陵、刘备立营公安，十五年条记周瑜去世、程普接任及鲁肃劝孙权借地给刘备。"
+    },
+    {
+      "id": "rc219-jing-wenpin",
+      "title": "《三国志·文聘传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷18#文聘",
+      "summary": "刘琮降曹后，曹操命文聘镇江夏边地，并记其与关羽交战。"
+    },
+    {
+      "id": "rc219-jing-shiyang",
+      "title": "复旦时空地名库·石阳县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_43609",
+      "summary": "石阳故治条采用今应城东南说，也列黄陂、汉阳等地望异说。"
+    },
+    {
+      "id": "rc219-jing-shaxian",
+      "title": "复旦时空地名库·沙羡县（190—255）",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_43421",
+      "summary": "此条将汉末沙羡县治定位于沔口，列孙权所设江夏太守治所。"
+    },
+    {
+      "id": "rc219-jing-anlu",
+      "title": "复旦时空地名库·安陆县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_43602",
+      "summary": "所据郡县考证将安陆在赤壁后列入吴江夏，并讨论后来入魏的年代。"
+    },
+    {
+      "id": "rc219-jing-liufeng",
+      "title": "《三国志·刘封传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷40#劉封",
+      "summary": "蜀平后刘备以孟达为宜都太守，建安二十四年令孟达从秭归出兵房陵。"
+    },
+    {
+      "id": "rc219-jing-luxun",
+      "title": "《三国志·陆逊传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷58",
+      "summary": "建安二十四年十一月，刘备的宜都太守樊友弃郡，陆逊受降；随后详记秭归大姓抵抗和部众归降。"
+    },
+    {
+      "id": "rc219-jing-song37",
+      "title": "《宋书·州郡志三》宜都太守条",
+      "url": "https://www.shidianguji.com/book/HY2030/chapter/1knxabhkilhyg",
+      "summary": "沈约辨析宜都的设置，引用习凿齿所记刘备于建安十五年改临江郡为宜都。"
+    },
+    {
+      "id": "rc219-jing-panjun",
+      "title": "《三国志·潘濬传》及裴注引《江表传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷61",
+      "summary": "孙权平荆州后任用潘濬。裴注载武陵部从事樊伷欲使武陵归刘备，潘濬往平，未注确年。"
+    },
+    {
+      "id": "rc219-jing-caoren",
+      "title": "《三国志·曹仁传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷09#曹仁",
+      "summary": "侯音据宛、征集旁县人众，曹仁攻破宛后还屯樊；关羽围樊，曹仁坚守，徐晃解围。"
+    },
+    {
+      "id": "rc219-jing-xuhuang",
+      "title": "《三国志·徐晃传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷17#徐晃",
+      "summary": "徐晃救樊，曹操以保全樊城、襄阳表彰其功。"
+    },
+    {
+      "id": "rc219-jing-liaoli",
+      "title": "《三国志·廖立传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷40#廖立",
+      "summary": "刘备任廖立为长沙太守。建安二十年吕蒙袭取荆南三郡时，廖立脱身投还刘备。"
+    },
+    {
+      "id": "rc219-jing-liuyang",
+      "title": "复旦时空地名库·刘阳县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41729",
+      "summary": "条内列汉昌郡属县年代、刘阳县治位置，并引考汉昌郡范围。"
+    },
+    {
+      "id": "rc219-jing-linxiang",
+      "title": "复旦时空地名库·长沙郡治临湘",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_32819",
+      "summary": "东汉长沙郡治临湘，今长沙老城区。"
+    },
+    {
+      "id": "rc219-jing-zhouyu",
+      "title": "《三国志·周瑜传》",
+      "url": "https://www.shidianguji.com/book/LS0004/chapter/1j7fnuxjerc55_343",
+      "summary": "周瑜领南郡太守、屯江陵时，孙权以下隽、汉昌、刘阳、州陵给他作奉邑。"
+    },
+    {
+      "id": "rc219-yangfu",
+      "title": "《三国志·杨阜传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷25#杨阜",
+      "summary": "杨阜任武都太守时，雷定等部响应刘备军。刘备取得汉中后，曹操命杨阜迁徙武都吏民，郡治也迁至小槐里。"
+    },
+    {
+      "id": "rc219-suze",
+      "title": "《三国志·苏则传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷16#苏则",
+      "summary": "苏则任武都太守，曹操征张鲁时以苏则为军导。击败张鲁后，苏则安抚下辨诸氐，后转任金城太守。"
+    },
+    {
+      "id": "rc219-hy-six",
+      "title": "《华阳国志·刘先主志》",
+      "url": "https://zh.wikisource.org/zh-hans/華陽國志/卷六",
+      "summary": "建安十九年记成都受降与郡守任命，二十年记荆南分郡及巴西战事，二十四年记襄樊围城与荆州后方失守。"
+    },
+    {
+      "id": "rc219-zhang-zhao",
+      "title": "《三国志·张飞传、赵云传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷36",
+      "summary": "张飞在江州俘严颜，后领巴西太守，在宕渠击退张郃。赵云自江州沿外水向江阳进军。"
+    },
+    {
+      "id": "rc219-feishi",
+      "title": "《三国志·费诗传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷41#費詩",
+      "summary": "费诗以绵竹令举城降刘备。成都平定后，他历任督军从事、牂牁太守及州前部司马，建安二十四年出使关羽。"
+    },
+    {
+      "id": "rc219-chenzhen",
+      "title": "《三国志·陈震传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷39#陳震",
+      "summary": "陈震随刘备入蜀，蜀地平定后任蜀郡北部都尉，改郡时任汶山太守。"
+    },
+    {
+      "id": "rc219-dengfang",
+      "title": "《三国志·杨戏传》载邓方事",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷45",
+      "summary": "《季汉辅臣赞》邓孔山条记邓方入蜀、领犍为属国、任朱提太守，后为庲降都督。"
+    },
+    {
+      "id": "rc219-zizhong",
+      "title": "《资阳县志》卷五·古迹",
+      "url": "https://www.shidianguji.com/book/CADAL11201551/chapter/1l5d1bqx4vwv6",
+      "summary": "资中故城条记汉资中县故城在后来的资阳县治，即今四川资阳。"
+    },
+    {
+      "id": "rc219-pengyang",
+      "title": "《三国志·彭羕传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷40#彭羕",
+      "summary": "彭羕在成都既平后任治中从事，刘备随后改授其江阳太守。"
+    },
+    {
+      "id": "rc219-huanyu-120",
+      "title": "《太平寰宇记》卷一二〇·黔州",
+      "url": "https://zh.wikisource.org/zh-hans/太平寰宇記/卷120",
+      "summary": "记刘璋分涪陵县设属国都尉，刘备改置涪陵郡、改永宁为万宁，后又有增县。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "梓潼郡"
+      ],
+      "startYear": 210,
+      "endYear": 210,
+      "controller": "刘璋",
+      "note": "葭萌、梓潼一带原属广汉郡。刘璋任命梓潼令、派将守白水关，刘备到次年才获邀入蜀并接督白水军。据此前后记载，210 年可推定为刘璋势力范围。",
+      "citations": [
+        {
+          "sourceId": "m209-fdjiameng",
+          "locator": "葭萌故治在今四川广元昭化。"
+        },
+        {
+          "sourceId": "m208-hyh",
+          "locator": "白水县条记刘璋将杨怀、高沛镇白水关。"
+        },
+        {
+          "sourceId": "sw-review-wanglian",
+          "locator": "刘璋任王连为梓潼令，刘备南进时王连仍守县城。"
+        },
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "建安十六年刘璋在涪迎刘备，委其督白水军。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东广汉郡"
+      ],
+      "startYear": 210,
+      "endYear": 211,
+      "controller": "刘璋",
+      "note": "郪县、广汉县分布在涪江沿岸。刘璋邀请刘备入蜀时，仍任命黄权治理广汉县。刘备受委驻在更北的葭萌，据此推定郪县一带仍属刘璋势力范围。",
+      "citations": [
+        {
+          "sourceId": "m209-fdqixian",
+          "locator": "今三台郪江一带为汉郪县故治。"
+        },
+        {
+          "sourceId": "slider-shu-shehong",
+          "locator": "汉时今射洪境分属郪、广汉两县。"
+        },
+        {
+          "sourceId": "f208-huangquan",
+          "locator": "刘璋决定迎刘备时，以黄权为广汉长。"
+        },
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "建安十六年两人在涪相会，刘璋返成都，刘备北驻葭萌。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东广汉郡"
+      ],
+      "startYear": 215,
+      "endYear": 217,
+      "controller": "蜀汉",
+      "note": "刘璋在 214 年降于成都，广汉长黄权随后归附刘备。地志还记刘备取蜀时诸葛亮部队曾至郪。结合后来李严在这一带平乱，可推定 215 至 217 年郪县一带属刘备。",
+      "citations": [
+        {
+          "sourceId": "f208-huangquan",
+          "locator": "黄权守广汉，刘璋降后才归刘备。"
+        },
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "建安十九年夏，刘璋出降，刘备领益州牧。"
+        },
+        {
+          "sourceId": "slider-shu-qi-geography",
+          "locator": "梓州条引《蜀志》记诸葛亮攻蜀时分定州郡，军至郪。"
+        },
+        {
+          "sourceId": "slider-shu-liyan",
+          "locator": "建安二十三年李严在郪起事后率郡兵平乱。"
+        },
+        {
+          "sourceId": "m209-fdqixian",
+          "locator": "郪县故治在今三台郪江一带。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东广汉郡"
+      ],
+      "startYear": 219,
+      "endYear": 222,
+      "controller": "蜀汉",
+      "note": "李严在 218 年平定自郪起兵的马秦、高胜等人，部众散去，重新编入民籍。随后刘备在汉中称王、在成都称帝，据此推定这一时期郪县一带仍由刘备一方治理。",
+      "citations": [
+        {
+          "sourceId": "slider-shu-liyan",
+          "locator": "建安二十三年条记李严平乱后，马秦等部众复归民籍。"
+        },
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "建安二十四年刘备称汉中王；章武元年在成都即位。"
+        },
+        {
+          "sourceId": "m209-fdqixian",
+          "locator": "今三台郪江一带为汉郪县故治。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广平郡"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "易阳、曲梁所在的邺北地区在曹操势力范围内。204 年易阳县令率县投降，212 年易阳并入魏郡。213 年魏郡与赵国均成为曹操受封的魏国领土，广平郡到 221 年才设置。",
+      "citations": [
+        {
+          "sourceId": "m208-w1",
+          "locator": "建安九年易阳令韩范降曹；十七年割赵国易阳等县入魏郡；十八年魏公受封十郡。"
+        },
+        {
+          "sourceId": "m208-w2",
+          "locator": "黄初二年以魏郡西部置广平郡。"
+        },
+        {
+          "sourceId": "n209-yiyang-hebei",
+          "locator": "易阳县治在今河北永年一带。"
+        },
+        {
+          "sourceId": "n209-quliang",
+          "locator": "曲梁故治在今河北永年广府镇一带。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "阳平郡"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "馆陶、阳平两处旧县位于邺城以东。曹操以邺为据点，212 年将东郡数县并入魏郡，随后受封魏公。这一带可推定在曹操势力范围内，阳平郡到 221 年才设置。",
+      "citations": [
+        {
+          "sourceId": "m208-w1",
+          "locator": "建安十七年春还邺，分东郡卫国、顿丘、东武阳、发干等县入魏郡；十八年受封魏公。"
+        },
+        {
+          "sourceId": "m208-w2",
+          "locator": "黄初二年以魏郡东部置阳平郡。"
+        },
+        {
+          "sourceId": "n209-guantao",
+          "locator": "魏郡馆陶县故治及其后转入阳平郡的记录。"
+        },
+        {
+          "sourceId": "n209-yangping",
+          "locator": "原东郡阳平县治的位置及其后归入阳平郡的记录。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "平阳郡"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "汾水以北的平阳县当时属河东郡。杜畿任河东太守十六年，曹操西征时河东供给军粮，曹操征汉中时河东又派人转运。由此推定平阳一带仍属曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "m208-w16",
+          "locator": "杜畿任河东太守；韩遂、马超起兵时河东为曹军供粮；征汉中时发人转运；至曹丕继魏王才征杜畿为尚书。"
+        },
+        {
+          "sourceId": "m208-w1",
+          "locator": "建安十八年曹操受封魏公，河东列入封地十郡。"
+        },
+        {
+          "sourceId": "m208-w4",
+          "locator": "正始八年（247 年）分河东汾北十县置平阳郡。"
+        },
+        {
+          "sourceId": "m209-fdpy",
+          "locator": "河东平阳县故治在今山西临汾。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "鄱阳郡"
+      ],
+      "startYear": 210,
+      "endYear": 215,
+      "controller": "孙吴",
+      "note": "210 年孙权从豫章分置鄱阳郡，步骘曾领鄱阳太守。此前孙权已遣将平鄱阳、讨乐安。两座县治可定位，郡中山地各部所据之地仍难细分。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "建安八年分遣吕范、程普至鄱阳与乐安；十五年分豫章置鄱阳郡。"
+        },
+        {
+          "sourceId": "se-buzhi",
+          "locator": "建安十五年步骘领鄱阳太守，同年徙任交州刺史。"
+        },
+        {
+          "sourceId": "f208-poyang",
+          "locator": "当时鄱阳县故治在今江西鄱阳古县渡一带。"
+        },
+        {
+          "sourceId": "f208-lean",
+          "locator": "豫章旧县乐安后来隶属鄱阳，县治在今江西德兴境。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "湘东郡"
+      ],
+      "startYear": 210,
+      "endYear": 214,
+      "controller": "蜀汉",
+      "note": "长沙太守韩玄在赤壁战后降刘备，诸葛亮督长沙等三郡赋税。酃、茶陵两处长沙旧县都在这里，可据此推定其所属县邑由刘备一方治理。215 年孙、刘争夺三郡以前，这一带仍可推定属刘备势力范围。",
+      "citations": [
+        {
+          "sourceId": "se-liubei",
+          "locator": "南征四郡，长沙太守韩玄降。"
+        },
+        {
+          "sourceId": "se-kongming",
+          "locator": "刘备取江南后令亮督三郡赋税，裴注记亮居临烝。"
+        },
+        {
+          "sourceId": "m208-h112",
+          "locator": "长沙郡条列酃、荼陵。"
+        },
+        {
+          "sourceId": "se-ling",
+          "locator": "酃县故治在今衡阳一带。"
+        },
+        {
+          "sourceId": "se-chaling",
+          "locator": "茶陵县故治在今茶陵一带。"
+        },
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "建安二十年分荆州条，分列两方所得诸郡。"
+        },
+        {
+          "sourceId": "m208-w47",
+          "locator": "吕蒙取三郡、郝普降及孙刘议和条。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "衡阳郡"
+      ],
+      "startYear": 210,
+      "endYear": 214,
+      "controller": "蜀汉",
+      "note": "湘南属长沙，湘乡属零陵，两处故治均在这里。赤壁战后两郡太守降刘备，诸葛亮督两郡赋税。《零陵先贤传》记他当时住在临烝，也在这一带。215 年孙、刘争夺三郡以前，这一带仍可推定属刘备势力范围。",
+      "citations": [
+        {
+          "sourceId": "se-liubei",
+          "locator": "赤壁战后长沙太守韩玄、零陵太守刘度归降。"
+        },
+        {
+          "sourceId": "se-kongming",
+          "locator": "诸葛亮督零陵、桂阳、长沙三郡赋税，裴注引《零陵先贤传》记亮时住临烝。"
+        },
+        {
+          "sourceId": "se-linzheng",
+          "locator": "临烝县治在今衡阳境，位于这块土地之内。"
+        },
+        {
+          "sourceId": "m208-h112",
+          "locator": "荆州长沙、零陵郡所属旧县。"
+        },
+        {
+          "sourceId": "se-xiangnan",
+          "locator": "湘南县治及历次郡属。"
+        },
+        {
+          "sourceId": "se-xiangxiang",
+          "locator": "湘乡县治及历次郡属。"
+        },
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "建安二十年分荆州条，分列两方所得诸郡。"
+        },
+        {
+          "sourceId": "m208-w47",
+          "locator": "吕蒙取三郡、郝普降及孙刘议和条。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "零陵郡"
+      ],
+      "startYear": 216,
+      "endYear": 218,
+      "controller": "蜀汉",
+      "note": "孙权与刘备议和时，零陵划归刘备。直到孙权在 219 年出兵夺荆州以前，可推定零陵仍属刘备势力范围。",
+      "citations": [
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "建安二十年分荆州条，分列两方所得诸郡。"
+        },
+        {
+          "sourceId": "m208-w47",
+          "locator": "吕蒙取三郡、郝普降及孙刘议和条。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "湘东郡"
+      ],
+      "startYear": 216,
+      "endYear": 218,
+      "controller": "孙吴",
+      "note": "酃县和茶陵都属长沙。215 年和议将长沙划给孙权，由这两处旧县推定此地的势力范围。",
+      "citations": [
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "建安二十年分荆州条，分列两方所得诸郡。"
+        },
+        {
+          "sourceId": "m208-w47",
+          "locator": "吕蒙取三郡、郝普降及孙刘议和条。"
+        },
+        {
+          "sourceId": "se-ling",
+          "locator": "原长沙郡酃县旧治。"
+        },
+        {
+          "sourceId": "se-chaling",
+          "locator": "原长沙郡茶陵县旧治。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南乡郡"
+      ],
+      "startYear": 209,
+      "endYear": 218,
+      "controller": "曹操",
+      "note": "曹操于 208 年分南阳西部置南乡郡。筑阳旧县治在这片地块内，至 219 年仍见曹操一方的南乡太守傅方。两次记载之间按郡署推定势力范围，各县驻军未详。",
+      "citations": [
+        {
+          "sourceId": "m208-j15",
+          "locator": "荆州条，建安十三年分南阳西界立南乡郡。"
+        },
+        {
+          "sourceId": "review-zhuyang",
+          "locator": "汉筑阳县的故治位置。"
+        },
+        {
+          "sourceId": "rc219-tongjian68",
+          "locator": "建安二十四年襄樊战事，南乡太守傅方降关羽。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "武陵郡"
+      ],
+      "startYear": 215,
+      "endYear": 218,
+      "controller": "蜀汉",
+      "note": "刘备南征时武陵太守金旋归降。215 年吕蒙攻取的三郡未列武陵，随后和议仍将武陵划归刘备。216 至 218 年据此推定延续。",
+      "citations": [
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "南征四郡、金旋归降及建安二十年分郡条。"
+        },
+        {
+          "sourceId": "rc219-hy-six",
+          "locator": "建安二十年条，分荆州时长沙、桂阳在东，南郡、零陵、武陵在西。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "湘东郡"
+      ],
+      "startYear": 219,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "酃、茶陵两处长沙旧县在这片土地内。215 年长沙划归孙权，219 年吴军进攻的是刘备一方所守的南郡、宜都等地，由此推定两县仍在孙权一侧。",
+      "citations": [
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "建安二十年吕蒙进军及孙刘分荆州。"
+        },
+        {
+          "sourceId": "rc219-hy-six",
+          "locator": "建安二十年条，分荆州时长沙、桂阳在东，南郡、零陵、武陵在西。"
+        },
+        {
+          "sourceId": "m208-w47",
+          "locator": "建安二十四年冬，孙权取公安、江陵、宜都，关羽败亡。"
+        },
+        {
+          "sourceId": "se-ling",
+          "locator": "长沙旧县酃的县治。"
+        },
+        {
+          "sourceId": "se-chaling",
+          "locator": "长沙旧县茶陵的县治。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南郡"
+      ],
+      "startYear": 211,
+      "endYear": 218,
+      "controller": "蜀汉",
+      "note": "江陵在周瑜去世后由孙权一方交给刘备。刘备入蜀后，关羽留守荆州。215 年和议确认南郡归刘备，219 年关羽从江陵北上。由这些记载推定期间江陵、公安一带归刘备。",
+      "citations": [
+        {
+          "sourceId": "rc219-jing-chengpu",
+          "locator": "周瑜去世、程普领南郡，孙权分地与刘备。"
+        },
+        {
+          "sourceId": "rc219-jing-tongjian66",
+          "locator": "建安十五年鲁肃劝孙权借地条。"
+        },
+        {
+          "sourceId": "rc219-hy-six",
+          "locator": "建安二十年条，分荆州时长沙、桂阳在东，南郡、零陵、武陵在西。"
+        },
+        {
+          "sourceId": "rc219-hy-six",
+          "locator": "建安二十四年关羽自江陵围樊。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "宜都郡"
+      ],
+      "startYear": 211,
+      "endYear": 218,
+      "controller": "蜀汉",
+      "note": "刘备在 210 年将临江改为宜都。向朗曾督夷陵、夷道等四县，刘备取得益州后以孟达为宜都太守。由两次任官及 219 年樊友弃郡，推定此前这一区域归刘备。",
+      "citations": [
+        {
+          "sourceId": "rc219-jing-song37",
+          "locator": "宜都太守条引习凿齿记改郡年代。"
+        },
+        {
+          "sourceId": "se-xianglang",
+          "locator": "平江南后督四县，蜀平后改任巴西。"
+        },
+        {
+          "sourceId": "rc219-jing-liufeng",
+          "locator": "蜀平后任命宜都太守。"
+        },
+        {
+          "sourceId": "rc219-jing-luxun",
+          "locator": "建安二十四年十一月樊友弃郡。"
+        },
+        {
+          "sourceId": "se-yiling",
+          "locator": "汉夷陵县治。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建平郡"
+      ],
+      "startYear": 211,
+      "endYear": 218,
+      "controller": "蜀汉",
+      "note": "后来的建平郡内有汉代巫县、秭归。刘备以向朗督两县军民，蜀平后向朗调任。219 年孟达仍能从秭归出兵。结合 210 年刘备改置宜都，推定此后两县一带由刘备一方治理。",
+      "citations": [
+        {
+          "sourceId": "se-xianglang",
+          "locator": "刘备平江南后督四县及蜀平后的调任。"
+        },
+        {
+          "sourceId": "rc219-jing-song37",
+          "locator": "建安十五年改临江为宜都。"
+        },
+        {
+          "sourceId": "rc219-jing-liufeng",
+          "locator": "建安二十四年孟达由秭归北上。"
+        },
+        {
+          "sourceId": "se-wu",
+          "locator": "巫县故治。"
+        },
+        {
+          "sourceId": "se-zigui",
+          "locator": "秭归故治。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "襄阳郡"
+      ],
+      "startYear": 219,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "关羽围攻樊城、水淹七军，曹仁仍守城。徐晃率援军解围，樊城、襄阳得以保全。这一年两城守方可定为曹操，周围区域按城防推定。",
+      "citations": [
+        {
+          "sourceId": "rc219-jing-caoren",
+          "locator": "水涨、守城与徐晃解围条。"
+        },
+        {
+          "sourceId": "rc219-jing-xuhuang",
+          "locator": "曹操称许徐晃保全樊、襄阳。"
+        },
+        {
+          "sourceId": "review-xy-county",
+          "locator": "汉末襄阳县治。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汉中郡"
+      ],
+      "startYear": 208,
+      "endYear": 214,
+      "controller": "张鲁",
+      "note": "张鲁治理汉中时，郡名汉宁，治所在南郑。215 年曹军攻破阳平关后，张鲁离开南郑，曹操恢复汉中郡名。颜色据张鲁治所推及汉中盆地。",
+      "citations": [
+        {
+          "sourceId": "m208-w8",
+          "locator": "张鲁传，张鲁据汉中，汉廷授汉宁太守。"
+        },
+        {
+          "sourceId": "m208-hyh",
+          "locator": "汉中郡、南郑县条。"
+        },
+        {
+          "sourceId": "m208-w1",
+          "locator": "建安二十年七月，张鲁失阳平关后离开南郑。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汉中郡"
+      ],
+      "startYear": 216,
+      "endYear": 217,
+      "controller": "曹操",
+      "note": "曹操接收南郑后，留下夏侯渊驻守汉中。217 年末，张飞等进兵相邻武都的下辨。依据南郑驻军以及次年阳平关的守军，推定这两年汉中盆地仍属曹操。",
+      "citations": [
+        {
+          "sourceId": "m208-w1",
+          "locator": "建安二十年十二月，留夏侯渊屯汉中；二十二年冬，刘备诸将屯下辨。"
+        },
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "建安二十三年，夏侯渊、张郃与刘备相拒于阳平关。"
+        },
+        {
+          "sourceId": "m208-hyh",
+          "locator": "汉中郡南郑县；武都郡下辨县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "武都郡"
+      ],
+      "startYear": 216,
+      "endYear": 216,
+      "controller": "曹操",
+      "note": "征张鲁后，武都太守苏则安抚下辨诸氐，后调任金城。杨阜后来担任武都太守，至张飞等军进逼时仍在任。216 年按两任郡守在下辨一带的活动推定属曹操。",
+      "citations": [
+        {
+          "sourceId": "rc219-suze",
+          "locator": "曹操征张鲁时任苏则为军导；张鲁败后，苏则安抚下辨诸氐。"
+        },
+        {
+          "sourceId": "rc219-yangfu",
+          "locator": "曹操征汉中还，杨阜转武都太守；后雷定等部响应张飞、马超。"
+        },
+        {
+          "sourceId": "m208-hyh",
+          "locator": "武都郡下辨县为郡治。"
+        },
+        {
+          "sourceId": "m208-w1",
+          "locator": "建安二十二年冬，两军争下辨。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "上庸郡"
+      ],
+      "startYear": 216,
+      "endYear": 218,
+      "controller": "曹操",
+      "status": "nominal-control",
+      "note": "上庸豪族申耽聚众自守，受曹操任命。曹操在 215 年设置都尉，219 年申耽才向刘备投降。其间按申氏与曹操的隶属关系着色。",
+      "citations": [
+        {
+          "sourceId": "m208-w1",
+          "locator": "建安二十年七月条，分锡、上庸置都尉。"
+        },
+        {
+          "sourceId": "m208-w40",
+          "locator": "刘封传正文及裴注引《魏略》：申耽受曹操委任，后举众降刘备。"
+        },
+        {
+          "sourceId": "sw-review-shangyong-site",
+          "locator": "汉上庸县故治。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "魏兴郡"
+      ],
+      "startYear": 216,
+      "endYear": 218,
+      "controller": "曹操",
+      "status": "nominal-control",
+      "note": "西城、安阳在 215 年由曹操分置西城郡，并设太守。219 年刘备另任申仪为西城太守。其间按西城郡建置推定曹操势力范围，魏兴是后来的郡名。",
+      "citations": [
+        {
+          "sourceId": "m208-w1",
+          "locator": "建安二十年七月条，析安阳、西城为西城郡，置太守。"
+        },
+        {
+          "sourceId": "m208-w40",
+          "locator": "建安二十四年，任申仪为西城太守。"
+        },
+        {
+          "sourceId": "m208-hyh",
+          "locator": "魏兴郡条，郡名原为西城。"
+        },
+        {
+          "sourceId": "sw-review-xicheng",
+          "locator": "汉西城县故治。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "永昌郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "note": "刘备去世后，雍闿受吴遥授永昌太守，吕凯、王伉等郡吏闭境拒绝。225 年诸葛亮追述他们守忠已有十余年，据此推定此前郡府归属刘备。",
+      "citations": [
+        {
+          "sourceId": "sw-review-lihuilvkai",
+          "locator": "吕凯传记永昌郡吏闭境拒雍闿，以及诸葛亮南征时所上表章。"
+        },
+        {
+          "sourceId": "m208-hyn",
+          "locator": "南中总叙，刘备身后雍闿受吴遥授永昌太守。"
+        },
+        {
+          "sourceId": "m208-fdyc",
+          "locator": "东汉永昌郡治不韦，今云南保山一带。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "朱提郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "note": "据邓方的任职推定为刘备势力范围。邓方先任犍为属国都尉，改任朱提太守，后来兼督南中。朱提改郡的年份取《华阳国志》朱提郡条。",
+      "citations": [
+        {
+          "sourceId": "m208-hyn",
+          "locator": "朱提郡条系改太守于建安二十年；南中总叙则将任命合叙于十九年。"
+        },
+        {
+          "sourceId": "rc219-dengfang",
+          "locator": "邓孔山条叙属国都尉、朱提太守、庲降都督的先后。"
+        },
+        {
+          "sourceId": "sw-review-zhuti",
+          "locator": "朱提县旧治在今云南昭通境内。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "牂柯郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "status": "nominal-control",
+      "note": "刘备平蜀后，费诗、向朗都曾受命任牂牁太守。至 219 年，费诗已转回州府。据两传推定其间郡府归刘备，两人到任的年份及各县驻军未详。",
+      "citations": [
+        {
+          "sourceId": "rc219-feishi",
+          "locator": "成都既定后出任牂牁太守，转州前部司马；刘备称汉中王时奉命出使。"
+        },
+        {
+          "sourceId": "m208-hyn",
+          "locator": "建安十九年定蜀后邓方在南中任职。"
+        },
+        {
+          "sourceId": "se-xianglang",
+          "locator": "蜀平后向朗先守巴西，继转牂牁，再任房陵。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建宁郡"
+      ],
+      "startYear": 213,
+      "endYear": 213,
+      "controller": "刘璋",
+      "note": "当时称益州郡。刘璋任命的太守董和曾处理建伶县令的案件。李恢奉郡命北行，得知刘备南攻后在绵竹投奔刘备。由两传推定刘璋此时仍统辖郡府。",
+      "citations": [
+        {
+          "sourceId": "sw-review-donghe",
+          "locator": "董和由刘璋任为益州太守，至刘备定蜀才被征入州府。"
+        },
+        {
+          "sourceId": "sw-review-lihuilvkai",
+          "locator": "李恢传记建伶令案、董和举荐李恢及其投刘备于绵竹。"
+        },
+        {
+          "sourceId": "sw-review-dianchi",
+          "locator": "当时益州郡治滇池。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汶山郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "note": "刘备平蜀后任陈震为蜀郡北部都尉，后来改任汶山太守。按这项地方任命推定刘备势力范围，各县的驻军分布未详。",
+      "citations": [
+        {
+          "sourceId": "rc219-chenzhen",
+          "locator": "陈震传，蜀既定后任蜀郡北部都尉，改任汶山太守。"
+        },
+        {
+          "sourceId": "m208-hys",
+          "locator": "汶山郡条，郡及蜀郡北部都尉沿革。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "蜀郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "note": "成都受降以后，刘备以成都为据点。法正任蜀郡太守，随刘备北征时由杨洪接掌郡事。据州府和郡守的连续记载推定本地区归刘备。",
+      "citations": [
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "成都受降、刘备领益州牧及取汉中后还治成都。"
+        },
+        {
+          "sourceId": "rc219-hy-six",
+          "locator": "建安十九年以法正为蜀郡太守，二十一年刘备还成都，二十三年杨洪接掌郡事。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广汉郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "note": "刘备攻取雒城，成都平定后又任命广汉郡属县什邡的县令。按郡治与属县的记录推定雒、什邡一带在刘备势力范围。",
+      "citations": [
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "建安十九年夏雒城破；建安二十四年群下上表条裴注引《三辅决录注》记刘备以射坚为广汉太守。"
+        },
+        {
+          "sourceId": "sw-review-wanglian",
+          "locator": "成都平定后，王连被任命为什邡令。"
+        },
+        {
+          "sourceId": "m208-h113",
+          "locator": "广汉郡列雒、什邡等县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "犍为郡"
+      ],
+      "startYear": 215,
+      "endYear": 217,
+      "controller": "蜀汉",
+      "note": "赵云取犍为，李严受刘备任命在郡中治事。216年当地还有李严整治道路的记载，由此推定犍为郡府及周边归刘备。",
+      "citations": [
+        {
+          "sourceId": "review-huayang-liuzhang",
+          "locator": "建安十九年，赵云自江州分定江阳、犍为。"
+        },
+        {
+          "sourceId": "slider-shu-liyan",
+          "locator": "成都既定，李严出任犍为太守，至建安二十三年仍率郡兵。"
+        },
+        {
+          "sourceId": "m208-hys",
+          "locator": "犍为郡条记建安二十一年李严开车道等事。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "犍为郡"
+      ],
+      "startYear": 219,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "note": "马秦、高胜之乱平息后，李严仍领犍为。按郡府与郡兵的记载，推定此地继续在刘备势力范围。",
+      "citations": [
+        {
+          "sourceId": "slider-shu-liyan",
+          "locator": "建安二十三年事后李严加辅汉将军，领郡如故；章武二年才被征往永安。"
+        },
+        {
+          "sourceId": "m208-hys",
+          "locator": "犍为郡条记建安年间李严在任及其郡治。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "江阳郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "note": "赵云入蜀时取江阳。刘备后来也能任命江阳太守，按取城与郡守任命推定江阳一带归刘备。",
+      "citations": [
+        {
+          "sourceId": "rc219-zhang-zhao",
+          "locator": "赵云传，分兵从江州经外水上江阳。"
+        },
+        {
+          "sourceId": "review-huayang-liuzhang",
+          "locator": "建安十九年赵云分定江阳、犍为。"
+        },
+        {
+          "sourceId": "rc219-pengyang",
+          "locator": "成都既定后，彭羕奉命由治中从事改任江阳太守，出任前获罪。"
+        },
+        {
+          "sourceId": "sw-review-jiangyang",
+          "locator": "江阳故城、江水与沱水会合之地。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "note": "刘备平蜀后在江州置守，费观任巴郡太守、领江州都督。215年刘备从荆州回到江州。按驻地与官署推定长江沿岸在刘备势力范围。",
+      "citations": [
+        {
+          "sourceId": "m208-hyb",
+          "locator": "巴郡条，刘备以费观为巴郡太守，领江州都督。"
+        },
+        {
+          "sourceId": "rc219-hy-six",
+          "locator": "建安十九年任费观为巴郡太守，二十年刘备自荆州引军还江州。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴西郡"
+      ],
+      "startYear": 216,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "note": "张郃战败撤回南郑。此后张飞仍在刘备军中，从巴地参与汉中作战。结合刘备任命巴西太守的记载，推定宕渠一带回到刘备势力范围。",
+      "citations": [
+        {
+          "sourceId": "rc219-zhang-zhao",
+          "locator": "张飞传，击退张郃，巴土获安。"
+        },
+        {
+          "sourceId": "se-xianglang",
+          "locator": "向朗传，蜀平后为巴西太守，后转牂牁。"
+        },
+        {
+          "sourceId": "rc219-hy-six",
+          "locator": "建安二十年条记张飞在宕渠拒张郃、张郃退还南郑。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴东郡"
+      ],
+      "startYear": 215,
+      "endYear": 215,
+      "controller": "蜀汉",
+      "note": "白帝为刘备军入蜀时所取，随后此地设江关都尉。曹操在215年授朴胡巴东太守，未见朴胡取得鱼复、白帝的记载。据此推定峡口仍归刘备。",
+      "citations": [
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "荆州来军取白帝、江州、江阳。"
+        },
+        {
+          "sourceId": "m208-hyb",
+          "locator": "巴东郡条，刘备设江关都尉，次年以鱼复等县设固陵郡。"
+        },
+        {
+          "sourceId": "m208-w1",
+          "locator": "建安二十年九月，曹操以朴胡为巴东太守。"
+        },
+        {
+          "sourceId": "rc219-hy-six",
+          "locator": "建安二十年，黄权击败曹操所署的三巴太守。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴东郡"
+      ],
+      "startYear": 216,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "note": "刘备在鱼复、朐忍等县设固陵郡。据设郡及此前取白帝的记录，推定鱼复与峡江沿岸归刘备。",
+      "citations": [
+        {
+          "sourceId": "m208-hyb",
+          "locator": "巴东郡条，建安二十一年以鱼复、朐忍等县设固陵郡，章武元年复称巴东。"
+        },
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "入蜀援军沿江取白帝。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "梓潼郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "note": "葭萌守将霍峻在蜀地平定后任梓潼太守，传记还记他在郡中任职数年。按守城与任命推定葭萌、梓潼一带归刘备。",
+      "citations": [
+        {
+          "sourceId": "slider-shu-huojun",
+          "locator": "刘备平蜀后任霍峻为梓潼太守，在郡三年。"
+        },
+        {
+          "sourceId": "m208-hyh",
+          "locator": "梓潼、葭萌沿革与建安年间的守关经过。"
+        },
+        {
+          "sourceId": "slider-shu-zitong-date",
+          "locator": "梓潼建郡有建安十九年、二十二年两说。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "涪陵郡"
+      ],
+      "startYear": 216,
+      "endYear": 219,
+      "controller": "蜀汉",
+      "status": "nominal-control",
+      "note": "刘备承接刘璋在涪陵设置的郡县。《太平寰宇记》记永宁改万宁，涪陵郡墓葬研究将更名系于216年。按县级建置推定郡府归刘备，各山谷的驻守未详。",
+      "citations": [
+        {
+          "sourceId": "rc219-huanyu-120",
+          "locator": "黔州条，涪陵改郡、永宁改万宁与增置汉复县。"
+        },
+        {
+          "sourceId": "sw-review-fuling",
+          "locator": "文中“历史沿革”据旧地志列蜀初郡县，永宁改万宁系于建安二十一年。"
+        },
+        {
+          "sourceId": "m208-hyb",
+          "locator": "涪陵郡条，建安六年刘璋分县，后为涪陵郡。"
+        }
+      ]
+    }
+  ],
+  "factionHolds": [
+    {
+      "featureIds": [
+        "东广汉郡"
+      ],
+      "startYear": 212,
+      "endYear": 213,
+      "note": "刘备与刘璋决裂后，刘备诸将陆续进入广汉各县。黄权闭守广汉县，地志又记诸葛亮曾到郪县。两县易手的先后和具体月份难定。",
+      "sourceIds": [
+        "f208-huangquan",
+        "slider-shu-xianzhu",
+        "slider-shu-qi-geography",
+        "m209-fdqixian"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:鲜卑"
+      ],
+      "startYear": 280,
+      "endYear": 317,
+      "note": "这一地块合绘了多个鲜卑部众。慕容部在辽西活动，拓跋各部另有驻地。晋廷曾接受慕容廆归附、封拓跋猗卢为代王，各部的地界仍难划定。",
+      "sourceIds": [
+        "jin-xianbei-murong",
+        "jin-xianbei-wudi",
+        "wei-xianbei-tuoba"
+      ]
+    },
+    {
+      "featureIds": [
+        "衡阳郡"
+      ],
+      "startYear": 216,
+      "endYear": 218,
+      "note": "湘南属长沙，湘乡属零陵。215 年和议后，两县分属孙权和刘备，这片后来的衡阳郡横跨双方势力。",
+      "sourceIds": [
+        "slider-shu-xianzhu",
+        "m208-w47",
+        "se-xiangnan",
+        "se-xiangxiang"
+      ]
+    },
+    {
+      "featureIds": [
+        "蕲春郡"
+      ],
+      "startYear": 208,
+      "endYear": 219,
+      "note": "这里包括汉江夏郡的西陵一带。《吴主传》记曹操命江边郡县内迁，蕲春等地有民户渡江。孙权征黄祖和两岸迁民都不能划定蕲春各县的控制线。贺齐袭取蕲春太守晋宗已是 223 年。",
+      "sourceIds": [
+        "m208-jf",
+        "m208-h112",
+        "rc219-xiling",
+        "m208-w47",
+        "se-heqi"
+      ]
+    },
+    {
+      "featureIds": [
+        "弋阳郡"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "note": "图中弋阳旧县属汝南郡，西阳旧县属江夏郡。田豫任弋阳太守的记载没有写明到任年份、辖县或驻军位置，难以据此确定整片地区的势力。",
+      "sourceIds": [
+        "m208-h110",
+        "m208-h112",
+        "n209-xiyang",
+        "n209-tianyu"
+      ]
+    },
+    {
+      "featureIds": [
+        "江夏郡"
+      ],
+      "startYear": 209,
+      "endYear": 214,
+      "note": "曹操的江夏太守文聘守北境。孙权曾命程普领江夏太守，治沙羡。沙羡旧治在南面地块，北面同时包括石阳的一处拟址和有考证列在孙权一侧的安陆，两方界线尚难划定。",
+      "sourceIds": [
+        "rc219-jing-wenpin",
+        "rc219-jing-chengpu",
+        "rc219-jing-shiyang",
+        "rc219-jing-shaxian",
+        "rc219-jing-anlu",
+        "rc219-jing-tongjian66"
+      ]
+    },
+    {
+      "featureIds": [
+        "江夏郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "note": "215 年孙、刘议和，将双方所争的江夏部分划给孙权。曹操仍有文聘镇江夏。石阳旧址有几种说法，安陆的归属与郡界也有异说，双方所领各县的实际分界尚难划定。",
+      "sourceIds": [
+        "slider-shu-xianzhu",
+        "rc219-hy-six",
+        "rc219-jing-wenpin",
+        "rc219-jing-shiyang",
+        "rc219-jing-anlu",
+        "rc219-jing-shaxian"
+      ]
+    },
+    {
+      "featureIds": [
+        "宜都郡",
+        "建平郡"
+      ],
+      "startYear": 210,
+      "endYear": 210,
+      "note": "刘备在这一年将临江改为宜都，传记另载向朗奉命督巫、秭归、夷道、夷陵四县。改郡与任官的具体月份未见记载，四县全年归属仍待核实。",
+      "sourceIds": [
+        "rc219-jing-song37",
+        "se-xianglang",
+        "se-wu",
+        "se-zigui",
+        "se-yiling"
+      ]
+    },
+    {
+      "featureIds": [
+        "长沙郡"
+      ],
+      "startYear": 211,
+      "endYear": 214,
+      "note": "长沙太守廖立受命于刘备；孙权已从长沙北部划置汉昌，任鲁肃为太守。长沙郡治临湘和汉昌郡的刘阳旧治都在这一片土地内，双方的县界尚不能细分。",
+      "sourceIds": [
+        "rc219-jing-liaoli",
+        "m208-w47",
+        "rc219-jing-liuyang",
+        "rc219-jing-linxiang"
+      ]
+    },
+    {
+      "featureIds": [
+        "长沙郡"
+      ],
+      "startYear": 209,
+      "endYear": 209,
+      "note": "长沙太守韩玄降刘备后，孙权在周瑜屯江陵时又把汉昌、刘阳等县给周瑜作奉邑。临湘与刘阳均在这一带，奉邑所及与刘方郡府实际管辖的界线尚不清楚。",
+      "sourceIds": [
+        "slider-shu-xianzhu",
+        "rc219-jing-zhouyu",
+        "rc219-jing-tongjian66",
+        "rc219-jing-liuyang",
+        "rc219-jing-linxiang"
+      ]
+    },
+    {
+      "featureIds": [
+        "武都郡"
+      ],
+      "startYear": 208,
+      "endYear": 214,
+      "note": "张鲁据汉中，武都另有下辨、河池等县及当地氐部。215 年曹操经过武都时苏则已任太守，他在此前哪一年到任，以及各县的归属，仍待考。",
+      "sourceIds": [
+        "m208-hyh",
+        "m208-w8",
+        "m208-w1",
+        "rc219-suze"
+      ]
+    },
+    {
+      "featureIds": [
+        "武都郡"
+      ],
+      "startYear": 219,
+      "endYear": 219,
+      "note": "刘备取得汉中后进逼下辨。曹操命杨阜迁武都吏民，郡治移往小槐里。史书没有记下刘备占领下辨，《华阳国志》记蜀汉至 229 年才取得武都、阴平。",
+      "sourceIds": [
+        "rc219-yangfu",
+        "m208-hyh",
+        "slider-shu-xianzhu"
+      ]
+    },
+    {
+      "featureIds": [
+        "阴平郡"
+      ],
+      "startYear": 208,
+      "endYear": 219,
+      "note": "阴平山地有多支氐、羌部众。218 年阴平氐首领强端斩吴兰，只能确定这一部的行动。刘备取汉中时争阴平、武都未成，至 229 年蜀汉才取得二郡。各部在此前的归属尚难尽知。",
+      "sourceIds": [
+        "m208-hyh",
+        "m208-w1"
+      ]
+    },
+    {
+      "featureIds": [
+        "上庸郡"
+      ],
+      "startYear": 210,
+      "endYear": 214,
+      "note": "上庸申耽先与张鲁往来，后受曹操任命。《魏略》没有把两件事系于确年；曹操设置上庸都尉则在 215 年。",
+      "sourceIds": [
+        "m208-w40",
+        "m208-w1",
+        "sw-review-shangyong"
+      ]
+    },
+    {
+      "featureIds": [
+        "魏兴郡"
+      ],
+      "startYear": 210,
+      "endYear": 214,
+      "note": "西城县原属汉中，215 年曹操才析置西城郡、设太守。张鲁据南郑期间，西城县由谁驻守仍待考。",
+      "sourceIds": [
+        "m208-w1",
+        "m208-hyh",
+        "sw-review-xicheng"
+      ]
+    },
+    {
+      "featureIds": [
+        "新城郡"
+      ],
+      "startYear": 210,
+      "endYear": 218,
+      "note": "房陵太守蒯祺见于 219 年孟达北攻的记载。其任职之年、早先各县与附近上庸申氏的关系都难确定。新城是后来的郡名。",
+      "sourceIds": [
+        "m208-w40",
+        "m208-hyh",
+        "sw-review-shangyong"
+      ]
+    },
+    {
+      "featureIds": [
+        "永昌郡"
+      ],
+      "startYear": 214,
+      "endYear": 214,
+      "note": "吕凯、王伉等人后来守境，诸葛亮也追述其长年守忠。214年永昌郡府何时归刘备，史书未记。",
+      "sourceIds": [
+        "sw-review-lihuilvkai",
+        "m208-hyn"
+      ]
+    },
+    {
+      "featureIds": [
+        "牂柯郡"
+      ],
+      "startYear": 214,
+      "endYear": 214,
+      "note": "刘备平蜀后任费诗为牂牁太守。费诗到任的时间未详，214年内郡府何时归附仍待考。",
+      "sourceIds": [
+        "rc219-feishi",
+        "m208-hyn"
+      ]
+    },
+    {
+      "featureIds": [
+        "朱提郡"
+      ],
+      "startYear": 210,
+      "endYear": 213,
+      "note": "这一时期地方长官难以系年。邓方随刘备入蜀，刘备平定成都后才领犍为属国。",
+      "sourceIds": [
+        "rc219-dengfang",
+        "m208-hyn"
+      ]
+    },
+    {
+      "featureIds": [
+        "朱提郡"
+      ],
+      "startYear": 214,
+      "endYear": 214,
+      "note": "刘备平蜀后，邓方出任犍为属国都尉。《华阳国志》总叙把朱提太守的任命一并记在214年，郡条则系在215年。",
+      "sourceIds": [
+        "rc219-dengfang",
+        "m208-hyn"
+      ]
+    },
+    {
+      "featureIds": [
+        "汶山郡"
+      ],
+      "startYear": 214,
+      "endYear": 214,
+      "note": "陈震在成都平定后领蜀郡北部都尉。当地在214年何时交接未见明确记载。",
+      "sourceIds": [
+        "rc219-chenzhen",
+        "slider-shu-xianzhu"
+      ]
+    },
+    {
+      "featureIds": [
+        "汉嘉郡"
+      ],
+      "startYear": 214,
+      "endYear": 214,
+      "note": "成都受降的记载没有交代严道及邻近山地如何交接。汉嘉郡设立时间在古籍中也有不同说法。",
+      "sourceIds": [
+        "m208-h113",
+        "sw-review-yandao",
+        "slider-shu-xianzhu",
+        "m208-h86",
+        "m208-j14"
+      ]
+    },
+    {
+      "featureIds": [
+        "涪陵郡"
+      ],
+      "startYear": 214,
+      "endYear": 214,
+      "note": "入蜀援军沿长江西上，史书明确点出白帝、江州和江阳。涪陵故治在支流上游，本年何时交接未详。",
+      "sourceIds": [
+        "slider-shu-xianzhu",
+        "m208-hyb",
+        "sw-review-fuling"
+      ]
+    },
+    {
+      "featureIds": [
+        "越嶲郡"
+      ],
+      "startYear": 214,
+      "endYear": 214,
+      "note": "成都受降的记载没有交代邛都的守将及交接日期。越嶲当地仍有能独立出兵的首领。",
+      "sourceIds": [
+        "slider-shu-xianzhu",
+        "slider-shu-liyan",
+        "m208-hyn"
+      ]
+    },
+    {
+      "featureIds": [
+        "建宁郡"
+      ],
+      "startYear": 210,
+      "endYear": 212,
+      "note": "刘璋任董和为益州太守，所治在滇池。传记未系到任年份，这几年的地方控制仍待核实。",
+      "sourceIds": [
+        "sw-review-donghe",
+        "sw-review-lihuilvkai",
+        "sw-review-dianchi"
+      ]
+    },
+    {
+      "featureIds": [
+        "建宁郡"
+      ],
+      "startYear": 214,
+      "endYear": 219,
+      "note": "刘备取成都后征益州太守董和入州府。继任者何时抵达滇池、各县何时归附，现有记载未能逐年厘清。",
+      "sourceIds": [
+        "sw-review-donghe",
+        "sw-review-lihuilvkai",
+        "m208-hyn"
+      ]
+    },
+    {
+      "featureIds": [
+        "云南郡"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "note": "云南县当时是永昌郡属县。吕凯、王伉守永昌的记载没有单独交代云南县，本地逐年控制仍不明。",
+      "sourceIds": [
+        "sw-review-yunnan",
+        "sw-review-lihuilvkai",
+        "m208-hyn"
+      ]
+    },
+    {
+      "featureIds": [
+        "兴古郡"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "note": "兴古郡于225年才分置。旧宛温县及周边地方首领的当年归属未详，牂牁太守的职权也不足以说明这里的驻守。",
+      "sourceIds": [
+        "m208-hyn",
+        "sw-review-wanwen",
+        "rc219-feishi"
+      ]
+    },
+    {
+      "featureIds": [
+        "涪陵郡"
+      ],
+      "startYear": 215,
+      "endYear": 215,
+      "note": "涪陵旧治在今彭水。长江沿线诸郡已经易手，现有材料能定年的县制变动在216年，215年本地接管情况待考。",
+      "sourceIds": [
+        "sw-review-fuling",
+        "rc219-huanyu-120",
+        "m208-hyb"
+      ]
+    },
+    {
+      "featureIds": [
+        "汉嘉郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "note": "史书记汉嘉太守黄元于222年举兵，未记他何年到任。严道及邻近山地在这些年由谁驻守，还缺能定年的当地记载。",
+      "sourceIds": [
+        "slider-shu-xianzhu",
+        "sw-review-yandao",
+        "m208-hys"
+      ]
+    },
+    {
+      "featureIds": [
+        "越嶲郡"
+      ],
+      "startYear": 215,
+      "endYear": 217,
+      "note": "邓方总督南中，高定等地方首领也能自行出兵。可定年的双方交锋在218年，这几年邛都及属县的守将与控制范围未详。",
+      "sourceIds": [
+        "m208-hyn",
+        "slider-shu-liyan"
+      ]
+    },
+    {
+      "featureIds": [
+        "越嶲郡"
+      ],
+      "startYear": 219,
+      "endYear": 219,
+      "note": "李严击退高定军以后，史书未交代谁接管越嶲各县。高定后来仍有自己的部众。",
+      "sourceIds": [
+        "slider-shu-liyan",
+        "m208-hyn"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "featureId": "梓潼郡",
+      "year": 211,
+      "place": "葭萌、白水",
+      "phases": [
+        {
+          "when": "建安十六年，刘备入蜀前",
+          "summary": "梓潼令和白水关将领原由刘璋任用。",
+          "sourceIds": [
+            "sw-review-wanglian",
+            "m208-hyh"
+          ]
+        },
+        {
+          "when": "涪城相会后",
+          "summary": "刘璋增兵给刘备，令其督白水军以讨张鲁。刘备驻葭萌，未立即出兵。刘璋仍任益州牧，葭萌驻军已由刘备统率。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "review-huayang-liuzhang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "梓潼郡",
+      "year": 212,
+      "place": "白水关、梓潼与涪城",
+      "phases": [
+        {
+          "when": "刘备与刘璋交恶",
+          "summary": "张松事泄被杀，刘璋令关戍不得再与刘备往来。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "review-huayang-liuzhang"
+          ]
+        },
+        {
+          "when": "双方决裂后",
+          "summary": "《先主传》建安十七年条记刘备斩白水军督杨怀，南下据涪。梓潼令王连闭城不降。《华阳国志·汉中志》将自葭萌南攻系于次年。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "sw-review-wanglian",
+            "m208-hyh"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "梓潼郡",
+      "year": 213,
+      "place": "葭萌、涪城",
+      "phases": [
+        {
+          "when": "建安十八年",
+          "summary": "刘备南攻后留霍峻守葭萌。张鲁部将要求同守未果，刘璋将领随后围城。",
+          "sourceIds": [
+            "m208-hyh",
+            "slider-shu-huojun"
+          ]
+        },
+        {
+          "when": "围城期间",
+          "summary": "霍峻守住葭萌，刘璋军未能攻克。南面的涪城也有两军交锋，局部战况不足以划定整片郡界。",
+          "sourceIds": [
+            "slider-shu-huojun",
+            "review-huayang-liuzhang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "梓潼郡",
+      "year": 214,
+      "place": "葭萌、梓潼",
+      "phases": [
+        {
+          "when": "成都降服之前",
+          "summary": "葭萌已由刘备部将霍峻守住。梓潼县令王连在刘备南攻时闭城拒降，各县并非同时改属。",
+          "sourceIds": [
+            "slider-shu-huojun",
+            "sw-review-wanglian"
+          ]
+        },
+        {
+          "when": "建安十九年夏及其后",
+          "summary": "刘璋出降。刘备改任王连为什邡令，后来分广汉置梓潼郡，任霍峻为太守。设郡具体年份有 214 年与 217 年等说。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "sw-review-wanglian",
+            "slider-shu-huojun",
+            "m208-hyh",
+            "slider-shu-zitong-date"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "东广汉郡",
+      "year": 214,
+      "place": "郪县、广汉县",
+      "phases": [
+        {
+          "when": "刘备取蜀期间",
+          "summary": "地志记诸葛亮部队到达郪县。广汉县长黄权则一直闭城坚守，两处县邑的易手日期未见确载。",
+          "sourceIds": [
+            "slider-shu-qi-geography",
+            "f208-huangquan"
+          ]
+        },
+        {
+          "when": "建安十九年夏，成都降服后",
+          "summary": "刘璋出降，黄权随后归附，刘备领益州牧。郪县与广汉县当时仍是广汉郡属县。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "f208-huangquan",
+            "m208-h113"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "东广汉郡",
+      "year": 218,
+      "place": "郪县",
+      "phases": [
+        {
+          "when": "建安二十三年",
+          "summary": "马秦、高胜等人在郪县起兵，部众达到数万人，进到资中。史书没有逐县记明其占据范围。",
+          "sourceIds": [
+            "slider-shu-liyan"
+          ]
+        },
+        {
+          "when": "同年平乱后",
+          "summary": "刘备在汉中作战，犍为太守李严率本郡兵出击，斩马秦、高胜。其余部众散去，复归民籍。",
+          "sourceIds": [
+            "slider-shu-liyan"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "鄱阳郡",
+      "year": 216,
+      "place": "鄱阳",
+      "phases": [
+        {
+          "when": "建安二十一年",
+          "summary": "鄱阳人尤突接受曹操所授印绶，聚众起事，丹阳郡的陵阳、始安、泾县也有人响应。史书未列尤突控制的鄱阳属县。",
+          "sourceIds": [
+            "se-heqi"
+          ]
+        },
+        {
+          "when": "同年，月日未载",
+          "summary": "孙权部将贺齐、陆逊击败尤突，起事部众归服。",
+          "sourceIds": [
+            "se-heqi"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "鄱阳郡",
+      "year": 226,
+      "place": "鄱阳",
+      "phases": [
+        {
+          "when": "黄武四年冬十二月（公元 226 年初）",
+          "summary": "彭绮在鄱阳自称将军，攻下数县。史书没有列出所陷县名，难以划出他控制的边界。",
+          "sourceIds": [
+            "m208-w47",
+            "slider-wu-calendar"
+          ]
+        },
+        {
+          "when": "彭绮起兵后",
+          "summary": "孙权任周鲂为鄱阳太守，与胡综合兵讨彭绮。次年正月才见擒获彭绮的记载。",
+          "sourceIds": [
+            "slider-zhoufang",
+            "m208-w47"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "鄱阳郡",
+      "year": 227,
+      "place": "鄱阳",
+      "phases": [
+        {
+          "when": "黄武六年春正月",
+          "summary": "周鲂、胡综等擒获彭绮，把他送到武昌。此前遭彭绮攻陷的各县何时恢复秩序，史书没有逐县记载。",
+          "sourceIds": [
+            "m208-w47",
+            "slider-zhoufang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "广平郡",
+      "year": 220,
+      "place": "魏郡西部",
+      "phases": [
+        {
+          "sourceIds": [
+            "m208-w1",
+            "m208-w2"
+          ],
+          "when": "建安二十五年正月",
+          "summary": "曹操在洛阳去世，曹丕继任魏王。当地所奉的曹氏政权由父转子。"
+        },
+        {
+          "sourceIds": [
+            "m208-w2"
+          ],
+          "when": "延康元年冬十月",
+          "summary": "曹丕受汉献帝禅让，称帝建魏。这一年先后经历魏王继位与汉魏更替。"
+        }
+      ]
+    },
+    {
+      "featureId": "阳平郡",
+      "year": 220,
+      "place": "魏郡东部一带",
+      "phases": [
+        {
+          "sourceIds": [
+            "m208-w1",
+            "m208-w2"
+          ],
+          "when": "建安二十五年正月",
+          "summary": "曹操在洛阳去世，曹丕继任魏王。当地所奉的曹氏政权由父转子。"
+        },
+        {
+          "sourceIds": [
+            "m208-w2"
+          ],
+          "when": "延康元年冬十月",
+          "summary": "曹丕受汉献帝禅让，称帝建魏。这一年先后经历魏王继位与汉魏更替。"
+        }
+      ]
+    },
+    {
+      "featureId": "平阳郡",
+      "year": 220,
+      "place": "河东平阳一带",
+      "phases": [
+        {
+          "sourceIds": [
+            "m208-w1",
+            "m208-w2"
+          ],
+          "when": "建安二十五年正月",
+          "summary": "曹操在洛阳去世，曹丕继任魏王。当地所奉的曹氏政权由父转子。"
+        },
+        {
+          "sourceIds": [
+            "m208-w2"
+          ],
+          "when": "延康元年冬十月",
+          "summary": "曹丕受汉献帝禅让，称帝建魏。这一年先后经历魏王继位与汉魏更替。"
+        }
+      ]
+    },
+    {
+      "featureId": "长沙郡",
+      "year": 215,
+      "place": "长沙郡",
+      "phases": [
+        {
+          "when": "建安二十年，吕蒙进兵",
+          "summary": "关羽逐走孙权所置长吏。吕蒙进军荆南，长沙、桂阳归服，零陵太守郝普后来也交城。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "m208-w47"
+          ]
+        },
+        {
+          "when": "孙、刘议和后",
+          "summary": "长沙划归孙权。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "m208-w47"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "桂阳郡",
+      "year": 215,
+      "place": "桂阳郡",
+      "phases": [
+        {
+          "when": "建安二十年，吕蒙进兵",
+          "summary": "关羽逐走孙权所置长吏。吕蒙进军荆南，长沙、桂阳归服，零陵太守郝普后来也交城。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "m208-w47"
+          ]
+        },
+        {
+          "when": "孙、刘议和后",
+          "summary": "桂阳划归孙权。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "m208-w47"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "零陵郡",
+      "year": 215,
+      "place": "零陵郡",
+      "phases": [
+        {
+          "when": "建安二十年，吕蒙进兵",
+          "summary": "长沙、桂阳归服后，零陵太守郝普起初守城，随后受吕蒙劝诱交城。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "m208-w47"
+          ]
+        },
+        {
+          "when": "孙、刘议和后",
+          "summary": "零陵划归刘备。吕蒙曾经取得郡城，和议后的归属与进兵时不同。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "m208-w47"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "湘东郡",
+      "year": 215,
+      "place": "酃县、茶陵一带",
+      "phases": [
+        {
+          "when": "建安二十年，吕蒙进兵",
+          "summary": "关羽逐走孙权所置长吏。吕蒙进军荆南，长沙、桂阳归服，零陵太守郝普后来也交城。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "m208-w47"
+          ]
+        },
+        {
+          "when": "孙、刘议和后",
+          "summary": "酃、茶陵旧属长沙。长沙按和议归孙权，两县具体交接日期未见记载。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "m208-w47",
+            "se-ling",
+            "se-chaling"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "衡阳郡",
+      "year": 215,
+      "place": "湘南、湘乡一带",
+      "phases": [
+        {
+          "when": "建安二十年，吕蒙进兵",
+          "summary": "关羽逐走孙权所置长吏。吕蒙进军荆南，长沙、桂阳归服，零陵太守郝普后来也交城。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "m208-w47"
+          ]
+        },
+        {
+          "when": "孙、刘议和后",
+          "summary": "地块内的湘南旧县属长沙，湘乡属零陵。按和议，前者在孙权一侧，后者在刘备一侧。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "m208-w47",
+            "se-xiangnan",
+            "se-xiangxiang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "零陵郡",
+      "year": 219,
+      "place": "零陵",
+      "phases": [
+        {
+          "when": "孙权出兵以前",
+          "summary": "215 年议和后，零陵郡归刘备一方。关羽北攻襄樊时，荆州后方仍由其部属驻守。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "m208-w47"
+          ]
+        },
+        {
+          "when": "建安二十四年冬",
+          "summary": "孙权军取公安、江陵，关羽兵败，原由刘备一方治理的荆州诸郡相继转归孙权。零陵各县的交接日期未详。",
+          "sourceIds": [
+            "m208-w47"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南郡",
+      "year": 219,
+      "place": "江陵、公安",
+      "phases": [
+        {
+          "when": "孙权出兵以前",
+          "summary": "215 年议和后，南郡归刘备一方。关羽北攻襄樊时，荆州后方仍由其部属驻守。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "m208-w47"
+          ]
+        },
+        {
+          "when": "建安二十四年冬",
+          "summary": "吕蒙袭公安，南郡太守糜芳以城降，吕蒙据江陵。其后关羽兵败。",
+          "sourceIds": [
+            "m208-w47"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南乡郡",
+      "year": 208,
+      "place": "南阳西部、南乡",
+      "phases": [
+        {
+          "when": "分郡以前",
+          "summary": "筑阳、南乡等县原属南阳郡。",
+          "sourceIds": [
+            "m208-h112",
+            "review-zhuyang"
+          ]
+        },
+        {
+          "when": "秋，曹操南下后",
+          "summary": "刘琮降曹操。曹操在这一年从南阳西部析置南乡郡，设郡的月份和各县接管次序未载。",
+          "sourceIds": [
+            "sgz01",
+            "m208-j15"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南乡郡",
+      "year": 219,
+      "place": "南乡郡与襄樊战场",
+      "phases": [
+        {
+          "when": "秋，关羽围樊",
+          "summary": "曹操一方的南乡太守傅方与荆州刺史胡修归降关羽。记载指明了二人的去向，未载南乡郡城或各县同时易手。",
+          "sourceIds": [
+            "rc219-tongjian68"
+          ]
+        },
+        {
+          "when": "冬，徐晃解围时",
+          "summary": "徐晃攻破关羽的围垒，傅方、胡修战死。关羽撤围。",
+          "sourceIds": [
+            "rc219-tongjian68"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "长沙郡",
+      "year": 210,
+      "place": "长沙与汉昌",
+      "phases": [
+        {
+          "when": "分郡以前",
+          "summary": "长沙太守韩玄降刘备；周瑜领南郡太守时，孙权已把刘阳、汉昌等县给周瑜作奉邑。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "rc219-jing-zhouyu"
+          ]
+        },
+        {
+          "when": "建安十五年",
+          "summary": "孙权从长沙析置汉昌郡，以鲁肃为太守，屯陆口。长沙郡治临湘在刘备一侧，刘阳属孙权的汉昌郡，两地都在这片地图内。",
+          "sourceIds": [
+            "m208-w47",
+            "rc219-jing-liuyang",
+            "rc219-jing-linxiang",
+            "rc219-jing-liaoli"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南郡",
+      "year": 210,
+      "place": "江陵、公安",
+      "phases": [
+        {
+          "when": "周瑜在世时",
+          "summary": "周瑜领南郡太守，屯江陵。刘备已在江南岸的公安立营。",
+          "sourceIds": [
+            "rc219-jing-tongjian66",
+            "rc219-jing-chengpu"
+          ]
+        },
+        {
+          "when": "周瑜去世后",
+          "summary": "程普接任南郡太守。鲁肃劝孙权把荆州土地借给刘备，孙权同意，程普随后复领江夏。由此推定江陵转入刘备一方，交接月份不详。",
+          "sourceIds": [
+            "rc219-jing-chengpu",
+            "rc219-jing-tongjian66"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "宜都郡",
+      "year": 219,
+      "place": "宜都、夷陵",
+      "phases": [
+        {
+          "when": "孙权进兵以前",
+          "summary": "刘备任命的宜都太守樊友仍领郡。",
+          "sourceIds": [
+            "rc219-jing-luxun"
+          ]
+        },
+        {
+          "when": "建安二十四年十一月",
+          "summary": "樊友弃郡，郡中官吏归降陆逊。陆逊取得夷道等地，随后驻夷陵、守峡口。",
+          "sourceIds": [
+            "rc219-jing-luxun",
+            "m208-w47",
+            "se-yiling"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "建平郡",
+      "year": 219,
+      "place": "秭归、巫县",
+      "phases": [
+        {
+          "when": "孙权西进以前",
+          "summary": "孟达奉刘备之命，由秭归北上攻房陵。秭归当时尚是刘备一方的出兵地。",
+          "sourceIds": [
+            "rc219-jing-liufeng",
+            "se-zigui"
+          ]
+        },
+        {
+          "when": "是年冬，陆逊进兵",
+          "summary": "陆逊部取秭归，当地文布、邓凯等曾组织抵抗。巫县也在这片土地内，交接日期未见明载。",
+          "sourceIds": [
+            "m208-w47",
+            "rc219-jing-luxun",
+            "se-wu",
+            "se-zigui"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "衡阳郡",
+      "year": 219,
+      "place": "湘南、湘乡",
+      "phases": [
+        {
+          "when": "孙权进兵以前",
+          "summary": "湘南原属长沙，湘乡原属零陵。按 215 年和议，湘南在孙权一侧，湘乡在刘备一侧。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "rc219-hy-six",
+            "se-xiangnan",
+            "se-xiangxiang"
+          ]
+        },
+        {
+          "when": "荆州战事之后",
+          "summary": "孙权夺取江陵，刘备失去荆州根据地。湘南此前已在孙权一侧。湘乡等零陵属县何时交接仍无确切记载。",
+          "sourceIds": [
+            "m208-w47",
+            "rc219-hy-six",
+            "se-xiangnan",
+            "se-xiangxiang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "武陵郡",
+      "year": 219,
+      "place": "武陵郡",
+      "phases": [
+        {
+          "when": "孙权进兵以前",
+          "summary": "215 年和议将武陵留给刘备。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "rc219-hy-six"
+          ]
+        },
+        {
+          "when": "建安二十四年冬及其后",
+          "summary": "孙权军夺取荆州。此后武陵部从事樊伷起兵，试图使武陵回归刘备，潘濬奉命平乱。武陵各县何时易手、潘濬哪一年平乱，均无确切记年。",
+          "sourceIds": [
+            "m208-w47",
+            "rc219-jing-panjun"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南阳郡",
+      "year": 218,
+      "place": "南阳郡治宛城",
+      "phases": [
+        {
+          "when": "建安二十三年十月以前",
+          "summary": "南阳太守与宛城守将在曹操一方任职。",
+          "sourceIds": [
+            "m208-w1",
+            "rc219-jing-caoren"
+          ]
+        },
+        {
+          "when": "十月起",
+          "summary": "宛城守将侯音等扣押南阳太守据城，旁县也有数千人响应。曹仁奉命围宛，城内与城外的控守分开。",
+          "sourceIds": [
+            "m208-w1",
+            "rc219-jing-caoren"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南阳郡",
+      "year": 219,
+      "place": "南阳郡治宛城",
+      "phases": [
+        {
+          "when": "承上年之围",
+          "summary": "侯音据守宛城，曹仁围攻。邻县响应的范围未能逐县确定。",
+          "sourceIds": [
+            "m208-w1",
+            "rc219-jing-caoren"
+          ]
+        },
+        {
+          "when": "建安二十四年正月",
+          "summary": "曹仁攻破宛城，斩侯音，随后回屯樊城。宛城重新归入曹操一方。",
+          "sourceIds": [
+            "m208-w1",
+            "rc219-jing-caoren"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "江夏郡",
+      "year": 208,
+      "place": "江夏、沔口与夏口",
+      "phases": [
+        {
+          "when": "建安十三年春",
+          "summary": "孙权进攻黄祖，吴军突破沔口防守、攻入城中，黄祖逃走后被杀。",
+          "sourceIds": [
+            "m208-w47",
+            "f208-w55"
+          ]
+        },
+        {
+          "when": "黄祖死后",
+          "summary": "刘表长子刘琦出任江夏太守。刘表死后，刘琦所部与南撤的刘备会合，同至夏口。",
+          "sourceIds": [
+            "se-kongming",
+            "slider-shu-xianzhu"
+          ]
+        },
+        {
+          "when": "秋，刘琮向曹操投降后",
+          "summary": "文聘归曹，先追击刘备，随后受命为曹操一方的江夏太守，负责与孙权接壤的边地。几方活动地点不能勾出这一年全郡的边界。",
+          "sourceIds": [
+            "rc219-jing-wenpin",
+            "m208-w47"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "汉中郡",
+      "year": 215,
+      "place": "阳平关、南郑",
+      "phases": [
+        {
+          "when": "曹军攻阳平关时",
+          "summary": "张鲁以南郑为治所，命弟张卫等据守阳平关。",
+          "sourceIds": [
+            "m208-w1",
+            "m208-w8"
+          ]
+        },
+        {
+          "when": "秋七月",
+          "summary": "曹军攻破阳平关，张鲁奔巴中。曹操进入南郑，接收府库。",
+          "sourceIds": [
+            "m208-w1"
+          ]
+        },
+        {
+          "when": "冬十一月至十二月",
+          "summary": "十一月，张鲁从巴中率余众向曹操投降。十二月，曹操从南郑北还，留夏侯渊驻守汉中。",
+          "sourceIds": [
+            "m208-w1",
+            "m208-w8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "汉中郡",
+      "year": 218,
+      "place": "阳平关",
+      "phases": [
+        {
+          "when": "建安二十三年",
+          "summary": "刘备进兵汉中，驻阳平关一带，与曹操部将夏侯渊、张郃相持。",
+          "sourceIds": [
+            "slider-shu-xianzhu"
+          ]
+        },
+        {
+          "when": "秋七月至九月",
+          "summary": "曹操西征，九月抵达长安。双方在汉中的胜负要到次年才见分晓。",
+          "sourceIds": [
+            "m208-w1",
+            "slider-shu-xianzhu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "汉中郡",
+      "year": 219,
+      "place": "定军山、阳平",
+      "phases": [
+        {
+          "when": "春",
+          "summary": "刘备自阳平南渡沔水，进据定军山。正月，黄忠击斩夏侯渊。",
+          "sourceIds": [
+            "m208-w1",
+            "slider-shu-xianzhu"
+          ]
+        },
+        {
+          "when": "三月",
+          "summary": "曹操亲率兵出斜谷，在阳平与刘备相持。",
+          "sourceIds": [
+            "m208-w1",
+            "slider-shu-xianzhu"
+          ]
+        },
+        {
+          "when": "五月",
+          "summary": "曹操率军退回长安，刘备取得汉中。",
+          "sourceIds": [
+            "m208-w1",
+            "slider-shu-xianzhu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "武都郡",
+      "year": 215,
+      "place": "散关、河池",
+      "phases": [
+        {
+          "when": "春三月",
+          "summary": "曹操西征张鲁，抵达陈仓后打算从武都进入氐地。氐人封道，张郃、朱灵奉命攻破阻拦。",
+          "sourceIds": [
+            "m208-w1",
+            "rc219-suze"
+          ]
+        },
+        {
+          "when": "夏四月至五月",
+          "summary": "四月曹军出散关，抵达武都河池。五月曹操攻破氐王窦茂。",
+          "sourceIds": [
+            "m208-w1",
+            "m208-hyh"
+          ]
+        },
+        {
+          "when": "张鲁败后",
+          "summary": "此前曾为曹军引路的武都太守苏则，安抚了郡治下辨一带的氐部。",
+          "sourceIds": [
+            "rc219-suze",
+            "m208-hyh"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "武都郡",
+      "year": 217,
+      "place": "下辨",
+      "phases": [
+        {
+          "when": "建安二十二年冬",
+          "summary": "刘备遣张飞、马超、吴兰等屯下辨，武都郡治就在这里。",
+          "sourceIds": [
+            "m208-w1",
+            "m208-hyh"
+          ]
+        },
+        {
+          "when": "下辨争夺期间",
+          "summary": "雷定等七部响应刘备军，曹操派曹洪迎击。两军胜负见于次年春。",
+          "sourceIds": [
+            "m208-w1",
+            "rc219-yangfu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "武都郡",
+      "year": 218,
+      "place": "下辨",
+      "phases": [
+        {
+          "when": "春",
+          "summary": "曹洪击败吴兰，斩其部将任夔。",
+          "sourceIds": [
+            "m208-w1"
+          ]
+        },
+        {
+          "when": "三月",
+          "summary": "据《武帝纪》，张飞、马超退往汉中，阴平氐首领强端斩吴兰。刘备这次未能取得武都。",
+          "sourceIds": [
+            "m208-w1",
+            "slider-shu-xianzhu",
+            "rc219-yangfu",
+            "m208-hyh"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "上庸郡",
+      "year": 215,
+      "place": "锡、上庸",
+      "phases": [
+        {
+          "when": "此前，确年未详",
+          "summary": "申耽在上庸一带聚众，曾与汉中的张鲁往来。",
+          "sourceIds": [
+            "m208-w40"
+          ]
+        },
+        {
+          "when": "秋七月所记",
+          "summary": "曹操取得南郑后，在锡、上庸设置都尉。《魏略》记申耽曾受曹操任命为上庸都尉，其受任月份未载。",
+          "sourceIds": [
+            "m208-w1",
+            "m208-w40"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "魏兴郡",
+      "year": 215,
+      "place": "西城、安阳",
+      "phases": [
+        {
+          "when": "分郡前",
+          "summary": "西城、安阳原属汉中。西城县城由谁驻守，史书没有交代。",
+          "sourceIds": [
+            "m208-w1",
+            "m208-hyh"
+          ]
+        },
+        {
+          "when": "秋七月所记",
+          "summary": "曹操取得南郑后，以西城、安阳设西城郡，置太守。",
+          "sourceIds": [
+            "m208-w1",
+            "m208-hyh"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "新城郡",
+      "year": 219,
+      "place": "房陵",
+      "phases": [
+        {
+          "when": "孟达北进前",
+          "summary": "蒯祺时任房陵太守。",
+          "sourceIds": [
+            "m208-w40"
+          ]
+        },
+        {
+          "when": "建安二十四年，月份未载",
+          "summary": "刘备遣孟达自秭归北攻房陵，蒯祺为孟达部众所杀。孟达继而进攻上庸。",
+          "sourceIds": [
+            "m208-w40",
+            "m208-hyh"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "上庸郡",
+      "year": 219,
+      "place": "上庸",
+      "phases": [
+        {
+          "when": "孟达攻下房陵后",
+          "summary": "孟达续攻上庸，刘封奉刘备之命，从汉中顺沔水而下，统领孟达军。",
+          "sourceIds": [
+            "m208-w40",
+            "slider-shu-xianzhu"
+          ]
+        },
+        {
+          "when": "两军会合后",
+          "summary": "上庸太守申耽率众降刘备，遣家属、宗族往成都。刘备让他继续领上庸太守。具体月份未载。",
+          "sourceIds": [
+            "m208-w40",
+            "m208-hyh"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "魏兴郡",
+      "year": 219,
+      "place": "西城",
+      "phases": [
+        {
+          "when": "此前，建安二十年（215）",
+          "summary": "西城郡由曹操分置。",
+          "sourceIds": [
+            "m208-w1",
+            "m208-hyh"
+          ]
+        },
+        {
+          "when": "申耽降刘备后",
+          "summary": "刘备任申耽之弟申仪为西城太守。任命可考，西城各县的交接经过与月份未载。",
+          "sourceIds": [
+            "m208-w40",
+            "m208-hyh"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "广汉郡",
+      "year": 213,
+      "place": "绵竹、雒城",
+      "phases": [
+        {
+          "when": "建安十八年，刘备向成都进兵",
+          "summary": "刘璋派李严到绵竹阻击。李严率部归降，绵竹令费诗也举城迎刘备。",
+          "sourceIds": [
+            "slider-shu-liyan",
+            "rc219-feishi"
+          ]
+        },
+        {
+          "when": "刘备进围雒城",
+          "summary": "刘璋之子刘循守雒城。围攻持续到次年夏，绵竹与雒城的归属并不同步。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "review-huayang-liuzhang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "广汉郡",
+      "year": 214,
+      "place": "雒城",
+      "phases": [
+        {
+          "when": "年初",
+          "summary": "刘循仍为刘璋守雒城，刘备继续围攻。",
+          "sourceIds": [
+            "slider-shu-xianzhu"
+          ]
+        },
+        {
+          "when": "建安十九年夏",
+          "summary": "刘备攻破雒城，随即南下围成都。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "review-huayang-liuzhang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "蜀郡",
+      "year": 214,
+      "place": "成都",
+      "phases": [
+        {
+          "when": "雒城失守后",
+          "summary": "刘备进至成都，张飞、赵云等先后会师。刘璋据城抵抗。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "rc219-zhang-zhao",
+            "review-huayang-liuzhang"
+          ]
+        },
+        {
+          "when": "围城数十日后",
+          "summary": "简雍入城劝说刘璋。刘璋出降，刘备领益州牧。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "review-huayang-liuzhang",
+            "rc219-hy-six"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "巴东郡",
+      "year": 214,
+      "place": "白帝、鱼复",
+      "phases": [
+        {
+          "when": "荆州军入峡前",
+          "summary": "鱼复一带属于刘璋所辖的巴东郡。",
+          "sourceIds": [
+            "m208-hyb",
+            "review-huayang-liuzhang"
+          ]
+        },
+        {
+          "when": "建安十九年，荆州援军西上",
+          "summary": "诸葛亮、张飞、赵云等溯江进入巴东。《先主传》点名白帝，《华阳国志》记降下巴东后再进巴郡。",
+          "sourceIds": [
+            "slider-shu-xianzhu",
+            "review-huayang-liuzhang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "巴郡",
+      "year": 214,
+      "place": "江州",
+      "phases": [
+        {
+          "when": "荆州军沿江抵达",
+          "summary": "刘璋部将在江州拒守。",
+          "sourceIds": [
+            "rc219-zhang-zhao",
+            "review-huayang-liuzhang"
+          ]
+        },
+        {
+          "when": "江州失守后",
+          "summary": "张飞俘严颜，敬其气节，待以宾客。赵云由江州另取水路前往江阳。",
+          "sourceIds": [
+            "rc219-zhang-zhao",
+            "review-huayang-liuzhang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "江阳郡",
+      "year": 214,
+      "place": "江阳",
+      "phases": [
+        {
+          "when": "江州军西来之前",
+          "summary": "刘璋在213年设江阳郡，以原来的都尉成存为太守。",
+          "sourceIds": [
+            "m208-hys"
+          ]
+        },
+        {
+          "when": "江州失守后",
+          "summary": "赵云从江州分兵沿外水取江阳，随后在成都与诸军会合。史书未载江阳交接的月份。",
+          "sourceIds": [
+            "rc219-zhang-zhao",
+            "review-huayang-liuzhang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "犍为郡",
+      "year": 214,
+      "place": "犍为",
+      "phases": [
+        {
+          "when": "刘备与刘璋交战时",
+          "summary": "赵云在江州与诸军分道。《华阳国志》记他这一路先后平定江阳、犍为。",
+          "sourceIds": [
+            "rc219-zhang-zhao",
+            "review-huayang-liuzhang"
+          ]
+        },
+        {
+          "when": "成都平定后",
+          "summary": "刘备任李严为犍为太守，负责郡政。",
+          "sourceIds": [
+            "slider-shu-liyan",
+            "rc219-hy-six"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "巴西郡",
+      "year": 214,
+      "place": "巴西",
+      "phases": [
+        {
+          "when": "刘璋治蜀时",
+          "summary": "刘璋曾任庞羲为巴西太守，郡府原向刘璋负责。",
+          "sourceIds": [
+            "m208-hyb",
+            "review-huayang-liuzhang"
+          ]
+        },
+        {
+          "when": "荆州援军西上后",
+          "summary": "张飞进军巴西，郡功曹龚谌迎接。成都平定后，张飞领巴西太守。",
+          "sourceIds": [
+            "review-huayang-liuzhang",
+            "rc219-zhang-zhao"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "巴西郡",
+      "year": 215,
+      "place": "宕渠、蒙头、荡石",
+      "phases": [
+        {
+          "when": "建安二十年，曹操得汉中后",
+          "summary": "曹操以杜濩为巴西太守。刘备一方的张飞也领巴西太守，两方各有任命。",
+          "sourceIds": [
+            "m208-w1",
+            "rc219-zhang-zhao"
+          ]
+        },
+        {
+          "when": "张鲁降曹后",
+          "summary": "《华阳国志》记刘备派黄权迎张鲁未及，转而击败曹操所任的三巴太守。",
+          "sourceIds": [
+            "rc219-hy-six"
+          ]
+        },
+        {
+          "when": "张郃从汉中南下",
+          "summary": "张郃深入宕渠、蒙头、荡石，与张飞相持五十余日。张飞从别道击败张郃，张郃退回南郑。《华阳国志》将这场交锋系于建安二十年，未载撤军确日。",
+          "sourceIds": [
+            "rc219-zhang-zhao",
+            "rc219-hy-six"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "越嶲郡",
+      "year": 218,
+      "place": "高定所部与新道县",
+      "phases": [
+        {
+          "when": "建安二十三年",
+          "summary": "越嶲地方首领高定派兵围新道县。《李严传》以高定来自越嶲记这件事，新道的确切故址尚有争论。",
+          "sourceIds": [
+            "slider-shu-liyan"
+          ]
+        },
+        {
+          "when": "李严赴援",
+          "summary": "犍为太守李严赶来救援，高定军退去。郡内各地由谁驻守，史书没有详列。",
+          "sourceIds": [
+            "slider-shu-liyan",
+            "m208-hyn"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "犍为郡",
+      "year": 218,
+      "place": "资中（今四川资阳）",
+      "phases": [
+        {
+          "when": "建安二十三年",
+          "summary": "马秦、高胜在郪县起兵，部众到达资中。资中属犍为郡，故城在今四川资阳。",
+          "sourceIds": [
+            "slider-shu-liyan",
+            "rc219-zizhong",
+            "m208-h113"
+          ]
+        },
+        {
+          "when": "李严在犍为出兵后",
+          "summary": "李严率本郡兵讨平马秦、高胜，余众解散。史书只说起事部众到了资中，未记县城失守。",
+          "sourceIds": [
+            "slider-shu-liyan"
+          ]
+        }
+      ]
+    }
+  ]
+}

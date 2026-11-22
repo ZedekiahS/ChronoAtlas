@@ -1,0 +1,5 @@
+# Evidence-pool manifests are hashed byte-for-byte in portable SQLite seeds.
+data/evidence-pool/*.json text eol=lf
+
+# Published reader releases are verified by their content digest.
+data/reader-releases/*.json text eol=lf

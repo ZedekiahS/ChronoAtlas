@@ -1,0 +1,610 @@
+{
+  "sources": [
+    {
+      "id": "jn-hua",
+      "title": "《晋书》卷六十一《华轶传》",
+      "url": "https://zh.wikisource.org/zh-hant/晉書/卷061#華軼",
+      "summary": "华轶受洛阳朝廷任命为江州刺史，拒绝司马睿节制。豫章太守周广等响应讨华轶的军队。"
+    },
+    {
+      "id": "jn-zhou",
+      "title": "《晋书》卷五十八《周处传》附周玘、《周访传》",
+      "url": "https://zh.wikisource.org/zh-hant/晉書/卷058",
+      "summary": "记周访在彭泽讨华轶，击杜弢部于豫章、庐陵和南康，以及周氏参与江东起兵的经过。"
+    },
+    {
+      "id": "jn-qu",
+      "title": "《元和郡县图志》卷二十五·润州丹阳县",
+      "url": "https://ctext.org/wiki.pl?chapter=205570&if=gb",
+      "summary": "练湖条追记陈敏据江东时，命其弟引水灌溉云阳一带；该地对应晋曲阿县。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "jin-280-317:毗陵典农校尉"
+      ],
+      "startYear": 306,
+      "endYear": 306,
+      "controller": "陈敏",
+      "status": "regional-influence",
+      "note": "曲阿、丹徒所在地区，当时属毗陵郡。陈敏据江东期间命其弟筑练塘、引水灌田。结合曲阿旧址和陈氏政权存续的年份，推定306年曲阿一带在其势力范围内，修塘的确年不详。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·江州郡县及扬州诸郡"
+        },
+        {
+          "sourceId": "ja-chen",
+          "locator": "陈敏传·据江东与败亡"
+        },
+        {
+          "sourceId": "jn-qu",
+          "locator": "润州丹阳县·练湖"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:豫章郡"
+      ],
+      "startYear": 308,
+      "endYear": 310,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "南昌、海昏是豫章郡的旧县。陈敏败后，江州重见晋刺史，后来任刺史的华轶奉洛阳朝廷之命，豫章太守周广也在任。由这些官署前后相承推定郡府归晋；华轶到任的确年不详。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·江州郡县及扬州诸郡"
+        },
+        {
+          "sourceId": "jn-hua",
+          "locator": "华轶受洛京所遣，豫章太守周广等参加州中军政"
+        },
+        {
+          "sourceId": "ja-yuan",
+          "locator": "元帝纪·镇建邺、讨华轶及在建康称晋王"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:豫章郡"
+      ],
+      "startYear": 312,
+      "endYear": 314,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "华轶败亡后，豫章太守周广所响应的建邺军取得江州。后来晋将周访在豫章迎战杜弢部众。据两端的任守和战事推定南昌、海昏附近的郡政归晋。",
+      "citations": [
+        {
+          "sourceId": "jn-hua",
+          "locator": "华轶受洛京所遣，豫章太守周广等参加州中军政"
+        },
+        {
+          "sourceId": "jn-zhou",
+          "locator": "周访传·彭泽、豫章、庐陵及南康的守军和郡守"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年二月、三月·晋军与杜弢别将作战"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:豫章郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "张彦败死后，周访继续追击杜弘。史载他受举为豫章太守，推定南昌、海昏一带由奉晋的江东军府掌管。",
+      "citations": [
+        {
+          "sourceId": "jn-zhou",
+          "locator": "周访传·彭泽、豫章、庐陵及南康的守军和郡守"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年二月、三月·晋军与杜弢别将作战"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·江州郡县及扬州诸郡"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:鄱阳郡"
+      ],
+      "startYear": 308,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "鄱阳、余汗均列在晋鄱阳郡。陈敏之乱后，江州先有奉洛阳诏令的刺史，311年以后转受建邺晋方节制。据州郡建置和江州军府的承接，推定鄱阳郡府名义归晋。两县各年的驻军不详。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·江州郡县及扬州诸郡"
+        },
+        {
+          "sourceId": "jn-hua",
+          "locator": "华轶受洛京所遣，豫章太守周广等参加州中军政"
+        },
+        {
+          "sourceId": "ja-yuan",
+          "locator": "元帝纪·镇建邺、讨华轶及在建康称晋王"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:临川郡"
+      ],
+      "startYear": 308,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "临汝、南城属晋临川郡。江州政务先后由奉晋的刺史和建邺军府掌管。315年仍见晋临川内史谢摛，他战死的海昏在豫章。由郡国建置及这次任官推定临川郡府名义归晋。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·江州郡县及扬州诸郡"
+        },
+        {
+          "sourceId": "jn-hua",
+          "locator": "华轶受洛京所遣，豫章太守周广等参加州中军政"
+        },
+        {
+          "sourceId": "ja-huai",
+          "locator": "愍帝纪·建兴三年二月临川内史谢摛战于海昏"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:庐陵郡"
+      ],
+      "startYear": 308,
+      "endYear": 314,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "晋庐陵郡有石阳、巴丘，南面的赣县已经分属晋南康郡。这些郡同在江州。陈敏败后，江州先后由华轶、建邺军府节制，后来周访讨杜弘时仍见南康太守率兵。由郡县及前后守方推定名义归晋。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·江州郡县及扬州诸郡"
+        },
+        {
+          "sourceId": "jn-hua",
+          "locator": "华轶受洛京所遣，豫章太守周广等参加州中军政"
+        },
+        {
+          "sourceId": "jn-zhou",
+          "locator": "周访传·彭泽、豫章、庐陵及南康的守军和郡守"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:庐陵郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "周访围攻退守庐陵的杜弘，杜弘突围入南康，又遭当地太守率军截击。由杜弘离去和晋方郡守仍领兵推定，石阳及其南面的赣县一带仍属晋。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·江州郡县及扬州诸郡"
+        },
+        {
+          "sourceId": "jn-zhou",
+          "locator": "周访传·彭泽、豫章、庐陵及南康的守军和郡守"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年二月、三月·晋军与杜弢别将作战"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:豫章郡",
+        "jin-280-317:鄱阳郡",
+        "jin-280-317:临川郡",
+        "jin-280-317:庐陵郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "317年三月司马睿在建康称晋王。江州此前已由建康军府节制，315年后杜弢部众也已退出豫章、庐陵。由江州诸郡的建置和守方推定本郡名义归建康晋王政权，司马睿于次年称帝。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·江州郡县及扬州诸郡"
+        },
+        {
+          "sourceId": "ja-yuan",
+          "locator": "元帝纪·镇建邺、讨华轶及在建康称晋王"
+        },
+        {
+          "sourceId": "jn-zhou",
+          "locator": "周访传·彭泽、豫章、庐陵及南康的守军和郡守"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年二月、三月·晋军与杜弢别将作战"
+        }
+      ]
+    }
+  ],
+  "factionHolds": [
+    {
+      "featureIds": ["jin-280-317:江夏郡-补片"],
+      "startYear": 303,
+      "endYear": 303,
+      "note": "陈贞等攻陷的是以武昌县为治的武昌郡。北面的旧江夏地块没有可对应的城池失陷记载。",
+      "sourceIds": ["ja-z85", "ja-gd"]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:豫章郡"
+      ],
+      "startYear": 304,
+      "endYear": 307,
+      "note": "303年张昌部将陈贞攻陷豫章。304年石冰、张昌相继败亡，305年底陈敏又派弟陈恢进攻江州，晋刺史应邈出走。陈敏在307年被平定，南昌各次交接的时间仍待考。",
+      "sourceIds": [
+        "ja-z85",
+        "ja-hui",
+        "ja-chen"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:鄱阳郡",
+        "jin-280-317:临川郡",
+        "jin-280-317:庐陵郡"
+      ],
+      "startYear": 304,
+      "endYear": 307,
+      "note": "鄱阳、临川、庐陵都属晋江州。张昌部众一度攻入江州，随后陈敏派陈恢南下，江州刺史应邈出走。战事波及州府，本郡的郡治是否被占及其年月仍待考。",
+      "sourceIds": [
+        "ja-gd",
+        "ja-z85",
+        "ja-chen"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:新都郡"
+      ],
+      "startYear": 304,
+      "endYear": 307,
+      "note": "歙、黟在晋属新安郡。石冰、陈敏相继争夺扬州，直到307年陈敏败亡。所见纪传没有指明这些山间县治由哪一方驻守。",
+      "sourceIds": [
+        "ja-gd",
+        "ja-hui",
+        "ja-chen",
+        "ja-yuan"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:毗陵典农校尉"
+      ],
+      "startYear": 304,
+      "endYear": 304,
+      "note": "曲阿、丹徒一带属晋毗陵郡。石冰在304年被平定，但吴地军队起兵讨石冰时，各县已在先后脱离其势力，曲阿恢复的时间未详。",
+      "sourceIds": [
+        "ja-gd",
+        "ja-z85",
+        "ja-hui",
+        "ja-chen"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "featureId": "jin-280-317:江夏郡",
+      "year": 303,
+      "place": "武昌郡（武昌县一带）",
+      "phases": [
+        {"when": "太安二年秋以前", "summary": "《宋书·州郡志》引《晋起居注》，记平吴后改江夏为武昌郡。此处以武昌县一带定位。", "sourceIds": ["a3-sg37", "ja-gd"]},
+        {"when": "秋七月", "summary": "陈贞等为张昌攻陷武昌。《通鉴》随后记晋军击败张昌部众，武昌当地恢复郡政的日期未详。", "sourceIds": ["ja-z85"]}
+      ]
+    },
+    {
+      "featureId": "jin-280-317:豫章郡",
+      "year": 303,
+      "place": "豫章（南昌一带）",
+      "phases": [
+        {
+          "when": "张昌起兵以前",
+          "summary": "南昌属晋豫章郡，豫章列在江州辖郡中。",
+          "sourceIds": ["ja-gd"]
+        },
+        {
+          "when": "秋七月及其后",
+          "summary": "《通鉴》记张昌别将陈贞攻陷豫章。刘弘随后击败张昌部众，豫章郡治由何人、何时收复，史书未记。",
+          "sourceIds": ["ja-z85", "ja-chen"]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:毗陵典农校尉",
+      "year": 305,
+      "place": "曲阿及附近",
+      "phases": [
+        {
+          "when": "陈敏举兵前",
+          "summary": "毗陵郡原属晋扬州。",
+          "sourceIds": [
+            "ja-gd"
+          ]
+        },
+        {
+          "when": "冬，陈敏据江东",
+          "summary": "陈敏分遣兵将经营吴地。他在曲阿附近组织修塘引水，由此推定其势力扩及本地，接掌曲阿的日期不详。",
+          "sourceIds": [
+            "ja-hui",
+            "ja-chen",
+            "jn-qu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:毗陵典农校尉",
+      "year": 307,
+      "place": "曲阿及附近",
+      "phases": [
+        {
+          "when": "陈敏败前",
+          "summary": "陈氏曾在曲阿一带经营水利，推定当地年初仍在其势力范围内。",
+          "sourceIds": [
+            "jn-qu",
+            "ja-chen"
+          ]
+        },
+        {
+          "when": "陈敏兵败后",
+          "summary": "陈敏被杀，在江东领兵的诸弟相继被诛；司马睿随后镇建邺。由此推定毗陵郡复归晋方，未见曲阿单独受降的日期。",
+          "sourceIds": [
+            "ja-chen",
+            "ja-yuan"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:豫章郡",
+      "year": 311,
+      "place": "彭泽、豫章及安成",
+      "phases": [
+        {
+          "when": "华轶在江州时",
+          "summary": "华轶奉洛阳朝廷任命为江州刺史，坚持见朝廷诏书才肯听从司马睿节制。",
+          "sourceIds": [
+            "jn-hua"
+          ]
+        },
+        {
+          "when": "洛阳失守后",
+          "summary": "周访等在彭泽击败华轶的水军，豫章太守周广为内应。华轶败走安成被杀，江州转受建邺军府节制。交战双方此前均奉晋号。",
+          "sourceIds": [
+            "jn-hua",
+            "jn-zhou",
+            "ja-yuan",
+            "ja-z88"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:豫章郡",
+      "year": 315,
+      "place": "海昏、豫章城邑",
+      "phases": [
+        {
+          "when": "二月",
+          "summary": "杜弘、张彦在海昏击败临川内史谢摛，谢摛战死。张彦等攻陷豫章，焚烧城邑。",
+          "sourceIds": [
+            "ja-huai",
+            "ja-z89",
+            "jn-zhou"
+          ]
+        },
+        {
+          "when": "三月",
+          "summary": "晋将周访击破张彦并将他斩杀，杜弘退走。此后史书又记王敦上表举周访为豫章太守。",
+          "sourceIds": [
+            "ja-huai",
+            "ja-z89",
+            "jn-zhou"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:庐陵郡",
+      "year": 315,
+      "place": "庐陵、巴丘及南康",
+      "phases": [
+        {
+          "when": "杜弘退入庐陵",
+          "summary": "《周访传》记杜弘退保庐陵、据城自守。周访一度退驻巴丘，获得粮饷后再围庐陵。各次进退未载月日。",
+          "sourceIds": [
+            "jn-zhou"
+          ]
+        },
+        {
+          "when": "杜弘突围以后",
+          "summary": "杜弘入南康，晋方南康太守率军截击，他又奔临贺。《通鉴》把奔临贺系于315年，故将庐陵战事列在此年。",
+          "sourceIds": [
+            "jn-zhou",
+            "ja-z89"
+          ]
+        }
+      ]
+    }
+  ],
+  "groupedChanges": [
+    {
+      "featureIds": ["jin-280-317:长沙郡", "jin-280-317:武陵郡", "jin-280-317:零陵郡"],
+      "year": 303,
+      "place": "{地块}",
+      "phases": [
+        {"when": "太安二年秋以前", "summary": "长沙、武陵、零陵原列于晋的荆州郡县。", "sourceIds": ["ja-gd"]},
+        {"when": "秋七月", "summary": "陈贞等奉张昌命攻取诸郡，史书逐名记载长沙、武陵、零陵均陷。随后刘弘、陶侃等击败张昌部众；各郡收复日期没有分别记载。", "sourceIds": ["ja-z85"]}
+      ]
+    }
+  ],
+  "shared": [],
+  "localAccounts": [
+    {
+      "featureId": "jin-280-317:吴郡",
+      "year": 310,
+      "place": "阳羡及吴兴境内",
+      "phases": [
+        {
+          "when": "钱璯起兵",
+          "summary": "钱璯起兵，进攻吴兴郡的阳羡。",
+          "sourceIds": [
+            "ja-z87",
+            "jn-zhou"
+          ]
+        },
+        {
+          "when": "周玘等讨平后",
+          "summary": "周玘联络乡众，与郭逸等击败钱璯。晋以阳羡等地置义兴郡。阳羡遇袭可考，吴郡其余地方的守方并未随之改变。",
+          "sourceIds": [
+            "ja-z87",
+            "jn-zhou",
+            "ja-gd"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:吴郡",
+      "year": 314,
+      "place": "吴兴及阳羡一带",
+      "phases": [
+        {
+          "when": "建兴二年末",
+          "summary": "周勰联络吴兴功曹徐馥，徐馥假传周札命令聚众。起兵者以讨王导、刁协为名。",
+          "sourceIds": [
+            "ja-z89",
+            "jn-zhou"
+          ]
+        },
+        {
+          "when": "进入次年",
+          "summary": "徐馥在315年正月杀吴兴太守袁琇，吴兴政局的进一步变化在次年。",
+          "sourceIds": [
+            "ja-z89",
+            "ja-huai"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:吴郡",
+      "year": 315,
+      "place": "吴兴、阳羡",
+      "phases": [
+        {
+          "when": "正月",
+          "summary": "徐馥杀吴兴太守袁琇，想拥立周札。周札向义兴太守孔侃告变，徐馥又被同党杀死。",
+          "sourceIds": [
+            "ja-huai",
+            "ja-z89",
+            "jn-zhou"
+          ]
+        },
+        {
+          "when": "起兵失败后",
+          "summary": "周筵赶至阳羡，处置响应徐馥的周续。司马睿任周札为吴兴太守。",
+          "sourceIds": [
+            "ja-z89",
+            "jn-zhou"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:丹阳郡",
+      "year": 314,
+      "place": "广德（晋宣城郡）",
+      "phases": [
+        {
+          "when": "建兴二年末",
+          "summary": "孙皓族人孙弼在广德举兵，响应吴兴的徐馥。",
+          "sourceIds": [
+            "ja-z89",
+            "jn-zhou"
+          ]
+        },
+        {
+          "when": "次年",
+          "summary": "孙弼的部众随后溃散。史书将其被平定记在315年。",
+          "sourceIds": [
+            "ja-z89",
+            "jn-zhou"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:丹阳郡",
+      "year": 315,
+      "place": "广德（晋宣城郡）",
+      "phases": [
+        {
+          "when": "正月",
+          "summary": "徐馥被杀，广德的孙弼部众也随之溃散。",
+          "sourceIds": [
+            "ja-z89"
+          ]
+        },
+        {
+          "when": "宣城郡的处置",
+          "summary": "《周处传》记宣城太守陶猷讨灭孙弼。广德在晋属宣城郡，所见战事限于当地。",
+          "sourceIds": [
+            "jn-zhou",
+            "ja-gd"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:临川郡",
+      "year": 315,
+      "place": "临川内史出战海昏",
+      "phases": [
+        {
+          "when": "二月",
+          "summary": "晋临川内史谢摛在豫章的海昏迎战杜弘、张彦，兵败战死。",
+          "sourceIds": [
+            "ja-huai",
+            "ja-z89"
+          ]
+        },
+        {
+          "when": "随后",
+          "summary": "张彦攻陷的是豫章。临川郡治临汝是否直接遭到这支军队攻击，现存记载未详。",
+          "sourceIds": [
+            "jn-zhou",
+            "ja-gd"
+          ]
+        }
+      ]
+    }
+  ]
+}

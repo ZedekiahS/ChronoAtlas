@@ -2,9 +2,12 @@ import { DatabaseSync } from "node:sqlite";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { validateMapData } from "./lib/map-validation.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const dbPath = path.join(rootDir, "db", "chronoatlas.sqlite");
+const { values } = parseArgs({ options: { db: { type: "string" } } });
+const dbPath = path.resolve(rootDir, values.db ?? "db/chronoatlas.sqlite");
 
 const boundaryTypes = new Set(["effective-control", "nominal", "cultural-influence"]);
 const confidenceValues = new Set(["high", "medium", "low"]);
@@ -104,8 +107,6 @@ function validateDatabase(db) {
     ["events", 1],
     ["evidence_links", 1],
     ["app_runtime_datasets", 1],
-    ["china_admin_blocks", 1],
-    ["china_control_records", 1],
   ];
 
   for (const [tableName, minimum] of minimumCounts) {
@@ -114,6 +115,7 @@ function validateDatabase(db) {
 
   const foreignKeyFailures = db.prepare("PRAGMA foreign_key_check").all();
   assert(foreignKeyFailures.length === 0, `Foreign key check failed: ${JSON.stringify(foreignKeyFailures)}`);
+  validateMapData(db);
 
   const personsWithoutNames = scalar(
     db,
@@ -313,7 +315,7 @@ function validateNaturalEarthChinaPhysical(naturalEarthChinaPhysical) {
   validateFeatureCollection(naturalEarthChinaPhysical.geographyRegions, "naturalEarthChinaPhysical.geographyRegions");
 }
 
-assert(existsSync(dbPath), "Missing db/chronoatlas.sqlite. Run `npm run db:build` first.");
+assert(existsSync(dbPath), `Database does not exist: ${dbPath}`);
 
 const db = new DatabaseSync(dbPath, { readOnly: true });
 try {

@@ -1,0 +1,97 @@
+import { ExternalLink } from "lucide-react";
+import { controlChanges as changes, controlChangeForFeature, factionEvidenceForFeature, factionHoldForFeature, localAccounts, mapControllerName, sharedFactionForFeature } from "./provinces";
+import { yellowTurbanActivities, yellowTurbanPeriodActivities, yellowTurbanSources } from "./yellowTurbans";
+
+type Account = Pick<typeof changes.records[number], "place" | "phases">;
+function YearAccount({ account, label, heading, intro, sourceLabel = "年内记载的出处", sources = changes.sources }: {
+  account: Account; label: string; heading?: string; intro?: string; sourceLabel?: string;
+  sources?: { id: string; title: string; url: string }[];
+}) {
+  return (
+    <section className="map-control-notes" aria-label={label}>
+      <h3>{heading ?? `${account.place}的${label}`}</h3>
+      {intro && <p>{intro}</p>}
+      <ol>{account.phases.map(phase =>
+        <li key={phase.when}><strong>{phase.when}</strong><p>{phase.summary}</p></li>
+      )}</ol>
+      <details>
+        <summary>{sourceLabel}</summary>
+        {sources.filter(source => account.phases.some(phase => phase.sourceIds.includes(source.id))).map(source =>
+          <p key={source.id}>
+            <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} <ExternalLink size={13} aria-hidden="true" /></a>
+            <small>{account.phases.filter(phase => phase.sourceIds.includes(source.id)).map(phase => phase.when).join("、")}</small>
+          </p>
+        )}
+      </details>
+    </section>
+  );
+}
+
+function FactionBasis({ featureId, year, unresolved }: { featureId: string; year: number; unresolved?: string }) {
+  const shared = sharedFactionForFeature(featureId, year);
+  if (shared) return <section className="map-control-notes" aria-label="同期分据">
+    <h3>{shared.controllers.map(name => mapControllerName(name, year)).join("、")}分据</h3>
+    <p>{shared.note}</p>
+    <small>双色标示双方据点，各自所辖面积及分界待考。</small>
+    <details><summary>分据的史料依据</summary>
+      {shared.sources.map(source => <p key={source.id}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} <ExternalLink size={13} aria-hidden="true" /></a></p>)}
+    </details>
+  </section>;
+  const faction = factionEvidenceForFeature(featureId, year);
+  if (!faction) {
+    const hold = factionHoldForFeature(featureId, year);
+    if (!hold && !unresolved) return null;
+    return (
+      <section className="map-control-notes" aria-label="势力归属待考">
+        <details key={featureId + year}>
+          <summary>势力归属为何待考</summary>
+          <p>{hold?.note ?? unresolved}</p>
+          {hold?.sources.map(source => <p key={source.id}>
+            <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} <ExternalLink size={13} aria-hidden="true" /></a>
+          </p>)}
+        </details>
+      </section>
+    );
+  }
+  return (
+    <section className="map-control-notes" aria-label="势力依据">
+      <details key={featureId + year}>
+        <summary>{mapControllerName(faction.controller, year)}{faction.status === "nominal-control" ? "名义管辖的依据" : "势力范围的推定依据"}</summary>
+        <p>{faction.note}</p>
+        {faction.sources.map(source => <p key={source.id}>
+          <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} <ExternalLink size={13} aria-hidden="true" /></a>
+          <small>{source.summary}</small>
+        </p>)}
+      </details>
+    </section>
+  );
+}
+
+export default function MapControlNotes({ featureId, year, unresolved, mapInference }: { featureId: string; year: number; unresolved?: string; mapInference?: boolean }) {
+  const change = controlChangeForFeature(featureId, year);
+  const account = localAccounts.find(row => row.featureId === featureId && row.year === year);
+  const activities = yellowTurbanActivities(year, featureId);
+  const datedChange = change && <YearAccount key={featureId + year} account={change} label="年内局势" />;
+  return <>
+    {activities.map(activity =>
+      <YearAccount key={activity.key} account={activity} label={activity.group.label}
+        heading={`${activity.group.label} · ${activity.place}`} intro={activity.group.description} sources={yellowTurbanSources} />
+    )}
+    {yellowTurbanPeriodActivities(year, featureId).map(activity =>
+      <YearAccount key={activity.key} account={activity} label={activity.group.label}
+        heading={`${activity.group.label} · ${activity.place}（确年待考）`}
+        intro={`${activity.periodLabel}。${activity.group.description}`} sourceLabel="围城记载与断代依据" sources={yellowTurbanSources} />
+    )}
+    {datedChange && activities.length > 0
+      ? <details className="map-control-notes" key={featureId + year}><summary>本年当地的控制变化</summary>{datedChange}</details>
+      : datedChange}
+    {!change && <>
+      {account && <YearAccount key={featureId + year} account={account} label="当年记载" />}
+      <FactionBasis featureId={featureId} year={year} unresolved={unresolved} />
+      {mapInference && <details className="map-control-notes">
+        <summary>势力颜色的依据</summary>
+        <p>本年归属沿用历史地图的推定。当地守方及其管辖范围仍待史料印证。</p>
+      </details>}
+    </>}
+  </>;
+}

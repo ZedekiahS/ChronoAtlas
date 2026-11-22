@@ -1,0 +1,912 @@
+{
+  "sources": [
+    {
+      "id": "lej-westbank",
+      "title": "韩国国史编纂委员会校注《三国史记》美川王十二年",
+      "url": "https://db.history.go.kr/ancient/level.do?levelId=sg_017r_0060_0070",
+      "summary": "载311年八月高句丽袭取西安平，校注其县属辽东，位于鸭绿江下游。"
+    },
+    {
+      "id": "lej-lelang",
+      "title": "韩国国史编纂委员会校注《三国史记》美川王十四年",
+      "url": "https://db.history.go.kr/ancient/level.do?levelId=sg_017r_0060_0080",
+      "summary": "校注乐浪郡故治和313年郡府的消亡。"
+    },
+    {
+      "id": "lej-daifang",
+      "title": "韩国国史编纂委员会校注《三国史记》美川王十五年",
+      "url": "https://db.history.go.kr/ancient/level.do?levelId=sg_017r_0060_0100",
+      "summary": "校注带方旧郡及高句丽向其地扩张的年代。"
+    },
+    {
+      "id": "lej-zhou",
+      "title": "《晋书》卷六十一《周馥传》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷061",
+      "summary": "周馥在寿春谋迁都，甘卓等来攻，周馥出走。"
+    },
+    {
+      "id": "lej-hua",
+      "title": "《晋书》卷五十二《华谭传》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷052",
+      "summary": "庐江内史华谭与陈敏之乱、陆圭等屯据诸县。"
+    },
+    {
+      "id": "lej-guo",
+      "title": "《晋书》卷七十二《郭璞传》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷072",
+      "summary": "记郭璞经庐江，数旬后庐江失陷，未系确年及失守之县。"
+    },
+    {
+      "id": "lej-xi",
+      "title": "《晋书》卷六十七《郗鉴传》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷067",
+      "summary": "郗鉴率乡人、流民保邹山，元帝任其为兖州刺史。"
+    },
+    {
+      "id": "lej-huaiyin",
+      "title": "中国历史地理信息系统·淮阴县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_42746",
+      "summary": "淮阴故县在今淮安一带，可与广陵郡北部旧县对读。"
+    },
+    {
+      "id": "lej-anfeng",
+      "title": "中国历史地理信息系统·安丰县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_82575",
+      "summary": "安丰故县在今河南固始东南，可与安丰郡版籍对读。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "jin-280-317:辽东郡"
+      ],
+      "startYear": 304,
+      "endYear": 306,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "襄平和西安平仍可依平州版籍推定名义隶晋。永嘉初年起，辽东太守与东夷校尉先后遇害，驻军情况随之改变。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "平州辽东郡，襄平、西安平并列为属县。"
+        },
+        {
+          "sourceId": "ja-mu",
+          "locator": "辽东太守、东夷校尉相继用兵，慕容廆又在自己辖地安置迁户。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:乐浪郡",
+        "jin-280-317:带方郡"
+      ],
+      "startYear": 311,
+      "endYear": 312,
+      "controller": "张统部",
+      "status": "regional-influence",
+      "note": "313年张统带人户离开前，已据乐浪、带方，与高句丽交兵数年。向前推定其仍掌握当地郡府。外围诸县的守方各异。",
+      "citations": [
+        {
+          "sourceId": "ja-z88",
+          "locator": "建兴元年条，追述张统据二郡、与乙弗利交战连年。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "平州乐浪、带方两郡旧县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:乐浪郡"
+      ],
+      "startYear": 314,
+      "endYear": 317,
+      "controller": "高句丽",
+      "status": "regional-influence",
+      "note": "张统迁走后，高句丽于313年进攻乐浪。结合故郡治地和郡府消亡，推定平壤附近的旧县在其势力范围内。外围各县的接收日期不详。",
+      "citations": [
+        {
+          "sourceId": "ja-z88",
+          "locator": "张统、王遵归慕容廆，迁户另置乐浪郡。"
+        },
+        {
+          "sourceId": "ja-k",
+          "locator": "美川王十四年十月攻乐浪。"
+        },
+        {
+          "sourceId": "lej-lelang",
+          "locator": "乐浪故郡的治所及终止年代。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:带方郡"
+      ],
+      "startYear": 315,
+      "endYear": 317,
+      "controller": "高句丽",
+      "status": "regional-influence",
+      "note": "314年美川王南侵带方。结合旧郡沿革推定高句丽势力延及故郡核心，边缘各县的实际驻守未详。",
+      "citations": [
+        {
+          "sourceId": "ja-k",
+          "locator": "美川王十五年九月南侵带方。"
+        },
+        {
+          "sourceId": "lej-daifang",
+          "locator": "带方故郡的地望与后续归属。"
+        },
+        {
+          "sourceId": "ja-z88",
+          "locator": "此前张统自乐浪、带方带走部分郡户。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:淮南郡"
+      ],
+      "startYear": 303,
+      "endYear": 310,
+      "controller": "西晋",
+      "status": "regional-influence",
+      "note": "寿春有晋方军府。303年刘准、陈敏守寿春，至310年周馥仍以此为镇，推定其间淮南郡治属晋。",
+      "citations": [
+        {
+          "sourceId": "ja-chen",
+          "locator": "陈敏传，刘准、陈敏在寿春拒石冰。"
+        },
+        {
+          "sourceId": "lej-zhou",
+          "locator": "周馥镇寿春及其败走。"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "扬州淮南郡寿春县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:淮南郡"
+      ],
+      "startYear": 312,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "regional-influence",
+      "note": "以寿春为据点。312年纪瞻击退石虎后回守寿春，结合江淮军府的延续，推定晋方仍以此城守淮。边县逐年驻兵不详。",
+      "citations": [
+        {
+          "sourceId": "ja-z88",
+          "locator": "永嘉六年，石虎向寿春，纪瞻击退来军，还守寿春。"
+        },
+        {
+          "sourceId": "ja-yuan",
+          "locator": "司马睿在江淮建立军府、建武元年即晋王位。"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "寿春列入淮南郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:淮南郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "regional-influence",
+      "note": "以寿春为据点。312年纪瞻击退石虎后回守寿春，结合江淮军府的延续，推定晋方仍以此城守淮。边县逐年驻兵不详。",
+      "citations": [
+        {
+          "sourceId": "ja-z88",
+          "locator": "永嘉六年，石虎向寿春，纪瞻击退来军，还守寿春。"
+        },
+        {
+          "sourceId": "ja-yuan",
+          "locator": "司马睿在江淮建立军府、建武元年即晋王位。"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "寿春列入淮南郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:广陵郡"
+      ],
+      "startYear": 313,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "regional-influence",
+      "note": "祖逖313年北渡后屯淮阴，募兵、造兵器。晋廷其后仍遣宗室镇广陵；据淮阴旧县和江淮军府的延续推定。王府各年的具体治所待考。",
+      "citations": [
+        {
+          "sourceId": "ja-z88",
+          "locator": "建兴元年，祖逖屯淮阴募兵、制兵器；另见司马绍镇广陵。"
+        },
+        {
+          "sourceId": "lej-huaiyin",
+          "locator": "淮阴县在今淮安一带。"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "扬州、徐州所辖淮阴等县的沿革。"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "建武元年遣琅邪王裒镇广陵。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:广陵郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "regional-influence",
+      "note": "祖逖313年北渡后屯淮阴，募兵、造兵器。晋廷其后仍遣宗室镇广陵；据淮阴旧县和江淮军府的延续推定。王府各年的具体治所待考。",
+      "citations": [
+        {
+          "sourceId": "ja-z88",
+          "locator": "建兴元年，祖逖屯淮阴募兵、制兵器；另见司马绍镇广陵。"
+        },
+        {
+          "sourceId": "lej-huaiyin",
+          "locator": "淮阴县在今淮安一带。"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "扬州、徐州所辖淮阴等县的沿革。"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "建武元年遣琅邪王裒镇广陵。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:扬州-吴"
+      ],
+      "startYear": 304,
+      "endYear": 304,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "永兴元年从淮南分历阳、乌江置历阳郡。据历阳旧县推定沿江一带的晋方名义管辖。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "扬州历阳郡，永兴元年分淮南置。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:扬州-吴"
+      ],
+      "startYear": 306,
+      "endYear": 306,
+      "controller": "陈敏",
+      "status": "regional-influence",
+      "note": "历阳是陈敏起兵据点，次年至307年其势力才覆灭。据此推定沿江旧县中历阳一带受其支配。",
+      "citations": [
+        {
+          "sourceId": "ja-chen",
+          "locator": "陈敏起于历阳、据江东及败死。"
+        },
+        {
+          "sourceId": "ja-z86",
+          "locator": "永兴二年至永嘉初陈敏之乱。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:扬州-吴"
+      ],
+      "startYear": 308,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "以沿江的历阳、乌江旧县为锚点。陈敏败后，311年历阳内史甘卓奉司马睿命出兵。据当地郡府和前后江淮军政推定名义管辖。邻近洲渚的实际守军待考。",
+      "citations": [
+        {
+          "sourceId": "ja-chen",
+          "locator": "陈敏败后晋方接收江东。"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "历阳、乌江两县置郡。"
+        },
+        {
+          "sourceId": "ja-z87",
+          "locator": "永嘉五年历阳内史甘卓奉命与王敦等出兵。"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "建武元年遣司马裒镇广陵。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:扬州-吴"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "以沿江的历阳、乌江旧县为锚点。陈敏败后，311年历阳内史甘卓奉司马睿命出兵。据当地郡府和前后江淮军政推定名义管辖。邻近洲渚的实际守军待考。",
+      "citations": [
+        {
+          "sourceId": "ja-chen",
+          "locator": "陈敏败后晋方接收江东。"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "历阳、乌江两县置郡。"
+        },
+        {
+          "sourceId": "ja-z87",
+          "locator": "永嘉五年历阳内史甘卓奉命与王敦等出兵。"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "建武元年遣司马裒镇广陵。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:安丰郡"
+      ],
+      "startYear": 307,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "安丰故县在今固始东南。311年孙惠实率郡众协同江东晋军，结合陈敏败后江淮军府的延续，推定安丰郡名义属晋。317年的逐县驻军未详。",
+      "citations": [
+        {
+          "sourceId": "lej-zhou",
+          "locator": "孙惠率安丰郡众与甘卓等讨周馥。"
+        },
+        {
+          "sourceId": "lej-anfeng",
+          "locator": "安丰故县在今固始东南。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "豫州安丰郡旧县名籍。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:安丰郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "安丰故县在今固始东南。311年孙惠实率郡众协同江东晋军，结合陈敏败后江淮军府的延续，推定安丰郡名义属晋。317年的逐县驻军未详。",
+      "citations": [
+        {
+          "sourceId": "lej-zhou",
+          "locator": "孙惠率安丰郡众与甘卓等讨周馥。"
+        },
+        {
+          "sourceId": "lej-anfeng",
+          "locator": "安丰故县在今固始东南。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "豫州安丰郡旧县名籍。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:弋阳郡"
+      ],
+      "startYear": 303,
+      "endYear": 303,
+      "controller": "西晋",
+      "status": "regional-influence",
+      "note": "张昌军别部进攻时，晋太守梁桓婴城自守。可证郡城守方，当年郊县战况未详。",
+      "citations": [
+        {
+          "sourceId": "ja-chen",
+          "locator": "张昌传，弋阳太守梁桓守城。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "豫州弋阳郡旧县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:庐江郡",
+        "jin-280-317:庐江郡-补片"
+      ],
+      "startYear": 305,
+      "endYear": 307,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "华谭以晋庐江内史身份抵制陈敏，境内又有陆圭等屯县。皖、六同列庐江旧县，因此两处只推定晋方郡府名义。",
+      "citations": [
+        {
+          "sourceId": "lej-hua",
+          "locator": "华谭为庐江内史、陆圭屯县及陈敏作乱。"
+        },
+        {
+          "sourceId": "ja-z86",
+          "locator": "永嘉元年华谭致书顾荣等。"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "庐江郡治及皖、六诸县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:鲁郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "regional-influence",
+      "note": "鲁郡邹山在今邹城。郗鉴率乡众据山，司马睿授其兖州刺史。推定晋方势力及于这一据点，附近各县与曹嶷的分界待考。",
+      "citations": [
+        {
+          "sourceId": "lej-xi",
+          "locator": "郗鉴率乡党避难邹山，受元帝任命。"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "建武元年，司马睿用郗鉴为兖州刺史。"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "鲁国驺县等旧县。"
+        }
+      ]
+    }
+  ],
+  "factionHolds": [
+    {
+      "featureIds": ["jin-280-317:濊貊"],
+      "startYear": 280,
+      "endYear": 317,
+      "note": "濊貊是地域和人群的称呼。美川王进兵乐浪、带方可落实在西部郡县，东海岸这一片邑落在各年的守方仍待考。",
+      "sourceIds": ["ja-wai", "ja-gu", "ja-k"]
+    },
+    {
+      "featureIds": ["jin-280-317:扶余、高句丽、挹娄、"],
+      "startYear": 280,
+      "endYear": 317,
+      "note": "这片地区合括扶余、高句丽和挹娄等地。能定位高句丽的都城、分辨慕容部与扶余的战事，各国之间的疆界仍不足以在这个轮廓内还原。",
+      "sourceIds": ["ja-wai", "ja-mu", "ja-k"]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:辽东郡"
+      ],
+      "startYear": 307,
+      "endYear": 310,
+      "note": "辽东军府内乱，素连、木津攻掠属县。各次攻守在永嘉初年的具体年份和县界未能逐一厘清。",
+      "sourceIds": [
+        "ja-mu",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:乐浪郡",
+        "jin-280-317:带方郡"
+      ],
+      "startYear": 304,
+      "endYear": 310,
+      "note": "晋志列有两郡。后来张统据郡，高句丽与之交战；张统最初何时取得当地军政，尚无确年。",
+      "sourceIds": [
+        "ja-gu",
+        "ja-z88",
+        "ja-k"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:玄菟郡"
+      ],
+      "startYear": 304,
+      "endYear": 317,
+      "note": "高句丽曾攻玄菟，315年破一城。史书未记各县留兵和随后驻守，无法确定旧郡的年度守方。",
+      "sourceIds": [
+        "ja-gu",
+        "ja-k",
+        "ja-mu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:广陵郡"
+      ],
+      "startYear": 303,
+      "endYear": 312,
+      "note": "陈敏曾任广陵相，江淮随后发生兵乱，直到313年祖逖屯淮阴才又可落实到旧郡北部。郡内诸县逐年的守方仍待考。",
+      "sourceIds": [
+        "ja-chen",
+        "ja-gd",
+        "ja-z88"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:扬州-吴"
+      ],
+      "startYear": 280,
+      "endYear": 303,
+      "note": "沿江地块横跨数处旧县。历阳尚属淮南，江北与江南军府交错，早期守方难以在这片范围内统一推定。",
+      "sourceIds": [
+        "ja-gd",
+        "ja-chen"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:安丰郡"
+      ],
+      "startYear": 303,
+      "endYear": 306,
+      "note": "陈敏曾授周玘安丰太守，周玘辞疾未应。当地有晋方旧郡，也有新任命，谁实际到任须另考。",
+      "sourceIds": [
+        "ja-chen",
+        "ja-z86",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:弋阳郡"
+      ],
+      "startYear": 304,
+      "endYear": 317,
+      "note": "前次明确记载是303年梁桓守弋阳。晋又从旧地析出西阳，郡名、王爵和旧县位置均可考，尚缺年内可连续追踪的本地军府。",
+      "sourceIds": [
+        "ja-chen",
+        "ja-gu",
+        "ja-yuan"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:庐江郡",
+        "jin-280-317:庐江郡-补片"
+      ],
+      "startYear": 303,
+      "endYear": 304,
+      "note": "华谭出任庐江内史前后的具体月份待考。庐江旧县散在大江与淮河之间，各处有地方武装活动。",
+      "sourceIds": [
+        "lej-hua",
+        "ja-gd"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:庐江郡"
+      ],
+      "startYear": 308,
+      "endYear": 317,
+      "note": "华谭曾为庐江内史，《郭璞传》又记庐江失陷；未注明陷城确年，也未点明南部的皖县何时易手或恢复。仅凭郡名尚难推定此处317年的守军。",
+      "sourceIds": [
+        "lej-hua",
+        "lej-guo",
+        "ja-gd"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:庐江郡-补片"
+      ],
+      "startYear": 308,
+      "endYear": 317,
+      "note": "华谭曾为庐江内史，《郭璞传》又记庐江失陷；未注明陷城确年，也未点明北部的六县何时易手或恢复。仅凭郡名尚难推定此处317年的守军。",
+      "sourceIds": [
+        "lej-hua",
+        "lej-guo",
+        "ja-gd"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:鲁郡"
+      ],
+      "startYear": 315,
+      "endYear": 316,
+      "note": "曹嶷控制齐鲁之间诸县，同时郗鉴在邹山聚众。郗鉴受命的确年可系317年，前两年两方具体所据诸县仍难分清。",
+      "sourceIds": [
+        "ja-z89",
+        "lej-xi"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "featureIds": [
+        "jin-280-317:辽东郡"
+      ],
+      "startYear": 313,
+      "endYear": 316,
+      "controllers": [
+        "西晋",
+        "高句丽"
+      ],
+      "note": "晋方州府在襄平一带，崔毖主持东夷军政。高句丽已取鸭绿江下游的西安平，此后继续向乐浪、带方用兵。两座旧县同属辽东，据此推定两方并存。城际分界及西安平逐年守将待考。",
+      "sourceIds": [
+        "ja-gu",
+        "ja-mu",
+        "ja-z88",
+        "ja-yuan",
+        "ja-k",
+        "lej-westbank"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:辽东郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controllers": [
+        "东晋",
+        "高句丽"
+      ],
+      "note": "晋方州府在襄平一带，崔毖主持东夷军政。高句丽已取鸭绿江下游的西安平，此后继续向乐浪、带方用兵。两座旧县同属辽东，据此推定两方并存。城际分界及西安平逐年守将待考。",
+      "sourceIds": [
+        "ja-gu",
+        "ja-mu",
+        "ja-z88",
+        "ja-yuan",
+        "ja-k",
+        "lej-westbank"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "featureId": "jin-280-317:辽东郡",
+      "year": 311,
+      "place": "辽东郡西安平",
+      "phases": [
+        {
+          "when": "此前",
+          "summary": "晋志列西安平为辽东属县，位于鸭绿江下游。",
+          "sourceIds": [
+            "ja-gu",
+            "lej-westbank"
+          ]
+        },
+        {
+          "when": "秋八月",
+          "summary": "高句丽美川王遣将攻取西安平。襄平一带仍有晋方军府。",
+          "sourceIds": [
+            "ja-k",
+            "ja-mu",
+            "lej-westbank"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:乐浪郡",
+      "year": 313,
+      "place": "乐浪旧治及迁往辽西的郡户",
+      "phases": [
+        {
+          "when": "迁户前",
+          "summary": "张统据两郡，与高句丽交兵。",
+          "sourceIds": [
+            "ja-z88"
+          ]
+        },
+        {
+          "when": "建兴元年",
+          "summary": "王遵劝张统率千余家归慕容廆。慕容廆在辽西另设乐浪郡安置迁户。",
+          "sourceIds": [
+            "ja-z88",
+            "ja-mu"
+          ]
+        },
+        {
+          "when": "十月",
+          "summary": "高句丽攻乐浪，掳去当地男女。旧郡政府的消亡可考，属县交接之日各不详。",
+          "sourceIds": [
+            "ja-k",
+            "lej-lelang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:带方郡",
+      "year": 313,
+      "place": "带方郡户",
+      "phases": [
+        {
+          "when": "迁户前",
+          "summary": "张统据两郡，与高句丽交兵。",
+          "sourceIds": [
+            "ja-z88"
+          ]
+        },
+        {
+          "when": "建兴元年",
+          "summary": "王遵劝张统率千余家归慕容廆。慕容廆在辽西另设乐浪郡安置迁户。",
+          "sourceIds": [
+            "ja-z88",
+            "ja-mu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:带方郡",
+      "year": 314,
+      "place": "带方故郡",
+      "phases": [
+        {
+          "when": "上年",
+          "summary": "张统等带走部分郡户。旧地守方与辽西安置的侨户要分开看。",
+          "sourceIds": [
+            "ja-z88"
+          ]
+        },
+        {
+          "when": "秋九月",
+          "summary": "美川王南侵带方。后续材料将故郡纳入高句丽扩展范围，各县接收时间不详。",
+          "sourceIds": [
+            "ja-k",
+            "lej-daifang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:淮南郡",
+      "year": 311,
+      "place": "寿春军府",
+      "phases": [
+        {
+          "when": "战前",
+          "summary": "周馥镇寿春，上书主张迁都。",
+          "sourceIds": [
+            "lej-zhou",
+            "ja-z87"
+          ]
+        },
+        {
+          "when": "永嘉五年正月",
+          "summary": "甘卓等攻破周馥，周馥奔项。寿春由司马睿一方接管，双方此前同奉晋。",
+          "sourceIds": [
+            "ja-z87",
+            "lej-zhou"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:扬州-吴",
+      "year": 305,
+      "place": "历阳",
+      "phases": [
+        {
+          "when": "起事前",
+          "summary": "历阳是晋方所置郡治。",
+          "sourceIds": [
+            "ja-gd"
+          ]
+        },
+        {
+          "when": "永兴二年",
+          "summary": "陈敏在历阳起兵，继而控制江东多地。",
+          "sourceIds": [
+            "ja-chen",
+            "ja-z86"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:扬州-吴",
+      "year": 307,
+      "place": "历阳及江东沿岸",
+      "phases": [
+        {
+          "when": "年初",
+          "summary": "历阳起兵的陈敏仍据江东。",
+          "sourceIds": [
+            "ja-chen"
+          ]
+        },
+        {
+          "when": "永嘉元年",
+          "summary": "陈敏败死，江东重新由晋方接管。历阳当地交接日未详。",
+          "sourceIds": [
+            "ja-chen",
+            "ja-z86"
+          ]
+        }
+      ]
+    }
+  ],
+  "localAccounts": [
+    {
+      "featureId": "jin-280-317:玄菟郡",
+      "year": 315,
+      "place": "玄菟旧城",
+      "phases": [
+        {
+          "when": "二月",
+          "summary": "高句丽攻破玄菟城，史书没有交代是否置官留守。",
+          "sourceIds": [
+            "ja-k",
+            "ja-gu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:淮南郡",
+      "year": 303,
+      "place": "寿春",
+      "phases": [
+        {
+          "when": "太安二年",
+          "summary": "石冰军攻寿春，晋将陈敏与扬州刺史刘准守御。",
+          "sourceIds": [
+            "ja-chen"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:淮南郡",
+      "year": 312,
+      "place": "寿春",
+      "phases": [
+        {
+          "when": "永嘉六年",
+          "summary": "石虎向寿春进军，被纪瞻击退。纪瞻追击后返回寿春驻守。",
+          "sourceIds": [
+            "ja-z88"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:安丰郡",
+      "year": 311,
+      "place": "安丰郡兵",
+      "phases": [
+        {
+          "when": "永嘉五年",
+          "summary": "孙惠率安丰郡众响应甘卓等伐周馥。郡兵出征的战场在寿春。",
+          "sourceIds": [
+            "ja-z87",
+            "lej-zhou"
+          ]
+        }
+      ]
+    }
+  ]
+}

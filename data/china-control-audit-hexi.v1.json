@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {"id":"hexi-su","title":"《三国志》卷十六《苏则传》","url":"https://ctext.org/text.pl?if=gb&node=602667&remap=gb","summary":"西平麴演先降复起，张进执杜通、黄华拒辛机，武威告急及诸部败降。"},
+    {"id":"hexi-wen","title":"《三国志》卷二《文帝纪》","url":"https://zh.wikisource.org/wiki/三國志/卷02","summary":"曹丕继魏王位，河西作乱和受禅的年次。"},
+    {"id":"hexi-zhang","title":"《三国志》卷十五《张既传》","url":"https://zh.wikisource.org/zh-hant/三國志/卷15#張既","summary":"曹丕为魏王时置凉州，邹岐出任刺史，河西诸部起兵。"}
+  ],
+  "factions": [], "factionHolds": [], "shared": [],
+  "changes": [
+    {"featureId":"张掖郡","year":220,"place":"张掖","phases":[
+      {"when":"曹丕继魏王后","summary":"张进拘执太守杜通，自称太守，响应西平麴演。","sourceIds":["hexi-su","hexi-zhang"]},
+      {"when":"苏则进军后","summary":"苏则与武威太守毋丘兴等进击张掖，围城破敌，张进被杀。曹丕到这年冬十月才受汉禅。","sourceIds":["hexi-su","hexi-wen"]}]},
+    {"featureId":"酒泉郡","year":220,"place":"酒泉","phases":[
+      {"when":"河西响应西平时","summary":"黄华拒绝新任太守辛机，自称太守，与张掖张进响应麴演。","sourceIds":["hexi-su","hexi-zhang"]},
+      {"when":"张掖战后","summary":"麴演、张进败亡，黄华释放所拘人员，向苏则降服。曹丕受禅建立魏朝是在该年冬十月。","sourceIds":["hexi-su","hexi-wen"]}]},
+    {"featureId":"西平郡","year":220,"place":"西平","phases":[
+      {"when":"曹操死后","summary":"麴演起兵，自称护羌校尉。苏则进兵后，麴演一度请降，随后又联络邻郡起事。","sourceIds":["hexi-su"]},
+      {"when":"苏则进兵张掖时","summary":"麴演带兵前来，声称助战，苏则将他斩杀，其部散去。是年冬十月，汉魏易代。","sourceIds":["hexi-su","hexi-wen"]}]},
+    {"featureId":"武威郡","year":220,"place":"武威","phases":[
+      {"when":"河西起兵时","summary":"史称武威三种胡起兵，交通阻断，太守毋丘兴向金城求援。诸部活动到哪些城邑，史书未逐一列明。","sourceIds":["hexi-su","hexi-zhang"]},
+      {"when":"援军到达后","summary":"苏则进兵，武威起兵诸部降服。毋丘兴随后与苏则同往张掖。冬十月曹丕受禅。","sourceIds":["hexi-su","hexi-wen"]}]}
+  ]
+}

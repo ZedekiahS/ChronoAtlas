@@ -1,0 +1,1644 @@
+{
+  "scope": "建安十三、十四年旧县州属、地区势力与归属争议",
+  "sources": [
+    {
+      "id": "n209-guantao",
+      "title": "复旦时空地名库·馆陶县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_45350",
+      "summary": "馆陶县治在今山东冠县东古城镇一带，属魏郡至220年，221年转入阳平郡。"
+    },
+    {
+      "id": "n209-yangping",
+      "title": "复旦时空地名库·阳平县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_45339",
+      "summary": "阳平县故治在今莘县，东汉属东郡至220年，221年转入阳平郡。"
+    },
+    {
+      "id": "n209-quliang",
+      "title": "复旦时空地名库·曲梁县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_87505",
+      "summary": "曲梁县故治在今永年广府一带。地名库列196—211年属巨鹿，212年改属魏郡。"
+    },
+    {
+      "id": "n209-yiyang-hebei",
+      "title": "复旦时空地名库·易阳县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_87036",
+      "summary": "河北永年一带的易阳故县东汉属赵国，212年并入魏郡。"
+    },
+    {
+      "id": "n209-anfen",
+      "title": "复旦时空地名库·安丰侯国",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_82574",
+      "summary": "安丰侯国治所在今河南固始县东南。32年封国，37—219年属庐江郡。"
+    },
+    {
+      "id": "n209-liao",
+      "title": "复旦时空地名库·蓼县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_82581",
+      "summary": "蓼县故治在今河南固始县东北，东汉属庐江郡。"
+    },
+    {
+      "id": "n209-xiyang",
+      "title": "复旦时空地名库·西阳县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_82563",
+      "summary": "西阳县故治在今河南光山西的段岗遗址一带，东汉属江夏郡。"
+    },
+    {
+      "id": "n209-leling",
+      "title": "《乐陵县志》第一节·古城址",
+      "url": "https://shandong-chorography.org/database/ce2/section/1/article/512/",
+      "summary": "汉乐陵故城在今山东乐陵花园镇大顾家村北一带。"
+    },
+    {
+      "id": "n209-yangxin",
+      "title": "《阳信县志》第一辑·隶属",
+      "url": "https://shandong-chorography.org/database/cd3/section/1-newsite-4256/article/103/",
+      "summary": "县治信阳城在今无棣。东汉属冀州渤海郡，220年转入乐陵郡。"
+    },
+    {
+      "id": "n209-zishi",
+      "title": "复旦时空地名库·兹氏县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_95136",
+      "summary": "汉兹氏治所在今汾阳一带，当时属并州太原郡。"
+    },
+    {
+      "id": "n209-jiexiu",
+      "title": "复旦时空地名库·界休县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_95152",
+      "summary": "东汉界休县治所在今介休城区，属并州太原郡。"
+    },
+    {
+      "id": "n209-longcheng",
+      "title": "《陇城镇志》第一章·建置沿革",
+      "url": "https://gsdfszw.org.cn/gsxzcz/tss/201905/P020190528326424696493.pdf",
+      "summary": "今甘肃秦安陇城一带在汉代为略阳县，曹魏从天水分出广魏后才属广魏。"
+    },
+    {
+      "id": "n209-zhangliao",
+      "title": "《三国志·张辽传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷17",
+      "summary": "张辽平赵、常山，降缘山部众，徇海滨击柳毅；又在江淮讨陈兰、梅成。"
+    },
+    {
+      "id": "n209-liufu",
+      "title": "《三国志·刘馥传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷15#劉馥",
+      "summary": "刘馥以扬州刺史在合肥建州治，208年卒；孙权攻合肥未克。"
+    },
+    {
+      "id": "n209-tianyu",
+      "title": "《三国志·田豫传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷26",
+      "summary": "田豫的履历先记弋阳太守，接叙218年代郡之役，未记上任确年。"
+    },
+    {
+      "id": "n209-yinguan",
+      "title": "复旦时空地名库·阴馆县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_95544",
+      "summary": "治所在句注陉北。地名库将23至212年的阴馆县列入汉雁门郡。"
+    },
+    {
+      "id": "n209-guangwu",
+      "title": "复旦时空地名库·广武县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_95096",
+      "summary": "广武县在代县西南，当时属雁门郡，后为南迁郡治。"
+    },
+    {
+      "id": "n209-fanzhi",
+      "title": "复旦时空地名库·繁畤县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_95086",
+      "summary": "建安年间繁畤县治所在今山西应县一带，属雁门郡。"
+    },
+    {
+      "id": "n209-dingyuan",
+      "title": "定远县政协《到定远，看楚汉争霸遗迹》",
+      "url": "https://www.dyxzx.gov.cn/content/detail/52fd7c9e356cf4cf2a1baca4.html",
+      "summary": "县政协据地方遗迹，将古东城故址定位于今定远大桥镇三官村。"
+    },
+    {
+      "id": "n209-zhuma",
+      "title": "复旦时空地名库·定远县条所引东城故城考证",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_43088",
+      "summary": "所引《元和郡县志》及《一统志》称东城在定远东南五十里，编者定于朱马。该坐标代表考释位置。"
+    },
+    {
+      "id": "n209-yangjun",
+      "title": "《三国志·杨俊传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷23#楊俊",
+      "summary": "曹操任命杨俊做曲梁县长，后调为丞相掾，任命具体年份未载。"
+    },
+    {
+      "id": "n209-yuyanggucheng",
+      "title": "北京市文物局·渔阳城遗址地下文物埋藏区",
+      "url": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/1742743/656613/index.html",
+      "summary": "渔阳城在今北京怀柔梨园庄、郑家庄和密云统军庄一带，出土汉代遗物。"
+    },
+    {
+      "id": "n209-miyun",
+      "title": "《密云县志》大事记·汉魏晋",
+      "url": "https://www.bjmy.gov.cn/stmy/zjmy/szzz/202307/P020231219413292408428.pdf",
+      "summary": "载曹操于建安十年援犷平及后来渔阳并入幽州燕国的沿革。"
+    },
+    {
+      "id": "n209-lu",
+      "title": "复旦时空地名库·潞县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_87436",
+      "summary": "潞县旧治在今三河洵阳镇一带，东汉建安年间列为渔阳郡属县，至晋属燕国。"
+    },
+    {
+      "id": "se-buzhi",
+      "title": "《三国志·步骘传》",
+      "url": "https://www.shidianguji.com/mid-page/7428710044126150665",
+      "summary": "210年步骘领鄱阳太守，同年转交州刺史；南下后诛苍梧太守吴巨。"
+    },
+    {
+      "id": "se-heqi",
+      "title": "《三国志·贺齐传》",
+      "url": "https://ctext.org/text.pl?if=gb&node=604484&remap=gb",
+      "summary": "记孙策任贺齐为永宁长、203年平建安诸地后重立县邑，以及208年讨黟歙、置新都。"
+    },
+    {
+      "id": "se-liubei",
+      "title": "《三国志·先主传》",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷32#先主",
+      "summary": "赤壁之战后，武陵、长沙、桂阳、零陵四郡太守降刘备。"
+    },
+    {
+      "id": "se-kongming",
+      "title": "《三国志·诸葛亮传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷35#诸葛亮",
+      "summary": "刘备取荆南后令诸葛亮督零陵、桂阳、长沙三郡赋税；裴注引《零陵先贤传》称亮时住临烝。"
+    },
+    {
+      "id": "se-shixie",
+      "title": "《三国志·士燮传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷49#士燮",
+      "summary": "士壹领合浦太守，另一个弟弟由徐闻令领九真太守。孙权遣步骘到交州后士氏才奉孙氏节度。"
+    },
+    {
+      "id": "se-xuwen-zhi",
+      "title": "《徐闻县志》卷二·沿革",
+      "url": "https://www.shidianguji.com/book/LG2XTXWXZ/chapter/1lxx0pjyjev4r",
+      "summary": "载两汉徐闻县属合浦郡。"
+    },
+    {
+      "id": "se-tongdian",
+      "title": "《通典》卷一百八十四·州郡十四",
+      "url": "https://zh.wikisource.org/zh-hant/通典/卷184",
+      "summary": "临贺郡条记临贺、富川、冯乘等地汉属苍梧；南陵、高凉郡条追述两汉属合浦。"
+    },
+    {
+      "id": "se-gan",
+      "title": "《三国志·甘宁传》",
+      "url": "https://ctext.org/text.pl?if=gb&node=604280&remap=gb",
+      "summary": "赤壁战后甘宁夺夷陵城，曹仁遣兵围攻，周瑜救之。"
+    },
+    {
+      "id": "se-piling-zhi",
+      "title": "《舆地纪胜》卷六·常州",
+      "url": "https://www.shidianguji.com/zh/book/NLG312001054554/chapter/1l9f98spqa0pm",
+      "summary": "常州沿革记孙氏分吴郡无锡以西作屯田，置典农校尉。"
+    },
+    {
+      "id": "se-jianan",
+      "title": "复旦时空地名库·建安县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_40228",
+      "summary": "建安县故治约在东经 118.32378°、北纬 27.03886°。"
+    },
+    {
+      "id": "se-nanping",
+      "title": "复旦时空地名库·南平县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_40303",
+      "summary": "南平县故治约在东经 118.16918°、北纬 26.64217°。"
+    },
+    {
+      "id": "se-hanxing",
+      "title": "复旦时空地名库·汉兴县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_40242",
+      "summary": "汉兴县故治约在东经 118.53625°、北纬 27.92469°。"
+    },
+    {
+      "id": "se-yongning",
+      "title": "复旦时空地名库·永宁县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_40697",
+      "summary": "永宁县故治约在东经 120.65322°、北纬 28.01829°。"
+    },
+    {
+      "id": "se-ling",
+      "title": "复旦时空地名库·酃县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41877",
+      "summary": "酃县故治约在东经 112.68856°、北纬 26.94536°。"
+    },
+    {
+      "id": "se-chaling",
+      "title": "复旦时空地名库·茶陵县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41770",
+      "summary": "茶陵县故治约在东经 113.80076°、北纬 27.00459°。"
+    },
+    {
+      "id": "se-xiangnan",
+      "title": "复旦时空地名库·湘南县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41779",
+      "summary": "湘南县故治约在东经 112.70902°、北纬 27.78971°。"
+    },
+    {
+      "id": "se-xiangxiang",
+      "title": "复旦时空地名库·湘乡县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41740",
+      "summary": "湘乡县故治约在东经 112.51875°、北纬 27.73725°。"
+    },
+    {
+      "id": "se-xuwen",
+      "title": "复旦时空地名库·徐闻县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_42424",
+      "summary": "徐闻县故治约在东经 110.15652°、北纬 20.26113°。"
+    },
+    {
+      "id": "se-linhe",
+      "title": "复旦时空地名库·临贺县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_43923",
+      "summary": "临贺县故治约在东经 111.65885°、北纬 24.33682°。"
+    },
+    {
+      "id": "se-fuchuan",
+      "title": "复旦时空地名库·富川县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_43916",
+      "summary": "富川县故治约在东经 111.29557°、北纬 24.52654°。"
+    },
+    {
+      "id": "se-fengcheng",
+      "title": "复旦时空地名库·冯乘县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_43920",
+      "summary": "冯乘县故治约在东经 111.50664°、北纬 24.93645°。"
+    },
+    {
+      "id": "se-yiling",
+      "title": "复旦时空地名库·夷陵县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_45796",
+      "summary": "夷陵县故治约在东经 111.29004°、北纬 30.69551°。"
+    },
+    {
+      "id": "se-zigui",
+      "title": "复旦时空地名库·秭归县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_45809",
+      "summary": "秭归县故治约在东经 110.69416°、北纬 30.99962°。"
+    },
+    {
+      "id": "se-wu",
+      "title": "复旦时空地名库·巫县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_44493",
+      "summary": "巫县故治约在东经 109.88927°、北纬 31.09457°。"
+    },
+    {
+      "id": "se-gaoliang",
+      "title": "复旦时空地名库·高凉县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_42300",
+      "summary": "高凉县故治约在东经 111.96388°、北纬 22.0718°。"
+    },
+    {
+      "id": "se-piling",
+      "title": "复旦时空地名库·毗陵县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_40451",
+      "summary": "毗陵县故治约在东经 119.9523°、北纬 31.78278°。"
+    },
+    {
+      "id": "se-shixin",
+      "title": "复旦时空地名库·始新县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_40804",
+      "summary": "始新县故治约在东经 118.96516°、北纬 29.61229°。"
+    },
+    {
+      "id": "se-she",
+      "title": "复旦时空地名库·歙县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41319",
+      "summary": "歙县故治约在东经 118.43394°、北纬 29.86577°。"
+    },
+    {
+      "id": "se-linru",
+      "title": "复旦时空地名库·临汝县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_40996",
+      "summary": "临汝县故治约在东经 116.33858°、北纬 27.98513°。"
+    },
+    {
+      "id": "se-songyang",
+      "title": "复旦时空地名库·松阳县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_40610",
+      "summary": "松阳旧县治约在东经119.41°、北纬28.53°。"
+    },
+    {
+      "id": "se-linzheng",
+      "title": "复旦时空地名库·临烝县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41843",
+      "summary": "临烝旧县治约在东经112.60°、北纬26.90°，可与裴注引《零陵先贤传》记诸葛亮所居相对读。"
+    },
+    {
+      "id": "se-xianglang",
+      "title": "《三国志·向朗传》",
+      "url": "https://www.shidianguji.com/book/SK0709/chapter/1l9igy5h90jle",
+      "summary": "刘备定江南后，令向朗督秭归、夷道、巫、夷陵军民事，未记具体起任年月。"
+    },
+    {
+      "id": "se-linjiang",
+      "title": "复旦时空地名库·临江郡",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_105356",
+      "summary": "引习凿齿《襄阳记》等考订208年分南郡置临江郡，210年改称宜都。"
+    },
+    {
+      "id": "sw-review-wanglian",
+      "title": "《三国志·王连传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷41#王連",
+      "summary": "王连仕刘璋为梓潼令，刘备从葭萌南攻时，王连闭城守县。"
+    },
+    {
+      "id": "sw-review-dianchi",
+      "title": "复旦时空地名库·滇池县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_45514",
+      "summary": "滇池故治在今昆明晋宁一带，地名库约为东经102.74321°、北纬24.70312°。汉代隶益州郡。"
+    },
+    {
+      "id": "sw-review-zhuti",
+      "title": "复旦时空地名库·朱提县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_45453",
+      "summary": "故治在今昭通一带，地名库约为东经103.71526°、北纬27.34328°。本属犍为属国。"
+    },
+    {
+      "id": "sw-review-yunnan",
+      "title": "复旦时空地名库·云南县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_45372",
+      "summary": "汉云南县约在东经100.68533°、北纬25.42481°，属永昌郡。"
+    },
+    {
+      "id": "sw-review-wanwen",
+      "title": "复旦时空地名库·宛暖县故址",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_45533",
+      "summary": "条目将宛暖明确追溯为汉宛温旧县，故治在今砚山维摩，约东经104.24997°、北纬23.80985°。"
+    },
+    {
+      "id": "sw-review-xicheng",
+      "title": "复旦时空地名库·西城县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_71144",
+      "summary": "西城县在今安康一带，约东经109.01698°、北纬32.70456°。"
+    },
+    {
+      "id": "sw-review-fuling",
+      "title": "重庆市文物考古研究院·《汉晋涪陵郡及墓葬论说》",
+      "url": "https://www.cqkaogu.cn/web/article/1420169320251494400/web/content_1420169320251494400.html",
+      "summary": "文章考察今彭水等地汉晋墓葬与郡县沿革。汉涪陵县、汉发县分别考在今彭水汉葭、郁山一带。"
+    },
+    {
+      "id": "sw-review-jiangyang",
+      "title": "《泸州志》卷二·江阳故城",
+      "url": "https://ctext.org/wiki.pl?chapter=4610619&if=en",
+      "summary": "江阳故城条将汉江阳县旧治系于泸州州治，载两汉以来的郡县沿革。"
+    },
+    {
+      "id": "sw-review-yinping",
+      "title": "甘肃省地方史志资料·《甘肃简史》",
+      "url": "https://www.gsdfszw.org.cn/gsdqzl/gk/202012/P020201204577213580508.pdf",
+      "summary": "汉代行政建置表将阴平道定位于今甘肃文县之西，后汉属广汉属国。"
+    },
+    {
+      "id": "sw-review-yandao",
+      "title": "国务院·第六批全国重点文物保护单位，严道城址",
+      "url": "https://zwgk.mct.gov.cn/zfxxgkml/qt/202012/t20201206_918486.html",
+      "summary": "序号182，汉代严道城址位于四川荥经。"
+    },
+    {
+      "id": "sw-review-houzhu",
+      "title": "《三国志·后主传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷33",
+      "summary": "建兴三年记平南中后改益州郡为建宁郡，并从旧郡划地置云南、兴古。"
+    },
+    {
+      "id": "sw-review-donghe",
+      "title": "《三国志·董和传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷39#董和",
+      "summary": "董和先历任益州数县，后受刘璋任为益州太守，刘备定蜀后方被征回。传中没有写明他到郡的年份。"
+    },
+    {
+      "id": "sw-review-lihuilvkai",
+      "title": "《三国志·李恢传、吕凯传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷43#李恢",
+      "summary": "李恢在刘备攻刘璋前仕益州郡，太守董和曾处理他和当地大姓爨习的事。吕凯与王伉守永昌，是刘备去世以后的事。"
+    },
+    {
+      "id": "sw-review-shangyong",
+      "title": "《三国郡县表》·房陵郡、上庸郡",
+      "url": "https://www.shidianguji.com/zh/mid-page/7586053241219383346",
+      "summary": "书中分别考订两郡。房陵有刘表、曹操置郡的不同说法。上庸则据《武帝纪》《魏略》考为215年曹操置都尉，219年已见太守。"
+    },
+    {
+      "id": "sw-review-shangyong-site",
+      "title": "复旦时空地名库·上庸旧城",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_34543",
+      "summary": "上庸郡治条据《水经注》堵水走向与地方志考订上庸县故城，定位在今湖北竹山西南官渡河曲，约东经110.22860°、北纬32.22613°。"
+    },
+    {
+      "id": "review-huayang-liuzhang",
+      "title": "《华阳国志·公孙述刘二牧志》",
+      "url": "https://zh.wikisource.org/wiki/華陽國志/卷五#劉璋",
+      "summary": "刘璋在建安十三年遣使见曹操，其后迎刘备至涪，授以白水军。"
+    },
+    {
+      "id": "review-xy-county",
+      "title": "复旦时空地名库·襄阳县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_43736",
+      "summary": "襄阳县故治在今襄阳，208 年分郡前后皆在荆州。"
+    },
+    {
+      "id": "review-zhuyang",
+      "title": "复旦时空地名库·筑阳县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_45727",
+      "summary": "筑阳故治在今谷城一带，县本属南阳郡，后入南乡郡。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "阳平郡"
+      ],
+      "startYear": 209,
+      "endYear": 209,
+      "controller": "曹操",
+      "note": "曹操平定河北后，馆陶所在的魏郡及相邻东郡都在其势力范围内。209年的颜色按这一地区推定。阳平郡于221年设置。",
+      "citations": [
+        {
+          "sourceId": "m208-w1",
+          "locator": "建安九至十年攻邺、破袁谭；十三年正月还邺，十五年冬作铜爵台。"
+        },
+        {
+          "sourceId": "n209-guantao",
+          "locator": "东汉魏郡馆陶县治。"
+        },
+        {
+          "sourceId": "n209-yangping",
+          "locator": "东汉东郡阳平县治。"
+        },
+        {
+          "sourceId": "m208-w2",
+          "locator": "黄初二年，以魏郡东、西部分置两郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广平郡"
+      ],
+      "startYear": 209,
+      "endYear": 209,
+      "controller": "曹操",
+      "note": "曹操平定河北后，易阳、曲梁所在的邺城北部一带属其势力范围，209年按地区推定。广平郡于221年设置。",
+      "citations": [
+        {
+          "sourceId": "m208-w1",
+          "locator": "建安九至十年攻邺、冀州平；十三年正月还邺，十五年冬作铜爵台。"
+        },
+        {
+          "sourceId": "m208-h110",
+          "locator": "魏郡条注文引《魏郡记》，建安十七年广魏郡，取周边诸县。"
+        },
+        {
+          "sourceId": "n209-quliang",
+          "locator": "曲梁县治所在和212年改隶。"
+        },
+        {
+          "sourceId": "n209-yiyang-hebei",
+          "locator": "易阳东汉属赵国。"
+        },
+        {
+          "sourceId": "m208-w2",
+          "locator": "黄初二年，分置广平郡。"
+        },
+        {
+          "sourceId": "n209-yangjun",
+          "locator": "曹操任杨俊做曲梁长，后转任丞相掾。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐陵国"
+      ],
+      "startYear": 209,
+      "endYear": 209,
+      "controller": "曹操",
+      "note": "乐陵旧县在平原，阳信旧县在渤海。曹操进入平原、在南皮击败袁谭后，这一带归入曹操势力范围。209年据此推定。",
+      "citations": [
+        {
+          "sourceId": "m208-w1",
+          "locator": "建安九年末入平原、十年正月破袁谭；十六年正月裴注引《魏书》记曹植封平原侯。"
+        },
+        {
+          "sourceId": "m208-h112",
+          "locator": "青州平原郡列乐陵。"
+        },
+        {
+          "sourceId": "n209-leling",
+          "locator": "乐陵县汉故城。"
+        },
+        {
+          "sourceId": "n209-yangxin",
+          "locator": "阳信至220年才改属乐陵。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "平阳郡"
+      ],
+      "startYear": 209,
+      "endYear": 209,
+      "controller": "曹操",
+      "note": "杜畿任河东太守十六年，平定卫固等人后一直在任。平阳县所在的汾水以北地区，209年可推定属曹操势力范围。平阳郡到247年才设置。",
+      "citations": [
+        {
+          "sourceId": "m208-w16",
+          "locator": "杜畿平卫固、范先，在河东十六年；又载西征时河东供军。"
+        },
+        {
+          "sourceId": "m208-w4",
+          "locator": "正始八年，分河东汾北十县置平阳郡。"
+        },
+        {
+          "sourceId": "m209-fdpy",
+          "locator": "原河东平阳县故治。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "梓潼郡"
+      ],
+      "startYear": 209,
+      "endYear": 209,
+      "controller": "刘璋",
+      "note": "葭萌、梓潼当时属广汉。刘璋派将领守白水关。后来刘备由葭萌南攻，刘璋所置梓潼令王连仍闭城固守。据此前后形势推定，209 年这一带仍属刘璋。",
+      "citations": [
+        {
+          "sourceId": "m208-hyh",
+          "locator": "白水县条载刘璋将领杨怀、高沛镇白水关。"
+        },
+        {
+          "sourceId": "sw-review-wanglian",
+          "locator": "王连字文仪段，记刘璋时任梓潼令，刘备从葭萌南攻时王连闭城。"
+        },
+        {
+          "sourceId": "m208-j14",
+          "locator": "地理志上梁州梓潼郡，列原属广汉的葭萌、涪城、梓潼、白水。"
+        },
+        {
+          "sourceId": "m209-fdjiameng",
+          "locator": "葭萌旧县治在今广元昭化，落在此地块。"
+        },
+        {
+          "sourceId": "review-huayang-liuzhang",
+          "locator": "刘璋召刘备入蜀，在涪相见，并将白水军交给刘备。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东广汉郡"
+      ],
+      "startYear": 209,
+      "endYear": 209,
+      "controller": "刘璋",
+      "note": "这一带是广汉郡东部的郪县。刘璋平定广汉等地的叛乱，曾遣张肃通曹操。后来迎刘备入蜀时，他仍能任命黄权为广汉长。据此推定 209 年郪县一带仍属刘璋。",
+      "citations": [
+        {
+          "sourceId": "f208-w31",
+          "locator": "刘二牧传刘璋及裴注，记广汉响应赵韪及刘璋胜叛军，又记张肃往见曹操、拜广汉太守。"
+        },
+        {
+          "sourceId": "f208-huangquan",
+          "locator": "黄权传记刘璋迎刘备时用黄权为广汉长，黄权守县至刘璋投降。"
+        },
+        {
+          "sourceId": "m208-h113",
+          "locator": "郡国志五广汉郡领郪县、广汉县。"
+        },
+        {
+          "sourceId": "m209-fdqixian",
+          "locator": "广汉郪县故治在今三台郪江一带，落在此地块。"
+        },
+        {
+          "sourceId": "review-huayang-liuzhang",
+          "locator": "建安十三年刘璋遣使通曹操。其后广汉太守张肃仍向刘璋告发张松。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "鄱阳郡"
+      ],
+      "startYear": 209,
+      "endYear": 209,
+      "controller": "孙吴",
+      "note": "203年孙权遣吕范平鄱阳、程普讨乐安，210年又任步骘为鄱阳太守。两处旧县都在这里，209年县邑仍由孙权一方掌握可作推定。山地曾有彭虎等部活动。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "建安八年分遣诸将讨鄱阳、乐安；十五年分置鄱阳郡。"
+        },
+        {
+          "sourceId": "se-buzhi",
+          "locator": "建安十五年领鄱阳太守，同年改任交州刺史。"
+        },
+        {
+          "sourceId": "f208-w55",
+          "locator": "董袭与诸将分讨鄱阳彭虎。"
+        },
+        {
+          "sourceId": "f208-poyang",
+          "locator": "鄱阳故治在今古县渡。"
+        },
+        {
+          "sourceId": "f208-lean",
+          "locator": "乐安故治在今德兴银城畈一带。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建安郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "controller": "孙吴",
+      "note": "203年贺齐在建安县立都尉府，平定汉兴一带后重设县邑。建安、汉兴、南平三处故治都在这里，据此推定两年间孙权仍掌握主要县邑，山间各部的实际活动范围难以划定。",
+      "citations": [
+        {
+          "sourceId": "se-heqi",
+          "locator": "建安八年平建安、汉兴、南平之乱，复立县邑；十年移兵上饶。"
+        },
+        {
+          "sourceId": "se-jianan",
+          "locator": "建安故治，今福建建瓯。"
+        },
+        {
+          "sourceId": "se-hanxing",
+          "locator": "汉兴故治，今福建浦城一带。"
+        },
+        {
+          "sourceId": "se-nanping",
+          "locator": "南平故治，今福建南平一带。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "临海郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "controller": "孙吴",
+      "note": "孙策任贺齐为永宁长，203年贺齐在孙权麾下出兵时，还调遣松阳长丁蕃。永宁、松阳、章安三处县治都在这里，据此推定孙权仍掌握沿海与内陆的主要县邑。山地各部的具体范围未详。",
+      "citations": [
+        {
+          "sourceId": "se-heqi",
+          "locator": "建安元年孙策任贺齐为永宁长；八年贺齐调松阳长丁蕃留守，丁蕃违令被斩。"
+        },
+        {
+          "sourceId": "m208-w47",
+          "locator": "孙策死后，孙权受命领会稽太守。"
+        },
+        {
+          "sourceId": "se-yongning",
+          "locator": "汉永宁故治在今温州一带。"
+        },
+        {
+          "sourceId": "se-songyang",
+          "locator": "松阳县治在今浙江松阳一带。"
+        },
+        {
+          "sourceId": "m209-fdzhangan",
+          "locator": "章安故治在今台州章安一带。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "湘东郡"
+      ],
+      "startYear": 209,
+      "endYear": 209,
+      "controller": "蜀汉",
+      "note": "长沙太守韩玄在赤壁战后降刘备，诸葛亮督长沙等三郡赋税。酃、茶陵两处长沙旧县都在这里，可据此推定其所属县邑由刘备一方治理。",
+      "citations": [
+        {
+          "sourceId": "se-liubei",
+          "locator": "南征四郡，长沙太守韩玄降。"
+        },
+        {
+          "sourceId": "se-kongming",
+          "locator": "刘备取江南后令亮督三郡赋税，裴注记亮居临烝。"
+        },
+        {
+          "sourceId": "m208-h112",
+          "locator": "长沙郡条列酃、荼陵。"
+        },
+        {
+          "sourceId": "se-ling",
+          "locator": "酃县故治在今衡阳一带。"
+        },
+        {
+          "sourceId": "se-chaling",
+          "locator": "茶陵县故治在今茶陵一带。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "衡阳郡"
+      ],
+      "startYear": 209,
+      "endYear": 209,
+      "controller": "蜀汉",
+      "note": "湘南属长沙，湘乡属零陵，两处故治均在这里。赤壁战后两郡太守降刘备，诸葛亮督两郡赋税。《零陵先贤传》记他当时住在临烝，也在这一带。",
+      "citations": [
+        {
+          "sourceId": "se-liubei",
+          "locator": "赤壁战后长沙太守韩玄、零陵太守刘度归降。"
+        },
+        {
+          "sourceId": "se-kongming",
+          "locator": "诸葛亮督零陵、桂阳、长沙三郡赋税，裴注引《零陵先贤传》记亮时住临烝。"
+        },
+        {
+          "sourceId": "se-linzheng",
+          "locator": "临烝县治在今衡阳境，位于这块土地之内。"
+        },
+        {
+          "sourceId": "m208-h112",
+          "locator": "荆州长沙、零陵郡所属旧县。"
+        },
+        {
+          "sourceId": "se-xiangnan",
+          "locator": "湘南县治及历次郡属。"
+        },
+        {
+          "sourceId": "se-xiangxiang",
+          "locator": "湘乡县治及历次郡属。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "朱崖郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "controller": "士燮",
+      "note": "雷州半岛上的徐闻当时属合浦。士燮之弟士壹领合浦太守，另一个弟弟也曾任徐闻令。由此可推定半岛县邑名义上归士氏节制，当地驻军及辖境边缘仍缺乏记载。",
+      "citations": [
+        {
+          "sourceId": "se-shixie",
+          "locator": "士壹领合浦太守、徐闻令改领九真；步骘到交州后士氏奉孙权节度。"
+        },
+        {
+          "sourceId": "m208-h113",
+          "locator": "交州合浦郡所领旧县包括徐闻。"
+        },
+        {
+          "sourceId": "se-xuwen-zhi",
+          "locator": "卷二沿革，徐闻在两汉属合浦。"
+        },
+        {
+          "sourceId": "se-xuwen",
+          "locator": "徐闻故治位于半岛，约东经110.16°、北纬20.26°。"
+        }
+      ],
+      "status": "nominal-control"
+    }
+  ],
+  "factionHolds": [
+    {
+      "featureIds": [
+        "弋阳郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "图中弋阳旧县属豫州汝南郡，西阳旧县属荆州江夏郡。田豫任弋阳太守的记载未交代确年和辖县，难以还原208、209年的整块归属。",
+      "sourceIds": [
+        "m208-h110",
+        "m208-h112",
+        "n209-xiyang",
+        "n209-tianyu"
+      ]
+    },
+    {
+      "featureIds": [
+        "乐平郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "同一地块内上艾按汉制属冀州常山，沾县属并州上党。曹军虽平定赵、常山和壶关，太行山中的各县何时受控仍缺证。",
+      "sourceIds": [
+        "m208-h110",
+        "m208-h113",
+        "m208-j14",
+        "m208-w1",
+        "n209-zhangliao"
+      ]
+    },
+    {
+      "featureIds": [
+        "西河郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "曹操任梁习治理并州，西河郡曾内迁。兹氏、界休可核到汉太原郡，尚难连同离石及边区诸部一并定色。",
+      "sourceIds": [
+        "m208-w15",
+        "m208-h113",
+        "m208-sq6",
+        "n209-zishi",
+        "n209-jiexiu"
+      ]
+    },
+    {
+      "featureIds": [
+        "东莱郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "东莱在汉制中属青州。公孙度渡海夺取部分县并自署营州刺史，张辽后来又在海滨击柳毅，两年间各县的界线仍未厘清。",
+      "sourceIds": [
+        "m208-h112",
+        "m208-w8",
+        "n209-zhangliao"
+      ]
+    },
+    {
+      "featureIds": [
+        "雁门郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "阴馆、广武、繁畤可核为并州旧县。梁习招抚并州及边地部众，当时驻守与部众活动范围仍未明确到整片地块。",
+      "sourceIds": [
+        "m208-w15",
+        "m208-h113",
+        "m208-j14",
+        "n209-yinguan",
+        "n209-guangwu",
+        "n209-fanzhi"
+      ]
+    },
+    {
+      "featureIds": [
+        "安丰郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "安丰、蓼在庐江北部。刘馥招抚江淮部众，随后陈兰、梅成据山抵抗，合肥的驻军无法确定整个地块的控制。",
+      "sourceIds": [
+        "n209-liufu",
+        "n209-zhangliao",
+        "n209-anfen",
+        "n209-liao"
+      ]
+    },
+    {
+      "featureIds": [
+        "广魏郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "汉略阳县的州属可核，陇右当时有州郡官署与诸将并存，尚难判明整个地块归哪一方实际掌握。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-w1",
+        "m208-j14",
+        "n209-longcheng"
+      ]
+    },
+    {
+      "featureIds": [
+        "衡阳郡",
+        "湘东郡"
+      ],
+      "startYear": 208,
+      "endYear": 208,
+      "note": "刘表去世后荆州局势急变，赤壁战后长沙、零陵太守降刘备，不能把战后归属用于整个208年。",
+      "sourceIds": [
+        "se-liubei",
+        "se-kongming"
+      ]
+    },
+    {
+      "featureIds": [
+        "宜都郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "赤壁战后甘宁夺夷陵城，曹仁遣兵围攻。刘备后来令向朗督夷陵等四县，传记没有写明接手年月，两年内整片临江郡的归属尚难划定。",
+      "sourceIds": [
+        "se-gan",
+        "se-xianglang",
+        "se-yiling",
+        "se-linjiang"
+      ]
+    },
+    {
+      "featureIds": [
+        "建平郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "刘备平定江南后，令向朗督巫、秭归等四县，传记没有写明接手年月。下游夷陵其间也曾由孙权部将甘宁争守。",
+      "sourceIds": [
+        "se-gan",
+        "se-xianglang",
+        "se-wu",
+        "se-zigui",
+        "m208-h112"
+      ]
+    },
+    {
+      "featureIds": [
+        "临贺郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "吴巨是刘表所置苍梧太守，但北部临贺、富川一带各县由谁驻守、与荆南势力如何分界，仍缺具体记载。",
+      "sourceIds": [
+        "se-buzhi",
+        "se-shixie",
+        "se-tongdian"
+      ]
+    },
+    {
+      "featureIds": [
+        "临川郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "南城、临汝同属豫章。孙氏领有豫章，213年贺齐仍需征讨豫章东部诸部，现有记载未能把两处县邑与208、209年的具体驻守相连。",
+      "sourceIds": [
+        "m209-fdnancheng",
+        "se-linru",
+        "se-heqi",
+        "m208-w51"
+      ]
+    },
+    {
+      "featureIds": [
+        "朱崖洲",
+        "夷洲"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "岛上的州属和势力仍不明。孙权远在230年才派兵出海，徐闻县在雷州半岛，不能将其隶属关系越海推及全岛。",
+      "sourceIds": [
+        "m208-w47",
+        "se-xuwen",
+        "m208-fdzl"
+      ]
+    },
+    {
+      "featureIds": [
+        "朱提郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "刘备平蜀后，邓方才到朱提一带任职。208、209 年当地由谁驻守，现有记载未能定年。",
+      "sourceIds": [
+        "m208-hyn",
+        "sw-review-zhuti"
+      ]
+    },
+    {
+      "featureIds": [
+        "建宁郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "刘璋曾派董和任益州太守，董和也曾处理建伶县令爨习的案件。他何年到任，传记没有写明。",
+      "sourceIds": [
+        "sw-review-donghe",
+        "sw-review-lihuilvkai",
+        "sw-review-dianchi"
+      ]
+    },
+    {
+      "featureIds": [
+        "云南郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "云南县当时属永昌郡。吕凯、王伉率郡人守境是在刘备去世以后，尚无两人或其他势力于 208、209 年控制这里的记载。",
+      "sourceIds": [
+        "sw-review-yunnan",
+        "sw-review-lihuilvkai"
+      ]
+    },
+    {
+      "featureIds": [
+        "兴古郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "宛温当时属牂牁郡。《华阳国志》还记这一带有世代受封的句町王，208、209 年谁能号令各县仍难判定。",
+      "sourceIds": [
+        "m208-hyn",
+        "sw-review-wanwen"
+      ]
+    },
+    {
+      "featureIds": [
+        "魏兴郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "西城县后来才分出汉中。219 年刘备任申仪为西城太守，更早申氏与张鲁、曹操往来，传记没有写明 208、209 年当地由谁驻守。",
+      "sourceIds": [
+        "m208-w1",
+        "m208-w40",
+        "m208-hyh",
+        "sw-review-xicheng"
+      ]
+    },
+    {
+      "featureIds": [
+        "新城郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "房陵太守蒯祺见于孟达在 219 年攻房陵的记载。他何时到任，208、209 年又由谁控制这一带，仍难确定。",
+      "sourceIds": [
+        "m208-w40",
+        "m208-hyh"
+      ]
+    },
+    {
+      "featureIds": [
+        "上庸郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "申耽在上庸一带聚众，先通张鲁，后受曹操任命。史书未载这些事的确年，至 219 年才明确记他以上庸太守降刘备。",
+      "sourceIds": [
+        "m208-w40",
+        "sw-review-shangyong"
+      ]
+    }
+  ],
+  "provinceHolds": [
+    {
+      "featureIds": [
+        "阳平郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "地块内馆陶当时属冀州魏郡，阳平当时属兖州东郡。两县到221年才同属阳平郡。",
+      "sourceIds": [
+        "n209-guantao",
+        "n209-yangping",
+        "m208-h110",
+        "m208-h111",
+        "m208-w2"
+      ]
+    },
+    {
+      "featureIds": [
+        "乐陵国"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "这里的乐陵旧县属青州平原郡，信阳故城所在的阳信属冀州渤海郡，220年才改属乐陵。",
+      "sourceIds": [
+        "n209-leling",
+        "n209-yangxin",
+        "m208-h110",
+        "m208-h112"
+      ]
+    },
+    {
+      "featureIds": [
+        "弋阳郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "图中弋阳旧县属豫州汝南郡，西阳旧县属荆州江夏郡。田豫任弋阳太守的记载未交代确年和辖县，难以还原208、209年的整块归属。",
+      "sourceIds": [
+        "m208-h110",
+        "m208-h112",
+        "n209-xiyang",
+        "n209-tianyu"
+      ]
+    },
+    {
+      "featureIds": [
+        "乐平郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "同一地块内上艾按汉制属冀州常山，沾县属并州上党。曹军虽平定赵、常山和壶关，太行山中的各县何时受控仍缺证。",
+      "sourceIds": [
+        "m208-h110",
+        "m208-h113",
+        "m208-j14",
+        "m208-w1",
+        "n209-zhangliao"
+      ]
+    },
+    {
+      "featureIds": [
+        "东莱郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "东莱在汉制中属青州。公孙度渡海夺取部分县并自署营州刺史，张辽后来又在海滨击柳毅，两年间各县的界线仍未厘清。",
+      "sourceIds": [
+        "m208-h112",
+        "m208-w8",
+        "n209-zhangliao"
+      ]
+    },
+    {
+      "featureIds": [
+        "淮南郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "合肥、寿春属扬州九江。后来划入淮南的东城县在汉志属徐州下邳，故址有定远大桥三官、朱马两说；县境和转隶年代待核。",
+      "sourceIds": [
+        "m208-h112",
+        "m208-h111",
+        "m208-j15",
+        "n209-liufu",
+        "m208-w1",
+        "n209-dingyuan",
+        "n209-zhuma"
+      ]
+    },
+    {
+      "featureIds": [
+        "朱崖洲",
+        "夷洲"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "岛上的州属和势力仍不明。孙权远在230年才派兵出海，徐闻县在雷州半岛，不能将其隶属关系越海推及全岛。",
+      "sourceIds": [
+        "m208-w47",
+        "se-xuwen",
+        "m208-fdzl"
+      ]
+    },
+    {
+      "featureIds": [
+        "新城郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "note": "房陵旧属汉中。《巴汉志》记建安十三年分郡，胡三省疑刘表置郡，《三国郡县表》则疑曹操于 215 年置郡。208、209 年这里隶哪一州，几种记载难以统一。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-jj23",
+        "m208-hyh",
+        "sw-review-shangyong"
+      ]
+    }
+  ],
+  "territorialAffiliations": [
+    {
+      "featureIds": [
+        "安丰郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yang",
+      "note": "安丰、蓼两处旧县治都在这片地块内，208、209年属扬州庐江郡。安丰郡是曹魏以后从庐江分出的郡。",
+      "sourceIds": [
+        "m208-h112",
+        "n209-anfen",
+        "n209-liao",
+        "m208-j14"
+      ]
+    },
+    {
+      "featureIds": [
+        "广平郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "ji",
+      "note": "图中易阳、曲梁在208、209年均属冀州。212年魏郡扩境，221年才分置广平郡。",
+      "sourceIds": [
+        "m208-h110",
+        "n209-yiyang-hebei",
+        "n209-quliang",
+        "m208-w2"
+      ]
+    },
+    {
+      "featureIds": [
+        "西河郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "bing",
+      "note": "图中兹氏、界休两处旧县治在208、209年属并州太原郡。汉制西河郡亦属并州，后来的西河郡重新划过辖境。",
+      "sourceIds": [
+        "m208-h113",
+        "n209-zishi",
+        "n209-jiexiu",
+        "m208-sq6"
+      ]
+    },
+    {
+      "featureIds": [
+        "谯郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yu",
+      "note": "谯、城父在汉代的豫州沛国。209年曹操在谯整治水军。谯郡的设置年代尚有分歧，这一带可归豫州。",
+      "sourceIds": [
+        "m208-h110",
+        "m208-j14",
+        "m208-jq",
+        "m208-w1"
+      ]
+    },
+    {
+      "featureIds": [
+        "广魏郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "liang-han",
+      "note": "今秦安陇城一带的汉略阳县属凉州汉阳郡。图上的广魏郡到曹魏时才从天水分出。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-s37",
+        "m208-h118",
+        "n209-longcheng"
+      ]
+    },
+    {
+      "featureIds": [
+        "雁门郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "bing",
+      "note": "阴馆、广武、繁畤三处汉代县治都在图中，两年均属并州雁门郡。雁门后来的治所和辖境有所变动。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-j14",
+        "n209-yinguan",
+        "n209-guangwu",
+        "n209-fanzhi"
+      ]
+    },
+    {
+      "featureIds": [
+        "渔阳郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "you",
+      "note": "渔阳故城、潞县所在地区在汉末属幽州。205年曹操曾援救犷平的鲜于辅。渔阳省并的年代有异说，后来接收其地的燕国仍属幽州。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-w1",
+        "n209-yuyanggucheng",
+        "n209-lu",
+        "n209-miyun"
+      ]
+    },
+    {
+      "featureIds": [
+        "建宁郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yi",
+      "note": "当时这里的滇池县属益州郡，隶益州。蜀汉平定南中后，把益州郡改称建宁郡。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-hyn",
+        "sw-review-houzhu",
+        "sw-review-dianchi"
+      ]
+    },
+    {
+      "featureIds": [
+        "朱提郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yi",
+      "note": "朱提县旧治在今昭通一带。汉末此地属益州的犍为属国，后来才设朱提郡。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-hyn",
+        "sw-review-zhuti"
+      ]
+    },
+    {
+      "featureIds": [
+        "云南郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yi",
+      "note": "汉云南县旧治在今祥云一带，当时属益州永昌郡。后来蜀汉分置云南郡。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-hyn",
+        "sw-review-houzhu",
+        "sw-review-yunnan"
+      ]
+    },
+    {
+      "featureIds": [
+        "兴古郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yi",
+      "note": "今砚山维摩附近的汉宛温县，当时属益州牂牁郡。兴古是蜀汉平定南中后设置的郡。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-hyn",
+        "sw-review-houzhu",
+        "sw-review-wanwen"
+      ]
+    },
+    {
+      "featureIds": [
+        "魏兴郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yi",
+      "note": "今安康一带的西城县当时属益州汉中郡。到建安二十年（215），曹操才从汉中分出安阳、西城，另设西城郡。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-hyh",
+        "m208-w1",
+        "sw-review-xicheng"
+      ]
+    },
+    {
+      "featureIds": [
+        "涪陵郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yi",
+      "note": "涪陵旧县在今彭水一带，原属益州巴郡。《华阳国志》记刘璋分设巴东属国，后来称涪陵郡。分郡年代有异说，这一带的上级州同为益州。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-hyb",
+        "sw-review-fuling"
+      ]
+    },
+    {
+      "featureIds": [
+        "江阳郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yi",
+      "note": "汉江阳县在今泸州一带，原属益州犍为郡。江阳独立设郡的年份有异说，分郡前后都属益州。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-hys",
+        "sw-review-jiangyang"
+      ]
+    },
+    {
+      "featureIds": [
+        "阴平郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yi",
+      "note": "今甘肃文县附近的阴平道，汉末属益州广汉属国。改置阴平郡的年代有异说，旧县的州属可以据广汉属国确定。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-hyh",
+        "sw-review-yinping"
+      ]
+    },
+    {
+      "featureIds": [
+        "汉嘉郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yi",
+      "note": "今荥经的严道县归益州蜀郡属国。改称汉嘉的时间，各书所记不同，前后都在益州。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-h86",
+        "m208-j14",
+        "sw-review-yandao"
+      ]
+    },
+    {
+      "featureIds": [
+        "上庸郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yi",
+      "note": "上庸县在今湖北竹山，原属益州汉中郡。《三国郡县表》据曹操于 215 年置上庸都尉的记载考订其沿革。据此推定，208、209 年上庸一带仍属益州。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-w1",
+        "m208-hyh",
+        "sw-review-shangyong",
+        "sw-review-shangyong-site"
+      ]
+    },
+    {
+      "featureIds": [
+        "建安郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yang",
+      "note": "建安、汉兴、南平三处汉县都在会稽南部。贺齐203年在建安设都尉府，当时这里属扬州，直到260年才从会稽分出建安郡。",
+      "sourceIds": [
+        "m208-h112",
+        "se-heqi",
+        "m208-w48",
+        "se-jianan",
+        "se-hanxing",
+        "se-nanping"
+      ]
+    },
+    {
+      "featureIds": [
+        "湘东郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "jing",
+      "note": "这里的酃、茶陵是东汉荆州长沙郡属县，257年孙吴才从长沙分置湘东郡。",
+      "sourceIds": [
+        "m208-h112",
+        "se-ling",
+        "se-chaling",
+        "m208-w48"
+      ]
+    },
+    {
+      "featureIds": [
+        "衡阳郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "jing",
+      "note": "这里的湘南属长沙，湘乡属零陵，两郡都在荆州。地图沿用的衡阳郡名始于257年。",
+      "sourceIds": [
+        "m208-h112",
+        "se-xiangnan",
+        "se-xiangxiang",
+        "m208-w48"
+      ]
+    },
+    {
+      "featureIds": [
+        "临贺郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "jiao",
+      "note": "临贺、富川、冯乘都是汉苍梧郡旧县，故治都落在这里。208、209年可推定属交州，临贺成为郡名在后。",
+      "sourceIds": [
+        "m208-h113",
+        "se-tongdian",
+        "se-linhe",
+        "se-fuchuan",
+        "se-fengcheng"
+      ]
+    },
+    {
+      "featureIds": [
+        "朱崖郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "jiao",
+      "note": "雷州半岛上的徐闻是交州合浦郡旧县。这里显示的是徐闻一带的州属，海峡以南的岛屿另行考证。",
+      "sourceIds": [
+        "m208-h113",
+        "se-xuwen",
+        "se-xuwen-zhi"
+      ]
+    },
+    {
+      "featureIds": [
+        "宜都郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "jing",
+      "note": "夷陵原是荆州南郡属县。习凿齿记208年分置临江郡，210年刘备始改名宜都。这两年郡名有变，旧县仍在荆州。",
+      "sourceIds": [
+        "m208-h112",
+        "se-yiling",
+        "se-linjiang",
+        "m208-j15"
+      ]
+    },
+    {
+      "featureIds": [
+        "建平郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "jing",
+      "note": "巫、秭归两处汉县都在这里，原属荆州南郡，地在三峡。260年孙吴才分宜都置建平郡。",
+      "sourceIds": [
+        "m208-h112",
+        "se-wu",
+        "se-zigui",
+        "m208-w48",
+        "m208-j15"
+      ]
+    },
+    {
+      "featureIds": [
+        "高凉郡"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "jiao",
+      "note": "汉高凉县在合浦郡，故治落在这里。高凉何时成为郡有不同记载，关于合浦与高凉一带属于交州的记载相合。",
+      "sourceIds": [
+        "m208-h113",
+        "m208-fdgl",
+        "m208-j15",
+        "se-tongdian",
+        "se-gaoliang"
+      ]
+    },
+    {
+      "featureIds": [
+        "毗陵典农校尉"
+      ],
+      "startYear": 208,
+      "endYear": 209,
+      "provinceId": "yang",
+      "note": "毗陵县治在这里。孙氏将吴郡无锡以西用于屯田，置典农校尉。可推定这片屯田区位于扬州，官署直辖范围仍难细定。",
+      "sourceIds": [
+        "m208-h112",
+        "m208-j15",
+        "se-piling-zhi",
+        "se-piling"
+      ]
+    },
+    {
+      "featureIds": [
+        "新都郡"
+      ],
+      "startYear": 208,
+      "endYear": 208,
+      "provinceId": "yang",
+      "note": "贺齐在208年讨伐扬州丹阳郡的黟、歙，孙权随后以六县建新都郡，仍属扬州。旧歙县和新郡治始新的位置都在这里。",
+      "sourceIds": [
+        "m208-h112",
+        "se-heqi",
+        "se-she",
+        "se-shixin",
+        "m208-j15"
+      ]
+    },
+    {
+      "featureIds": [
+        "襄阳郡"
+      ],
+      "startYear": 208,
+      "endYear": 208,
+      "provinceId": "jing",
+      "note": "襄阳县原属荆州南郡，曹操分置襄阳郡后仍在荆州。当年的势力易手可在年内局势中查看。",
+      "sourceIds": [
+        "m208-h112",
+        "m208-j15",
+        "review-xy-county"
+      ]
+    },
+    {
+      "featureIds": [
+        "南乡郡"
+      ],
+      "startYear": 208,
+      "endYear": 208,
+      "provinceId": "jing",
+      "note": "筑阳本属荆州南阳郡。208 年曹操析置南乡郡，分郡前后这片旧县区域均在荆州。",
+      "sourceIds": [
+        "m208-h112",
+        "m208-j15",
+        "review-zhuyang"
+      ]
+    }
+  ]
+}

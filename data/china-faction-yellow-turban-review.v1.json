@@ -1,0 +1,366 @@
+{
+  "sources": [
+    {
+      "id": "ytc-wu",
+      "title": "《三国志》卷一《武帝纪》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷01",
+      "summary": "初平元年至三年、建安元年至六年各年条。"
+    },
+    {
+      "id": "ytc-bao",
+      "title": "《三国志》卷十二《鲍勋传》及裴注",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷12#鮑勛",
+      "summary": "鲍信起兵、任济北相及寿张战死。"
+    },
+    {
+      "id": "ytc-geog",
+      "title": "《后汉书·郡国志三》兖州",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷111",
+      "summary": "东平、任城、济北三国列在兖州。"
+    },
+    {
+      "id": "ytc-kong",
+      "title": "《后汉书》卷七十《孔融传》",
+      "url": "https://www.shidianguji.com/zh/book/CADAL01026176/chapter/1lfti0b1tfpkv",
+      "summary": "孔融任北海相、驻都昌，建安元年为袁谭攻破。"
+    },
+    {
+      "id": "ytc-wang",
+      "title": "《三国志》卷十一《王脩传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷11#王脩",
+      "summary": "孔融在北海任用县吏，后袁谭任用王脩。"
+    },
+    {
+      "id": "ytc-li",
+      "title": "《三国志》卷十八《李通传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷18#李通",
+      "summary": "李通屯汝南西界，在官渡交战期间仍附曹操。"
+    },
+    {
+      "id": "ytc-xian",
+      "title": "《三国志》卷三十二《先主传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷32",
+      "summary": "刘备两次至汝南，先助刘辟，后与龚都合兵，继而去荆州。"
+    },
+    {
+      "id": "ytc-ren",
+      "title": "《三国志》卷九《曹仁传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷09#曹仁",
+      "summary": "汝南诸县响应刘备，曹仁击破刘备并攻下刘辟营屯。"
+    },
+    {
+      "id": "ytc-zang",
+      "title": "《三国志》卷十八《臧霸传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷18#臧霸",
+      "summary": "吕布败后，孙观受曹操任命为北海太守。"
+    },
+    {
+      "id": "ytc-ying",
+      "title": "《后汉书·郡国志二》颍川郡",
+      "url": "https://zh.wikisource.org/wiki/後漢書/卷110#潁川郡",
+      "summary": "许县隶属颍川。"
+    },
+    {
+      "id": "ytc-xiandi",
+      "title": "《后汉书》卷九《孝献帝纪》",
+      "url": "https://www.njmuseum.org.cn/files/wshl/rbbook/gb/25/houhanshu/hhs10.html",
+      "summary": "建安元年八月条记迁都于许。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "任城郡",
+        "东平国",
+        "济北国"
+      ],
+      "startYear": 190,
+      "endYear": 191,
+      "controller": "刘岱",
+      "status": "nominal-control",
+      "note": "东平、任城、济北都是汉兖州属国，刘岱任兖州刺史直到初平三年战死。济北另有国相鲍信，他与曹操合作，自率部众。这里画的是刘岱的州级名义辖境，各城驻军未详。",
+      "citations": [
+        {
+          "sourceId": "ytc-geog",
+          "locator": "兖州条列三国。"
+        },
+        {
+          "sourceId": "ytc-wu",
+          "locator": "初平元年列兖州刺史刘岱，二年记曹操领东郡，三年刘岱战死后曹操才领兖州。"
+        },
+        {
+          "sourceId": "ytc-bao",
+          "locator": "本传及裴注记鲍信任济北相、率本部参战。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "北海国"
+      ],
+      "startYear": 191,
+      "endYear": 195,
+      "controller": "孔融",
+      "status": "nominal-control",
+      "note": "孔融以北海相驻守，曾退保朱虚、出屯都昌。王脩受他任用治理高密、胶东。黄巾多次入境，孔融能守的城邑随战事而变。",
+      "citations": [
+        {
+          "sourceId": "ytc-kong",
+          "locator": "孔融为北海相，在郡间与张饶、管亥等交兵。"
+        },
+        {
+          "sourceId": "ytc-wang",
+          "locator": "初平中，孔融使王脩守高密令，后又使守胶东。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "北海国"
+      ],
+      "startYear": 197,
+      "endYear": 197,
+      "controller": "袁绍",
+      "status": "regional-influence",
+      "note": "袁谭取北海后在青州任用王脩，北海当地据此推定属袁绍一方。袁氏在当地的主事者是袁谭。",
+      "citations": [
+        {
+          "sourceId": "ytc-kong",
+          "locator": "建安元年袁谭攻陷孔融所守之城。"
+        },
+        {
+          "sourceId": "ytc-wang",
+          "locator": "袁谭在青州辟王脩，后王脩又受袁绍征辟。"
+        },
+        {
+          "sourceId": "ytc-wu",
+          "locator": "建安四年曹操才遣臧霸等入青州，攻破北海。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "颍川郡"
+      ],
+      "startYear": 197,
+      "endYear": 197,
+      "controller": "曹操",
+      "status": "regional-influence",
+      "note": "许县属颍川。献帝在上年迁都于此，曹操在许下募民屯田，其军又往返许县。由都城、军营和屯田推定颍川核心地区属曹操势力。",
+      "citations": [
+        {
+          "sourceId": "ytc-ying",
+          "locator": "颍川郡列许县。"
+        },
+        {
+          "sourceId": "ytc-wu",
+          "locator": "建安元年迎天子都许、许下屯田，二年曹操自南阳还许。"
+        }
+      ]
+    }
+  ],
+  "factionHolds": [
+    {
+      "featureIds": ["北海国"],
+      "startYear": 198,
+      "endYear": 198,
+      "note": "袁谭此前已经击败孔融。冬季吕布败后，曹操把青、徐沿海交给臧霸等人，又分北海等郡的部分地方另置新郡。《臧霸传》还记孙观受任北海太守。曹军到次年才进击北海，本年岁末双方各守哪些县尚难分清。",
+      "sourceIds": ["ytc-kong", "ytc-wu", "ytc-zang"]
+    },
+    {
+      "featureIds": [
+        "北海国"
+      ],
+      "startYear": 190,
+      "endYear": 190,
+      "note": "董卓任用孔融为北海相。孔融任职约在这一年前后，本传载他在郡六年，建安元年城破。到任月份未详，当时各城的守方也未能一一确定。",
+      "sourceIds": [
+        "ytc-kong",
+        "ytc-wang"
+      ]
+    },
+    {
+      "featureIds": [
+        "汝南郡"
+      ],
+      "startYear": 196,
+      "endYear": 197,
+      "note": "何仪等部在汝南、颍川先后响应袁术、依附孙坚，至建安元年二月，何仪率部降曹。李通也在建安初率众到许县归曹操，回驻汝南西界。诸部和西界驻军各有归属，当时其余县邑的控制范围未明。",
+      "sourceIds": [
+        "ytc-wu",
+        "ytc-li"
+      ]
+    },
+    {
+      "featureIds": [
+        "汝南郡"
+      ],
+      "startYear": 201,
+      "endYear": 201,
+      "note": "刘备再到汝南，与龚都等合兵，打败曹操派来的蔡扬。建安六年九月，曹操亲自南征，刘备投奔刘表，龚都部众散去。各部此前所据城邑未详。",
+      "sourceIds": [
+        "ytc-wu",
+        "ytc-xian"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "featureId": "任城郡",
+      "year": 192,
+      "place": "任城国",
+      "phases": [
+        {
+          "when": "初平三年",
+          "summary": "青州黄巾进入兖州，杀任城相郑遂，继而转入东平。任城原有的官府受冲击。",
+          "sourceIds": [
+            "ytc-wu",
+            "ytc-bao"
+          ]
+        },
+        {
+          "when": "刘岱战死后",
+          "summary": "刘岱战死后，州吏与鲍信迎曹操领兖州。任城各县恢复管辖的先后未详。",
+          "sourceIds": [
+            "ytc-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "东平国",
+      "year": 192,
+      "place": "东平、寿张",
+      "phases": [
+        {
+          "when": "初平三年",
+          "summary": "青州黄巾由任城转入东平。兖州刺史刘岱出战身亡。",
+          "sourceIds": [
+            "ytc-wu",
+            "ytc-bao"
+          ]
+        },
+        {
+          "when": "刘岱战死后",
+          "summary": "州吏与鲍信迎曹操领兖州。曹操与黄巾在寿张以东交战，鲍信阵亡，黄巾后来退向济北。",
+          "sourceIds": [
+            "ytc-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "济北国",
+      "year": 192,
+      "place": "济北",
+      "phases": [
+        {
+          "when": "初平三年",
+          "summary": "济北相鲍信随州吏到东郡迎曹操领兖州，随后在寿张战死。",
+          "sourceIds": [
+            "ytc-wu",
+            "ytc-bao"
+          ]
+        },
+        {
+          "when": "追至济北，入冬后",
+          "summary": "曹操追青州黄巾至济北。冬，黄巾请降，曹操选其中精锐编为青州兵。",
+          "sourceIds": [
+            "ytc-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "北海国",
+      "year": 196,
+      "place": "北海",
+      "phases": [
+        {
+          "when": "春至夏",
+          "summary": "袁绍之子袁谭攻孔融，孔融守城，守军渐少。",
+          "sourceIds": [
+            "ytc-kong"
+          ]
+        },
+        {
+          "when": "城陷后",
+          "summary": "孔融出奔，家属被俘，后来应朝廷征召。袁谭取代孔融在当地的势力。史书未注明这次守城的县名。",
+          "sourceIds": [
+            "ytc-kong",
+            "ytc-wang"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "北海国",
+      "year": 199,
+      "place": "北海",
+      "phases": [
+        {
+          "when": "此前",
+          "summary": "袁谭在青州经营北海。吕布败后，曹操任命孙观为北海太守，任命时诸县的归附情况未详。",
+          "sourceIds": [
+            "ytc-kong",
+            "ytc-zang"
+          ]
+        },
+        {
+          "when": "秋八月",
+          "summary": "曹操遣臧霸等入青州，攻破齐、北海、东安，曹方的军事势力进入北海。",
+          "sourceIds": [
+            "ytc-wu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "颍川郡",
+      "year": 196,
+      "place": "颍川、许县",
+      "phases": [
+        {
+          "when": "春二月",
+          "summary": "曹操征讨汝南、颍川黄巾，何仪及部众投降。史书合记两郡军情，各部所据的县没有一一列出。",
+          "sourceIds": [
+            "ytc-wu"
+          ]
+        },
+        {
+          "when": "秋季",
+          "summary": "曹操迎汉献帝迁都颍川许县，随后在许下实行屯田。《献帝纪》记八月迁都，《武帝纪》记九月车驾东行。",
+          "sourceIds": [
+            "ytc-wu",
+            "ytc-ying",
+            "ytc-xiandi"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "汝南郡",
+      "year": 200,
+      "place": "汝南诸县",
+      "phases": [
+        {
+          "when": "官渡相持时",
+          "summary": "汝南黄巾刘辟等响应袁绍。袁绍遣刘备与之合兵，附近不少县响应。汝南西界的李通仍守曹方。",
+          "sourceIds": [
+            "ytc-xian",
+            "ytc-ren",
+            "ytc-li"
+          ]
+        },
+        {
+          "when": "曹仁出兵后",
+          "summary": "曹仁击退刘备，攻破刘辟营屯，先前响应的县又归曹方。",
+          "sourceIds": [
+            "ytc-wu",
+            "ytc-ren"
+          ]
+        }
+      ]
+    }
+  ]
+}

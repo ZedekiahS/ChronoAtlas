@@ -1,0 +1,2108 @@
+{
+  "sources": [
+    {
+      "id": "ls-h9",
+      "title": "《华阳国志》卷九《李特雄期寿势志》",
+      "url": "https://zh.wikisource.org/wiki/華陽國志/卷九",
+      "summary": "记李雄用范长生、争汉安和涪城，以及李骧南征、李越镇江阳。"
+    },
+    {
+      "id": "ls-wl",
+      "title": "《晋书》卷八十九《王谅传》",
+      "url": "https://www.shidianguji.com/book/LS0005/chapter/LS0005_1182",
+      "summary": "记梁硕迎修湛行交州事，后修湛退回九真。"
+    },
+    {
+      "id": "ls-song38",
+      "title": "《宋书》卷三十八《州郡志四》",
+      "url": "https://zh.wikisource.org/wiki/宋書/卷38",
+      "summary": "合浦太守徐闻令条追记平吴后省朱崖郡，徐闻改隶合浦。"
+    },
+    {
+      "id": "ls-xuwen",
+      "title": "中国历史地理信息系统·珠官县侨治徐闻",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_42445",
+      "summary": "珠官县条将侨治定位于今徐闻县南，追溯平吴后改属合浦，并说明海峡对岸岛屿的位置。"
+    },
+    {
+      "id": "ls-zci",
+      "title": "《晋书》卷八十一《朱伺传》",
+      "url": "https://www.shidianguji.com/book/LS0005/chapter/LS0005_1070",
+      "summary": "记安陆分县、晋江夏太守避石勒、夏口水战与杜曾袭扬口。"
+    },
+    {
+      "id": "ls-xun",
+      "title": "《晋书》卷七十五《荀崧传》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷075",
+      "summary": "记荀崧屯宛及其女突围求兵。"
+    },
+    {
+      "id": "ls-guang",
+      "title": "《晋书》卷五十七《张光传》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷057",
+      "summary": "张光赴汉中前曾驻魏兴。张光、张迈相继死后，范旷、王乔率余众奉张氏家属还据魏兴。"
+    },
+    {
+      "id": "ls-xz",
+      "title": "《晋书》卷四十三《王澄传》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷043",
+      "summary": "记王澄自襄阳移治江陵及荆州流民之乱。"
+    },
+    {
+      "id": "ls-shan",
+      "title": "《晋书》卷四十三《山涛传》附山简",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷043#山簡",
+      "summary": "记山简镇襄阳，洛阳陷后移往夏口。"
+    },
+    {
+      "id": "ls-zhu",
+      "title": "《渚宫旧事》王澄、陶侃治荆州条",
+      "url": "https://zh.wikisource.org/wiki/渚宮舊事_(四庫全書本)/全覽",
+      "summary": "记王澄移治江陵、杜弢兵至零陵桂阳，以及后任州府驻地。"
+    },
+    {
+      "id": "ls-fan",
+      "title": "中国历史地理信息系统·繁县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_44448",
+      "summary": "以历代地志复核秦汉繁县故城在今彭州蒙阳场一带，亦列晋时张龟军繁城的记载。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "jin-280-317:广汉郡"
+      ],
+      "startYear": 304,
+      "endYear": 317,
+      "controller": "成汉",
+      "status": "regional-influence",
+      "note": "雒城、绵竹处成都以北。李雄继据成都，后来又使李越镇广汉，据前后守地推定成的势力延续。晋军一度出击蜀地，县界及零星堡垒未必随郡城。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "太安二年繁城、绵竹；永兴元年罗尚屯巴郡遣兵掠蜀"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "李雄称王及后来命诸子出镇广汉等地"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:东广汉郡"
+      ],
+      "startYear": 281,
+      "endYear": 299,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "郪、德阳两旧县位于这里，晋籍列入广汉郡。这一带推定属晋；东广汉是较早的郡名。",
+      "citations": [
+        {
+          "sourceId": "ls-song38",
+          "locator": "益州广汉郡郪县及平吴后郡县沿革"
+        },
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志广汉郡及郪、德阳旧县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:东广汉郡"
+      ],
+      "startYear": 311,
+      "endYear": 317,
+      "controller": "成汉",
+      "status": "regional-influence",
+      "note": "郪、德阳所在的涪水道联系成都与涪城。成军在311年复取涪城，结合李氏此前在郪、德阳驻兵和就粮，推定这段走廊属成。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "太安元年至二年德阳守军，永嘉五年春李骧克涪城"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "李骧在郪一带就粮及李骧克涪"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:汶山郡"
+      ],
+      "startYear": 306,
+      "endYear": 317,
+      "controller": "成汉",
+      "status": "regional-influence",
+      "note": "青城山的范长生为李雄军供粮，又受封西山侯并保留部曲与租赋。由此可推定成在山前的势力；岷江上游各聚落所从仍不详。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "太安二年青城山部众与李雄军粮"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "范长生为丞相、西山侯，部曲与租税仍由其掌握"
+        },
+        {
+          "sourceId": "ja-li2",
+          "locator": "李雄迎范长生及授官"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:巴郡"
+      ],
+      "startYear": 300,
+      "endYear": 309,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "江州、枳位于巴地水道。蜀中战事后罗尚受诏领三巴，移屯巴郡，由当地供军；据此前郡县及后来的实际屯军推定。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "益州巴郡江州、枳"
+        },
+        {
+          "sourceId": "ja-hy8",
+          "locator": "永兴元年权统巴东、巴郡、涪陵，冬移屯巴郡"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:巴郡"
+      ],
+      "startYear": 314,
+      "endYear": 317,
+      "controller": "成汉",
+      "status": "regional-influence",
+      "note": "晋方军府南移，次年经枳撤往巴东时为李恭、费黑截获。由此推定成军控制枳、江州一带的水路。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "永嘉五年至建兴元年张罗治枳、吏民南入涪陵、李恭费黑破获"
+        },
+        {
+          "sourceId": "cs-hy1",
+          "locator": "巴志江州、枳县地望"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:江阳郡"
+      ],
+      "startYear": 300,
+      "endYear": 309,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "罗尚从成都东退至江阳，后沿江置关戍，至汉安、僰道。江阳、汉安旧县的晋方势力可由军府及粮道推定。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "永兴元年正月罗尚至江阳、永嘉元年置汉安等关戍"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "益州江阳郡江阳、汉安"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:犍为郡"
+      ],
+      "startYear": 307,
+      "endYear": 310,
+      "controller": "西晋",
+      "status": "regional-influence",
+      "note": "罗尚重新布置关戍至僰道，张罗又进守犍为合水，次年成军进攻时仍有晋太守。推定晋方势力所及主要在这些沿江据点。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "永嘉元年置关戍、四年张罗守合水、五年成攻僰道"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "益州犍为郡僰道"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:犍为郡"
+      ],
+      "startYear": 312,
+      "endYear": 317,
+      "controller": "成汉",
+      "status": "regional-influence",
+      "note": "成攻僰道，晋犍为、江阳两郡守失去据点，李雄后来以其子李越镇江阳。沿僰道至江阳的江段据此前后推定属成。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "永嘉五年成军攻僰道、魏纪及姚袭事"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "李雄末年李越镇江阳"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:江阳郡"
+      ],
+      "startYear": 312,
+      "endYear": 317,
+      "controller": "成汉",
+      "status": "regional-influence",
+      "note": "成攻僰道，晋犍为、江阳两郡守失去据点，李雄后来以其子李越镇江阳。沿僰道至江阳的江段据此前后推定属成。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "永嘉五年成军攻僰道、魏纪及姚袭事"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "李雄末年李越镇江阳"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:越嶲郡"
+      ],
+      "startYear": 311,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "越嶲旧郡治在邛都。王逊重整宁州，随后成军南攻越嶲、俘晋方李钊，说明当地原有晋方据点。其攻取前依旧郡及后来的战事推定；山地各聚落的归属不详。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "益州越嶲郡、邛都，及宁州诸郡后续分合"
+        },
+        {
+          "sourceId": "ja-ning",
+          "locator": "王逊与南中各郡、南秦军兵"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "太兴二年至三年李骧南攻、俘李钊"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:越嶲郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "越嶲旧郡治在邛都。王逊重整宁州，随后成军南攻越嶲、俘晋方李钊，说明当地原有晋方据点。其攻取前依旧郡及后来的战事推定；山地各聚落的归属不详。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "益州越嶲郡、邛都，及宁州诸郡后续分合"
+        },
+        {
+          "sourceId": "ja-ning",
+          "locator": "王逊与南中各郡、南秦军兵"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "太兴二年至三年李骧南攻、俘李钊"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:巴东郡"
+      ],
+      "startYear": 312,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "晋方官属曾奉韩松治巴东，313年从枳出走的军民仍以巴东为目的地。后来毌丘奥在三峡西拒成军、退宜都。鱼复一带依军民去向及峡中守备推定。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "永嘉四年至建兴元年韩松治巴东、军民欲下巴东"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "咸和年间李寿攻巴东、毌丘奥守建平"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:巴东郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "晋方官属曾奉韩松治巴东，313年从枳出走的军民仍以巴东为目的地。后来毌丘奥在三峡西拒成军、退宜都。鱼复一带依军民去向及峡中守备推定。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "永嘉四年至建兴元年韩松治巴东、军民欲下巴东"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "咸和年间李寿攻巴东、毌丘奥守建平"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:建平郡"
+      ],
+      "startYear": 310,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "建平旧治巫、秭归在三峡水道。晋将孙阜从建平出援，310年仍有晋建平都尉；后来巴东监军毌丘奥也在建平设防。据两端守备推定峡中晋方影响延续。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "太安二年建平太守孙阜，永嘉四年建平都尉暴重"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "咸和年间毌丘奥守建平"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "荆州建平郡巫、秭归"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:建平郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "建平旧治巫、秭归在三峡水道。晋将孙阜从建平出援，310年仍有晋建平都尉；后来巴东监军毌丘奥也在建平设防。据两端守备推定峡中晋方影响延续。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "太安二年建平太守孙阜，永嘉四年建平都尉暴重"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "咸和年间毌丘奥守建平"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "荆州建平郡巫、秭归"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:新城郡"
+      ],
+      "startYear": 303,
+      "endYear": 310,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "张光受任梁州刺史，以新城为治所，后来才迁汉中。结合房陵的晋县籍，推定此前晋在这一带的军政延续。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "永嘉二年张光治新城、五年复治汉中"
+        },
+        {
+          "sourceId": "ls-guang",
+          "locator": "张光赴州受阻而止于魏兴，后镇汉中；与《华阳国志》治新城的记载互参"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "荆州新城郡房陵及梁州分合"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:魏兴郡",
+        "jin-280-317:上庸郡"
+      ],
+      "startYear": 303,
+      "endYear": 310,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "魏兴西城、上庸在汉水上游。晋仍以新城为梁州军府，后来张光迁汉中。依旧县隶属与往来通道推定晋的名义管辖。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "荆州魏兴、上庸郡及梁州分合"
+        },
+        {
+          "sourceId": "ja-hy8",
+          "locator": "永嘉二年至五年张光治新城、复治汉中"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:魏兴郡"
+      ],
+      "startYear": 311,
+      "endYear": 313,
+      "controller": "西晋",
+      "status": "regional-influence",
+      "note": "张光镇汉中前曾驻魏兴。南郑危急时，他拒绝退守；张光、张迈死后，范旷、王乔带余众护送张氏家属回魏兴据守。以前后驻地推定这段时间魏兴仍有晋方据点。",
+      "citations": [
+        {
+          "sourceId": "ls-guang",
+          "locator": "张光先止于魏兴；张迈战没，范旷、王乔率遗众还据魏兴"
+        },
+        {
+          "sourceId": "ja-hy8",
+          "locator": "建兴元年汉中州城陷落"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:南郡"
+      ],
+      "startYear": 310,
+      "endYear": 311,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "王澄移荆州治所至江陵。军队因北边告警进退，江陵仍有州府，后由杜蕤留守。",
+      "citations": [
+        {
+          "sourceId": "ls-xz",
+          "locator": "王澄督荆州、江陵驻守"
+        },
+        {
+          "sourceId": "ja-z88",
+          "locator": "王澄遣杜蕤守江陵，徙孱陵"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:南郡"
+      ],
+      "startYear": 313,
+      "endYear": 315,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "陶侃接掌荆州，平长沙后打算返回江陵，足以定位晋方的州府。江陵附近主要据点推定属晋。",
+      "citations": [
+        {
+          "sourceId": "ja-liuhong",
+          "locator": "陶侃督荆州、朱伺从征"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年陶侃欲还江陵，王敦改授广州"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:南郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "周访击退杜曾后，荆州刺史王廙得以前赴州任。结合此前以江陵为治的记载，推定江陵州府仍属建康晋王政权。",
+      "citations": [
+        {
+          "sourceId": "ja-z90",
+          "locator": "建武元年周访定汉、沔，王廙始得至荆州"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "陶侃原拟还江陵及王廙受任"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:襄阳郡"
+      ],
+      "startYear": 310,
+      "endYear": 310,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "王如部向襄阳进兵，王澄一度误信襄阳已陷。山简当时仍镇襄阳，晋在城中的守备可据此推定。",
+      "citations": [
+        {
+          "sourceId": "ls-xz",
+          "locator": "王澄误信严嶷所称襄阳陷落"
+        },
+        {
+          "sourceId": "ja-z87",
+          "locator": "永嘉四年王如起兵、荆襄形势"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:南阳郡"
+      ],
+      "startYear": 305,
+      "endYear": 309,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "晋南阳旧县有宛、穰。刘弘整顿荆州时，宛一带仍在晋方州郡体系内；永嘉四年王如起兵后局势转变。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "荆州南阳国宛、穰"
+        },
+        {
+          "sourceId": "ja-liuhong",
+          "locator": "刘弘整顿荆州"
+        },
+        {
+          "sourceId": "ja-z87",
+          "locator": "永嘉四年侨居宛的王如起兵"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:南阳郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "荀崧在宛守城、城围得解，晋军又向穰进攻。杜曾后来退保的是武当。据这些驻守与退却地点，推定宛一带晋方势力延续。",
+      "citations": [
+        {
+          "sourceId": "ls-xun",
+          "locator": "荀崧镇宛，解围后遣兵袭穰"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "杜曾围宛退去"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "317年杜曾退保武当"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:南阳郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "荀崧在宛守城、城围得解，晋军又向穰进攻。杜曾后来退保的是武当。据这些驻守与退却地点，推定宛一带晋方势力延续。",
+      "citations": [
+        {
+          "sourceId": "ls-xun",
+          "locator": "荀崧镇宛，解围后遣兵袭穰"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "杜曾围宛退去"
+        },
+        {
+          "sourceId": "ja-z90",
+          "locator": "317年杜曾退保武当"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:宜都郡"
+      ],
+      "startYear": 310,
+      "endYear": 310,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "宜都旧治夷陵扼长江峡口，罗尚在三巴军府的后路与荆州相接。次年巴东吏在宜都捕杀暴重，可推定此前仍有晋方驻守。",
+      "citations": [
+        {
+          "sourceId": "ja-hy8",
+          "locator": "永嘉四年至五年三巴军府，巴东吏在宜都处置暴重"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "荆州宜都郡夷陵"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:宜都郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "宜都在三峡以东。杜弢败后荆湘晋军恢复，后来的晋巴东监军退守宜都。依据这段峡口守备与夷陵旧县，推定晋方势力延续。",
+      "citations": [
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年荆湘平定"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "咸和年间毌丘奥退宜都"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "荆州宜都郡夷陵、夷道"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:宜都郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "宜都在三峡以东。杜弢败后荆湘晋军恢复，后来的晋巴东监军退守宜都。依据这段峡口守备与夷陵旧县，推定晋方势力延续。",
+      "citations": [
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年荆湘平定"
+        },
+        {
+          "sourceId": "ls-h9",
+          "locator": "咸和年间毌丘奥退宜都"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "荆州宜都郡夷陵、夷道"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:武陵郡"
+      ],
+      "startYear": 315,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "陶侃击退王真后，武陵运路得以保持。以临沅等郡县和荆湘晋军战后的部署，推定晋方管辖延续。",
+      "citations": [
+        {
+          "sourceId": "ja-liuhong",
+          "locator": "杜弢遣将趋武陵，陶侃遣郑攀等击破"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "荆州武陵郡临沅"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年湘州悉平"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:武陵郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "陶侃击退王真后，武陵运路得以保持。以临沅等郡县和荆湘晋军战后的部署，推定晋方管辖延续。",
+      "citations": [
+        {
+          "sourceId": "ja-liuhong",
+          "locator": "杜弢遣将趋武陵，陶侃遣郑攀等击破"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "荆州武陵郡临沅"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年湘州悉平"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:桂阳郡",
+        "jin-280-317:临贺郡"
+      ],
+      "startYear": 304,
+      "endYear": 310,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "郴、临贺两处旧县列入晋籍。晋怀帝时分置湘州，两郡均列入其领郡，据此推定地方郡县仍属晋。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "怀帝分长沙等八郡置湘州，桂阳、临贺两郡旧县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:桂阳郡",
+        "jin-280-317:临贺郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "晋军克长沙后整顿湘州。桂阳郡治郴，临贺郡治临贺，均列在湘州旧属；据战后重建的州府推定两地恢复晋方管辖。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "怀帝所置湘州领桂阳、临贺"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年陶侃、应詹克长沙及湘州悉平"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:桂阳郡",
+        "jin-280-317:临贺郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "晋军克长沙后整顿湘州。桂阳郡治郴，临贺郡治临贺，均列在湘州旧属；据战后重建的州府推定两地恢复晋方管辖。",
+      "citations": [
+        {
+          "sourceId": "ja-gd",
+          "locator": "怀帝所置湘州领桂阳、临贺"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年陶侃、应詹克长沙及湘州悉平"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:江夏郡-补片"
+      ],
+      "startYear": 305,
+      "endYear": 310,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "朱伺部讨张昌，晋从安陆东界分置滠阳，江夏又有杨珉、陶侃等守御。由县界与郡守推定此时安陆旧县归晋。",
+      "citations": [
+        {
+          "sourceId": "ls-zci",
+          "locator": "朱伺讨张昌、安陆分滠阳、杨珉为江夏太守"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "荆州江夏郡安陆等县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:江夏郡"
+      ],
+      "startYear": 310,
+      "endYear": 310,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "朱伺传记杨珉守江夏，地块内的夏口、武昌也是晋军往来据点。石勒次年才进入江夏。",
+      "citations": [
+        {
+          "sourceId": "ls-zci",
+          "locator": "杨珉守江夏，避兵夏口及陶侃守夏口"
+        },
+        {
+          "sourceId": "ja-huai",
+          "locator": "永嘉五年春杨珉奔武昌"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:江夏郡"
+      ],
+      "startYear": 312,
+      "endYear": 312,
+      "controller": "西晋",
+      "status": "regional-influence",
+      "note": "山简移驻夏口，陶侃与朱伺也曾在此防守。夏口旧址所在的江段推定仍有晋军。",
+      "citations": [
+        {
+          "sourceId": "ls-shan",
+          "locator": "山简徙夏口"
+        },
+        {
+          "sourceId": "ls-zci",
+          "locator": "朱伺依陶侃戍夏口"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:蕲春郡"
+      ],
+      "startYear": 281,
+      "endYear": 302,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "《晋书》列蕲春、邾为晋弋阳旧县。以两县对应的长江北岸推定晋方名义管辖，旧吴蕲春郡的名称及边界已有改变。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "豫州弋阳郡属县蕲春、邾"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "扬州庐江寻阳县及江州沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:蕲春郡"
+      ],
+      "startYear": 305,
+      "endYear": 310,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "晋籍的蕲春、邾位于长江北岸，沿岸同时有西阳部众出没和晋军水上防守。推定晋方名义管辖仍及这些江边旧县。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "豫州弋阳郡蕲春、邾"
+        },
+        {
+          "sourceId": "ls-zci",
+          "locator": "陈敏之乱与西阳部众出掠江夏"
+        },
+        {
+          "sourceId": "ja-liuhong",
+          "locator": "陶侃讨江上劫掠，与西阳王羕交涉"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:蕲春郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "regional-influence",
+      "note": "蕲春、邾是晋籍旧县。晋军曾在浔水、冷口救援和追击，至平杜弢后，推定仍能控制这段沿江水路。陶侃后来不肯分兵戍邾，邾城和山地的常驻兵力不详。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "弋阳郡蕲春、邾两县"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年平杜弢"
+        },
+        {
+          "sourceId": "jn-zhou",
+          "locator": "周访在寻阳、鄂陵等处驻兵及沿江出战"
+        },
+        {
+          "sourceId": "ja-liuhong",
+          "locator": "陶侃遣朱伺救浔水，及后来议戍邾城"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:蕲春郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "regional-influence",
+      "note": "蕲春、邾是晋籍旧县。晋军曾在浔水、冷口救援和追击，至平杜弢后，推定仍能控制这段沿江水路。陶侃后来不肯分兵戍邾，邾城和山地的常驻兵力不详。",
+      "citations": [
+        {
+          "sourceId": "ja-gu",
+          "locator": "弋阳郡蕲春、邾两县"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年平杜弢"
+        },
+        {
+          "sourceId": "jn-zhou",
+          "locator": "周访在寻阳、鄂陵等处驻兵及沿江出战"
+        },
+        {
+          "sourceId": "ja-liuhong",
+          "locator": "陶侃遣朱伺救浔水，及后来议戍邾城"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:朱崖郡"
+      ],
+      "startYear": 281,
+      "endYear": 311,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "徐闻旧县位于雷州半岛。晋平吴后省朱崖郡，把徐闻并入合浦郡，由此推定此处沿用合浦郡的晋方归属。",
+      "citations": [
+        {
+          "sourceId": "ls-song38",
+          "locator": "越州合浦太守徐闻令条追记晋平吴时县属改置"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "广州合浦郡徐闻县"
+        },
+        {
+          "sourceId": "ls-xuwen",
+          "locator": "雷州半岛南端徐闻县的地望"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:朱崖郡"
+      ],
+      "startYear": 313,
+      "endYear": 314,
+      "controller": "王机",
+      "status": "regional-influence",
+      "note": "雷州半岛上的徐闻属合浦，王机据广州时，合浦一线在其势力范围内。徐闻依郡属推定。",
+      "citations": [
+        {
+          "sourceId": "ls-song38",
+          "locator": "越州合浦太守徐闻令条追记晋平吴时县属改置"
+        },
+        {
+          "sourceId": "ls-xuwen",
+          "locator": "雷州半岛南端徐闻县的地望"
+        },
+        {
+          "sourceId": "ja-chen",
+          "locator": "王机因广州刺史之缺据州"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "诸郡县迎机、陶侃平广州"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:朱崖郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "陶侃平定广州后，半岛徐闻仍属合浦，推定随广州各郡归晋。海峡以南的岛屿须另看当地依据。",
+      "citations": [
+        {
+          "sourceId": "ls-song38",
+          "locator": "越州合浦太守徐闻令条追记晋平吴时县属改置"
+        },
+        {
+          "sourceId": "ls-xuwen",
+          "locator": "雷州半岛南端徐闻县的地望"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "陶侃讨王机后广州遂平"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:朱崖郡"
+      ],
+      "startYear": 317,
+      "endYear": 317,
+      "controller": "东晋",
+      "status": "nominal-control",
+      "note": "陶侃平定广州后，半岛徐闻仍属合浦，推定随广州各郡归晋。海峡以南的岛屿须另看当地依据。",
+      "citations": [
+        {
+          "sourceId": "ls-song38",
+          "locator": "越州合浦太守徐闻令条追记晋平吴时县属改置"
+        },
+        {
+          "sourceId": "ls-xuwen",
+          "locator": "雷州半岛南端徐闻县的地望"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "陶侃讨王机后广州遂平"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:九真郡"
+      ],
+      "startYear": 315,
+      "endYear": 317,
+      "controller": "梁硕",
+      "status": "regional-influence",
+      "note": "梁硕据交州，迎修湛主持州事。后来王谅抵境时修湛退回九真，可见其在九真有立足处。以此推定梁硕、修湛一方的影响延及九真。",
+      "citations": [
+        {
+          "sourceId": "ls-wl",
+          "locator": "梁硕迎修湛，王谅至境后湛退还九真"
+        },
+        {
+          "sourceId": "ja-z89",
+          "locator": "建兴三年梁硕迎修湛行州事拒王机"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "交州九真郡属县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:日南郡"
+      ],
+      "startYear": 281,
+      "endYear": 307,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "陶璜平吴后留任交州，向晋廷陈述日南与林邑接境的用兵形势。合以晋籍日南卢容、西卷等县，推定日南北部郡县属晋；南缘旧象林早已另成一国。",
+      "citations": [
+        {
+          "sourceId": "ja-tao",
+          "locator": "陶璜上疏论日南、林邑之备"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "交州日南郡卢容、西卷等五县"
+        },
+        {
+          "sourceId": "ja-wai",
+          "locator": "林邑起于旧象林，历代与交州交界"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:东广汉郡"
+      ],
+      "startYear": 304,
+      "endYear": 308,
+      "controller": "成汉",
+      "status": "regional-influence",
+      "note": "成都陷落后，李骧带部众入郪王城取粮；此前李氏还在德阳设守。两处都在涪水道上，推定李氏在这里保持影响。309年后涪水上游再度争夺。",
+      "citations": [
+        {
+          "sourceId": "ls-h9",
+          "locator": "李雄克成都后，李骧带民入郪王城就粮"
+        },
+        {
+          "sourceId": "ja-hy8",
+          "locator": "太安二年李氏守德阳，晋援军退回；永嘉三年至五年涪水流域军情"
+        }
+      ]
+    }
+  ],
+  "factionHolds": [
+    {
+      "featureIds": [
+        "jin-280-317:上庸郡",
+        "jin-280-317:新城郡"
+      ],
+      "startYear": 311,
+      "endYear": 317,
+      "note": "晋梁州军府从新城迁到汉中，南郑又于313年陷落。317年周访的驻地是襄阳；上庸、房陵两处是否仍有晋军或成军据守，尚缺当地守城记载。",
+      "sourceIds": [
+        "ja-hy8",
+        "ls-guang",
+        "ja-z90",
+        "ja-gd"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:魏兴郡"
+      ],
+      "startYear": 314,
+      "endYear": 317,
+      "note": "313年汉中州城陷落后，范旷、王乔确曾率晋军余众还据魏兴。传中只续记张氏家属后来回乡，未记守军何时撤离或由谁接守。317年周访屯襄阳，未见他在魏兴另设守军的记载。",
+      "sourceIds": [
+        "ls-guang",
+        "ja-hy8",
+        "ja-z90"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:南郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "note": "陶侃改任广州，王廙受任荆州后因杜曾等阻拦暂未能抵任。江陵城内这一年的驻守者尚不能落实。",
+      "sourceIds": [
+        "ja-z89",
+        "ja-z90"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:襄阳郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "note": "杜曾、第五猗在汉沔一带活动，315年的围攻和317年周访驻襄阳之间，城中守军仍有缺环。",
+      "sourceIds": [
+        "ja-z89",
+        "ja-z90",
+        "ja-chen"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:南乡郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "note": "杜曾此前趋顺阳、请讨丹水，次年才有退保武当的明确记载。顺阳、武当此年的分别驻军不详。",
+      "sourceIds": [
+        "ja-z89",
+        "ja-z90"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:宜都郡"
+      ],
+      "startYear": 312,
+      "endYear": 315,
+      "note": "宜都太守杜鉴遇害，后来又见宜都太守杨芬从涪陵出走。两条记录都不足以定位夷陵城内交接时间。",
+      "sourceIds": [
+        "ja-chen",
+        "ja-hy8",
+        "ja-z89"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:桂阳郡"
+      ],
+      "startYear": 311,
+      "endYear": 315,
+      "note": "王澄传及《渚宫旧事》记杜弢军向零陵、桂阳进兵，具体攻占郴城的年份、留守时间，以及315年晋军进入桂阳的过程均不详。",
+      "sourceIds": [
+        "ls-xz",
+        "ls-zhu",
+        "ja-z89"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:临贺郡"
+      ],
+      "startYear": 311,
+      "endYear": 314,
+      "note": "杜弘从江西退入临贺的事件见于315年，此前在临贺旧县的守军与所从尚未坐实。",
+      "sourceIds": [
+        "jn-zhou",
+        "ja-z89",
+        "ja-gd"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:江夏郡-补片"
+      ],
+      "startYear": 312,
+      "endYear": 317,
+      "note": "这里有安陆旧县。石勒入江夏后，杨珉退往下游；后来可定位的晋军在夏口、武昌、沌阳。安陆和滠阳的守兵能否接续，仍待地方记载。",
+      "sourceIds": [
+        "ls-zci",
+        "ja-huai",
+        "ja-z90",
+        "ja-gd"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:江夏郡"
+      ],
+      "startYear": 314,
+      "endYear": 314,
+      "note": "杜弢军曾袭武昌，陶侃等在夏口与之交战；另有胡亢、杜曾据竟陵。各据点的占守起止与这一年是否重叠未详。",
+      "sourceIds": [
+        "ja-chen",
+        "ls-zci",
+        "ja-huai"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:江夏郡"
+      ],
+      "startYear": 316,
+      "endYear": 316,
+      "note": "王廙与杜曾、郑攀等在汉沔交战。夏口、石城、扬口诸处的驻军，在这一年的具体起止尚不能分清。",
+      "sourceIds": [
+        "ja-z89",
+        "ja-z90",
+        "ls-zci"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:蕲春郡"
+      ],
+      "startYear": 303,
+      "endYear": 304,
+      "note": "张昌部波及江夏、武昌。蕲春、邾两县在动乱中的守军与交接尚无逐县记载。",
+      "sourceIds": [
+        "ja-chen",
+        "ls-zci",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:蕲春郡"
+      ],
+      "startYear": 311,
+      "endYear": 312,
+      "note": "周访出兵时屯寻阳，继而在彭泽等处交战。寻阳在江北有旧县，置郡后又领江南柴桑；无法只凭这一驻地判定蕲春、邾各县在讨华轶时的守方。",
+      "sourceIds": [
+        "jn-zhou",
+        "jn-hua",
+        "ja-gd"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:蕲春郡"
+      ],
+      "startYear": 314,
+      "endYear": 315,
+      "note": "晋军与杜弢部曾沿浔水、冷口往来，杜弢败亡后湘州恢复。蕲春、邾两处在战事期间的具体驻兵尚不明。",
+      "sourceIds": [
+        "ja-liuhong",
+        "ja-z89",
+        "ja-gu"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:朱崖郡"
+      ],
+      "startYear": 312,
+      "endYear": 312,
+      "note": "徐闻旧县已属合浦。王机乘广州刺史之缺入据州府，半岛县城是否在当年同时改换守方不详。",
+      "sourceIds": [
+        "ls-song38",
+        "ja-chen",
+        "ja-z88"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:朱崖郡"
+      ],
+      "startYear": 315,
+      "endYear": 315,
+      "note": "王机去职谋返广州，后为陶侃击败。徐闻隶合浦，但在这个交替年份，史书没有记下旧县的交接日期。",
+      "sourceIds": [
+        "ls-song38",
+        "ja-z89",
+        "ja-liuhong"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:九真郡"
+      ],
+      "startYear": 308,
+      "endYear": 314,
+      "note": "交州接连更换州将，梁硕崛起与陶氏、顾氏父子的先后次序在列传中有所出入。九真旧郡这几年的驻守者仍缺逐年依据。",
+      "sourceIds": [
+        "ls-wl",
+        "ja-chen",
+        "ja-z89"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:日南郡"
+      ],
+      "startYear": 308,
+      "endYear": 317,
+      "note": "范逸时林邑与晋有使节往来。梁硕的具体据点见于交趾，修湛与九真有关；日南太守及西卷等县在此年的守备不能据此确定。后来范文攻陷日南、杀夏侯览，是数十年后的事。",
+      "sourceIds": [
+        "ja-wai",
+        "ls-wl",
+        "ja-z89",
+        "ja-gd"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:南乡郡"
+      ],
+      "startYear": 315,
+      "endYear": 315,
+      "note": "杜曾趋顺阳并请讨丹水，当地具体据守地点和是否接管县城仍不详。",
+      "sourceIds": [
+        "ja-z89",
+        "ja-gd"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:襄阳郡"
+      ],
+      "startYear": 315,
+      "endYear": 315,
+      "note": "杜曾攻襄阳未下，各传对宛城和襄阳围攻地点的叙述有出入，守方任命及在任时间仍有待核实。",
+      "sourceIds": [
+        "ja-z89",
+        "ja-chen"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:江夏郡-补片"
+      ],
+      "startYear": 311,
+      "endYear": 311,
+      "note": "石勒进入江夏、杨珉退武昌与夏口，均有记载。安陆、滠阳旧县的具体接守者不详。",
+      "sourceIds": [
+        "ja-huai",
+        "ls-zci",
+        "ja-gd"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:江夏郡"
+      ],
+      "startYear": 313,
+      "endYear": 313,
+      "note": "杜弢曾攻武昌，晋军在夏口反击。史书能确定攻守经过，武昌城内的全年驻军仍不能落实。",
+      "sourceIds": [
+        "ja-huai",
+        "ls-zci",
+        "ja-liuhong"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:临贺郡"
+      ],
+      "startYear": 315,
+      "endYear": 315,
+      "note": "杜弘败后从江西经临贺入广州，其部接管了哪些县城尚不详。",
+      "sourceIds": [
+        "ja-z89",
+        "jn-zhou"
+      ]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:蕲春郡"
+      ],
+      "startYear": 313,
+      "endYear": 313,
+      "note": "杜弢部在浔水城、冷口与晋军进退，缺少蕲春、邾旧县同年留守者的记载。",
+      "sourceIds": [
+        "ja-liuhong",
+        "ls-zci",
+        "ja-gu"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "featureId": "jin-280-317:广汉郡",
+      "year": 301,
+      "place": "雒城、绵竹",
+      "phases": [
+        {
+          "when": "冬，晋军出战",
+          "summary": "广汉太守辛冉攻李特失败，晋援军也未能解围。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        },
+        {
+          "when": "围城后",
+          "summary": "辛冉逃往德阳，李特占广汉郡城。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:广汉郡",
+      "year": 303,
+      "place": "繁城、绵竹",
+      "phases": [
+        {
+          "when": "二月",
+          "summary": "罗尚与各堡兵合击，李特退至繁县境内战死。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        },
+        {
+          "when": "三月",
+          "summary": "张龟等晋将进驻繁城，绵竹响应罗尚。李雄等随后击败响应晋军的药绅，诸军进退。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:东广汉郡",
+      "year": 302,
+      "place": "德阳县",
+      "phases": [
+        {
+          "when": "春",
+          "summary": "晋复任张微为广汉太守，令其据德阳。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        },
+        {
+          "when": "八月",
+          "summary": "李特攻破德阳。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:东广汉郡",
+      "year": 303,
+      "place": "德阳、涪水道",
+      "phases": [
+        {
+          "when": "春",
+          "summary": "晋建平太守孙阜沿水道进军，击破李氏在德阳的守军，到达涪。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        },
+        {
+          "when": "其后",
+          "summary": "李雄、李离袭孙阜；宋岱病卒后荆州援军撤退。德阳此后具体交接日期失载。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:巴郡",
+      "year": 310,
+      "place": "罗尚驻地、巴郡",
+      "phases": [
+        {
+          "when": "七月",
+          "summary": "晋益州刺史罗尚病卒，晋另任皮素。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        },
+        {
+          "when": "十二月",
+          "summary": "皮素抵达巴郡，被赵攀等所杀。暴重诛赵攀等，三府官属改奉在巴东的韩松。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:巴郡",
+      "year": 311,
+      "place": "枳县",
+      "phases": [
+        {
+          "when": "春",
+          "summary": "晋方举张罗主持军府，张罗治枳；隗文降而复叛。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        },
+        {
+          "when": "其后",
+          "summary": "张罗征隗文败死，隗文驱吏民西行归成。三府又推王异领巴郡太守。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:巴郡",
+      "year": 312,
+      "place": "枳、涪陵水道",
+      "phases": [
+        {
+          "when": "年内",
+          "summary": "王异被杀，张启主持三府，罗琦领巴郡。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        },
+        {
+          "when": "张启病卒后",
+          "summary": "三府推涪陵太守向沈主持，吏民向南进入涪陵。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:巴郡",
+      "year": 313,
+      "place": "枳县",
+      "phases": [
+        {
+          "when": "春",
+          "summary": "涪陵军民推兰维主持军府，经枳县北出，想向东前往巴东。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        },
+        {
+          "when": "出枳后",
+          "summary": "成将李恭、费黑截败并俘获这支军民，晋方沿江东下受阻。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:江阳郡",
+      "year": 310,
+      "place": "汉安、宜福",
+      "phases": [
+        {
+          "when": "晋军屯驻时",
+          "summary": "向奋屯汉安的宜福，呼应罗尚和涪城的谯登。",
+          "sourceIds": [
+            "ls-h9"
+          ]
+        },
+        {
+          "when": "成军反攻后",
+          "summary": "李雄亲征向奋，向奋退走。江阳太守在下一年仍见记载。",
+          "sourceIds": [
+            "ls-h9",
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:犍为郡",
+      "year": 303,
+      "place": "犍为郡",
+      "phases": [
+        {
+          "when": "秋",
+          "summary": "李雄进逼成都，李骧另攻犍为，截断罗尚的运输。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        },
+        {
+          "when": "其后",
+          "summary": "晋太守龚恢被俘遇害，李氏置本方犍为太守。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:犍为郡",
+      "year": 311,
+      "place": "僰道、江阳",
+      "phases": [
+        {
+          "when": "春",
+          "summary": "成军攻僰道，晋犍为太守魏纪逃走，江阳太守姚袭被杀。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        },
+        {
+          "when": "其后",
+          "summary": "成将任回又俘魏纪。两郡的晋军失去原有守备。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:江阳郡",
+      "year": 311,
+      "place": "僰道、江阳",
+      "phases": [
+        {
+          "when": "春",
+          "summary": "成军攻僰道，晋犍为太守魏纪逃走，江阳太守姚袭被杀。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        },
+        {
+          "when": "其后",
+          "summary": "成将任回又俘魏纪。两郡的晋军失去原有守备。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:南郡",
+      "year": 312,
+      "place": "江陵",
+      "phases": [
+        {
+          "when": "王冲起兵后",
+          "summary": "王澄令部将杜蕤守江陵，自己移往孱陵。",
+          "sourceIds": [
+            "ja-z88",
+            "ls-xz"
+          ]
+        },
+        {
+          "when": "州府更替",
+          "summary": "周顗接任荆州刺史，江陵及周围的守备受到威胁。",
+          "sourceIds": [
+            "ja-z88",
+            "ja-liuhong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:襄阳郡",
+      "year": 311,
+      "place": "襄阳、夏口",
+      "phases": [
+        {
+          "when": "永嘉年间",
+          "summary": "山简以襄阳为镇，遭遇洛阳陷落和北方流民军的压力。",
+          "sourceIds": [
+            "ja-huai",
+            "ja-z87"
+          ]
+        },
+        {
+          "when": "洛阳失守后",
+          "summary": "山简移驻夏口。襄阳原驻军随之变动，接守者未详。",
+          "sourceIds": [
+            "ja-z87",
+            "ls-shan"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:襄阳郡",
+      "year": 317,
+      "place": "襄阳",
+      "phases": [
+        {
+          "when": "晋军西进前",
+          "summary": "杜曾以攻打襄阳的第五猗为由求自赎；杜曾与第五猗原为盟友。",
+          "sourceIds": [
+            "ja-z89",
+            "ja-z90"
+          ]
+        },
+        {
+          "when": "沌阳之战后",
+          "summary": "杜曾退守武当。周访因战功为梁州刺史，明确屯驻襄阳。",
+          "sourceIds": [
+            "ja-z90",
+            "jn-zhou"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:南乡郡",
+      "year": 317,
+      "place": "武当县",
+      "phases": [
+        {
+          "when": "秋，杜曾尚在下游",
+          "summary": "杜曾兵至沔口，与周访军交锋于沌阳。",
+          "sourceIds": [
+            "ja-z90"
+          ]
+        },
+        {
+          "when": "沌阳失利后",
+          "summary": "杜曾退守汉水上游的武当。周访驻襄阳，至319年才袭取杜曾。",
+          "sourceIds": [
+            "ja-z90",
+            "jn-zhou"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:南阳郡",
+      "year": 310,
+      "place": "宛、襄城水陆之间",
+      "phases": [
+        {
+          "when": "起兵前",
+          "summary": "秦、雍等地流民居于宛一带，晋方督促他们返回乡里。",
+          "sourceIds": [
+            "ja-chen",
+            "ja-z87"
+          ]
+        },
+        {
+          "when": "起兵后",
+          "summary": "王如击破晋军，各地流民响应。侯脱等另有部众，宛周围发生攻夺。",
+          "sourceIds": [
+            "ja-chen",
+            "ja-z87"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:宜都郡",
+      "year": 311,
+      "place": "夷陵、峡中水道",
+      "phases": [
+        {
+          "when": "春",
+          "summary": "苻成、隗文在宜都起事，从此向西进入巴东。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        },
+        {
+          "when": "三月",
+          "summary": "晋方三府与巴东太守属吏又在宜都拘杀暴重，仍可在此行动。",
+          "sourceIds": [
+            "ja-hy8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:江夏郡",
+      "year": 311,
+      "place": "武昌、夏口",
+      "phases": [
+        {
+          "when": "正月",
+          "summary": "石勒入江夏，晋江夏太守杨珉退往武昌。《朱伺传》记他与朱伺走夏口。",
+          "sourceIds": [
+            "ja-huai",
+            "ls-zci"
+          ]
+        },
+        {
+          "when": "洛阳陷后",
+          "summary": "山简又从襄阳移守夏口。石勒兵入旧郡，没有证据说明其全年驻守武昌、夏口。",
+          "sourceIds": [
+            "ls-shan"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:江夏郡",
+      "year": 315,
+      "place": "夏口、竟陵石城",
+      "phases": [
+        {
+          "when": "晋军平杜弢后",
+          "summary": "夏口仍是晋军所用据点，杜曾另据同一旧地块西部的竟陵石城。陶侃出兵围城。",
+          "sourceIds": [
+            "ls-zci",
+            "ja-z89"
+          ]
+        },
+        {
+          "when": "石城之战后",
+          "summary": "杜曾由城内出击，晋军败退。杜曾随后率兵向顺阳去，石城之后的接守者不详。",
+          "sourceIds": [
+            "ja-z89",
+            "ja-chen"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:江夏郡",
+      "year": 317,
+      "place": "沔口、沌阳",
+      "phases": [
+        {
+          "when": "秋",
+          "summary": "杜曾袭扬口，又在女观湖击败晋武昌太守赵诱等，随即进逼沔口。",
+          "sourceIds": [
+            "ja-z90",
+            "ls-zci"
+          ]
+        },
+        {
+          "when": "沌阳之战后",
+          "summary": "周访在沌阳击败杜曾，晋军追击；杜曾退往上游武当。",
+          "sourceIds": [
+            "ja-z90",
+            "jn-zhou"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:南阳郡",
+      "year": 315,
+      "place": "宛、穰",
+      "phases": [
+        {
+          "when": "杜曾来攻",
+          "summary": "晋将荀崧守宛，杜曾围城，城中兵少粮尽。",
+          "sourceIds": [
+            "ja-z89",
+            "ls-xun"
+          ]
+        },
+        {
+          "when": "援军抵达",
+          "summary": "荀灌突围求援，石览与周访遣出的援军解围，杜曾退去。",
+          "sourceIds": [
+            "ja-z89",
+            "ls-xun"
+          ]
+        },
+        {
+          "when": "宛城解围后",
+          "summary": "荀崧遣王国、刘愿率晋军袭穰，擒斩杜曾从兄杜保。宛始终守住，原由杜曾一方据有的穰发生易手。",
+          "sourceIds": [
+            "ls-xun"
+          ]
+        }
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "featureIds": [
+        "jin-280-317:广汉郡"
+      ],
+      "startYear": 302,
+      "endYear": 302,
+      "controllers": [
+        "西晋",
+        "李特部"
+      ],
+      "note": "李特以先前夺下的广汉郡城雒为据点。太安元年，晋将张龟又率军驻繁城，两处都在今天所见的这片旧广汉地块。双方同时据守，确切分界未详；同年李特另攻下的德阳在东侧另一地块。",
+      "sourceIds": [
+        "ja-hy8",
+        "ja-li1",
+        "ls-fan"
+      ]
+    }
+  ],
+  "localAccounts": [
+    {
+      "featureId": "jin-280-317:武陵郡",
+      "year": 315,
+      "place": "武陵运道",
+      "phases": [
+        {
+          "when": "晋军进攻杜弢时",
+          "summary": "杜弢遣王真率步卒向武陵，企图截断官军运输。",
+          "sourceIds": [
+            "ja-liuhong"
+          ]
+        },
+        {
+          "when": "晋军反击",
+          "summary": "陶侃令郑攀等截击，王真部败退；史书未记武陵郡城陷落。",
+          "sourceIds": [
+            "ja-liuhong",
+            "ja-z89"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:南乡郡",
+      "year": 315,
+      "place": "顺阳、丹水",
+      "phases": [
+        {
+          "when": "石城之战后",
+          "summary": "杜曾击败陶侃，率军向顺阳进发。",
+          "sourceIds": [
+            "ja-z89"
+          ]
+        },
+        {
+          "when": "宛城解围后",
+          "summary": "杜曾又请荀崧准其讨丹水的地方武装。进军与请讨仅能说明活动范围。",
+          "sourceIds": [
+            "ja-z89"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:襄阳郡",
+      "year": 315,
+      "place": "襄阳",
+      "phases": [
+        {
+          "when": "宛城解围后",
+          "summary": "《通鉴》记杜曾致书荀崧，后又带兵围襄阳。",
+          "sourceIds": [
+            "ja-z89"
+          ]
+        },
+        {
+          "when": "数日后",
+          "summary": "杜曾未克而退。传记对宛、襄阳两次围城的叙述有出入，此处依《通鉴》次序。",
+          "sourceIds": [
+            "ja-z89",
+            "ja-chen"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:江夏郡-补片",
+      "year": 311,
+      "place": "江夏旧郡、安陆一带",
+      "phases": [
+        {
+          "when": "正月",
+          "summary": "石勒入江夏，郡守杨珉退出。晋籍所列安陆在江夏郡中。",
+          "sourceIds": [
+            "ja-huai",
+            "ja-gd"
+          ]
+        },
+        {
+          "when": "郡守退出后",
+          "summary": "杨珉、朱伺转往武昌或夏口。石勒在安陆、滠阳两县留下多少守兵，记载不明。",
+          "sourceIds": [
+            "ls-zci",
+            "ja-huai"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:江夏郡",
+      "year": 313,
+      "place": "武昌、夏口",
+      "phases": [
+        {
+          "when": "八月",
+          "summary": "杜弢军进攻武昌，焚烧城邑。",
+          "sourceIds": [
+            "ja-huai"
+          ]
+        },
+        {
+          "when": "争夺沿江据点时",
+          "summary": "晋将朱伺随陶侃在夏口拒战，杜弢军退向长沙。夏口与武昌城邑的战事不能直接推出整个旧江夏易主。",
+          "sourceIds": [
+            "ls-zci",
+            "ja-liuhong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:临贺郡",
+      "year": 315,
+      "place": "临贺县",
+      "phases": [
+        {
+          "when": "三月",
+          "summary": "周访击败张彦；杜弘离开江西，逃往临贺。",
+          "sourceIds": [
+            "ja-z89",
+            "jn-zhou"
+          ]
+        },
+        {
+          "when": "其后",
+          "summary": "杜弘投王机，王机、杜弘又为陶侃所败。临贺是杜弘的退路，县城是否长期驻守尚不明确。",
+          "sourceIds": [
+            "ja-z89"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "jin-280-317:蕲春郡",
+      "year": 313,
+      "place": "浔水城、冷口",
+      "phases": [
+        {
+          "when": "杜弢军东进",
+          "summary": "荆州刺史周顗先屯浔水城，遭杜弢部侵扰。",
+          "sourceIds": [
+            "ja-liuhong"
+          ]
+        },
+        {
+          "when": "晋军来援后",
+          "summary": "陶侃使朱伺出救，杜弢部退保冷口，随后再被击退。可据以判断江北岸沿线一度为双方争道。",
+          "sourceIds": [
+            "ja-liuhong",
+            "ls-zci"
+          ]
+        }
+      ]
+    }
+  ]
+}

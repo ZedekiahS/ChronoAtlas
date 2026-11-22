@@ -1,0 +1,2012 @@
+{
+  "sources": [
+    {
+      "id": "j230-panzhang",
+      "title": "《三国志·潘璋传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷55#潘璋",
+      "summary": "孙权以巫、秭归二县置固陵，任潘璋为太守。"
+    },
+    {
+      "id": "j230-tong72",
+      "title": "《资治通鉴》卷七十二·青龙二年",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷072",
+      "summary": "记吴国北征、陆逊退军途中袭安陆、石阳，袭后返还。"
+    },
+    {
+      "id": "j230-wei27",
+      "title": "《三国志·王昶传、王基传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷27",
+      "summary": "王昶伐吴分军攻巫、秭归。王基在魏经营江夏，筑城并迁郡治。"
+    },
+    {
+      "id": "j230-tong75",
+      "title": "《资治通鉴》卷七十五·嘉平二年",
+      "url": "https://zh.wikisource.org/wiki/資治通鑑/卷075",
+      "summary": "十二月魏分兵攻吴，州泰袭巫、秭归，王昶另向江陵。"
+    },
+    {
+      "id": "j230-yuanhe27",
+      "title": "《元和郡县图志》卷二十七·安州",
+      "url": "https://zh.wikisource.org/wiki/元和郡縣圖志/卷27",
+      "summary": "记吴一侧治武昌，曹魏、西晋一侧治安陆。"
+    },
+    {
+      "id": "j230-wangrong",
+      "title": "《晋书·王戎传》",
+      "url": "https://dudianji.com/book/晋书/卷四十三·列传第十三",
+      "summary": "晋伐吴时，吴将及江夏太守刘朗归降，吴牙门将孟泰以蕲春、邾二县降。"
+    },
+    {
+      "id": "j230-wudi",
+      "title": "《晋书·武帝纪》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷003",
+      "summary": "泰始元年冬十二月，司马炎受禅建晋。"
+    },
+    {
+      "id": "j230-luoxian",
+      "title": "《三国志·霍峻传》裴注引《襄阳记》",
+      "url": "https://www.hanyuguoxue.com/book/sanguozhi/41",
+      "summary": "记罗宪在晋泰始四年三月入宴，此后还镇攻取吴巫城，六年去世。取城没有单记年份。"
+    },
+    {
+      "id": "j230-lukang",
+      "title": "《三国志·陆抗传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷58#陸抗",
+      "summary": "吴凤皇元年步阐据西陵降晋。晋将徐胤另率水军向建平，吴将留虑、朱琬奉命抵御。"
+    },
+    {
+      "id": "c230-dongye",
+      "title": "福州市地方志·东冶与东侯官",
+      "url": "https://fz.fjdsfzw.org.cn/wap/2020-11-26/content_98298.html",
+      "summary": "记东冶、东侯官的沿革及福州旧城。"
+    },
+    {
+      "id": "c230-zhangyi",
+      "title": "《三国志·张翼传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷45#張翼",
+      "summary": "记张翼督南中时刘胄起兵，张翼留下粮资，马忠接任讨平。"
+    },
+    {
+      "id": "c230-zhugeke",
+      "title": "《三国志·诸葛恪传》",
+      "url": "https://zh.wikisource.org/wiki/三國志/卷64#諸葛恪",
+      "summary": "诸葛恪领丹阳太守，部署外县屯守、对山中施行封锁，山民陆续出降。"
+    },
+    {
+      "id": "c230-luyin",
+      "title": "《三国志·陆凯传》附陆胤",
+      "url": "https://www.shidianguji.com/book/NGJ8924119990125431003/chapter/1lq094jmotbn2",
+      "summary": "记赤乌十一年交趾、九真的城邑陷落及陆胤出任交州刺史后的招抚。"
+    },
+    {
+      "id": "c230-linhe",
+      "title": "复旦时空地名库·临贺故治",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_35183",
+      "summary": "以今广西贺州贺街镇定位汉临贺、后世贺州州治。"
+    },
+    {
+      "id": "c230-zhuguan",
+      "title": "复旦时空地名库·珠官县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_42445",
+      "summary": "列吴赤乌五年分置珠官与在雷州半岛徐闻置郡的地志考据。"
+    },
+    {
+      "id": "n247-xiangling",
+      "title": "复旦时空地名库·襄陵县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_95443",
+      "summary": "襄陵县治在今襄汾北古城庄，246 年以前属河东郡，247 年起改属平阳郡。"
+    },
+    {
+      "id": "n238-hong",
+      "title": "《三国疆域志补注》卷八·幽州",
+      "url": "https://www.shidianguji.com/book/CADAL02030991/chapter/1lmngzlma9wre",
+      "summary": "洪亮吉、谢钟英对辽东、玄菟等郡沿革、旧县及昌黎置郡年代的考证。"
+    },
+    {
+      "id": "n238-murong",
+      "title": "《晋书·慕容廆载记》",
+      "url": "https://zh.wikisource.org/wiki/晉書/卷108#慕容廆",
+      "summary": "莫护跋率部入居辽西，随魏军征公孙氏受封，在棘城北建立部众据点。"
+    },
+    {
+      "id": "n238-jicheng",
+      "title": "田立坤《龙城新考》",
+      "url": "https://repository.nabunken.go.jp/dspace/bitstream/11177/7826/1/BB30077989_087_105.pdf",
+      "summary": "考辨大棘城诸说，结合考古遗址，提出北票三官营子一带的拟址。"
+    },
+    {
+      "id": "n238-lelang",
+      "title": "韩国学中央研究院·乐浪土城",
+      "url": "https://encykorea.aks.ac.kr/Article/E0011577",
+      "summary": "平壤土城洞一带出土官署遗迹与封泥，拟为乐浪郡治与汉朝鲜县治。"
+    },
+    {
+      "id": "n238-daifang",
+      "title": "韩国学中央研究院·凤山带方土城",
+      "url": "https://encykorea.aks.ac.kr/Article/E0023889",
+      "summary": "据土城、城旁墓群及邻近带方太守张抚夷墓考凤山一带的带方郡治。"
+    },
+    {
+      "id": "s230-hyqi",
+      "title": "《华阳国志·刘后主志》",
+      "url": "https://zh.wikisource.org/zh-hans/華陽國志/卷七",
+      "summary": "建兴八年蜀军守成固，魏军因雨退兵。建兴九年围祁山，十二年诸葛亮驻军五丈原。"
+    },
+    {
+      "id": "s230-dengzhong",
+      "title": "《三国志·邓艾传、钟会传》",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷28",
+      "summary": "景元四年，记魏军入汉中、汉乐二城和阳安关口的经过，以及姜维、诸葛绪在桥头和邓艾由阴平进军的次序。"
+    },
+    {
+      "id": "s230-pass",
+      "title": "《资治通鉴》卷七十八·魏元帝景元四年",
+      "url": "https://zh.wikisource.org/zh-hant/資治通鑑/卷078",
+      "summary": "按时序叙述张翼、董厥至阴平，魏军围汉乐、取关口，姜维回剑阁及刘禅降魏。"
+    },
+    {
+      "id": "s230-fulufeng",
+      "title": "《元和郡县图志》卷二·五丈原",
+      "url": "https://zh.wikisource.org/wiki/元和郡縣圖志/卷02",
+      "summary": "五丈原在关中渭水以南，地志追记诸葛亮驻军、屯田的位置。"
+    },
+    {
+      "id": "s230-qishan",
+      "title": "甘肃省文物保护单位·礼县祁山堡址",
+      "url": "https://gs.gov.cn/gsszf/c100054/202506/174152955/files/31613c8a6aa6419c8a366c7b7dabc466.pdf",
+      "summary": "祁山堡址在甘肃礼县，作为祁山战事的大致位置。"
+    },
+    {
+      "id": "s230-yuanling",
+      "title": "复旦时空地名库·沅陵县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41791",
+      "summary": "沅陵是武陵旧县，沅水、酉水一带可用于定位五溪地区。"
+    },
+    {
+      "id": "s230-islands",
+      "title": "Man-houng Lin、Yi-chen Huang《史籍中的夷洲与流求》",
+      "url": "https://www.isdp.eu/publication/yizhou-%E5%A4%B7%E6%B4%B2-and-liuqiu-%E6%B5%81%E6%B1%82-in-historical-chinese-texts-international-relations-on-the-northeast-asian-seas-3rd-17th-centuries/",
+      "summary": "比较夷洲、流求在历代文献中的指称及其与台湾、琉球的地理对应。"
+    },
+    {
+      "id": "s230-lukai",
+      "title": "《三国志·陆凯传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷61#陸凱",
+      "summary": "陆凯在赤乌年间任儋耳太守，出兵珠崖立功。"
+    },
+    {
+      "id": "s230-hainan",
+      "title": "谭其骧《自汉至唐海南岛历史政治地理》",
+      "url": "https://ishare.ifeng.com/c/s/v002VTP0Ivj5ym--Ird6--7Ofqgl2Ip8GHO1yPEEsjM4prRt8__",
+      "summary": "辨析朱卢旧址、徐闻郡治与隔海遥领的说法。"
+    },
+    {
+      "id": "s230-coastal",
+      "title": "刘新中《海南岛的历史沿革与语言分布》",
+      "url": "https://www.cuhk.edu.hk/ics/clrc/scl_17/liu.pdf",
+      "summary": "从海南郡县沿革考其开发范围，主张吴置郡治在徐闻，所领朱卢县在岛上。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "湘东郡"
+      ],
+      "startYear": 230,
+      "endYear": 257,
+      "controller": "孙吴",
+      "note": "酃、茶陵原属长沙。长沙临湘出土了孙权嘉禾年间的田赋文书。257 年孙亮将长沙东部分出，设湘东郡。结合两个旧县的位置与分郡沿革，推定此前当地已属吴，设郡后仍属吴。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "长沙在孙、刘议和后属孙权。"
+        },
+        {
+          "sourceId": "m208-w48",
+          "locator": "孙亮太平二年春二月条，长沙东部设湘东郡。"
+        },
+        {
+          "sourceId": "jy229-wujian",
+          "locator": "嘉禾四、五年临湘官府有关田赋的实物文书，可证当时吴在长沙的行政。"
+        },
+        {
+          "sourceId": "se-ling",
+          "locator": "酃县旧治，今衡阳一带。"
+        },
+        {
+          "sourceId": "se-chaling",
+          "locator": "茶陵县旧治，今湖南茶陵一带。"
+        },
+        {
+          "sourceId": "song37-xiang",
+          "locator": "湘东太守条，太平二年分长沙东部都尉置郡；茶陵为汉长沙旧县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "衡阳郡"
+      ],
+      "startYear": 230,
+      "endYear": 257,
+      "controller": "孙吴",
+      "note": "湘南是长沙旧县，湘乡原属零陵。孙权取得荆南后，两处都在吴方一侧。257 年孙亮分长沙西部置衡阳郡，后来衡阳的县目中可见湘南、湘乡，据此推定这段时间的势力延续。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "建安二十四年孙权取荆州诸郡。"
+        },
+        {
+          "sourceId": "m208-w48",
+          "locator": "孙亮太平二年春二月条，长沙西部设衡阳郡。"
+        },
+        {
+          "sourceId": "jy229-buzhi",
+          "locator": "夷陵战后步骘在零陵、桂阳平乱，吴方在荆南持续驻军。"
+        },
+        {
+          "sourceId": "jy229-wujian",
+          "locator": "嘉禾四、五年临湘官府有关田赋的实物文书，可证当时吴在长沙的行政。"
+        },
+        {
+          "sourceId": "se-xiangnan",
+          "locator": "湘南县治在今湘潭、湘乡之间，汉属长沙。"
+        },
+        {
+          "sourceId": "se-xiangxiang",
+          "locator": "湘乡县治在今湖南湘乡，汉属零陵。"
+        },
+        {
+          "sourceId": "song37-xiang",
+          "locator": "衡阳内史条，太平二年分长沙西部都尉置郡，条下有湘南和湘乡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建平郡"
+      ],
+      "startYear": 230,
+      "endYear": 250,
+      "controller": "孙吴",
+      "note": "巫、秭归两处旧县曾由孙权交潘璋领守。夷陵战后刘备从秭归退到鱼复，孙、刘复和。250 年魏军又把巫、秭归作为伐吴的目标，前后相合，推定两县之间的沿江地带在吴方。",
+      "citations": [
+        {
+          "sourceId": "j230-panzhang",
+          "locator": "固陵郡条，孙权曾将巫、秭归两县交潘璋领守。"
+        },
+        {
+          "sourceId": "slider-shu-xianzhu",
+          "locator": "刘备夷陵败后从秭归退至鱼复，随后吴、蜀复和。"
+        },
+        {
+          "sourceId": "se-wu",
+          "locator": "巫县故城在今重庆巫山。"
+        },
+        {
+          "sourceId": "se-zigui",
+          "locator": "秭归旧城位于峡江沿岸。"
+        },
+        {
+          "sourceId": "m208-s37",
+          "locator": "建平太守条，孙休永安三年（260）分宜都置建平，领秭归等县。"
+        },
+        {
+          "sourceId": "j230-tong75",
+          "locator": "州泰奉魏命袭巫、秭归。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建平郡"
+      ],
+      "startYear": 251,
+      "endYear": 260,
+      "controller": "孙吴",
+      "note": "魏军进袭后未见巫、秭归失守。260 年孙休分宜都置建平，秭归列在所辖诸县中。后来罗宪攻巫时，巫城仍由吴方持有。两地可以据此接续为吴方势力。",
+      "citations": [
+        {
+          "sourceId": "j230-tong75",
+          "locator": "嘉平二年十二月魏军袭巫、秭归。"
+        },
+        {
+          "sourceId": "m208-w48",
+          "locator": "孙休永安三年秋条，分宜都置建平郡。"
+        },
+        {
+          "sourceId": "se-wu",
+          "locator": "巫县故城在今重庆巫山。"
+        },
+        {
+          "sourceId": "se-zigui",
+          "locator": "秭归旧城位于峡江沿岸。"
+        },
+        {
+          "sourceId": "m208-s37",
+          "locator": "建平太守条，孙休永安三年（260）分宜都置建平，领秭归等县。"
+        },
+        {
+          "sourceId": "j230-luoxian",
+          "locator": "罗宪还镇后所取为吴之巫城。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "江夏郡"
+      ],
+      "startYear": 230,
+      "endYear": 279,
+      "controller": "孙吴",
+      "note": "武昌、下雉、沙羡均在这一片。孙权将三县列入武昌郡，迁都建业后仍派陆逊辅太子、领武昌事。265 年孙皓迁都武昌，次年还都时留滕牧镇守；晋伐吴时，吴江夏太守刘朗才率众归降。据这些沿江驻地推定本地归吴。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "孙权都鄂、改武昌，列武昌郡诸县。"
+        },
+        {
+          "sourceId": "rc219-jing-luxun",
+          "locator": "黄龙元年辅太子、赤乌七年仍领武昌事。"
+        },
+        {
+          "sourceId": "m208-w48",
+          "locator": "孙皓甘露元年迁武昌、宝鼎元年还都留滕牧镇武昌。"
+        },
+        {
+          "sourceId": "j230-wangrong",
+          "locator": "晋攻武昌，吴江夏太守刘朗等降。"
+        },
+        {
+          "sourceId": "jy229-wuchang",
+          "locator": "武昌县旧治，在今鄂州。"
+        },
+        {
+          "sourceId": "jy229-xiazhi",
+          "locator": "下雉县旧治的位置。"
+        },
+        {
+          "sourceId": "rc219-jing-shaxian",
+          "locator": "江夏南岸沙羡县旧治。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "江夏郡-补片"
+      ],
+      "startYear": 234,
+      "endYear": 264,
+      "controller": "曹魏",
+      "note": "安陆、石阳的城防在魏方。陆逊趁撤军袭击当地后离去，这次出兵《资治通鉴》系于 234 年，《陆逊传》系于 236 年。结合安陆旧城和魏方郡治，推定这一带属魏，石阳的确址及郡界仍有异说。",
+      "citations": [
+        {
+          "sourceId": "rc219-jing-luxun",
+          "locator": "吴军在江夏袭安陆、石阳，魏军仍可据城。"
+        },
+        {
+          "sourceId": "j230-tong72",
+          "locator": "青龙二年将吴军袭县撤还连记在同一次北征中。"
+        },
+        {
+          "sourceId": "rc219-jing-anlu",
+          "locator": "安陆故城在今云梦东北，入魏及后为郡治的年代考证。"
+        },
+        {
+          "sourceId": "rc219-jing-shiyang",
+          "locator": "石阳故城有应城东南、黄陂等拟址。"
+        },
+        {
+          "sourceId": "j230-yuanhe27",
+          "locator": "安州江夏郡条，记曹魏和晋的治所在安陆。"
+        },
+        {
+          "sourceId": "j230-wei27",
+          "locator": "魏嘉平年间，王基筑城迁江夏治所，逼近夏口。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "江夏郡-补片"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "note": "安陆在江北，曹魏的郡治至晋延续，石阳后亦见于晋江夏郡。南岸武昌此时仍有吴军镇守。依据两岸郡治的区别推定这片江北地属晋。",
+      "citations": [
+        {
+          "sourceId": "j230-yuanhe27",
+          "locator": "安州条，魏、晋理安陆，吴理武昌。"
+        },
+        {
+          "sourceId": "rc219-jing-anlu",
+          "locator": "安陆故城与魏晋郡治考证。"
+        },
+        {
+          "sourceId": "rc219-jing-shiyang",
+          "locator": "石阳条，晋太康元年改称曲陵。"
+        },
+        {
+          "sourceId": "m208-w48",
+          "locator": "孙皓自武昌还都，以滕牧留镇。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建平郡"
+      ],
+      "startYear": 261,
+      "endYear": 267,
+      "controller": "孙吴",
+      "note": "建平分自宜都，秭归属新郡。264 年吴建平太守盛曼参与围攻巴东罗宪，吴军后来退去。罗宪至晋泰始四年（268）入朝后还镇，才有攻取吴巫城的记载。据此推定此前巫、秭归一带仍在吴方。",
+      "citations": [
+        {
+          "sourceId": "m208-s37",
+          "locator": "建平太守条，吴方建平领秭归等县，后来与晋方同名郡并存。"
+        },
+        {
+          "sourceId": "m208-w48",
+          "locator": "孙休永安七年，吴建平太守盛曼等围巴东。"
+        },
+        {
+          "sourceId": "j230-luoxian",
+          "locator": "罗宪守永安，泰始四年三月入朝，还镇后袭取吴巫城。"
+        },
+        {
+          "sourceId": "se-wu",
+          "locator": "巫县故治在巫峡沿岸。"
+        },
+        {
+          "sourceId": "se-zigui",
+          "locator": "秭归县故城的位置。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建安郡"
+      ],
+      "startYear": 230,
+      "endYear": 235,
+      "controller": "孙吴",
+      "note": "会稽南部的建安、汉兴、南平已有县邑，建安还设过都尉府。以三处旧县和后来孙吴从会稽分郡的记载，推定这些县治在吴方势力范围。闽中山地诸部各自所居之处未详。",
+      "citations": [
+        {
+          "sourceId": "se-heqi",
+          "locator": "贺齐设建安都尉府及恢复建安、汉兴、南平县邑。"
+        },
+        {
+          "sourceId": "se-jianan",
+          "locator": "建安故治在今建瓯。"
+        },
+        {
+          "sourceId": "se-hanxing",
+          "locator": "汉兴旧县在今浦城一带。"
+        },
+        {
+          "sourceId": "se-nanping",
+          "locator": "南平旧县在今南平一带。"
+        },
+        {
+          "sourceId": "m208-w48",
+          "locator": "孙休永安三年，分会稽南部置建安郡。"
+        },
+        {
+          "sourceId": "sgz60-hepu",
+          "locator": "嘉禾四年东冶随春降，吕岱授其偏将军，让他继续统领部众。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建安郡"
+      ],
+      "startYear": 236,
+      "endYear": 259,
+      "controller": "孙吴",
+      "note": "东冶随春归降后，成为吴将并保有原来的部众。会稽南部的建安、汉兴、南平已有县邑，至 260 年由吴廷另置建安郡。据此推定县治一带归吴，山区各部的分布未详。",
+      "citations": [
+        {
+          "sourceId": "se-heqi",
+          "locator": "贺齐设建安都尉府及恢复建安、汉兴、南平县邑。"
+        },
+        {
+          "sourceId": "se-jianan",
+          "locator": "建安故治在今建瓯。"
+        },
+        {
+          "sourceId": "se-hanxing",
+          "locator": "汉兴旧县在今浦城一带。"
+        },
+        {
+          "sourceId": "se-nanping",
+          "locator": "南平旧县在今南平一带。"
+        },
+        {
+          "sourceId": "m208-w48",
+          "locator": "孙休永安三年，分会稽南部置建安郡。"
+        },
+        {
+          "sourceId": "sgz60-hepu",
+          "locator": "嘉禾四年东冶随春降，吕岱授其偏将军，让他继续统领部众。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "临海郡"
+      ],
+      "startYear": 230,
+      "endYear": 256,
+      "controller": "孙吴",
+      "note": "章安、永宁、松阳是会稽东部旧县。贺齐曾在永宁任职，吴廷在 249 年的记事中仍提到章安，257 年又把会稽东部分为临海郡。据此推定沿海和河谷旧县延续吴属。",
+      "citations": [
+        {
+          "sourceId": "m209-fdzhangan",
+          "locator": "章安旧治在今浙江台州章安。"
+        },
+        {
+          "sourceId": "se-yongning",
+          "locator": "永宁旧治在今浙江温州。"
+        },
+        {
+          "sourceId": "se-songyang",
+          "locator": "松阳旧县在今浙江松阳。"
+        },
+        {
+          "sourceId": "se-heqi",
+          "locator": "贺齐为永宁长、调松阳长丁蕃。"
+        },
+        {
+          "sourceId": "m208-w47",
+          "locator": "赤乌十二年注引《吴录》，记八月章安的地方见闻。"
+        },
+        {
+          "sourceId": "m208-w48",
+          "locator": "孙亮太平二年，会稽东部设临海郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "临川郡"
+      ],
+      "startYear": 230,
+      "endYear": 256,
+      "controller": "孙吴",
+      "note": "南城、临汝是豫章东部旧县。陆逊受命掌理豫章，后又平定吴遽在鄱阳及邻郡引起的动乱。传文未载南城、临汝失守。257 年吴廷将豫章东部分为临川郡，据此推定两县一带延续吴属。",
+      "citations": [
+        {
+          "sourceId": "se-linru",
+          "locator": "临汝故治在今江西抚州。"
+        },
+        {
+          "sourceId": "m209-fdnancheng",
+          "locator": "南城故治在今江西南城。"
+        },
+        {
+          "sourceId": "rc219-jing-luxun",
+          "locator": "黄龙元年兼掌豫章等地；嘉禾六年吴遽起事，豫章有部众响应，三郡复定。"
+        },
+        {
+          "sourceId": "m208-w48",
+          "locator": "孙亮太平二年，分豫章东部为临川郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "朱崖郡"
+      ],
+      "startYear": 230,
+      "endYear": 241,
+      "controller": "孙吴",
+      "note": "雷州半岛南端的徐闻原属合浦，吕岱曾率兵取道合浦，至 231 年因南方安定被召回。地志又记吴在徐闻一带置珠崖郡。据县治与前后建置，推定半岛上的县邑仍归吴。海峡彼岸的驻军情况须另考。",
+      "citations": [
+        {
+          "sourceId": "m208-h113",
+          "locator": "合浦郡领徐闻县。"
+        },
+        {
+          "sourceId": "se-xuwen",
+          "locator": "徐闻旧治在雷州半岛南端。"
+        },
+        {
+          "sourceId": "sgz60-hepu",
+          "locator": "吕岱到合浦与戴良会师；黄龙三年离开交州。"
+        },
+        {
+          "sourceId": "m208-j15",
+          "locator": "交州条以吴复置珠崖为赤乌五年。"
+        },
+        {
+          "sourceId": "c230-zhuguan",
+          "locator": "引地志考徐闻地设珠崖、珠官县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "交趾郡"
+      ],
+      "startYear": 230,
+      "endYear": 247,
+      "controller": "孙吴",
+      "note": "吕岱平士徽等人后，吴廷接掌交趾郡政。231 年吕岱因南方已定被召北还，248 年当地城邑遭到攻陷，吴廷派陆胤处置。以前后两次记载推定其间郡府归吴，山地各部未必尽受节制。",
+      "citations": [
+        {
+          "sourceId": "sgz60-hepu",
+          "locator": "士徽及甘醴、桓治事后，进讨九真；黄龙三年南土清定，吕岱北还。"
+        },
+        {
+          "sourceId": "c230-luyin",
+          "locator": "赤乌十一年交趾、九真城邑遭陷，吴派陆胤到交州。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "九真郡"
+      ],
+      "startYear": 230,
+      "endYear": 247,
+      "controller": "孙吴",
+      "note": "吕岱平交趾后进讨九真，诸部陆续归附。231 年吕岱因南方已定被召北还，248 年当地城邑遭到攻陷，吴廷派陆胤处置。以前后两次记载推定其间郡府归吴，山地各部未必尽受节制。",
+      "citations": [
+        {
+          "sourceId": "sgz60-hepu",
+          "locator": "士徽及甘醴、桓治事后，进讨九真；黄龙三年南土清定，吕岱北还。"
+        },
+        {
+          "sourceId": "c230-luyin",
+          "locator": "赤乌十一年交趾、九真城邑遭陷，吴派陆胤到交州。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "越嶲郡"
+      ],
+      "startYear": 230,
+      "endYear": 239,
+      "controller": "蜀汉",
+      "status": "nominal-control",
+      "note": "蜀汉仍任越嶲太守。南征后郡中多次起事，继任太守长期住在远离郡治的安定县。直到 240 年张嶷奉命进入越嶲，蜀军才逐步恢复当地据点。此前按名义管辖着色，邛都附近和各山谷的实际势力未详。",
+      "citations": [
+        {
+          "sourceId": "s225-mazhong",
+          "locator": "《马忠传》记越嶲久失土地；《张嶷传》记守令遥驻安定、诸部各据其地。"
+        },
+        {
+          "sourceId": "sw-review-houzhu",
+          "locator": "延熙三年春，遣越嶲太守张嶷平定越嶲。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建宁郡"
+      ],
+      "startYear": 233,
+      "endYear": 233,
+      "controller": "蜀汉",
+      "note": "建兴十一年，刘胄在南中起兵，张翼备粮，继任的马忠平定其部。马忠在任时将庲降都督驻地从平夷迁到建宁的味县。史书未指出刘胄攻占了哪些县，郡府仍按蜀汉势力范围推定。",
+      "citations": [
+        {
+          "sourceId": "sw-review-houzhu",
+          "locator": "建兴十一年，马忠平刘胄。"
+        },
+        {
+          "sourceId": "c230-zhangyi",
+          "locator": "张翼准备粮资，马忠接任。"
+        },
+        {
+          "sourceId": "s225-mazhong",
+          "locator": "刘胄扰乱诸郡；马忠接任后将都督驻地移到味县。"
+        },
+        {
+          "sourceId": "m208-hyn",
+          "locator": "南中总叙述张翼、马忠交代；郡县条记味县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "丹阳郡"
+      ],
+      "startYear": 234,
+      "endYear": 237,
+      "controller": "孙吴",
+      "note": "孙权于 234 年任诸葛恪为丹阳太守。吴方能调遣外县长吏，在山中却有很多自行武装的聚落。诸葛恪部署外县屯守并封锁山谷，至 237 年结束征讨。县城和交通要道可推定在吴方势力范围，山民归附有先后。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "嘉禾三年八月任诸葛恪为丹阳太守，六年事毕屯庐江。"
+        },
+        {
+          "sourceId": "c230-zhugeke",
+          "locator": "丹阳山地与四郡相邻；记守外县、封山、山民陆续出降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "庐陵郡"
+      ],
+      "startYear": 234,
+      "endYear": 236,
+      "controller": "孙吴",
+      "note": "《吴主传》记 234 年李桓等在庐陵起兵，235 年夏孙权派吕岱进讨，次年吾粲获李桓。史籍留下了战事的先后，未记庐陵郡治失守。郡府仍推定在吴方，地方部众盘踞的范围未详。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "嘉禾三年庐陵李桓起事，四年部署进讨，五年吴将获李桓与罗厉；赤乌元年吕岱讨庐陵事毕。"
+        },
+        {
+          "sourceId": "sgz60-hepu",
+          "locator": "嘉禾四年记庐陵李桓、路合与会稽东冶、南海各部起事，吴军分头应对。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南海郡"
+      ],
+      "startYear": 235,
+      "endYear": 236,
+      "controller": "孙吴",
+      "note": "《吕岱传》将罗厉所在记为南海。235 年吴军分头进讨，《吴主传》记 236 年唐咨获罗厉。当地有武装据险，尚难指出哪些县邑曾被占领，郡府按吴方势力范围推定。",
+      "citations": [
+        {
+          "sourceId": "sgz60-hepu",
+          "locator": "传列南海罗厉与庐陵、东冶的起事者；孙权诏称罗厉据险。"
+        },
+        {
+          "sourceId": "m208-w47",
+          "locator": "嘉禾五年条记张昭卒后，唐咨获罗厉等。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "鄱阳郡"
+      ],
+      "startYear": 236,
+      "endYear": 236,
+      "controller": "孙吴",
+      "note": "嘉禾五年冬，彭旦等在鄱阳起兵。记载未列当年失守的县名，次年另有吴遽杀吴将、攻占诸县的记载。吴方郡府的归属据前后军政推定。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "嘉禾五年冬记彭旦为乱，六年二月陆逊进讨。"
+        },
+        {
+          "sourceId": "rc219-jing-luxun",
+          "locator": "记周祗在鄱阳召募与次年吴遽攻县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "豫章郡"
+      ],
+      "startYear": 237,
+      "endYear": 237,
+      "controller": "孙吴",
+      "note": "吴遽在鄱阳杀周祗、攻没诸县时，豫章有地方部众响应。陆逊出兵，吴遽等降服，三郡平定。史书没有记下豫章郡城失守，郡府的吴属按前后记事推定。",
+      "citations": [
+        {
+          "sourceId": "rc219-jing-luxun",
+          "locator": "嘉禾六年条，分别记鄱阳失县与豫章、庐陵部众响应，然后记三郡平。"
+        },
+        {
+          "sourceId": "m208-w47",
+          "locator": "嘉禾五、六年记邻郡鄱阳彭旦起事及陆逊出兵。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "庐陵郡"
+      ],
+      "startYear": 237,
+      "endYear": 237,
+      "controller": "孙吴",
+      "note": "吴遽在鄱阳杀周祗、攻没诸县时，庐陵有地方部众响应。陆逊出兵，吴遽等降服，三郡平定。史书没有记下庐陵郡城失守，郡府的吴属按前后记事推定。",
+      "citations": [
+        {
+          "sourceId": "rc219-jing-luxun",
+          "locator": "嘉禾六年条，分别记鄱阳失县与豫章、庐陵部众响应，然后记三郡平。"
+        },
+        {
+          "sourceId": "m208-w47",
+          "locator": "赤乌元年夏继续记吕岱进讨庐陵事毕，返回陆口。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "庐陵郡"
+      ],
+      "startYear": 238,
+      "endYear": 238,
+      "controller": "孙吴",
+      "note": "这一年夏，吕岱在庐陵的征讨结束，返回陆口。此前吴遽起事时，庐陵曾有部众响应。史书未记此时郡府易手，以吴军的处置与撤回推定郡府仍属吴。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "赤乌元年夏，吕岱讨庐陵事毕，还陆口。"
+        },
+        {
+          "sourceId": "rc219-jing-luxun",
+          "locator": "嘉禾六年庐陵响应吴遽的部众被平定。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "零陵郡"
+      ],
+      "startYear": 239,
+      "endYear": 239,
+      "controller": "孙吴",
+      "note": "239 年冬，廖式在临贺杀太守，与弟廖潜进攻零陵。孙权遣吕岱、唐咨进讨。史书明确记载临贺太守被换，零陵的郡治是否曾被攻破未见记载，仍据郡府原属及后来吴军平定推定为吴方。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "赤乌二年冬，分记廖式攻零陵、桂阳与波及苍梧、郁林等地。"
+        },
+        {
+          "sourceId": "sgz60-hepu",
+          "locator": "吕岱进讨后郡县平定，所斩廖式一方的郡守明列为临贺太守费杨。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "桂阳郡"
+      ],
+      "startYear": 239,
+      "endYear": 239,
+      "controller": "孙吴",
+      "note": "239 年冬，廖式在临贺杀太守，与弟廖潜进攻桂阳。孙权遣吕岱、唐咨进讨。史书明确记载临贺太守被换，桂阳的郡治是否曾被攻破未见记载，仍据郡府原属及后来吴军平定推定为吴方。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "赤乌二年冬，分记廖式攻零陵、桂阳与波及苍梧、郁林等地。"
+        },
+        {
+          "sourceId": "sgz60-hepu",
+          "locator": "吕岱进讨后郡县平定，所斩廖式一方的郡守明列为临贺太守费杨。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "苍梧郡"
+      ],
+      "startYear": 239,
+      "endYear": 239,
+      "controller": "孙吴",
+      "note": "239 年冬，廖式在临贺杀太守，起兵使苍梧动荡。孙权遣吕岱、唐咨进讨。史书明确记载临贺太守被换，苍梧的郡治是否曾被攻破未见记载，仍据郡府原属及后来吴军平定推定为吴方。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "赤乌二年冬，分记廖式攻零陵、桂阳与波及苍梧、郁林等地。"
+        },
+        {
+          "sourceId": "sgz60-hepu",
+          "locator": "吕岱进讨后郡县平定，所斩廖式一方的郡守明列为临贺太守费杨。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "郁林郡"
+      ],
+      "startYear": 239,
+      "endYear": 239,
+      "controller": "孙吴",
+      "note": "239 年冬，廖式在临贺杀太守，起兵使郁林动荡。孙权遣吕岱、唐咨进讨。史书明确记载临贺太守被换，郁林的郡治是否曾被攻破未见记载，仍据郡府原属及后来吴军平定推定为吴方。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "赤乌二年冬，分记廖式攻零陵、桂阳与波及苍梧、郁林等地。"
+        },
+        {
+          "sourceId": "sgz60-hepu",
+          "locator": "吕岱进讨后郡县平定，所斩廖式一方的郡守明列为临贺太守费杨。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "平阳郡"
+      ],
+      "startYear": 230,
+      "endYear": 246,
+      "controller": "曹魏",
+      "note": "平阳县在今临汾西南，襄陵县在今襄汾北古城庄。这两处当时都属河东郡。魏于 247 年五月把汾北十县划为平阳郡，据此推定两县所在地区在分郡前已属魏。",
+      "citations": [
+        {
+          "sourceId": "m209-fdpy",
+          "locator": "平阳县治在今临汾西南，东汉至魏的故县。"
+        },
+        {
+          "sourceId": "n247-xiangling",
+          "locator": "襄陵县在 246 年以前属河东，247 年起属平阳。"
+        },
+        {
+          "sourceId": "m208-w4",
+          "locator": "正始八年五月，魏从河东汾北划出十县设置平阳郡。"
+        },
+        {
+          "sourceId": "m208-j14",
+          "locator": "司州平阳郡条，记诸县故属河东、魏分立，列平阳、襄陵等县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "辽东郡"
+      ],
+      "startYear": 230,
+      "endYear": 232,
+      "controller": "公孙氏",
+      "note": "公孙渊从叔父公孙恭手中夺取郡政后，受魏封为辽东太守。襄平仍是公孙渊的治所。",
+      "citations": [
+        {
+          "sourceId": "m208-w8",
+          "locator": "公孙度传，太和二年公孙渊胁夺恭位，魏授辽东太守。"
+        },
+        {
+          "sourceId": "n238-hong",
+          "locator": "辽东郡襄平条，考襄平旧县、城西南首山。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "辽东郡"
+      ],
+      "startYear": 233,
+      "endYear": 236,
+      "controller": "公孙氏",
+      "note": "233 年吴使携册命到辽东，公孙渊杀张弥、许晏，将首级送魏，随后接受魏授大司马、乐浪公。吴、魏的封号先后而来，实际掌握襄平兵政的仍是公孙渊。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "嘉禾二年吴使赴辽东，公孙渊杀张弥、许晏。"
+        },
+        {
+          "sourceId": "m208-w8",
+          "locator": "公孙度传，公孙渊送首洛阳及魏授大司马、乐浪公。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "辽东郡"
+      ],
+      "startYear": 237,
+      "endYear": 237,
+      "controller": "公孙氏",
+      "note": "七月，毌丘俭等奉魏诏征召公孙渊。公孙渊在辽隧迎战，魏军退回；他随后自立为燕王，设置百官。襄平在这一年仍由公孙渊控制。",
+      "citations": [
+        {
+          "sourceId": "jy229-mingdi",
+          "locator": "景初元年秋七月幽州刺史奉诏征渊，辽东未下。"
+        },
+        {
+          "sourceId": "m208-w8",
+          "locator": "公孙度传，辽隧之战后魏军还，公孙渊自立燕王。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "辽东郡"
+      ],
+      "startYear": 239,
+      "endYear": 239,
+      "controller": "曹魏",
+      "note": "三月孙权遣羊衜、郑胄、孙怡等赴辽东，击魏守将，俘去当地人口。《吴主传》没有记吴军据有郡城，襄平仍按魏方势力范围显示。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "赤乌二年三月条，吴军击魏守将张持、高虑等，虏得男女。"
+        },
+        {
+          "sourceId": "m208-j14",
+          "locator": "平州条，公孙渊亡后护东夷校尉居襄平。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "玄菟郡"
+      ],
+      "startYear": 230,
+      "endYear": 237,
+      "controller": "公孙氏",
+      "note": "233 年公孙渊把吴使的部分随员分置玄菟。秦旦等寄住民家，谋袭郡城的消息传出后，太守王赞召集人众关闭城门。由这段记载与 238 年魏取玄菟的前后情形，推定郡府此前一直听命于公孙氏。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "嘉禾二年裴注引《吴书》，秦旦等被置玄菟，并记郡在辽东北二百里。"
+        },
+        {
+          "sourceId": "m208-w8",
+          "locator": "公孙度传，景初二年列玄菟于归魏的四郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐浪郡"
+      ],
+      "startYear": 230,
+      "endYear": 237,
+      "controller": "公孙氏",
+      "note": "乐浪的郡府在今平壤土城洞一带。公孙氏已从乐浪南部分置带方，魏后来仍须派太守从海上来收乐浪。由两事推定，郡府在此期间由公孙氏支配。",
+      "citations": [
+        {
+          "sourceId": "m208-w30",
+          "locator": "东夷传序与韩传，公孙氏据辽东、分带方，魏后来由海道收二郡。"
+        },
+        {
+          "sourceId": "n238-lelang",
+          "locator": "乐浪土城条，城址、官署遗迹及出土封泥所见郡府位置。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "带方郡"
+      ],
+      "startYear": 230,
+      "endYear": 237,
+      "controller": "公孙氏",
+      "note": "带方是公孙康从乐浪南部分出的郡，郡治拟在今黄海北道凤山一带。魏另派带方太守越海接收，推定此前郡府仍属公孙氏。韩地各部另有首领。",
+      "citations": [
+        {
+          "sourceId": "m208-w30",
+          "locator": "韩传，公孙康分屯有以南置郡、招集遗民，及景初中魏遣刘昕越海。"
+        },
+        {
+          "sourceId": "n238-daifang",
+          "locator": "凤山土城一带与附近张抚夷墓，可用来推定带方郡府。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "武都郡"
+      ],
+      "startYear": 230,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "note": "229 年陈式取得两郡后，武都故地属蜀；魏仍遥置武都郡，一部分氐人归附魏方。故道、河池两县与蜀军北行路线可相互印证，山地部落有各自的归附关系。",
+      "citations": [
+        {
+          "sourceId": "m208-hyh",
+          "locator": "武都郡条分述蜀方所据土地、归魏部众、魏遥置郡及蜀亡后的改属。"
+        },
+        {
+          "sourceId": "w229-fengzhou",
+          "locator": "凤州条追述故道、河池在太和三年转归蜀。"
+        },
+        {
+          "sourceId": "w229-wudu-sites",
+          "locator": "故道、河池旧治分别在今两当、徽县一带。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "阴平郡"
+      ],
+      "startYear": 230,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "note": "229 年蜀军取阴平。238 年魏方记载仍见蜀阴平太守率军作战，至 263 年魏军入境时，蜀将仍从阴平桥头调兵。据郡治、太守和守道的记载，推定阴平郡在蜀方势力范围。",
+      "citations": [
+        {
+          "sourceId": "m208-hyh",
+          "locator": "阴平郡条，郡治、曾争阴平及陈式取郡。"
+        },
+        {
+          "sourceId": "jy229-mingdi",
+          "locator": "景初二年条裴注引《魏书》，记蜀阴平太守进攻魏营。"
+        },
+        {
+          "sourceId": "s230-pass",
+          "locator": "景元四年阴平桥头守备、军队往来与剑阁防御。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汉中郡"
+      ],
+      "startYear": 230,
+      "endYear": 230,
+      "controller": "蜀汉",
+      "note": "魏军分路进攻汉中，诸葛亮在成固、赤阪布防，李严率军增援。连日大雨使道路断绝，魏军退还。成固和南郑所在的汉中盆地仍在蜀方控制下。",
+      "citations": [
+        {
+          "sourceId": "sw-review-houzhu",
+          "locator": "建兴八年条，魏军来攻、蜀方在成固赤阪设防，魏军因雨退还。"
+        },
+        {
+          "sourceId": "s230-hyqi",
+          "locator": "建兴八年秋，李严赴汉中及其后留守。"
+        },
+        {
+          "sourceId": "m208-hyh",
+          "locator": "汉中郡条列南郑、成固等县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "天水郡"
+      ],
+      "startYear": 231,
+      "endYear": 231,
+      "controller": "曹魏",
+      "note": "春，诸葛亮围祁山，与魏援军交战。六月蜀军因粮运困难撤退。礼县祁山堡一带可以定位，围城和野战未改变天水郡的整体归属。",
+      "citations": [
+        {
+          "sourceId": "sw-review-houzhu",
+          "locator": "建兴九年围祁山、粮尽退军。"
+        },
+        {
+          "sourceId": "s230-hyqi",
+          "locator": "建兴九年春至秋，守南围、退军、还汉中。"
+        },
+        {
+          "sourceId": "s230-qishan",
+          "locator": "祁山堡址，今甘肃陇南市礼县。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "扶风郡"
+      ],
+      "startYear": 234,
+      "endYear": 234,
+      "controller": "曹魏",
+      "note": "五丈原在渭南。蜀军占有营地并在附近屯田，可据以定位两军接触的地区。郡内其他县邑仍按魏方势力范围推定。",
+      "citations": [
+        {
+          "sourceId": "se-kongming",
+          "locator": "建兴十二年据武功五丈原、分兵屯田，八月卒于军。"
+        },
+        {
+          "sourceId": "s230-hyqi",
+          "locator": "建兴十二年条，蜀军屯渭南及退军经过。"
+        },
+        {
+          "sourceId": "s230-fulufeng",
+          "locator": "五丈原条，渭南驻军地点。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "淮南郡"
+      ],
+      "startYear": 234,
+      "endYear": 234,
+      "controller": "曹魏",
+      "note": "合肥新城由魏军守住，北面的寿春也在魏方。依据两处城防与吴军撤回的记载，这一带仍属魏方势力范围。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "嘉禾三年，孙权围合肥新城，魏主东征，吴军退还。"
+        },
+        {
+          "sourceId": "jy229-mingdi",
+          "locator": "青龙二年五月、七月条，魏将张颖等守新城，吴军退去。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "武陵郡"
+      ],
+      "startYear": 232,
+      "endYear": 233,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "吴方在武陵设有郡府。五溪山中部众仍在抵抗，潘濬的军队到 234 年冬才告平。只能据郡县归属标出吴方名义管辖，山中的实际分界未详。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "黄龙三年发兵、嘉禾三年冬潘濬结事还武昌。"
+        },
+        {
+          "sourceId": "rc219-jing-panjun",
+          "locator": "五溪部众起事，潘濬奉命督军进讨。"
+        },
+        {
+          "sourceId": "s230-yuanling",
+          "locator": "武陵郡的沅陵县在沅水、酉水一带。"
+        }
+      ]
+    }
+  ],
+  "factionHolds": [
+    {
+      "featureIds": [
+        "江夏郡-补片"
+      ],
+      "startYear": 230,
+      "endYear": 233,
+      "note": "文聘曾为魏守石阳。安陆也在此地，郡县考证把它转归魏方的时间估在嘉禾初年，有的暂系于 232 年；当地交接的年月未见记载。两处在这几年能否算作同一势力范围仍待考。",
+      "sourceIds": [
+        "rc219-jing-wenpin",
+        "rc219-jing-shiyang",
+        "rc219-jing-anlu",
+        "j230-tong72"
+      ]
+    },
+    {
+      "featureIds": [
+        "蕲春郡"
+      ],
+      "startYear": 230,
+      "endYear": 279,
+      "note": "蕲春郡治在蕲水东岸，223 年吴军取城。到晋伐吴时，吴将孟泰仍以蕲春、邾两县降。地块西北还有汉西陵旧址，魏弋阳郡有西陵县，但有人认为已经内迁，也有人主张仍在旧城。能确认吴方沿江的城邑，两国在这片土地中的界线仍有争议。",
+      "sourceIds": [
+        "m208-w47",
+        "q223-jiangyu",
+        "q223-qichun",
+        "rc219-xiling",
+        "j230-wangrong"
+      ]
+    },
+    {
+      "featureIds": [
+        "建平郡"
+      ],
+      "startYear": 268,
+      "endYear": 270,
+      "note": "《襄阳记》叙罗宪在泰始四年三月（268）入朝，回巴东后夺取吴巫城，泰始六年（270）去世。夺城的确年、月份未载；东面的秭归仍列在吴建平郡，两处不能用一个全年归属概括。",
+      "sourceIds": [
+        "j230-luoxian",
+        "m208-s37",
+        "se-wu",
+        "se-zigui"
+      ]
+    },
+    {
+      "featureIds": [
+        "建平郡"
+      ],
+      "startYear": 271,
+      "endYear": 272,
+      "note": "罗宪已经为晋攻取巫城。秭归等东部县份仍属吴建平，晋在西部另设建平都尉。两家郡县的完整界线未详。",
+      "sourceIds": [
+        "j230-luoxian",
+        "m208-s37",
+        "se-wu",
+        "se-zigui"
+      ]
+    },
+    {
+      "featureIds": [
+        "建平郡"
+      ],
+      "startYear": 273,
+      "endYear": 279,
+      "note": "西段巫城已为晋所得。晋的建平都尉在 275 年升为郡，吴也仍有建平郡，领秭归等东部县份。280 年晋平吴，两郡才合并。其间的沿江界线未能逐段划定。",
+      "sourceIds": [
+        "j230-luoxian",
+        "m208-s37",
+        "se-wu",
+        "se-zigui"
+      ]
+    },
+    {
+      "featureIds": [
+        "昌黎郡"
+      ],
+      "startYear": 230,
+      "endYear": 237,
+      "note": "昌黎、宾徒都是汉辽东属国的旧县。洪亮吉将此地计入公孙氏在辽东的五郡之内，但《晋书》还记鲜卑莫护跋率部居辽西，后来随魏军攻公孙氏。公孙氏边郡和当地部众各据何处，缺少可落实到这两个旧县的记载。",
+      "sourceIds": [
+        "n238-hong",
+        "n238-murong",
+        "m208-h113"
+      ]
+    },
+    {
+      "featureIds": [
+        "昌黎郡"
+      ],
+      "startYear": 239,
+      "endYear": 243,
+      "note": "棘城以北有受魏封号的慕容部。《公孙度传》列出魏取得的四郡，未单列昌黎。《晋书》记魏在平州领有昌黎，具体建置年代又有异说。244 年魏在这里立县安置归附鲜卑有明文；在此之前，旧县和部落的分界未详。",
+      "sourceIds": [
+        "n238-murong",
+        "n238-jicheng",
+        "m208-w8",
+        "m208-j14",
+        "m208-w4",
+        "n238-hong"
+      ]
+    },
+    {
+      "featureIds": [
+        "夷洲"
+      ],
+      "startYear": 230,
+      "endYear": 230,
+      "note": "史籍没有写明登陆地点，也未记吴军留驻或设县。夷洲与今台湾岛的对应仍有异说，现有记载不足以确定全岛的势力范围。",
+      "sourceIds": [
+        "m208-w47",
+        "s230-islands"
+      ]
+    },
+    {
+      "featureIds": [
+        "夷洲"
+      ],
+      "startYear": 231,
+      "endYear": 279,
+      "note": "卫温、诸葛直回师后，黄龙三年二月因违诏无功被处死。《吴主传》未记吴军留驻或在夷洲设治。古书所指的岛屿仍有不同考证，难以确定当地的势力范围。",
+      "sourceIds": [
+        "m208-w47",
+        "s230-islands"
+      ]
+    },
+    {
+      "featureIds": [
+        "朱崖洲"
+      ],
+      "startYear": 230,
+      "endYear": 241,
+      "note": "徐闻在雷州半岛。吴方何时在当地设置朱崖郡、朱卢县是否在今海南岛，各家有不同考证。赤乌五年以前缺少足以确定全岛势力的郡县或驻守记载。",
+      "sourceIds": [
+        "se-xuwen",
+        "m208-j15",
+        "s230-hainan",
+        "s230-coastal"
+      ]
+    },
+    {
+      "featureIds": [
+        "朱崖洲"
+      ],
+      "startYear": 242,
+      "endYear": 242,
+      "note": "赤乌五年秋七月，孙权遣聂友、陆凯出兵珠崖、儋耳。《陆凯传》记陆凯有战功。吴方的郡治在隔海的徐闻，史书没有交代吴军在岛上长期驻守的地点和范围。",
+      "sourceIds": [
+        "m208-w47",
+        "s230-lukai",
+        "s230-hainan",
+        "s230-coastal"
+      ]
+    },
+    {
+      "featureIds": [
+        "朱崖洲"
+      ],
+      "startYear": 243,
+      "endYear": 279,
+      "note": "吴方曾向珠崖、儋耳用兵。朱崖郡治在雷州徐闻，郡下朱卢县是否设在岛上仍有异说，现有记载难以划定全岛的势力范围。",
+      "sourceIds": [
+        "m208-w47",
+        "s230-lukai",
+        "s230-hainan",
+        "s230-coastal"
+      ]
+    },
+    {
+      "featureIds": [
+        "昌黎郡"
+      ],
+      "startYear": 238,
+      "endYear": 238,
+      "note": "公孙渊失去的四郡有明确郡名。汉辽东属国的旧县、棘城周围归附魏方的鲜卑部众各占哪些地方，仍难划定。",
+      "sourceIds": [
+        "m208-w8",
+        "n238-hong",
+        "n238-murong",
+        "n238-jicheng"
+      ]
+    },
+    {
+      "featureIds": [
+        "临贺郡"
+      ],
+      "startYear": 240,
+      "endYear": 241,
+      "note": "239 年冬，廖式杀临贺太守，另署费杨。吴军用兵约一年有余才平定，费杨被杀后郡府回到吴方。因没有确切的平定年月，难以断定全年由谁掌握郡府。",
+      "sourceIds": [
+        "m208-w47",
+        "sgz60-hepu",
+        "c230-linhe"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "featureId": "江夏郡-补片",
+      "year": 265,
+      "place": "安陆、江夏北岸",
+      "phases": [
+        {
+          "when": "咸熙二年",
+          "summary": "安陆一带沿袭曹魏江夏郡的管辖，南面的武昌仍属孙吴。",
+          "sourceIds": [
+            "j230-wei27",
+            "j230-yuanhe27",
+            "m208-w48"
+          ]
+        },
+        {
+          "when": "岁末，十二月",
+          "summary": "司马炎受禅建晋，安陆一侧随魏地归晋。《元和郡县图志》记魏、晋都以安陆为本郡治所。",
+          "sourceIds": [
+            "j230-wudi",
+            "j230-yuanhe27",
+            "rc219-jing-anlu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "交趾郡",
+      "year": 248,
+      "place": "交趾境内城邑",
+      "phases": [
+        {
+          "when": "赤乌十一年",
+          "summary": "《陆胤传》记交趾、九真有地方部众起兵，攻陷城邑。失守的县城和各城先后未详。",
+          "sourceIds": [
+            "c230-luyin"
+          ]
+        },
+        {
+          "when": "吴廷遣使后",
+          "summary": "陆胤受任交州刺史，由北向南招抚，陆续有首领交出兵器归附。史书未列此郡每一座城恢复的日期。",
+          "sourceIds": [
+            "c230-luyin"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "九真郡",
+      "year": 248,
+      "place": "九真境内城邑",
+      "phases": [
+        {
+          "when": "赤乌十一年",
+          "summary": "《陆胤传》记交趾、九真有地方部众起兵，攻陷城邑。失守的县城和各城先后未详。",
+          "sourceIds": [
+            "c230-luyin"
+          ]
+        },
+        {
+          "when": "吴廷遣使后",
+          "summary": "陆胤受任交州刺史，由北向南招抚，陆续有首领交出兵器归附。史书未列此郡每一座城恢复的日期。",
+          "sourceIds": [
+            "c230-luyin"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "越嶲郡",
+      "year": 240,
+      "place": "越嶲、邛都一带",
+      "phases": [
+        {
+          "when": "延熙三年春",
+          "summary": "刘禅派越嶲太守张嶷前往越嶲。此前太守长期遥驻，郡内多处由地方部众据守。",
+          "sourceIds": [
+            "sw-review-houzhu",
+            "s225-mazhong"
+          ]
+        },
+        {
+          "when": "张嶷入境后",
+          "summary": "张嶷招纳当地部众，又出兵对付拒命者，各部陆续降附。次第经营数年才迁回旧郡城，各县归附的月份未载。",
+          "sourceIds": [
+            "s225-mazhong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "鄱阳郡",
+      "year": 237,
+      "place": "鄱阳境内诸县",
+      "phases": [
+        {
+          "when": "嘉禾六年二月",
+          "summary": "陆逊进讨前一年起兵的彭旦等，《吴主传》记该年击破其部。",
+          "sourceIds": [
+            "m208-w47"
+          ]
+        },
+        {
+          "when": "同年，周祗在鄱阳召募时",
+          "summary": "吴遽等杀周祗，攻占数县，豫章和庐陵有部众响应。史书没有列出陷落各县，也未交代吴遽与彭旦是否同属一部。",
+          "sourceIds": [
+            "rc219-jing-luxun",
+            "m208-w47"
+          ]
+        },
+        {
+          "when": "陆逊出兵后",
+          "summary": "吴遽等先后降服，三郡平定。吴遽所取诸县恢复吴方管辖，具体交接时间未载。",
+          "sourceIds": [
+            "rc219-jing-luxun"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "临贺郡",
+      "year": 239,
+      "place": "临贺郡府（今广西贺街一带）",
+      "phases": [
+        {
+          "when": "赤乌二年冬十月",
+          "summary": "蒋秘奉命南下。部将廖式杀吴任临贺太守严纲，自称平南将军。《吕岱传》还记廖式另署费杨为临贺太守。",
+          "sourceIds": [
+            "m208-w47",
+            "sgz60-hepu",
+            "c230-linhe"
+          ]
+        },
+        {
+          "when": "廖式起兵后",
+          "summary": "廖式与弟廖潜进攻零陵、桂阳，苍梧、郁林也受波及。孙权遣吕岱、唐咨进讨；到本年年末，战事仍在延续。",
+          "sourceIds": [
+            "m208-w47",
+            "sgz60-hepu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "辽东郡",
+      "year": 238,
+      "place": "辽隧、首山与襄平",
+      "phases": [
+        {
+          "when": "春正月",
+          "summary": "魏明帝命司马懿征辽东，襄平仍是公孙渊的治所。",
+          "sourceIds": [
+            "jy229-mingdi",
+            "m208-w8"
+          ]
+        },
+        {
+          "when": "六月起",
+          "summary": "魏军抵辽东。卑衍、杨祚等守辽隧，司马懿绕往襄平，在首山击败来援军队后围城。",
+          "sourceIds": [
+            "m208-w8",
+            "n238-hong"
+          ]
+        },
+        {
+          "when": "秋，襄平陷落",
+          "summary": "守军粮尽。公孙渊父子突围时被杀，襄平归魏。魏随后由襄平统领东部诸郡。",
+          "sourceIds": [
+            "m208-w8",
+            "jy229-mingdi",
+            "m208-j14"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "玄菟郡",
+      "year": 238,
+      "place": "玄菟郡府",
+      "phases": [
+        {
+          "when": "魏军征辽东时",
+          "summary": "玄菟原由公孙渊支配，吴使随员曾被送至当地郡府。",
+          "sourceIds": [
+            "m208-w47",
+            "m208-w8"
+          ]
+        },
+        {
+          "when": "景初二年，具体月日未载",
+          "summary": "《公孙度传》在襄平陷落后总记辽东、带方、乐浪、玄菟四郡归魏。玄菟郡府的交接日期、各县归附的先后未载。",
+          "sourceIds": [
+            "m208-w8",
+            "jy229-mingdi"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "乐浪郡",
+      "year": 238,
+      "place": "乐浪郡府",
+      "phases": [
+        {
+          "when": "魏接收以前",
+          "summary": "乐浪郡府承公孙氏旧辖，在平壤一带。",
+          "sourceIds": [
+            "m208-w30",
+            "n238-lelang"
+          ]
+        },
+        {
+          "when": "景初年间越海收郡",
+          "summary": "魏明帝密遣乐浪太守鲜于嗣、带方太守刘昕越海收取两郡。《公孙度传》将乐浪归魏系于 238 年；鲜于嗣登陆的月份及其与襄平陷落的先后未载。",
+          "sourceIds": [
+            "m208-w30",
+            "m208-w8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "带方郡",
+      "year": 238,
+      "place": "带方郡府",
+      "phases": [
+        {
+          "when": "魏接收以前",
+          "summary": "带方郡是公孙氏在乐浪以南设置的郡。郡治拟在凤山土城一带。",
+          "sourceIds": [
+            "m208-w30",
+            "n238-daifang"
+          ]
+        },
+        {
+          "when": "景初年间越海收郡",
+          "summary": "魏任命刘昕为带方太守，与乐浪太守鲜于嗣从海路定郡。《公孙度传》将带方归魏系于 238 年，刘昕到任的月日未载。",
+          "sourceIds": [
+            "m208-w30",
+            "m208-w8"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "昌黎郡",
+      "year": 244,
+      "place": "辽东属国、昌黎县",
+      "phases": [
+        {
+          "when": "设县以前",
+          "summary": "这里有汉辽东属国的旧县，棘城一带活动着受魏封号的鲜卑部众。",
+          "sourceIds": [
+            "n238-murong",
+            "m208-h113",
+            "n238-hong"
+          ]
+        },
+        {
+          "when": "正始五年九月",
+          "summary": "鲜卑内附。魏设置辽东属国，并立昌黎县安置归附部众。史书没有说当月便升为昌黎郡。",
+          "sourceIds": [
+            "m208-w4",
+            "n238-hong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "武陵郡",
+      "year": 231,
+      "place": "武陵五溪",
+      "phases": [
+        {
+          "when": "出兵前",
+          "summary": "武陵郡府在吴方，五溪一带的部众联合起兵。山中的响应范围未详。",
+          "sourceIds": [
+            "rc219-jing-panjun"
+          ]
+        },
+        {
+          "when": "黄龙三年二月",
+          "summary": "孙权命潘濬率军进讨。战事持续数年，当年未见五溪全部降服的记载。",
+          "sourceIds": [
+            "m208-w47",
+            "rc219-jing-panjun"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "武陵郡",
+      "year": 234,
+      "place": "武陵五溪",
+      "phases": [
+        {
+          "when": "平定以前",
+          "summary": "潘濬继续统领吴军在五溪作战。各溪部众先后归服的日期未详。",
+          "sourceIds": [
+            "rc219-jing-panjun",
+            "m208-w47"
+          ]
+        },
+        {
+          "when": "嘉禾三年冬十一月",
+          "summary": "《吴主传》记武陵战事结束，潘濬返回武昌。此后吴方重新控制此前反抗的地区。",
+          "sourceIds": [
+            "m208-w47",
+            "rc219-jing-panjun"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "武都郡",
+      "year": 263,
+      "place": "武都故地",
+      "phases": [
+        {
+          "when": "魏军伐蜀以前",
+          "summary": "武都旧地由蜀管辖。归附魏方的氐部以及魏遥置的同名郡，一直与这片土地的归属有别。",
+          "sourceIds": [
+            "m208-hyh"
+          ]
+        },
+        {
+          "when": "蜀亡后",
+          "summary": "《华阳国志》记武都改属雍州，郡地转归魏。故道、河池各县办交接的日子未载。",
+          "sourceIds": [
+            "m208-hyh",
+            "w229-fengzhou"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "阴平郡",
+      "year": 263,
+      "place": "阴平、桥头",
+      "phases": [
+        {
+          "when": "秋，魏军进兵",
+          "summary": "蜀将张翼、董厥到阴平，姜维随后从诸葛绪所阻的桥头通过，与蜀军退守剑阁。",
+          "sourceIds": [
+            "s230-dengzhong",
+            "s230-pass"
+          ]
+        },
+        {
+          "when": "冬十月以后",
+          "summary": "邓艾由阴平经险道入江油。刘禅在成都降魏，阴平随蜀亡归魏。各处守军的交接日期未载。",
+          "sourceIds": [
+            "s230-dengzhong",
+            "s230-pass",
+            "m208-hyh"
+          ]
+        }
+      ]
+    }
+  ],
+  "localAccounts": [
+    {
+      "featureId": "建平郡",
+      "year": 250,
+      "place": "巫县、秭归",
+      "phases": [
+        {
+          "when": "嘉平二年冬",
+          "summary": "魏将王昶建议分兵进攻孙吴，新城太守州泰奉命袭巫、秭归。王基、王昶另向夷陵、江陵。",
+          "sourceIds": [
+            "j230-wei27",
+            "j230-tong75"
+          ]
+        },
+        {
+          "when": "魏军进袭后",
+          "summary": "史书详记了王昶在江陵一线的战果，未记州泰取得巫、秭归。两县随后仍见于吴方郡县沿革。",
+          "sourceIds": [
+            "j230-wei27",
+            "j230-tong75",
+            "m208-s37",
+            "j230-luoxian"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "建安郡",
+      "year": 235,
+      "place": "会稽东冶（今福州一带）",
+      "phases": [
+        {
+          "when": "嘉禾四年",
+          "summary": "东冶的随春起兵。孙权命吕岱督诸将分头进讨。",
+          "sourceIds": [
+            "sgz60-hepu",
+            "c230-dongye"
+          ]
+        },
+        {
+          "when": "吴军进讨时",
+          "summary": "随春率部归降，吕岱授他偏将军，仍让他统领原有部众。这场变化可落实到东冶一带，未见随春夺取建安等县的记载。",
+          "sourceIds": [
+            "sgz60-hepu",
+            "se-heqi"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "江夏郡-补片",
+      "year": 234,
+      "place": "安陆、石阳",
+      "phases": [
+        {
+          "when": "嘉禾三年北征",
+          "summary": "《吴主传》记孙权当年派陆逊、诸葛瑾屯江夏、沔口。《资治通鉴》将其还军时的战事系于同年（234）；《陆逊传》本传系于嘉禾五年（236）。",
+          "sourceIds": [
+            "m208-w47",
+            "j230-tong72",
+            "rc219-jing-luxun"
+          ]
+        },
+        {
+          "when": "吴军撤还途中",
+          "summary": "周峻、张梁等袭魏方的新市、安陆、石阳。石阳守军关城，吴军虏获后撤还。安陆、石阳仍在魏方，史书未记吴军夺得这两座城。",
+          "sourceIds": [
+            "j230-tong72",
+            "rc219-jing-luxun",
+            "rc219-jing-shiyang",
+            "rc219-jing-anlu"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "昌黎郡",
+      "year": 238,
+      "place": "棘城一带",
+      "phases": [
+        {
+          "when": "魏征公孙渊时",
+          "summary": "鲜卑首领莫护跋率所属部众参加魏军。棘城位置有异说，近人据遗址考在今北票一带。",
+          "sourceIds": [
+            "n238-murong",
+            "n238-jicheng"
+          ]
+        },
+        {
+          "when": "征辽有功后",
+          "summary": "莫护跋获魏封率义王，在棘城北建立据点。《公孙度传》所列归魏四郡未含昌黎，原辽东属国各县何时有魏吏驻守仍待考。",
+          "sourceIds": [
+            "n238-murong",
+            "m208-w8",
+            "n238-hong"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "建平郡",
+      "year": 272,
+      "place": "建平、巫峡",
+      "phases": [
+        {
+          "when": "步阐以西陵降晋后",
+          "summary": "晋巴东监军徐胤率水军进向建平。陆抗分别部署各路吴军，让留虑、朱琬抵御徐胤。西陵的步阐之乱与建平水路是两处战场。",
+          "sourceIds": [
+            "j230-lukang",
+            "m208-s37"
+          ]
+        },
+        {
+          "when": "战事结束",
+          "summary": "晋援军退去，陆抗攻下步阐据守的西陵。史书未载徐胤在建平拿下新的县城；原属晋的巫城与吴方秭归仍须分别看待。",
+          "sourceIds": [
+            "j230-lukang",
+            "j230-luoxian",
+            "m208-s37"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "临贺郡",
+      "year": 240,
+      "place": "临贺郡府",
+      "phases": [
+        {
+          "when": "承上年冬的战事",
+          "summary": "吴军仍在征讨廖式及其所署的临贺太守费杨。临贺郡府此前已脱离孙权所任太守的管辖。",
+          "sourceIds": [
+            "m208-w47",
+            "sgz60-hepu"
+          ]
+        },
+        {
+          "when": "历时一年左右，结束月份未详",
+          "summary": "廖式、费杨等被杀，郡县复归吴方。《吕岱传》记征讨约一年，《吴主传》记一年有余；由 239 年冬起算，约在 240 年前后平定，无法确定是否在这一年年底前全部收复。",
+          "sourceIds": [
+            "sgz60-hepu",
+            "m208-w47"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "夷洲",
+      "year": 230,
+      "place": "夷洲海路",
+      "phases": [
+        {
+          "when": "黄龙二年春",
+          "summary": "孙权派卫温、诸葛直率兵出海，寻访夷洲和亶洲。",
+          "sourceIds": [
+            "m208-w47"
+          ]
+        },
+        {
+          "when": "船队返航",
+          "summary": "船队未至亶洲，带回数千名夷洲人。《吴主传》接着在次年记两将因违诏无功获罪。",
+          "sourceIds": [
+            "m208-w47"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "淮南郡",
+      "year": 234,
+      "place": "合肥新城",
+      "phases": [
+        {
+          "when": "五月",
+          "summary": "孙权率军围合肥新城，城内魏军抵抗。",
+          "sourceIds": [
+            "m208-w47",
+            "jy229-mingdi"
+          ]
+        },
+        {
+          "when": "七月",
+          "summary": "魏明帝率军东援，尚未到达，孙权已退兵。魏军守住新城。",
+          "sourceIds": [
+            "jy229-mingdi",
+            "m208-w47"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "扶风郡",
+      "year": 234,
+      "place": "渭南五丈原",
+      "phases": [
+        {
+          "when": "春",
+          "summary": "诸葛亮由斜谷出兵，在五丈原驻营，在渭滨屯田，与司马懿所领魏军相持。",
+          "sourceIds": [
+            "se-kongming",
+            "s230-fulufeng"
+          ]
+        },
+        {
+          "when": "秋八月以后",
+          "summary": "诸葛亮病逝于军中，蜀军撤回。五丈原的驻军有变化，史书未记扶风郡府归蜀。",
+          "sourceIds": [
+            "se-kongming",
+            "s230-hyqi"
+          ]
+        }
+      ]
+    }
+  ]
+}

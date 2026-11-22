@@ -1,0 +1,1636 @@
+{
+  "sources": [
+    {
+      "id": "cs-hy1",
+      "title": "《华阳国志》卷一《巴志》",
+      "url": "https://zh.wikisource.org/zh-hant/華陽國志/卷一",
+      "summary": "按郡分记江州、阆中、鱼复、涪陵等旧县，以及刘璋、刘备至晋的巴地郡府。"
+    },
+    {
+      "id": "cs-hy2",
+      "title": "《华阳国志》卷二《汉中志》",
+      "url": "https://zh.wikisource.org/zh-hant/華陽國志/卷二",
+      "summary": "分记南郑、葭萌、梓潼等旧县与郡治，叙汉中、梓潼的封守。"
+    },
+    {
+      "id": "cs-hy3",
+      "title": "《华阳国志》卷三《蜀志》",
+      "url": "https://zh.wikisource.org/zh-hant/華陽國志/卷三",
+      "summary": "记成都、雒、武阳、江阳及其他益州郡县的沿革、治所和守令。"
+    },
+    {
+      "id": "cs-s32",
+      "title": "《三国志》卷三十二《先主传》",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷32",
+      "summary": "刘备入成都、称汉中王及帝，后据永安，病重托孤。"
+    },
+    {
+      "id": "cs-s41a",
+      "title": "《三国志》卷四十一《杨洪传》",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷41#楊洪",
+      "summary": "杨洪在犍为郡府供职，刘备时领蜀郡太守，维持成都军政。"
+    },
+    {
+      "id": "cs-s36",
+      "title": "《三国志》卷三十六《张飞传》",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷36",
+      "summary": "张飞领巴西太守，迎击入侵的张郃，后由阆中出发前遇害。"
+    },
+    {
+      "id": "cs-s40",
+      "title": "《三国志》卷四十《彭羕传》《李严传》等",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷40",
+      "summary": "蜀汉江阳、犍为等郡任守；李严镇永安、后移屯江州，留陈到驻永安。"
+    },
+    {
+      "id": "cs-s43",
+      "title": "《三国志》卷四十三《王平传》等",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷43",
+      "summary": "王平督守汉中，曹爽发兵时遣刘敏等据兴势，魏军后来撤退。"
+    },
+    {
+      "id": "cs-s45",
+      "title": "《三国志》卷四十五《邓芝传》《张翼传》等",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷45",
+      "summary": "邓芝任广汉太守，率军征讨涪陵。张翼曾任江阳长、广汉和蜀郡太守。"
+    },
+    {
+      "id": "cs-u52",
+      "title": "《三国志》卷五十二《顾雍传》等",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷52",
+      "summary": "顾雍在孙权领会稽时处理郡务，顾邵曾任豫章太守。"
+    },
+    {
+      "id": "cs-u56",
+      "title": "《三国志》卷五十六《朱治传》《朱然传》等",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷56",
+      "summary": "朱治长期治理吴郡；朱然受命镇江陵，在魏军围城时守住郡城。"
+    },
+    {
+      "id": "cs-u60",
+      "title": "《三国志》卷六十《贺齐传》《周鲂传》等",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷60",
+      "summary": "贺齐平黟、歙后，孙权立新都郡，贺齐驻始新。周鲂任鄱阳太守，讨平彭绮。"
+    },
+    {
+      "id": "cs-u64",
+      "title": "《三国志》卷六十四《诸葛恪传》《濮阳兴传》等",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷64",
+      "summary": "诸葛恪任丹阳太守整顿山越，濮阳兴任会稽太守，与居会稽的孙休交好。"
+    },
+    {
+      "id": "cs-u55",
+      "title": "《三国志》卷五十五《吕蒙传》等",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷55",
+      "summary": "吕蒙先受命取南郡，另奉命向荆南诸郡进兵，长沙等郡归吴。"
+    },
+    {
+      "id": "cs-u51",
+      "title": "《三国志》卷五十一《孙辅传》《孙贲传》等",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷51",
+      "summary": "孙策、孙权以宗亲分守豫章、庐陵，有任官和统兵的记载。"
+    },
+    {
+      "id": "cs-sg35",
+      "title": "《宋书》卷三十五《州郡志一》",
+      "url": "https://zh.wikisource.org/zh-hant/宋書/卷35",
+      "summary": "扬州晋陵太守条追溯吴在无锡以西设置毗陵典农校尉、晋改设郡的沿革。"
+    },
+    {
+      "id": "cs-j42",
+      "title": "《晋书》卷四十二《王濬传》",
+      "url": "https://zh.wikisource.org/zh-hant/晉書/卷042",
+      "summary": "王濬先后任巴郡、广汉太守及益州刺史，讨平张弘，经营船队，后自巴蜀率水军伐吴。"
+    },
+    {
+      "id": "cs-w28",
+      "title": "《三国志》卷二十八《钟会传》",
+      "url": "https://zh.wikisource.org/zh-hant/三國志/卷28",
+      "summary": "咸熙前夕钟会入成都，拘留魏将并在成都反叛，魏军杀钟会、姜维。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "蜀郡"
+      ],
+      "startYear": 221,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "刘备以成都为都，刘禅继位后仍在这里设朝，263年从成都出降。杨洪、张翼等曾任蜀郡太守。由都城及郡府推定成都、广都一带属蜀汉。",
+      "citations": [
+        {
+          "sourceId": "cs-s32",
+          "locator": "先主传·定成都及永安托孤"
+        },
+        {
+          "sourceId": "a3-s33",
+          "locator": "后主传·刘禅继位至炎兴元年降魏"
+        },
+        {
+          "sourceId": "cs-s41a",
+          "locator": "杨洪领蜀郡太守"
+        },
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·蜀郡、广汉、犍为、江阳郡县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广汉郡"
+      ],
+      "startYear": 221,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "广汉郡治雒城。刘备入蜀后用邓芝、张翼等先后治理广汉；魏伐蜀时诸葛瞻在本郡绵竹迎战。由郡守及守城记载推定雒、绵竹之间属蜀汉。",
+      "citations": [
+        {
+          "sourceId": "cs-s45",
+          "locator": "邓芝、张翼的地方任官"
+        },
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·蜀郡、广汉、犍为、江阳郡县"
+        },
+        {
+          "sourceId": "a3-z78",
+          "locator": "景元四年·魏军进入汉中、剑阁至成都受降"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "犍为郡"
+      ],
+      "startYear": 221,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "武阳为犍为郡治。刘备任李严为犍为太守，杨洪曾在其郡府任职。成都平原南缘的犍为与蜀郡同属益州，到刘禅降魏后才随蜀地转属。由此推定武阳一带归蜀汉。",
+      "citations": [
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·蜀郡、广汉、犍为、江阳郡县"
+        },
+        {
+          "sourceId": "cs-s40",
+          "locator": "李严任犍为太守，后镇永安、江州"
+        },
+        {
+          "sourceId": "cs-s41a",
+          "locator": "杨洪传·犍为郡署"
+        },
+        {
+          "sourceId": "a3-s33",
+          "locator": "后主传·刘禅继位至炎兴元年降魏"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "江阳郡"
+      ],
+      "startYear": 221,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "刘备入益州后，张翼曾任江阳县长，彭羕曾受命为江阳太守。《华阳国志》列江阳县及江阳郡建置。由地方任官及263年蜀地交接推定江阳郡治附近属蜀汉。",
+      "citations": [
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·蜀郡、广汉、犍为、江阳郡县"
+        },
+        {
+          "sourceId": "cs-s45",
+          "locator": "邓芝、张翼的地方任官"
+        },
+        {
+          "sourceId": "cs-s40",
+          "locator": "彭羕传·授江阳太守"
+        },
+        {
+          "sourceId": "a3-s33",
+          "locator": "后主传·刘禅继位至炎兴元年降魏"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "梓潼郡"
+      ],
+      "startYear": 221,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "梓潼、涪和剑阁在蜀汉北向汉中的交通线上。蒋琬率军自汉中还住涪，费祎赴汉寿驻军，姜维在魏军入蜀时守剑阁。据驻地前后相承，推定郡内主要城邑由蜀汉控制。",
+      "citations": [
+        {
+          "sourceId": "cs-hy2",
+          "locator": "汉中志·汉中、梓潼郡县"
+        },
+        {
+          "sourceId": "a3-s33",
+          "locator": "后主传·蒋琬住涪、费祎屯汉寿及剑阁守备"
+        },
+        {
+          "sourceId": "a3-z78",
+          "locator": "景元四年·魏军进入汉中、剑阁至成都受降"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东广汉郡"
+      ],
+      "startYear": 223,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "郪县原属广汉。刘备在益州任李严为犍为太守时，李严曾进讨起于郪的马秦、高胜。以郪县及其相邻的内地郡县为据，推定这片旧县属蜀汉；郡名、郡界不能逐年回推。",
+      "citations": [
+        {
+          "sourceId": "cs-s40",
+          "locator": "李严任犍为太守，后镇永安、江州"
+        },
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·蜀郡、广汉、犍为、江阳郡县"
+        },
+        {
+          "sourceId": "a3-s33",
+          "locator": "后主传·刘禅继位至炎兴元年降魏"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汉中郡"
+      ],
+      "startYear": 221,
+      "endYear": 229,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "蜀汉以南郑为汉中郡治，魏延、吴懿、王平等相继在汉中统军。曹爽进攻时王平等固守，至263年魏军再入、汉中各守军先后降魏。据此推定南郑及汉中盆地主要据点长期在蜀汉手中。",
+      "citations": [
+        {
+          "sourceId": "cs-hy2",
+          "locator": "汉中志·汉中、梓潼郡县"
+        },
+        {
+          "sourceId": "cs-s43",
+          "locator": "王平传·镇汉中，拒曹爽"
+        },
+        {
+          "sourceId": "a3-s33",
+          "locator": "后主传·刘禅继位至炎兴元年降魏"
+        },
+        {
+          "sourceId": "a3-z78",
+          "locator": "景元四年·魏军进入汉中、剑阁至成都受降"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汉中郡"
+      ],
+      "startYear": 231,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "蜀汉以南郑为汉中郡治，魏延、吴懿、王平等相继在汉中统军。曹爽进攻时王平等固守，至263年魏军再入、汉中各守军先后降魏。据此推定南郑及汉中盆地主要据点长期在蜀汉手中。",
+      "citations": [
+        {
+          "sourceId": "cs-hy2",
+          "locator": "汉中志·汉中、梓潼郡县"
+        },
+        {
+          "sourceId": "cs-s43",
+          "locator": "王平传·镇汉中，拒曹爽"
+        },
+        {
+          "sourceId": "a3-s33",
+          "locator": "后主传·刘禅继位至炎兴元年降魏"
+        },
+        {
+          "sourceId": "a3-z78",
+          "locator": "景元四年·魏军进入汉中、剑阁至成都受降"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴郡"
+      ],
+      "startYear": 221,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "江州为巴郡郡治。蜀汉命李严移屯江州，李严北出后由子李丰督江州。结合益州上下游的郡县与成都投降后的交接，推定江州一带归蜀汉。",
+      "citations": [
+        {
+          "sourceId": "cs-s40",
+          "locator": "李严任犍为太守，后镇永安、江州"
+        },
+        {
+          "sourceId": "cs-hy1",
+          "locator": "巴志·巴郡、巴西、巴东、涪陵郡县"
+        },
+        {
+          "sourceId": "a3-s33",
+          "locator": "后主传·刘禅继位至炎兴元年降魏"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴西郡"
+      ],
+      "startYear": 221,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "阆中为巴西郡治。张飞曾领巴西太守，后来奉命从阆中率军赴江州。由已有的城防与蜀汉、魏交接的记载推定阆中及巴西腹地属蜀汉。",
+      "citations": [
+        {
+          "sourceId": "cs-s36",
+          "locator": "张飞传·巴西太守、阆中出兵"
+        },
+        {
+          "sourceId": "cs-hy1",
+          "locator": "巴志·巴郡、巴西、巴东、涪陵郡县"
+        },
+        {
+          "sourceId": "a3-s33",
+          "locator": "后主传·刘禅继位至炎兴元年降魏"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴东郡"
+      ],
+      "startYear": 221,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "鱼复后来改称永安。刘备退保永安后，蜀汉长期在此设都督和守军，陈到、阎宇、罗宪等前后驻守；吴军一度追及附近。由其郡治和守军推定永安一带归蜀汉。",
+      "citations": [
+        {
+          "sourceId": "cs-s32",
+          "locator": "先主传·定成都及永安托孤"
+        },
+        {
+          "sourceId": "cs-s40",
+          "locator": "李严任犍为太守，后镇永安、江州"
+        },
+        {
+          "sourceId": "cs-hy1",
+          "locator": "巴志·巴郡、巴西、巴东、涪陵郡县"
+        },
+        {
+          "sourceId": "a3-j57",
+          "locator": "罗宪传·留守永安"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "涪陵郡"
+      ],
+      "startYear": 221,
+      "endYear": 247,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "蜀汉在涪陵设置官署。延熙十一年当地部众杀都尉，邓芝奉命平定，随后又见汉平县的设置。由都尉及县治推定涪陵郡府平时受蜀汉节制；远离治所的各部不能一并确定。",
+      "citations": [
+        {
+          "sourceId": "cs-hy1",
+          "locator": "巴志·巴郡、巴西、巴东、涪陵郡县"
+        },
+        {
+          "sourceId": "cs-s45",
+          "locator": "邓芝传·涪陵国人杀都尉"
+        },
+        {
+          "sourceId": "a3-s33",
+          "locator": "后主传·刘禅继位至炎兴元年降魏"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "涪陵郡"
+      ],
+      "startYear": 249,
+      "endYear": 262,
+      "controller": "蜀汉",
+      "status": "regional-influence",
+      "note": "蜀汉在涪陵设置官署。延熙十一年当地部众杀都尉，邓芝奉命平定，随后又见汉平县的设置。由都尉及县治推定涪陵郡府平时受蜀汉节制；远离治所的各部不能一并确定。",
+      "citations": [
+        {
+          "sourceId": "cs-hy1",
+          "locator": "巴志·巴郡、巴西、巴东、涪陵郡县"
+        },
+        {
+          "sourceId": "cs-s45",
+          "locator": "邓芝传·涪陵国人杀都尉"
+        },
+        {
+          "sourceId": "a3-s33",
+          "locator": "后主传·刘禅继位至炎兴元年降魏"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "丹阳郡"
+      ],
+      "startYear": 221,
+      "endYear": 233,
+      "controller": "孙吴",
+      "status": "regional-influence",
+      "note": "孙权曾从建业迁治武昌，229年又迁都建业。孙皓也曾短暂迁武昌，266年回到建业，280年在这里降晋。迁都是吴廷内部调动，建业的宫城、留守和江防均可核实；山间社区的受辖程度各异。",
+      "citations": [
+        {
+          "sourceId": "a3-u47",
+          "locator": "吴主传·建业、武昌与孙权时的地方军政"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "三嗣主传·地方任守、吴末及孙皓降晋"
+        },
+        {
+          "sourceId": "cs-u64",
+          "locator": "诸葛恪传·丹阳郡山越及郡守"
+        },
+        {
+          "sourceId": "cs-j42",
+          "locator": "王濬传·伐吴、孙皓在建业降晋"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "丹阳郡"
+      ],
+      "startYear": 238,
+      "endYear": 279,
+      "controller": "孙吴",
+      "status": "regional-influence",
+      "note": "孙权曾从建业迁治武昌，229年又迁都建业。孙皓也曾短暂迁武昌，266年回到建业，280年在这里降晋。迁都是吴廷内部调动，建业的宫城、留守和江防均可核实；山间社区的受辖程度各异。",
+      "citations": [
+        {
+          "sourceId": "a3-u47",
+          "locator": "吴主传·建业、武昌与孙权时的地方军政"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "三嗣主传·地方任守、吴末及孙皓降晋"
+        },
+        {
+          "sourceId": "cs-u64",
+          "locator": "诸葛恪传·丹阳郡山越及郡守"
+        },
+        {
+          "sourceId": "cs-j42",
+          "locator": "王濬传·伐吴、孙皓在建业降晋"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "吴郡"
+      ],
+      "startYear": 221,
+      "endYear": 279,
+      "controller": "孙吴",
+      "status": "regional-influence",
+      "note": "吴县是孙氏政权起家的郡治，朱治领吴郡三十余年。孙皓时又把乌程等县分入吴兴，两郡同由吴廷设置。在晋接收吴地以前，据郡府任官、分郡诏令推定吴县、乌程一带归吴。",
+      "citations": [
+        {
+          "sourceId": "cs-u56",
+          "locator": "朱治传·吴郡任守"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "孙皓传·宝鼎元年分吴兴郡"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·扬州、荆州江南诸郡及吴晋沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "会稽郡"
+      ],
+      "startYear": 221,
+      "endYear": 279,
+      "controller": "孙吴",
+      "status": "regional-influence",
+      "note": "山阴是会稽郡治。孙权领会稽太守时令顾雍代行郡务；后来濮阳兴任会稽太守，孙休曾居于此。孙皓把部分属县分为东阳郡，所分两郡仍在吴境。由任守及建置推定山阴一带归吴。",
+      "citations": [
+        {
+          "sourceId": "cs-u52",
+          "locator": "顾雍传·代行会稽郡事"
+        },
+        {
+          "sourceId": "cs-u64",
+          "locator": "濮阳兴传·会稽太守"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "宝鼎元年分东阳郡"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·扬州、荆州江南诸郡及吴晋沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "新都郡"
+      ],
+      "startYear": 221,
+      "endYear": 279,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "孙权命贺齐平定黟、歙后，设新都郡，以始新为郡府。吴末仍有新都郡，晋平吴后改名新安。据郡府的前后沿革推定始新、黟、歙等县名义归吴，山地部众曾多次抗命。",
+      "citations": [
+        {
+          "sourceId": "cs-u60",
+          "locator": "贺齐传·置新都郡，以始新为治"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "太平二年·新都起事"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·扬州、荆州江南诸郡及吴晋沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "毗陵典农校尉"
+      ],
+      "startYear": 221,
+      "endYear": 279,
+      "controller": "孙吴",
+      "status": "regional-influence",
+      "note": "毗陵、丹徒本属吴地。孙权曾在京口经营军府，赤乌八年又命陈勋率屯田人众开渠通云阳。吴曾在无锡以西设毗陵典农校尉，设置确年未详。由旧县、军府与屯田推定这一带归吴。",
+      "citations": [
+        {
+          "sourceId": "a3-u47",
+          "locator": "吴主传·建业、武昌与孙权时的地方军政"
+        },
+        {
+          "sourceId": "cs-sg35",
+          "locator": "晋陵太守·吴分无锡以西置毗陵典农校尉"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·扬州、荆州江南诸郡及吴晋沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "鄱阳郡"
+      ],
+      "startYear": 221,
+      "endYear": 225,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "孙权设守于鄱阳，周鲂曾在此任太守并平定彭绮起兵。此后吴廷仍受理鄱阳郡上报，也曾遣军应对地方起事。由任守及吴晋郡县承接推定鄱阳旧县和郡府名义归吴。",
+      "citations": [
+        {
+          "sourceId": "cs-u60",
+          "locator": "周鲂传·为鄱阳太守"
+        },
+        {
+          "sourceId": "a3-u47",
+          "locator": "吴主传·建业、武昌与孙权时的地方军政"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "太平二年·鄱阳起事"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·扬州、荆州江南诸郡及吴晋沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "鄱阳郡"
+      ],
+      "startYear": 228,
+      "endYear": 235,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "孙权设守于鄱阳，周鲂曾在此任太守并平定彭绮起兵。此后吴廷仍受理鄱阳郡上报，也曾遣军应对地方起事。由任守及吴晋郡县承接推定鄱阳旧县和郡府名义归吴。",
+      "citations": [
+        {
+          "sourceId": "cs-u60",
+          "locator": "周鲂传·为鄱阳太守"
+        },
+        {
+          "sourceId": "a3-u47",
+          "locator": "吴主传·建业、武昌与孙权时的地方军政"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "太平二年·鄱阳起事"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·扬州、荆州江南诸郡及吴晋沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "鄱阳郡"
+      ],
+      "startYear": 238,
+      "endYear": 279,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "孙权设守于鄱阳，周鲂曾在此任太守并平定彭绮起兵。此后吴廷仍受理鄱阳郡上报，也曾遣军应对地方起事。由任守及吴晋郡县承接推定鄱阳旧县和郡府名义归吴。",
+      "citations": [
+        {
+          "sourceId": "cs-u60",
+          "locator": "周鲂传·为鄱阳太守"
+        },
+        {
+          "sourceId": "a3-u47",
+          "locator": "吴主传·建业、武昌与孙权时的地方军政"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "太平二年·鄱阳起事"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·扬州、荆州江南诸郡及吴晋沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "豫章郡"
+      ],
+      "startYear": 221,
+      "endYear": 236,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "孙氏先后任孙贲、顾邵等为豫章太守，孙休时纪陟亦曾出守豫章。郡治南昌在这一片。根据各阶段任官和晋接收的豫章郡推定郡府归吴，各县地方起事的波及范围不一。",
+      "citations": [
+        {
+          "sourceId": "cs-u51",
+          "locator": "孙贲传·豫章太守"
+        },
+        {
+          "sourceId": "cs-u52",
+          "locator": "顾邵传·为豫章太守"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "甘露元年裴注引《吴录》·纪陟出守豫章"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·扬州、荆州江南诸郡及吴晋沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "豫章郡"
+      ],
+      "startYear": 238,
+      "endYear": 279,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "孙氏先后任孙贲、顾邵等为豫章太守，孙休时纪陟亦曾出守豫章。郡治南昌在这一片。根据各阶段任官和晋接收的豫章郡推定郡府归吴，各县地方起事的波及范围不一。",
+      "citations": [
+        {
+          "sourceId": "cs-u51",
+          "locator": "孙贲传·豫章太守"
+        },
+        {
+          "sourceId": "cs-u52",
+          "locator": "顾邵传·为豫章太守"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "甘露元年裴注引《吴录》·纪陟出守豫章"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·扬州、荆州江南诸郡及吴晋沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "庐陵郡"
+      ],
+      "startYear": 221,
+      "endYear": 233,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "孙氏分豫章立庐陵，孙辅领太守。孙休时吴廷仍遣人到庐陵征兵，晋平吴后沿有庐陵、石阳等县。由不同时期的郡政推定石阳附近名义归吴，山区各部另有抵抗记载。",
+      "citations": [
+        {
+          "sourceId": "cs-u51",
+          "locator": "孙辅传·分领庐陵"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "永安七年·发兵庐陵"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·扬州、荆州江南诸郡及吴晋沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "庐陵郡"
+      ],
+      "startYear": 239,
+      "endYear": 279,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "孙氏分豫章立庐陵，孙辅领太守。孙休时吴廷仍遣人到庐陵征兵，晋平吴后沿有庐陵、石阳等县。由不同时期的郡政推定石阳附近名义归吴，山区各部另有抵抗记载。",
+      "citations": [
+        {
+          "sourceId": "cs-u51",
+          "locator": "孙辅传·分领庐陵"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "永安七年·发兵庐陵"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·扬州、荆州江南诸郡及吴晋沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南郡"
+      ],
+      "startYear": 221,
+      "endYear": 279,
+      "controller": "孙吴",
+      "status": "regional-influence",
+      "note": "关羽失江陵后，孙权以朱然镇守。魏军围城未克，吴后又修江陵城。孙休时施绩驻南郡，晋伐吴时才攻取江陵。根据连贯的城防记载，推定江陵及郡治附近在吴方。",
+      "citations": [
+        {
+          "sourceId": "cs-u56",
+          "locator": "朱然传·镇守江陵、拒魏军"
+        },
+        {
+          "sourceId": "a3-u47",
+          "locator": "赤乌十一年·朱然城江陵"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "永安六年·赴南郡就施绩"
+        },
+        {
+          "sourceId": "ja-wu",
+          "locator": "太康元年·杜预克江陵"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "长沙郡"
+      ],
+      "startYear": 221,
+      "endYear": 279,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "孙、刘分荆州时长沙归孙权，吕蒙曾出兵接收长沙。其后吴以长沙郡临湘等县为据点，末年还在荆南分郡。晋平吴时收有长沙，推定临湘附近的郡治名义归吴，南部各县的界线随分郡有变。",
+      "citations": [
+        {
+          "sourceId": "cs-u55",
+          "locator": "吕蒙传·取长沙等郡"
+        },
+        {
+          "sourceId": "a3-u47",
+          "locator": "吴主传·长沙与荆州诸郡"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "三嗣主传·荆南郡县"
+        },
+        {
+          "sourceId": "ja-gd",
+          "locator": "地理志下·扬州、荆州江南诸郡及吴晋沿革"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广汉郡"
+      ],
+      "startYear": 264,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "263年刘禅降魏，原蜀汉守军随后按敕投降。咸熙二年魏禅晋。由郡县前后承接推定，264年雒城、绵竹的郡县政务名义上归魏。成都当年的钟会之变另有记载。",
+      "citations": [
+        {
+          "sourceId": "a3-s33",
+          "locator": "炎兴元年·成都及蜀汉诸围向魏出降"
+        },
+        {
+          "sourceId": "a3-z78",
+          "locator": "魏景元四年·蜀汉降魏"
+        },
+        {
+          "sourceId": "a3-w4",
+          "locator": "咸熙元年、二年·蜀地处置及魏晋禅代"
+        },
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·成都、雒、武阳、江阳等城"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广汉郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "魏禅晋以后，西晋在原蜀地开设州郡官署，王濬曾任巴郡、广汉太守和益州刺史。雒城、绵竹可与益、梁州所列旧县对应，由郡治及任守的承接推定这一带名义归晋。",
+      "citations": [
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·成都、雒、武阳、江阳等城"
+        },
+        {
+          "sourceId": "cs-j42",
+          "locator": "王濬任巴郡、广汉太守、益州刺史及从巴蜀发兵"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "地理志上·益州、梁州郡县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "犍为郡"
+      ],
+      "startYear": 264,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "263年刘禅降魏，原蜀汉守军随后按敕投降。咸熙二年魏禅晋。由郡县前后承接推定，264年武阳的郡县政务名义上归魏。成都当年的钟会之变另有记载。",
+      "citations": [
+        {
+          "sourceId": "a3-s33",
+          "locator": "炎兴元年·成都及蜀汉诸围向魏出降"
+        },
+        {
+          "sourceId": "a3-z78",
+          "locator": "魏景元四年·蜀汉降魏"
+        },
+        {
+          "sourceId": "a3-w4",
+          "locator": "咸熙元年、二年·蜀地处置及魏晋禅代"
+        },
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·成都、雒、武阳、江阳等城"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "犍为郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "魏禅晋以后，西晋在原蜀地开设州郡官署，王濬曾任巴郡、广汉太守和益州刺史。武阳可与益、梁州所列旧县对应，由郡治及任守的承接推定这一带名义归晋。",
+      "citations": [
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·成都、雒、武阳、江阳等城"
+        },
+        {
+          "sourceId": "cs-j42",
+          "locator": "王濬任巴郡、广汉太守、益州刺史及从巴蜀发兵"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "地理志上·益州、梁州郡县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "江阳郡"
+      ],
+      "startYear": 264,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "263年刘禅降魏，原蜀汉守军随后按敕投降。咸熙二年魏禅晋。由郡县前后承接推定，264年江阳的郡县政务名义上归魏。成都当年的钟会之变另有记载。",
+      "citations": [
+        {
+          "sourceId": "a3-s33",
+          "locator": "炎兴元年·成都及蜀汉诸围向魏出降"
+        },
+        {
+          "sourceId": "a3-z78",
+          "locator": "魏景元四年·蜀汉降魏"
+        },
+        {
+          "sourceId": "a3-w4",
+          "locator": "咸熙元年、二年·蜀地处置及魏晋禅代"
+        },
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·成都、雒、武阳、江阳等城"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "江阳郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "魏禅晋以后，西晋在原蜀地开设州郡官署，王濬曾任巴郡、广汉太守和益州刺史。江阳可与益、梁州所列旧县对应，由郡治及任守的承接推定这一带名义归晋。",
+      "citations": [
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·成都、雒、武阳、江阳等城"
+        },
+        {
+          "sourceId": "cs-j42",
+          "locator": "王濬任巴郡、广汉太守、益州刺史及从巴蜀发兵"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "地理志上·益州、梁州郡县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "梓潼郡"
+      ],
+      "startYear": 264,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "263年刘禅降魏，原蜀汉守军随后按敕投降。咸熙二年魏禅晋。由郡县前后承接推定，264年梓潼、涪和剑阁的郡县政务名义上归魏。成都当年的钟会之变另有记载。",
+      "citations": [
+        {
+          "sourceId": "a3-s33",
+          "locator": "炎兴元年·成都及蜀汉诸围向魏出降"
+        },
+        {
+          "sourceId": "a3-z78",
+          "locator": "魏景元四年·蜀汉降魏"
+        },
+        {
+          "sourceId": "a3-w4",
+          "locator": "咸熙元年、二年·蜀地处置及魏晋禅代"
+        },
+        {
+          "sourceId": "cs-hy2",
+          "locator": "汉中志·汉中及梓潼郡县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "梓潼郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "魏禅晋以后，西晋在原蜀地开设州郡官署，王濬曾任巴郡、广汉太守和益州刺史。梓潼、涪和剑阁可与益、梁州所列旧县对应，由郡治及任守的承接推定这一带名义归晋。",
+      "citations": [
+        {
+          "sourceId": "cs-hy2",
+          "locator": "汉中志·汉中及梓潼郡县"
+        },
+        {
+          "sourceId": "cs-j42",
+          "locator": "王濬任巴郡、广汉太守、益州刺史及从巴蜀发兵"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "地理志上·益州、梁州郡县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东广汉郡"
+      ],
+      "startYear": 264,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "263年刘禅降魏，原蜀汉守军随后按敕投降。咸熙二年魏禅晋。由郡县前后承接推定，264年广汉的旧县郪县的郡县政务名义上归魏。成都当年的钟会之变另有记载。",
+      "citations": [
+        {
+          "sourceId": "a3-s33",
+          "locator": "炎兴元年·成都及蜀汉诸围向魏出降"
+        },
+        {
+          "sourceId": "a3-z78",
+          "locator": "魏景元四年·蜀汉降魏"
+        },
+        {
+          "sourceId": "a3-w4",
+          "locator": "咸熙元年、二年·蜀地处置及魏晋禅代"
+        },
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·成都、雒、武阳、江阳等城"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东广汉郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "魏禅晋以后，西晋在原蜀地开设州郡官署，王濬曾任巴郡、广汉太守和益州刺史。广汉的旧县郪县可与益、梁州所列旧县对应，由郡治及任守的承接推定这一带名义归晋。",
+      "citations": [
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·成都、雒、武阳、江阳等城"
+        },
+        {
+          "sourceId": "cs-j42",
+          "locator": "王濬任巴郡、广汉太守、益州刺史及从巴蜀发兵"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "地理志上·益州、梁州郡县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汉中郡"
+      ],
+      "startYear": 264,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "263年刘禅降魏，原蜀汉守军随后按敕投降。咸熙二年魏禅晋。由郡县前后承接推定，264年南郑的郡县政务名义上归魏。成都当年的钟会之变另有记载。",
+      "citations": [
+        {
+          "sourceId": "a3-s33",
+          "locator": "炎兴元年·成都及蜀汉诸围向魏出降"
+        },
+        {
+          "sourceId": "a3-z78",
+          "locator": "魏景元四年·蜀汉降魏"
+        },
+        {
+          "sourceId": "a3-w4",
+          "locator": "咸熙元年、二年·蜀地处置及魏晋禅代"
+        },
+        {
+          "sourceId": "cs-hy2",
+          "locator": "汉中志·汉中及梓潼郡县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汉中郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "魏禅晋以后，西晋在原蜀地开设州郡官署，王濬曾任巴郡、广汉太守和益州刺史。南郑可与益、梁州所列旧县对应，由郡治及任守的承接推定这一带名义归晋。",
+      "citations": [
+        {
+          "sourceId": "cs-hy2",
+          "locator": "汉中志·汉中及梓潼郡县"
+        },
+        {
+          "sourceId": "cs-j42",
+          "locator": "王濬任巴郡、广汉太守、益州刺史及从巴蜀发兵"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "地理志上·益州、梁州郡县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴郡"
+      ],
+      "startYear": 264,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "263年刘禅降魏，原蜀汉守军随后按敕投降。咸熙二年魏禅晋。由郡县前后承接推定，264年江州的郡县政务名义上归魏。成都当年的钟会之变另有记载。",
+      "citations": [
+        {
+          "sourceId": "a3-s33",
+          "locator": "炎兴元年·成都及蜀汉诸围向魏出降"
+        },
+        {
+          "sourceId": "a3-z78",
+          "locator": "魏景元四年·蜀汉降魏"
+        },
+        {
+          "sourceId": "a3-w4",
+          "locator": "咸熙元年、二年·蜀地处置及魏晋禅代"
+        },
+        {
+          "sourceId": "cs-hy1",
+          "locator": "巴志·巴郡、巴东和巴西旧县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "魏禅晋以后，西晋在原蜀地开设州郡官署，王濬曾任巴郡、广汉太守和益州刺史。江州可与益、梁州所列旧县对应，由郡治及任守的承接推定这一带名义归晋。",
+      "citations": [
+        {
+          "sourceId": "cs-hy1",
+          "locator": "巴志·巴郡、巴东和巴西旧县"
+        },
+        {
+          "sourceId": "cs-j42",
+          "locator": "王濬任巴郡、广汉太守、益州刺史及从巴蜀发兵"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "地理志上·益州、梁州郡县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴西郡"
+      ],
+      "startYear": 264,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "263年刘禅降魏，原蜀汉守军随后按敕投降。咸熙二年魏禅晋。由郡县前后承接推定，264年阆中的郡县政务名义上归魏。成都当年的钟会之变另有记载。",
+      "citations": [
+        {
+          "sourceId": "a3-s33",
+          "locator": "炎兴元年·成都及蜀汉诸围向魏出降"
+        },
+        {
+          "sourceId": "a3-z78",
+          "locator": "魏景元四年·蜀汉降魏"
+        },
+        {
+          "sourceId": "a3-w4",
+          "locator": "咸熙元年、二年·蜀地处置及魏晋禅代"
+        },
+        {
+          "sourceId": "cs-hy1",
+          "locator": "巴志·巴郡、巴东和巴西旧县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴西郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "魏禅晋以后，西晋在原蜀地开设州郡官署，王濬曾任巴郡、广汉太守和益州刺史。阆中可与益、梁州所列旧县对应，由郡治及任守的承接推定这一带名义归晋。",
+      "citations": [
+        {
+          "sourceId": "cs-hy1",
+          "locator": "巴志·巴郡、巴东和巴西旧县"
+        },
+        {
+          "sourceId": "cs-j42",
+          "locator": "王濬任巴郡、广汉太守、益州刺史及从巴蜀发兵"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "地理志上·益州、梁州郡县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "蜀郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "成都仍是益州政治中心。王濬任益州刺史，平张弘后又奉晋命筹划伐吴。由州府和成都、广都等县的沿革推定成都附近归晋。272年刺史遇害的地点在赴汶山途中。",
+      "citations": [
+        {
+          "sourceId": "cs-hy3",
+          "locator": "蜀志·成都、雒、武阳、江阳等城"
+        },
+        {
+          "sourceId": "cs-j42",
+          "locator": "王濬任巴郡、广汉太守、益州刺史及从巴蜀发兵"
+        },
+        {
+          "sourceId": "ja-gu",
+          "locator": "地理志上·益州、梁州郡县"
+        },
+        {
+          "sourceId": "ja-hy8",
+          "locator": "大同志·皇甫晏遇害及王濬平张弘"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴东郡"
+      ],
+      "startYear": 264,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "regional-influence",
+      "note": "蜀亡后罗宪仍守永安，拒绝吴军接收。吴军围城数月，魏将胡烈进军西陵救援，吴军撤退。由守城和救援推定永安附近转入魏方。",
+      "citations": [
+        {
+          "sourceId": "a3-j57",
+          "locator": "罗宪传·守永安、受魏晋封任"
+        },
+        {
+          "sourceId": "a3-u48",
+          "locator": "永安七年·吴军围罗宪及解围"
+        },
+        {
+          "sourceId": "cs-hy1",
+          "locator": "巴志·巴郡、巴东和巴西旧县"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴东郡"
+      ],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "regional-influence",
+      "note": "魏晋禅代后，罗宪仍为晋镇守巴东，随后从吴军手中取得巫城。晋伐吴前仍由巴蜀顺江出师。从驻守和江防推定永安一带归晋，巫、秭归的分据另见相应地块。",
+      "citations": [
+        {
+          "sourceId": "a3-j57",
+          "locator": "罗宪传·守永安、受魏晋封任"
+        },
+        {
+          "sourceId": "a3-s41",
+          "locator": "霍峻传裴注引襄阳记·罗宪还镇"
+        },
+        {
+          "sourceId": "cs-j42",
+          "locator": "王濬任巴郡、广汉太守、益州刺史及从巴蜀发兵"
+        },
+        {
+          "sourceId": "cs-hy1",
+          "locator": "巴志·巴郡、巴东和巴西旧县"
+        }
+      ]
+    }
+  ],
+  "factionHolds": [],
+  "changes": [
+    {
+      "featureId": "涪陵郡",
+      "year": 248,
+      "place": "涪陵属国",
+      "phases": [
+        {
+          "when": "延熙十一年秋",
+          "summary": "涪陵属国部众起兵，杀死当地都尉。",
+          "sourceIds": [
+            "a3-s33",
+            "cs-s45"
+          ]
+        },
+        {
+          "when": "邓芝进讨后",
+          "summary": "蜀汉派车骑将军邓芝前来，首领被杀，史载当地平定。郡内各地参与的程度不详。",
+          "sourceIds": [
+            "cs-s45",
+            "a3-s33"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "蜀郡",
+      "year": 264,
+      "place": "成都",
+      "phases": [
+        {
+          "when": "正月，钟会入成都",
+          "summary": "蜀亡后，魏将钟会率军进入成都，拘禁部分魏将，谋反叛。姜维与钟会相结。",
+          "sourceIds": [
+            "cs-w28",
+            "a3-w4"
+          ]
+        },
+        {
+          "when": "数日后",
+          "summary": "被拘魏将的部下起兵，杀钟会及姜维。成都没有因此恢复蜀汉政权。",
+          "sourceIds": [
+            "cs-w28",
+            "a3-w4"
+          ]
+        }
+      ]
+    }
+  ],
+  "localAccounts": [
+    {
+      "featureId": "汉中郡",
+      "year": 244,
+      "place": "兴势、汉中",
+      "phases": [
+        {
+          "when": "魏军入谷",
+          "summary": "曹爽率军进攻汉中，王平派刘敏等守兴势，拒守要处。",
+          "sourceIds": [
+            "cs-s43",
+            "a3-s33"
+          ]
+        },
+        {
+          "when": "魏军退还",
+          "summary": "费祎率援军赶到，魏军撤出。此次攻势未使南郑和汉中郡府易主。",
+          "sourceIds": [
+            "cs-s43",
+            "a3-s33"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "巴东郡",
+      "year": 222,
+      "place": "鱼复、永安附近",
+      "phases": [
+        {
+          "when": "夷陵战后",
+          "summary": "刘备退到鱼复，改其名为永安。吴将李异、刘阿追随而至，屯于附近南山。",
+          "sourceIds": [
+            "cs-s32"
+          ]
+        },
+        {
+          "when": "秋八月",
+          "summary": "吴军收兵还巫，刘备仍守白帝、永安。",
+          "sourceIds": [
+            "cs-s32"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南郡",
+      "year": 222,
+      "place": "江陵城",
+      "phases": [
+        {
+          "when": "秋后",
+          "summary": "魏军分道进攻孙权。曹真、夏侯尚、张郃等进抵南郡，朱然镇守江陵。",
+          "sourceIds": [
+            "cs-u56",
+            "a3-u47"
+          ]
+        },
+        {
+          "when": "魏军围城",
+          "summary": "江陵守军与外界一度隔绝，守城延续到次年。",
+          "sourceIds": [
+            "cs-u56"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "南郡",
+      "year": 223,
+      "place": "江陵城",
+      "phases": [
+        {
+          "when": "围城期间",
+          "summary": "魏军继续进攻江陵，朱然统领守军抵抗。城中有人谋迎魏军，事泄未成。",
+          "sourceIds": [
+            "cs-u56"
+          ]
+        },
+        {
+          "when": "春，魏军退还",
+          "summary": "魏军解围撤去。江陵城始终未被攻下。",
+          "sourceIds": [
+            "cs-u56",
+            "a3-u47"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "鄱阳郡",
+      "year": 257,
+      "place": "鄱阳郡",
+      "phases": [
+        {
+          "when": "太平二年八月",
+          "summary": "鄱阳、新都两地有部众起事，吴廷派丁密、郑胄、钟离牧等率军前往。",
+          "sourceIds": [
+            "a3-u48"
+          ]
+        },
+        {
+          "when": "郡府及乡里",
+          "summary": "史书记载两郡有起事及吴军出动，未明确说郡治失守。具体受影响的乡里仍待考。",
+          "sourceIds": [
+            "a3-u48"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "新都郡",
+      "year": 257,
+      "place": "新都郡",
+      "phases": [
+        {
+          "when": "太平二年八月",
+          "summary": "鄱阳、新都两地有部众起事，吴廷派丁密、郑胄、钟离牧等率军前往。",
+          "sourceIds": [
+            "a3-u48"
+          ]
+        },
+        {
+          "when": "郡府及乡里",
+          "summary": "史书记载两郡有起事及吴军出动，未明确说郡治失守。具体受影响的乡里仍待考。",
+          "sourceIds": [
+            "a3-u48"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "吴郡",
+      "year": 264,
+      "place": "海盐",
+      "phases": [
+        {
+          "when": "七月",
+          "summary": "海上来众攻破海盐，杀吴司盐校尉骆秀。海盐属于吴郡。",
+          "sourceIds": [
+            "a3-u48",
+            "ja-gd"
+          ]
+        },
+        {
+          "when": "其他县邑",
+          "summary": "史书将袭击地点指为海盐，未记吴县郡治被占。",
+          "sourceIds": [
+            "a3-u48"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "豫章郡",
+      "year": 264,
+      "place": "豫章",
+      "phases": [
+        {
+          "when": "七月",
+          "summary": "孙休本纪记张节等聚众起事，众逾万人。与庐陵征兵相连的文字，在不同断句下涉及范围有别。",
+          "sourceIds": [
+            "a3-u48"
+          ]
+        },
+        {
+          "when": "郡府",
+          "summary": "现存记载没有指明张节占领南昌郡治或另设太守。",
+          "sourceIds": [
+            "a3-u48"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "吴郡",
+      "year": 266,
+      "place": "永安、乌程",
+      "phases": [
+        {
+          "when": "冬十月",
+          "summary": "永安的施但等劫持永安侯孙谦，经过乌程，聚众向建业行进。",
+          "sourceIds": [
+            "a3-u48"
+          ]
+        },
+        {
+          "when": "建业附近",
+          "summary": "吴将丁固、诸葛靓在牛屯击败施但等，孙谦自杀。吴军守住建业。",
+          "sourceIds": [
+            "a3-u48"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "丹阳郡",
+      "year": 266,
+      "place": "建业牛屯",
+      "phases": [
+        {
+          "when": "冬十月",
+          "summary": "永安的施但等劫持永安侯孙谦，经过乌程，聚众向建业行进。",
+          "sourceIds": [
+            "a3-u48"
+          ]
+        },
+        {
+          "when": "建业附近",
+          "summary": "吴将丁固、诸葛靓在牛屯击败施但等，孙谦自杀。吴军守住建业。",
+          "sourceIds": [
+            "a3-u48"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "巴东郡",
+      "year": 264,
+      "place": "永安",
+      "phases": [
+        {
+          "when": "二月至夏",
+          "summary": "吴将陆抗等前来围攻，罗宪固守永安。",
+          "sourceIds": [
+            "a3-u48",
+            "a3-j57"
+          ]
+        },
+        {
+          "when": "七月",
+          "summary": "魏出兵西陵，吴军从永安退去，罗宪所守城邑保全。",
+          "sourceIds": [
+            "a3-u48",
+            "a3-j57"
+          ]
+        }
+      ]
+    }
+  ],
+  "shared": []
+}

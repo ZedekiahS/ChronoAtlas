@@ -1,18 +1,17 @@
 import { DatabaseSync } from "node:sqlite";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, readdir, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, open, readFile, readdir, realpath, rm } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { readSeedBundle } from "./lib/seed-bundle.mjs";
+import { validateMapData } from "./lib/map-validation.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const checkMode = process.argv.includes("--check");
-const dbPath = checkMode
-  ? path.join(rootDir, "db", ".chronoatlas-check.sqlite")
-  : path.join(rootDir, "db", "chronoatlas.sqlite");
-const seedSqlPath = path.join(rootDir, "db", "seeds", "core-data.sql");
-const runtimeSeedSqlPath = path.join(rootDir, "db", "seeds", "runtime-data.sql");
+const primaryDbPath = path.join(rootDir, "db", "chronoatlas.sqlite");
+const tempRoot = path.join(rootDir, "tmp");
 const redCliffsSourcePoolPath = path.join(rootDir, "data", "evidence-pool", "red-cliffs-source-pool-v1.json");
 
 async function loadRequiredRedCliffsSourcePool() {
@@ -46,18 +45,7 @@ async function timed(label, task) {
   return result;
 }
 
-async function readSeedSqlBundle(seedPath) {
-  const seedDir = path.dirname(seedPath);
-  const baseName = path.basename(seedPath, ".sql");
-  const entries = await readdir(seedDir, { withFileTypes: true });
-  const partPaths = entries
-    .filter((entry) => entry.isFile() && entry.name.startsWith(`${baseName}.part-`) && entry.name.endsWith(".sql"))
-    .map((entry) => path.join(seedDir, entry.name))
-    .sort((left, right) => left.localeCompare(right));
-  return [seedPath, ...partPaths];
-}
-
-async function applyMigrations(db) {
+async function applyMigrations(db, checkMode) {
   const migrationsDir = path.join(rootDir, "db", "migrations");
   if (!existsSync(migrationsDir)) {
     return [];
@@ -94,7 +82,7 @@ async function applyMigrations(db) {
   return postSeedMigrations;
 }
 
-async function applyPostSeedMigrations(db, migrations) {
+async function applyPostSeedMigrations(db, migrations, checkMode) {
   for (const { fileName, migrate } of migrations) {
     await migrate(db, {
       checkMode,
@@ -106,7 +94,7 @@ async function applyPostSeedMigrations(db, migrations) {
   }
 }
 
-async function refreshDocumentChunkIndex(db) {
+async function refreshDocumentChunkIndex(db, checkMode) {
   const migrationPath = path.join(rootDir, "db", "migrations", "007-document-chunks-fts.mjs");
   if (!existsSync(migrationPath)) {
     return;
@@ -126,45 +114,6 @@ async function refreshDocumentChunkIndex(db) {
 
 function scalarCount(db, tableName) {
   return db.prepare(`SELECT COUNT(*) AS count FROM ${tableName}`).get().count;
-}
-
-function verifyRequiredChinaMapData(db) {
-  const requiredDatasets = [
-    {
-      geometryId: "china-admin-block-map-190-280",
-      controlId: "china-block-control-timeline-190-280",
-    },
-    {
-      geometryId: "china-admin-block-map-280-317",
-      controlId: "china-block-control-timeline-280-317",
-    },
-  ];
-  const geometryDatasetExists = db.prepare("SELECT 1 FROM map_geometry_datasets WHERE id = ?");
-  const geometryFeatureCount = db.prepare("SELECT COUNT(*) AS count FROM map_features WHERE dataset_id = ?");
-  const geometryRecordCount = db.prepare(`
-    SELECT COUNT(*) AS count
-    FROM map_feature_geometries g
-    JOIN map_features f ON f.id = g.feature_id
-    WHERE f.dataset_id = ?
-  `);
-  const controlDatasetExists = db.prepare("SELECT 1 FROM map_control_datasets WHERE id = ?");
-  const controllerCount = db.prepare("SELECT COUNT(*) AS count FROM map_controllers WHERE control_dataset_id = ?");
-  const controlRecordCount = db.prepare("SELECT COUNT(*) AS count FROM map_control_records WHERE control_dataset_id = ?");
-
-  for (const { geometryId, controlId } of requiredDatasets) {
-    if (!geometryDatasetExists.get(geometryId)) {
-      throw new Error(`Missing required map geometry dataset: ${geometryId}`);
-    }
-    if (geometryFeatureCount.get(geometryId).count < 1 || geometryRecordCount.get(geometryId).count < 1) {
-      throw new Error(`Required map geometry dataset is empty: ${geometryId}`);
-    }
-    if (!controlDatasetExists.get(controlId)) {
-      throw new Error(`Missing required map control dataset: ${controlId}`);
-    }
-    if (controllerCount.get(controlId).count < 1 || controlRecordCount.get(controlId).count < 1) {
-      throw new Error(`Required map control dataset is empty: ${controlId}`);
-    }
-  }
 }
 
 function isPortableRepositoryStorageUri(value) {
@@ -279,7 +228,7 @@ function verifyDatabase(db, requiredRedCliffsSourcePool) {
     }
   }
 
-  verifyRequiredChinaMapData(db);
+  validateMapData(db);
   verifyRequiredRedCliffsEvidencePool(db, requiredRedCliffsSourcePool);
 
   const foreignKeyFailures = db.prepare("PRAGMA foreign_key_check").all();
@@ -288,24 +237,39 @@ function verifyDatabase(db, requiredRedCliffsSourcePool) {
   }
 }
 
-async function main() {
-  if (!existsSync(seedSqlPath)) {
-    throw new Error("Missing db/seeds/core-data.sql. Run `npm run db:seed:export` first.");
+export async function buildHistoryDatabase({ dbPath, seedDir = path.join(rootDir, "db", "seeds"),
+  checkMode = false, onVerified } = {}) {
+  let ownedTempDir;
+  if (checkMode && !dbPath) {
+    await mkdir(tempRoot, { recursive: true });
+    ownedTempDir = await mkdtemp(path.join(tempRoot, "history-check-"));
+    dbPath = path.join(ownedTempDir, "history.sqlite");
   }
-  if (!existsSync(runtimeSeedSqlPath)) {
-    throw new Error("Missing db/seeds/runtime-data.sql. Run `npm run db:seed:export` first.");
+  dbPath = path.resolve(rootDir, dbPath ?? primaryDbPath);
+  // Resolve an existing target (including links) before any destructive action.
+  const canonicalTarget = await realpath(dbPath).catch(error => {
+    if (error.code === "ENOENT") return dbPath;
+    throw error;
+  });
+  const canonicalPrimary = await realpath(primaryDbPath).catch(error => {
+    if (error.code === "ENOENT") return primaryDbPath;
+    throw error;
+  });
+  if (checkMode && canonicalTarget.toLowerCase() === canonicalPrimary.toLowerCase()) {
+    throw new Error("Check mode cannot target the primary database");
   }
-
+  if (existsSync(dbPath)) throw new Error(`Database already exists; refusing to replace: ${dbPath}`);
+  const bundle = await readSeedBundle(path.resolve(rootDir, seedDir));
   const requiredRedCliffsSourcePool = await loadRequiredRedCliffsSourcePool();
-  await mkdir(path.dirname(dbPath), { recursive: true });
-  if (existsSync(dbPath)) {
-    await rm(dbPath, { force: true });
-  }
-
-  const db = new DatabaseSync(dbPath);
   const schemaSql = await readFile(path.join(rootDir, "db", "schema.sql"), "utf8");
-  const seedSqlPaths = await readSeedSqlBundle(seedSqlPath);
-  const runtimeSeedSqlPaths = await readSeedSqlBundle(runtimeSeedSqlPath);
+  await mkdir(path.dirname(dbPath), { recursive: true });
+  // Exclusive creation also prevents two builders from claiming the same target.
+  const reserved = await open(dbPath, "wx");
+  await reserved.close();
+  console.log(`[db:build] target: ${dbPath}`);
+  const db = new DatabaseSync(dbPath);
+  const seedSqlPaths = bundle.core;
+  const runtimeSeedSqlPaths = bundle.runtime;
   let seededCounts = null;
 
   try {
@@ -321,28 +285,37 @@ async function main() {
         db.exec(await readFile(seedSqlPath, "utf8"));
       }
     });
-    const postSeedMigrations = await timed("apply migrations", async () => applyMigrations(db));
+    const postSeedMigrations = await timed("apply migrations", async () => applyMigrations(db, checkMode));
     await timed(`apply runtime seeds (${runtimeSeedSqlPaths.length} files)`, async () => {
       for (const runtimeSeedSqlPath of runtimeSeedSqlPaths) {
         db.exec(await readFile(runtimeSeedSqlPath, "utf8"));
       }
     });
-    await timed("reapply post-seed migrations", async () => applyPostSeedMigrations(db, postSeedMigrations));
+    await timed("reapply post-seed migrations", async () => applyPostSeedMigrations(db, postSeedMigrations, checkMode));
     await timed(checkMode ? "refresh document chunks (FTS skipped in check mode)" : "refresh document chunks and FTS", async () =>
-      refreshDocumentChunkIndex(db),
+      refreshDocumentChunkIndex(db, checkMode),
     );
     await timed("verify database", async () => verifyDatabase(db, requiredRedCliffsSourcePool));
+    await onVerified?.(db);
     seededCounts = {
       persons: scalarCount(db, "persons"),
       lifeEvents: scalarCount(db, "person_life_events"),
       sourceMentions: scalarCount(db, "source_mentions"),
     };
+  } catch (error) {
+    console.error(`[db:build] Failed restore retained at: ${dbPath}`);
+    throw error;
   } finally {
     db.close();
   }
 
   if (checkMode) {
-    await rm(dbPath, { force: true });
+    if (ownedTempDir) {
+      if (path.dirname(ownedTempDir) !== tempRoot || !path.basename(ownedTempDir).startsWith("history-check-")) {
+        throw new Error("Refusing cleanup outside owned check directory");
+      }
+      await rm(ownedTempDir, { recursive: true });
+    }
     console.log("History database schema check passed");
   } else {
     console.log(`Built history database: ${path.relative(rootDir, dbPath)}`);
@@ -350,6 +323,12 @@ async function main() {
       `Seeded ${seededCounts.persons} persons, ${seededCounts.lifeEvents} life events, ${seededCounts.sourceMentions} source mentions`
     );
   }
+  return { dbPath, seededCounts };
 }
 
-await main();
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+  const { values } = parseArgs({ options: {
+    check: { type: "boolean" }, db: { type: "string" }, "seed-dir": { type: "string" },
+  } });
+  await buildHistoryDatabase({ checkMode: values.check, dbPath: values.db, seedDir: values["seed-dir"] });
+}

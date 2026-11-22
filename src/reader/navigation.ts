@@ -1,0 +1,46 @@
+export const RELEASE_ID = "red-cliffs-208-209.v1";
+export const DEFAULT_MAP_VIEW = "0 0 100 80";
+export type Panel = { kind: "place" | "event" | "person" | "source" | "faction"; id: string };
+export type ChinaMapLocation = { year: number; block: string | null; view: string; faction: string; trail: Panel[]; colorMode?: "faction" | "province"; province?: string };
+export function parseTrail(value: string | null): Panel[] {
+  try {
+    const parsed: unknown = JSON.parse(value ?? "[]");
+    return Array.isArray(parsed) ? parsed.filter(p => p && ["place", "event", "person", "source", "faction"].includes(p.kind) && typeof p.id === "string" && p.id.length < 100).slice(-12) : [];
+  } catch { return []; }
+}
+export function normalizeMapView(value: string | null): string {
+  const numbers = (value ?? "").trim().split(/[ ,]+/).map(Number);
+  if (numbers.length !== 4 || !numbers.every(Number.isFinite) || numbers[2] < 8 || numbers[2] > 160 || numbers[3] < 6 || numbers[3] > 128 || Math.abs(numbers[0]) > 160 || Math.abs(numbers[1]) > 128) return DEFAULT_MAP_VIEW;
+  return numbers.map(n => Number(n.toFixed(3))).join(" ");
+}
+export function readChinaMapLocation(search: string): ChinaMapLocation | null {
+  const params = new URLSearchParams(search);
+  const legacy = params.get("reading") === RELEASE_ID;
+  if (params.get("page") !== "china" && !legacy) return null;
+  const requestedYear = Number(params.get("year"));
+  const year = Number.isInteger(requestedYear) && requestedYear >= 184 && requestedYear <= 317 ? requestedYear : 220;
+  return {
+    year, block: legacy ? "南郡" : params.get("block")?.slice(0, 100) || null,
+    // Withdrawn page used a different projection; never reuse its viewport.
+    view: legacy ? DEFAULT_MAP_VIEW : normalizeMapView(params.get("mapView")),
+    faction: legacy ? "" : (params.get("faction") ?? "").slice(0, 100),
+    colorMode: params.get("colorBy") === "province" ? "province" : "faction",
+    province: (params.get("province") ?? "").slice(0, 100),
+    trail: parseTrail(params.get(legacy ? "trail" : "read")),
+  };
+}
+export function chinaMapUrl(state: ChinaMapLocation): string {
+  const params = new URLSearchParams({ page: "china", year: String(state.year) });
+  if (state.block) params.set("block", state.block);
+  params.set("mapView", normalizeMapView(state.view));
+  if (state.faction) params.set("faction", state.faction);
+  if (state.colorMode === "province") params.set("colorBy", "province");
+  if (state.province) params.set("province", state.province);
+  if (state.trail.length) params.set("read", JSON.stringify(state.trail));
+  return `?${params}`;
+}
+export function changeReading(trail: Panel[], panel: Panel): Panel[] { return [...trail, panel].slice(-12); }
+export function publishedPlaceForBlock(release: { scope: { years: number[] }; map: { featureLinks: { featureId: string; placeId: string }[] } } | null, block: string | null, year: number): string | null {
+  if (!release?.scope.years.includes(year)) return null;
+  return release.map.featureLinks.find(link => link.featureId === block)?.placeId ?? null;
+}

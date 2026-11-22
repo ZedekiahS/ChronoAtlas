@@ -4,9 +4,23 @@ import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { protectRequest } from "./lib/http-request-boundary.mjs";
+import { createReaderReleaseHandler, loadReaderReleases } from "./lib/reader-releases.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const dbPath = path.join(rootDir, "db", "chronoatlas.sqlite");
+const readerReleaseHandler = (() => {
+  try {
+    return createReaderReleaseHandler(loadReaderReleases(path.join(rootDir, "data/reader-releases")));
+  } catch (error) {
+    console.error("Reader release unavailable:", error.message);
+    return (_request, response, _url, pathname) => {
+      if (pathname !== "/api/reader" && !pathname.startsWith("/api/reader/")) return false;
+      sendJson(response, 503, { error: "Published content is temporarily unavailable" });
+      return true;
+    };
+  }
+})();
+const dbPath = path.resolve(rootDir, process.env.HISTORY_DB_PATH ?? "db/chronoatlas.sqlite");
 const port = Number(process.env.HISTORY_API_PORT ?? 5174);
 const host = process.env.HISTORY_API_HOST ?? "127.0.0.1";
 const trustedWriteOrigins = new Set(
@@ -57,6 +71,15 @@ function notFound(response) {
 
 function badRequest(response, message) {
   sendJson(response, 400, { error: message });
+}
+
+function rejectsLegacyReleaseBody(response, body) {
+  if (body?.release !== undefined || body?.releaseId !== undefined
+    || body?.context?.release !== undefined || body?.context?.releaseId !== undefined) {
+    badRequest(response, "Use /api/reader/releases/{releaseId}/citations for published citations");
+    return true;
+  }
+  return false;
 }
 
 function forbidden(response, message) {
@@ -4455,6 +4478,7 @@ function frontendChinaControl(db, url) {
         return {
           id: block.id,
           name: block.name,
+          canonicalBlockId: rawBlock.canonicalBlockId ?? block.id,
           controlBlockId: block.control_feature_id ?? rawBlock.controlBlockId,
           level: block.admin_level,
           parent: block.parent_feature_id ?? rawBlock.parent ?? null,
@@ -5407,8 +5431,22 @@ async function route(request, response) {
     return;
   }
 
-  const url = new URL(request.url ?? "/", `http://${request.headers.host ?? `${host}:${port}`}`);
-  const pathname = decodeURIComponent(url.pathname);
+  let url;
+  let pathname;
+  try {
+    url = new URL(request.url ?? "/", `http://${request.headers.host ?? `${host}:${port}`}`);
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    badRequest(response, "Invalid request URL");
+    return;
+  }
+
+  if (readerReleaseHandler(request, response, url, pathname)) return;
+  // A caller requesting a fixed version must never fall through to live legacy data.
+  if (url.searchParams.has("release") || url.searchParams.has("releaseId")) {
+    badRequest(response, "Use /api/reader/releases/{releaseId} for published content");
+    return;
+  }
 
   if (request.method === "PATCH") {
     if (pathname.startsWith("/api/import-evidence-cards/") && pathname.endsWith("/review-status")) {
@@ -5462,6 +5500,7 @@ async function route(request, response) {
         return;
       }
 
+      if (rejectsLegacyReleaseBody(response, body)) return;
       withDb(response, (db) => {
         try {
           sendJson(response, 200, aiRetrieve(db, body));
@@ -5481,6 +5520,7 @@ async function route(request, response) {
         return;
       }
 
+      if (rejectsLegacyReleaseBody(response, body)) return;
       let db;
       try {
         db = dbConnection({ readOnly: false });
@@ -5808,8 +5848,8 @@ async function route(request, response) {
   });
 }
 
-const server = createServer(route);
+const server = createServer(protectRequest(route));
 
 server.listen(port, host, () => {
-  console.log(`History API listening at http://${host}:${port}`);
+  console.log(`History API listening at http://${host}:${server.address().port}`);
 });
