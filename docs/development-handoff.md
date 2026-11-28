@@ -2,7 +2,7 @@
 
 接手原地图开发，请克隆 `codex/map-review-184-317`。这次地图修订的代码基线是 `c414c9d`。仓库包含地图、史料与阅读发布包，也包含从零建立 SQLite 的结构、迁移和 SQL 数据。只做这版地图开发，可以直接从仓库开工。[地图基线提交](https://github.com/ZedekiahS/ChronoAtlas/commit/c414c9d0c35c5221d1d3cb2af4b25ffd2f4f7cb7)
 
-**如果手头有 2026-11-28 的旧机换机包，请先按专用说明接入数据库、人物索引和草稿，再启动地图。** [旧机工作包接入步骤](./restore-machine-package.md)
+**要接续旧机工作，登录有权访问私有换机仓库的 GitHub 账号，按专用说明下载并恢复数据库、人物索引和草稿，再启动地图。** [下载和恢复旧机工作包](./restore-machine-package.md)
 
 ## 在新电脑启动
 
