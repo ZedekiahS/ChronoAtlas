@@ -811,6 +811,7 @@
       ],
       "startYear": 271,
       "endYear": 279,
+      "basis": "inferred",
       "controllers": [
         "西晋",
         "孙吴"

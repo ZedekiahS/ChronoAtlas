@@ -1,7 +1,9 @@
 export const RELEASE_ID = "red-cliffs-208-209.v1";
 export const DEFAULT_MAP_VIEW = "0 0 100 80";
 export type Panel = { kind: "place" | "event" | "person" | "source" | "faction"; id: string };
-export type ChinaMapLocation = { year: number; block: string | null; view: string; faction: string; trail: Panel[]; colorMode?: "faction" | "province"; province?: string };
+export type ChinaMapMode = "political" | "terrain" | "three-d" | "commandery";
+export type ChinaMapLocation = { year: number; block: string | null; view: string; faction: string; trail: Panel[]; colorMode?: "faction" | "province"; province?: string; mapMode?: ChinaMapMode };
+export type ChinaPlaceLocation = { year: number; block: string | null; fromMap: ChinaMapLocation | null };
 export function parseTrail(value: string | null): Panel[] {
   try {
     const parsed: unknown = JSON.parse(value ?? "[]");
@@ -19,6 +21,7 @@ export function readChinaMapLocation(search: string): ChinaMapLocation | null {
   if (params.get("page") !== "china" && !legacy) return null;
   const requestedYear = Number(params.get("year"));
   const year = Number.isInteger(requestedYear) && requestedYear >= 184 && requestedYear <= 317 ? requestedYear : 220;
+  const mapMode = params.get("mapMode");
   return {
     year, block: legacy ? "南郡" : params.get("block")?.slice(0, 100) || null,
     // Withdrawn page used a different projection; never reuse its viewport.
@@ -26,6 +29,7 @@ export function readChinaMapLocation(search: string): ChinaMapLocation | null {
     faction: legacy ? "" : (params.get("faction") ?? "").slice(0, 100),
     colorMode: params.get("colorBy") === "province" ? "province" : "faction",
     province: (params.get("province") ?? "").slice(0, 100),
+    ...(mapMode === "terrain" || mapMode === "three-d" || mapMode === "commandery" ? { mapMode } : {}),
     trail: parseTrail(params.get(legacy ? "trail" : "read")),
   };
 }
@@ -36,7 +40,26 @@ export function chinaMapUrl(state: ChinaMapLocation): string {
   if (state.faction) params.set("faction", state.faction);
   if (state.colorMode === "province") params.set("colorBy", "province");
   if (state.province) params.set("province", state.province);
+  if (state.mapMode && state.mapMode !== "political") params.set("mapMode", state.mapMode);
   if (state.trail.length) params.set("read", JSON.stringify(state.trail));
+  return `?${params}`;
+}
+export function readChinaPlaceLocation(search: string): ChinaPlaceLocation | null {
+  const params = new URLSearchParams(search);
+  if (params.get("page") !== "place-detail") return null;
+  const fromMap = readChinaMapLocation(params.get("fromMap") ?? "");
+  const value = params.get("year");
+  const year = value ? Number(value) : NaN;
+  return {
+    year: Number.isSafeInteger(year) ? year : fromMap?.year ?? 220,
+    block: params.get("block")?.slice(0, 100) || null,
+    fromMap,
+  };
+}
+export function chinaPlaceUrl(state: ChinaPlaceLocation): string {
+  const params = new URLSearchParams({ page: "place-detail", year: String(state.year) });
+  if (state.block) params.set("block", state.block);
+  if (state.fromMap) params.set("fromMap", chinaMapUrl(state.fromMap));
   return `?${params}`;
 }
 export function changeReading(trail: Panel[], panel: Panel): Panel[] { return [...trail, panel].slice(-12); }

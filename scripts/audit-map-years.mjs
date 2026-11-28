@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import {
   controlChanges, controlChangeForFeature, factionEvidenceForFeature, factionEvidenceIdForMapBlock,
-  factionHoldForFeature, localAccounts, mapControllerName, reviewedMapFactionTimeline,
-  sharedFactionForFeature, unsupportedTemplateReason,
+  factionHoldForFeature, localAccounts, mapControllerName, provinceForFeature, reviewedMapFactionTimeline,
+  sharedFactionForFeature, sharedFactionLabel, unsupportedTemplateReason,
 } from '../src/reader/provinces.ts';
 import { yellowTurbanActivities, yellowTurbanPeriodActivities } from '../src/reader/yellowTurbans.ts';
 
@@ -60,12 +60,13 @@ for (const [period, first, last] of [['190-280',184,279], ['280-317',280,317]]) 
         const sources = shared?.sources.map(sourceLabel) ?? (change && change.phases.flatMap(p => p.sourceIds.map(id => sourceLabels.get(id) ?? id)))
           ?? evidence?.sources.map(sourceLabel) ?? hold?.sources.map(sourceLabel) ?? single?.sources ?? [];
         const basis = type === '沿用底图' ? '旧图推定' : single?.status === 'nominal-control' ? '名义管辖'
-          : evidence && single ? '势力范围推定' : type;
+          : evidence && single ? '势力范围推定' : shared ? sharedFactionLabel(shared) : type;
         const local = localAccounts.filter(row => row.featureId === id && row.year === year)
           .flatMap(row => row.phases.map(phase => phase.when + ' ' + phase.summary));
         for (const activity of yellowTurbanActivities(year, block.id)) local.push(activity.group.label + ' · ' + activity.place + ' · ' + activity.kind);
         for (const activity of yellowTurbanPeriodActivities(year, block.id)) local.push(activity.group.label + ' · ' + activity.place + '（' + activity.periodLabel + '，确年待考）');
-        csv([year, block.id, block.name, type, controllers, basis, note, [...new Set(sources)].join(' / '), local.join(' / ')]);
+        const name = provinceForFeature(block.id, year).displayName ?? block.name;
+        csv([year, block.id, name.replace(/、+$/, ''), type, controllers, basis, note, [...new Set(sources)].join(' / '), local.join(' / ')]);
       }
     }
     if (!detail) csv([year, blocks.length, ...counts.values(), year === 184 ? '' : changed, low]);

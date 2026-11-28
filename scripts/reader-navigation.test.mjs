@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { readChinaMapLocation, chinaMapUrl, changeReading, normalizeMapView, DEFAULT_MAP_VIEW, publishedPlaceForBlock } from '../src/reader/navigation.ts';
+import { readChinaMapLocation, chinaMapUrl, readChinaPlaceLocation, chinaPlaceUrl, changeReading, normalizeMapView, DEFAULT_MAP_VIEW, publishedPlaceForBlock } from '../src/reader/navigation.ts';
 import { reviewedFactionTimeline } from '../src/reader/provinces.ts';
 const release=JSON.parse(fs.readFileSync(new URL('../data/reader-releases/red-cliffs-208-209.v1.json',import.meta.url),'utf8'));
 
@@ -18,6 +18,21 @@ test('other blocks and years remain navigable, not redirected to the content pil
  assert.equal(state.block,'江夏郡'); assert.equal(state.year,220); assert.equal(publishedPlaceForBlock(release,state.block,state.year),null);
  assert.equal(readChinaMapLocation('?page=china&year=208').block,null);
  assert.equal(readChinaMapLocation('?page=people'),null);
+});
+test('reloading a different place and year retains the exact return map', () => {
+ const map = readChinaMapLocation('?page=china&year=316&block=jin-280-317:扶风郡&mapView=12,8,64,51.2&faction=西晋&colorBy=province&province=雍州&mapMode=commandery');
+ map.trail = [{ kind: 'source', id: 'jinshu' }];
+ const detail = { year: 317, block: 'jin-280-317:京兆郡', fromMap: map };
+ const url = chinaPlaceUrl(detail);
+ assert.deepEqual(readChinaPlaceLocation(url), detail);
+ assert.equal(readChinaMapLocation(url), null);
+ assert.equal(chinaMapUrl(readChinaPlaceLocation(url).fromMap), chinaMapUrl(map));
+});
+test('place links opened outside the map stay independent of a previous map', () => {
+ const place = { year: 184, block: '南郡', fromMap: null };
+ assert.deepEqual(readChinaPlaceLocation(chinaPlaceUrl(place)), place);
+ assert.deepEqual(readChinaPlaceLocation('?page=place-detail&year=x&fromMap=unknown'), { year: 220, block: null, fromMap: null });
+ assert.equal(readChinaPlaceLocation('?page=china&block=南郡'), null);
 });
 test('old standalone bookmarks resolve into main map and discard incompatible coordinates',()=>{
  const state=readChinaMapLocation('?reading=red-cliffs-208-209.v1&year=208&place=jiangling&view=-165,65.6,1400');

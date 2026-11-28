@@ -3798,6 +3798,7 @@
       ],
       "startYear": 211,
       "endYear": 214,
+      "basis": "inferred",
       "controllers": [
         "蜀汉",
         "孙吴"
@@ -3817,6 +3818,7 @@
       ],
       "startYear": 216,
       "endYear": 218,
+      "basis": "inferred",
       "controllers": [
         "蜀汉",
         "孙吴"

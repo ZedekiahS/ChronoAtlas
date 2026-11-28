@@ -57,7 +57,7 @@ export const provinceCatalog: ProvinceCatalog = {
 
 type ControlPeriod = { blockId: string; startYear: number; endYear: number; controller?: string; status?: string };
 type AnnualChange = typeof changes208.records[number];
-type SharedArea = DatedEvidence & { controllers: string[]; note: string };
+type SharedArea = DatedEvidence & { controllers: string[]; basis: string; note: string };
 type YearReview = {
   sources: ProvinceCatalog["sources"]; factions: RegionalRecord[];
   factionHolds: (DatedEvidence & { note: string })[];
@@ -103,7 +103,7 @@ export function reviewedFactionPalette(controllers: { id: string; color: string 
   palette.set("张统部", "#836d94");
   palette.set("仇池杨氏", "#988048");
   palette.set("蒲洪部", "#8968a4");
-  palette.set("姚弋仲部", "#9b6d58");
+  palette.set("姚弋仲部", "#96d9cf");
   palette.set("陈川部", "#947590");
   palette.set("鞠彭部", "#8e925a");
   palette.set("李特部", "#af7950");
@@ -125,6 +125,10 @@ export function controlChangeForFeature(featureId: string, year: number) {
   return changesByDate.get(year + "/" + featureId);
 }
 export const sharedAreas = yearReviews.flatMap(review => review.shared);
+export function sharedFactionLabel(area: Pick<SharedArea, "basis">) {
+  return area.basis === "attested" ? "同期分据" : "推定分据";
+}
+
 export function sharedFactionForFeature(featureId: string, year: number) {
   const area = sharedAreas.find(row => row.startYear <= year && year <= row.endYear && row.featureIds.includes(featureId));
   if (!area) return undefined;

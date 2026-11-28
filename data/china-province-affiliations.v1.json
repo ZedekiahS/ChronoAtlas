@@ -4,6 +4,12 @@
   "scope": "只表达所列年份的行政州属，不发布逐年精确郡界或势力控制",
   "sources": [
     {
+      "id": "jin14-yong",
+      "title": "《晋书》卷十四·雍州始平郡、扶风郡",
+      "url": "https://zh.wikisource.org/w/index.php?title=晉書/卷014&oldid=2646777",
+      "summary": "雍州条将槐里列为始平郡属县，并另列扶风郡及其属县。"
+    },
+    {
       "id": "jin15-jing",
       "title": "《晋书》卷十五·荆州",
       "url": "https://zh.wikisource.org/w/index.php?title=晉書/卷015&oldid=2666085",
@@ -970,6 +976,15 @@
     }
   ],
   "names": [
+    {
+      "featureIds": ["jin-280-317:扶风郡"],
+      "startYear": 316,
+      "endYear": 317,
+      "name": "扶风旧界",
+      "sourceIds": ["jin14-yong"],
+      "reviewStatus": "verified",
+      "note": "这块旧界也涵盖始平郡的槐里（今兴平一带）。"
+    },
     {
       "featureIds": ["jin-280-317:扬州-吴"],
       "startYear": 304,

@@ -1,5 +1,5 @@
 import { ExternalLink } from "lucide-react";
-import { controlChanges as changes, controlChangeForFeature, factionEvidenceForFeature, factionHoldForFeature, localAccounts, mapControllerName, sharedFactionForFeature } from "./provinces";
+import { controlChanges as changes, controlChangeForFeature, factionEvidenceForFeature, factionHoldForFeature, localAccounts, mapControllerName, sharedFactionForFeature, sharedFactionLabel } from "./provinces";
 import { yellowTurbanActivities, yellowTurbanPeriodActivities, yellowTurbanSources } from "./yellowTurbans";
 
 type Account = Pick<typeof changes.records[number], "place" | "phases">;
@@ -29,10 +29,9 @@ function YearAccount({ account, label, heading, intro, sourceLabel = "年内记�
 
 function FactionBasis({ featureId, year, unresolved }: { featureId: string; year: number; unresolved?: string }) {
   const shared = sharedFactionForFeature(featureId, year);
-  if (shared) return <section className="map-control-notes" aria-label="同期分据">
-    <h3>{shared.controllers.map(name => mapControllerName(name, year)).join("、")}分据</h3>
+  if (shared) return <section className="map-control-notes" aria-label={sharedFactionLabel(shared)}>
+    <h3>{sharedFactionLabel(shared)} · {shared.controllers.map(name => mapControllerName(name, year)).join("、")}</h3>
     <p>{shared.note}</p>
-    <small>双色标示双方据点，各自所辖面积及分界待考。</small>
     <details><summary>分据的史料依据</summary>
       {shared.sources.map(source => <p key={source.id}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} <ExternalLink size={13} aria-hidden="true" /></a></p>)}
     </details>

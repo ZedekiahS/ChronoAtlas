@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { controlChanges as mapChanges, factionEvidenceForFeature, factionEvidenceIdForMapBlock, factionHoldForFeature, mapControllerName, provinceForFeature, provinceCatalog, reviewedFactionPalette, reviewedFactionTimeline, reviewedMapFactionTimeline, UNVERIFIED_PROVINCE_COLOR } from '../src/reader/provinces.ts';
 import { chinaMapUrl, readChinaMapLocation } from '../src/reader/navigation.ts';
-import { chinaYearContext, controlChangeForFeature, localAccounts, sharedFactionForFeature, unsupportedTemplateReason } from '../src/reader/provinces.ts';
+import { chinaYearContext, controlChangeForFeature, localAccounts, sharedAreas, sharedFactionForFeature, sharedFactionLabel, unsupportedTemplateReason } from '../src/reader/provinces.ts';
 import factionTimeline from '../data/china-block-control-timeline-190-280.json' with { type: 'json' };
 import controlChanges from '../data/china-map-control-changes.v1.json' with { type: 'json' };
 import baseMap from '../data/china-admin-blocks-190-280.json' with { type: 'json' };
@@ -45,6 +45,30 @@ test('simultaneous posts, an uncertain date, and the later surrender have differ
   assert.ok(controlChangeForFeature('jin-280-317:江夏郡', 303).phases.some(p => /武昌/.test(p.summary)));
   const north = jinMap.blocks.find(b => b.id === 'jin-280-317:江夏郡-补片');
   assert.equal(controlChangeForFeature(factionEvidenceIdForMapBlock(north, 303), 303), undefined);
+});
+
+test('shared control identifies inference separately from contemporary accounts', () => {
+  for (const area of sharedAreas) {
+    assert.ok(['attested', 'inferred'].includes(area.basis), area.featureIds.join(','));
+  }
+  const guanghan = sharedFactionForFeature('jin-280-317:广汉郡', 302);
+  assert.equal(sharedFactionLabel(guanghan), '同期分据');
+  for (const [id, year] of [['长沙郡', 211], ['衡阳郡', 218], ['建平郡', 279], ['jin-280-317:辽东郡', 313], ['jin-280-317:辽东郡', 317], ['jin-280-317:扶风郡', 316]]) {
+    assert.equal(sharedFactionLabel(sharedFactionForFeature(id, year)), '推定分据');
+  }
+});
+
+test('the old Fufeng outline locates Huai Li in Shiping and dates the evidence for Yumei', () => {
+  const id = 'jin-280-317:扶风郡';
+  const area = sharedFactionForFeature(id, 316);
+  assert.match(area.note, /槐里当时属始平郡/);
+  assert.match(area.note, /榆眉.*312 年.*316 年属于推定/);
+  assert.ok(area.sources.some(source => source.id === 'ja-z89'));
+  const place = provinceForFeature(id, 316);
+  assert.equal(place.displayName, '扶风旧界');
+  assert.ok(place.nameSources.some(source => source.summary.includes('始平郡')));
+  assert.equal(sharedFactionForFeature(id, 317), undefined);
+  assert.ok(factionHoldForFeature(id, 317));
 });
 
 test('province coloring uses dated administrative evidence, including fragments', () => {
