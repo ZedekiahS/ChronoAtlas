@@ -315,13 +315,13 @@ test("Eastern Han period packs are contiguous through 183", () => {
   }
 });
 
-test("Eastern Han 89-105 decisions cover the expanded annal slice and preserve corrected ranges", () => {
+test("Eastern Han 89-105 configured decisions preserve corrected ranges", () => {
   const decisions = easternHan89105CandidateRepairConfig.decisions;
   const ids = decisions.map((decision) => decision.cardId);
-  assert.equal(decisions.length, 99);
-  assert.equal(new Set(ids).size, 99);
-  assert.equal(decisions.filter((decision) => decision.disposition === "promote").length, 47);
-  assert.equal(decisions.filter((decision) => decision.disposition === "context").length, 49);
+  assert.equal(decisions.length, 107);
+  assert.equal(new Set(ids).size, decisions.length);
+  assert.equal(decisions.filter((decision) => decision.disposition === "promote").length, 51);
+  assert.equal(decisions.filter((decision) => decision.disposition === "context").length, 53);
   assert.equal(decisions.filter((decision) => decision.disposition === "reject").length, 3);
   assert.equal(decisions.some((decision) => decision.title === "耿夔大破北匈奴于金微山"), true);
   assert.equal(decisions.some((decision) => decision.title === "任尚讨灭于除鞬"), true);
@@ -352,13 +352,13 @@ test("Eastern Han 89-105 decisions cover the expanded annal slice and preserve c
   assert.equal(people.some((person) => person.name === "刘隆" && person.deathYear === 106), true);
 });
 
-test("Eastern Han 58-88 decisions cover the annal slice and retain both successions", () => {
+test("Eastern Han 58-88 configured decisions retain both successions", () => {
   const decisions = easternHan5888CandidateRepairConfig.decisions;
   const ids = decisions.map((decision) => decision.cardId);
-  assert.equal(decisions.length, 80);
-  assert.equal(new Set(ids).size, 80);
-  assert.equal(decisions.filter((decision) => decision.disposition === "promote").length, 40);
-  assert.equal(decisions.filter((decision) => decision.disposition === "context").length, 40);
+  assert.equal(decisions.length, 91);
+  assert.equal(new Set(ids).size, decisions.length);
+  assert.equal(decisions.filter((decision) => decision.disposition === "promote").length, 44);
+  assert.equal(decisions.filter((decision) => decision.disposition === "context").length, 47);
   assert.equal(decisions.filter((decision) => decision.title === "汉明帝崩与刘炟即位").length, 2);
   assert.equal(decisions.filter((decision) => decision.title === "汉章帝崩与刘肇即位").length, 2);
   assert.equal(decisions.some((decision) => (
@@ -367,15 +367,15 @@ test("Eastern Han 58-88 decisions cover the annal slice and retain both successi
   )), true);
 });
 
-test("Eastern Han 106-125 editorial decisions form a complete reviewed slice", () => {
+test("Eastern Han 106-125 configured decisions retain collective actions and person bindings", () => {
   const decisions = easternHan106125CandidateRepairConfig.decisions;
   const ids = decisions.map((decision) => decision.cardId);
-  assert.equal(decisions.length, 100);
-  assert.equal(new Set(ids).size, 100);
-  assert.equal(decisions.filter((decision) => decision.disposition === "promote").length, 44);
-  assert.equal(decisions.filter((decision) => decision.disposition === "context").length, 51);
+  assert.equal(decisions.length, 138);
+  assert.equal(new Set(ids).size, decisions.length);
+  assert.equal(decisions.filter((decision) => decision.disposition === "promote").length, 63);
+  assert.equal(decisions.filter((decision) => decision.disposition === "context").length, 70);
   assert.equal(decisions.filter((decision) => decision.disposition === "reject").length, 5);
-  assert.equal(decisions.filter((decision) => decision.allowCollectiveEvent).length, 21);
+  assert.equal(decisions.filter((decision) => decision.allowCollectiveEvent).length, 37);
   assert.equal(
     decisions.some((decision) => decision.allowCollectiveEvent && decision.disposition !== "promote"),
     false,
@@ -397,15 +397,15 @@ test("Eastern Han 106-125 editorial decisions form a complete reviewed slice", (
   );
 });
 
-test("Eastern Han 126-144 editorial decisions form a complete reviewed slice", () => {
+test("Eastern Han 126-144 configured decisions retain event matches and corrected chronology", () => {
   const decisions = easternHan126144CandidateRepairConfig.decisions;
   const ids = decisions.map((decision) => decision.cardId);
-  assert.equal(decisions.length, 73);
-  assert.equal(new Set(ids).size, 73);
-  assert.equal(decisions.filter((decision) => decision.disposition === "promote").length, 47);
-  assert.equal(decisions.filter((decision) => decision.disposition === "context").length, 25);
+  assert.equal(decisions.length, 105);
+  assert.equal(new Set(ids).size, decisions.length);
+  assert.equal(decisions.filter((decision) => decision.disposition === "promote").length, 71);
+  assert.equal(decisions.filter((decision) => decision.disposition === "context").length, 33);
   assert.equal(decisions.filter((decision) => decision.disposition === "reject").length, 1);
-  assert.equal(decisions.filter((decision) => decision.allowCollectiveEvent).length, 9);
+  assert.equal(decisions.filter((decision) => decision.allowCollectiveEvent).length, 29);
   assert.equal(
     decisions.some((decision) => decision.allowCollectiveEvent && decision.disposition !== "promote"),
     false,
@@ -431,13 +431,13 @@ test("Eastern Han 126-144 editorial decisions form a complete reviewed slice", (
   );
 });
 
-test("Eastern Han 169-183 editorial decisions form a complete reviewed slice", () => {
+test("Eastern Han 169-183 configured decisions retain reviewed participants and titles", () => {
   const decisions = easternHan169183CandidateRepairConfig.decisions;
   const ids = decisions.map((decision) => decision.cardId);
-  assert.equal(decisions.length, 89);
-  assert.equal(new Set(ids).size, 89);
-  assert.equal(decisions.filter((decision) => decision.disposition === "promote").length, 64);
-  assert.equal(decisions.filter((decision) => decision.disposition === "context").length, 25);
+  assert.equal(decisions.length, 91);
+  assert.equal(new Set(ids).size, decisions.length);
+  assert.equal(decisions.filter((decision) => decision.disposition === "promote").length, 65);
+  assert.equal(decisions.filter((decision) => decision.disposition === "context").length, 26);
   assert.equal(decisions.filter((decision) => decision.disposition === "reject").length, 0);
   assert.equal(decisions.filter((decision) => decision.allowCollectiveEvent).length, 35);
   assert.equal(
@@ -456,6 +456,20 @@ test("Eastern Han 169-183 editorial decisions form a complete reviewed slice", (
     decisions.some((decision) => /郑飒交通|时张修擅|单于呼微|许昭失利|朱俊/u.test(decision.title ?? "")),
     false,
   );
+});
+
+test("promoted titles in the five Eastern Han review batches pass the official-history title audit", () => {
+  for (const config of [
+    easternHan5888CandidateRepairConfig,
+    easternHan89105CandidateRepairConfig,
+    easternHan106125CandidateRepairConfig,
+    easternHan126144CandidateRepairConfig,
+    easternHan169183CandidateRepairConfig,
+  ]) {
+    for (const decision of config.decisions.filter((entry) => entry.disposition === "promote")) {
+      assert.deepEqual(officialHistoryTitleAuditReasons(decision.title), [], decision.cardId);
+    }
+  }
 });
 
 test("title alias canonicalization protects complete names and ignores one-character abbreviations", () => {

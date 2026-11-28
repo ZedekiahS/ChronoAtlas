@@ -693,7 +693,7 @@ export const easternHan89105CandidateRepairs = [
   }),
   context("f9affbcee39425fca8a994df", { title: "皇帝加元服" }),
   context("4580c337f728eb20078e4318", { title: "汉武帝筑遮虏障于居延" }),
-  collective("2d6dd8b448bf2214db64d6c2", "贯友讨烧当羌，羌遁去"),
+  collective("2d6dd8b448bf2214db64d6c2", "贯友讨烧当羌"),
   collective("ee7a633b238d35b1b1b28b01", "复置广阳郡"),
   collective("8f677ecdaaf3ee21104f2df7", "章德窦皇后崩"),
   context("659fd82ebeb17b027f0aa5ef", { title: "前汉更设员千人旧制" }),
