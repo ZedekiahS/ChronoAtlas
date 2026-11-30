@@ -1,0 +1,120 @@
+{
+  "firstYear": 184,
+  "lastYear": 280,
+  "featureId": "扶余、高句丽、挹娄、",
+  "sources": [
+    {
+      "id": "sgz30-buyeo",
+      "title": "《三国志》卷三十·夫余",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2690100&title=三國志/卷30#夫餘"
+    },
+    {
+      "id": "sgz30-goguryeo",
+      "title": "《三国志》卷三十·高句丽",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2690100&title=三國志/卷30#高句麗"
+    },
+    {
+      "id": "sgz30-yilou",
+      "title": "《三国志》卷三十·挹娄",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2690100&title=三國志/卷30#挹婁"
+    },
+    {
+      "id": "sgz28-guanqiujian",
+      "title": "《三国志》卷二十八·毌丘俭传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2386518&title=三國志/卷28#毌丘儉"
+    },
+    {
+      "id": "sgz04-chenliu",
+      "title": "《三国志》卷四·陈留王纪",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=8746774&title=三國志/卷04#陳留王"
+    },
+    {
+      "id": "jin97-sushen",
+      "title": "《晋书》卷九十七·肃慎氏",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2638632&title=晉書/卷097#肅慎氏"
+    },
+    {
+      "id": "jin03-wudi",
+      "title": "《晋书》卷三·武帝纪",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2603564&title=晉書/卷003#咸寧五年"
+    }
+  ],
+  "peoples": [
+    {
+      "id": "buyeo",
+      "name": "扶余",
+      "color": "#60a79e",
+      "summary": "《三国志》写作夫余。当地种五谷、养马，祭天大会叫迎鼓，人们聚在一起饮食歌舞。国中有王，还有称为马加、牛加等的首领。曹魏正始年间，玄菟太守王颀来到扶余，大使位居派人迎接、供应军粮。书中没有记下这次会面的确年。",
+      "geography": "《夫余传》说扶余在长城以北，南接高句丽，向东与挹娄相邻。当地比周围许多山地平坦，适合耕作。",
+      "sourceRefs": [
+        { "sourceId": "sgz30-buyeo", "locator": "传首地望、物产与迎鼓大会", "excerpt": "名曰迎鼓" },
+        { "sourceId": "sgz30-buyeo", "locator": "正始中，王颀至夫余", "excerpt": "位居遣大加郊迎，供軍糧。" }
+      ],
+      "events": []
+    },
+    {
+      "id": "goguryeo",
+      "name": "高句丽",
+      "color": "#b68253",
+      "summary": "高句丽在《毌丘俭传》中也写作高句骊。当地有自己的国王和诸部，人们沿山谷居住，家家有小粮仓。十月各地聚会祭天，称为东盟。高句丽王位宫曾派兵帮助魏军，后来又出兵攻打辽东的西安平。",
+      "geography": "《高句丽传》说其都城在丸都山下，北面与扶余相接，东面邻沃沮。",
+      "sourceRefs": [
+        { "sourceId": "sgz30-goguryeo", "locator": "传首都城、民居与十月东盟", "excerpt": "都於丸都之下" },
+        { "sourceId": "sgz28-guanqiujian", "locator": "正始中，毌丘俭从玄菟进军段的国名", "excerpt": "高句驪" }
+      ],
+      "events": [
+        {
+          "year": 238,
+          "kind": "出兵援助",
+          "title": "位宫派兵助魏讨公孙渊",
+          "summary": "景初二年，司马懿率军进攻公孙渊。位宫派高句丽官员带领数千人助战。",
+          "sourceRefs": [
+            { "sourceId": "sgz30-goguryeo", "locator": "位宫段，景初二年", "excerpt": "宮遣主簿大加將數千人助軍。" }
+          ]
+        },
+        {
+          "year": 242,
+          "kind": "出兵",
+          "title": "位宫出兵西安平",
+          "summary": "正始三年，位宫进攻辽东的西安平。《高句丽传》在这一条中只记进攻，没有交代西安平此后的守方。",
+          "sourceRefs": [
+            { "sourceId": "sgz30-goguryeo", "locator": "位宫段，正始三年", "excerpt": "宮寇西安平" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yilou",
+      "name": "挹娄",
+      "color": "#ae90c5",
+      "summary": "《三国志》记挹娄人居住在山林间，种谷、养猪，各个聚落有自己的首领。挹娄曾向扶余纳赋。魏黄初年间（220–226），挹娄因赋税过重而反抗，扶余数次征讨未能使其服从。书中没有给出起事的确年。",
+      "geography": "《挹娄传》把挹娄记在扶余东北，东面临海，南面与北沃沮相接。作者特意说明，其北面究竟延伸到哪里，当时还不知道。",
+      "sourceRefs": [
+        { "sourceId": "sgz30-yilou", "locator": "传首方位及聚落首领", "excerpt": "邑落各有大人" },
+        { "sourceId": "sgz30-yilou", "locator": "黄初中，挹娄反抗扶余重赋", "excerpt": "以黃初中叛之" }
+      ],
+      "events": [
+        {
+          "year": 262,
+          "kind": "遣使",
+          "title": "辽东郡报告肃慎遣使入魏",
+          "summary": "景元三年四月，辽东郡向魏廷报告，使者经过多次翻译，送来弓、石箭头和貂皮等物。《陈留王纪》称来使出自肃慎，《晋书·肃慎氏传》将挹娄列为肃慎的另一名称。",
+          "sourceRefs": [
+            { "sourceId": "sgz04-chenliu", "locator": "景元三年夏四月，辽东郡上报", "excerpt": "肅慎國遣使重譯入貢" },
+            { "sourceId": "jin97-sushen", "locator": "肃慎氏传首，两种称名", "excerpt": "肅慎氏一名挹婁" }
+          ]
+        },
+        {
+          "year": 279,
+          "kind": "使节往来",
+          "title": "晋廷记肃慎来献箭矢",
+          "summary": "咸宁五年，《武帝纪》记肃慎来晋，带来楛木制成的箭和石箭头。这条记载使用肃慎之名，《晋书》另在《肃慎氏传》说明它与挹娄的称名关系。",
+          "sourceRefs": [
+            { "sourceId": "jin03-wudi", "locator": "咸宁五年岁末肃慎来献条", "excerpt": "肅慎來獻楛矢石砮。" },
+            { "sourceId": "jin97-sushen", "locator": "肃慎氏传首，两种称名", "excerpt": "肅慎氏一名挹婁" }
+          ]
+        }
+      ]
+    }
+  ]
+}

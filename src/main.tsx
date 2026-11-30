@@ -38,6 +38,9 @@ import { chinaMapUrl, chinaPlaceUrl, DEFAULT_MAP_VIEW, normalizeMapView, readChi
 import type { ChinaMapLocation, ChinaMapMode, Panel } from "./reader/navigation";
 import ProvinceAffiliation from "./reader/ProvinceAffiliation";
 import MapControlNotes from "./reader/MapControlNotes";
+import NortheastPeoplesPanel from "./reader/NortheastPeoplesPanel";
+import NortheastMapLabels from "./reader/NortheastMapLabels";
+import { isNortheastBlock, northeastPeopleId } from "./reader/northeastPeoples";
 import { annualBorderPath, sharedMapEdges } from "./reader/factionBorders";
 import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yellowTurbanPeriodActivities, yellowTurbanUndatedAccounts } from "./reader/yellowTurbans";
 import { mapChangeLabels, MapYearChangeNotice } from "./reader/MapYearComparison";
@@ -5122,6 +5125,7 @@ function ChinaCommanderyPuzzleMap({
   comparisonMode,
   onToggleComparison,
   activeBlockId,
+  selectedPeopleId,
   blocks,
   blockById,
   controllerColorMap,
@@ -5147,7 +5151,8 @@ function ChinaCommanderyPuzzleMap({
   blockById: Map<string, ChinaBlock>;
   controllerColorMap: Map<string, string>;
   hoveredBlockId: string | null;
-  onSelectBlock: (blockId: string) => void;
+  selectedPeopleId: string | null;
+  onSelectBlock: (blockId: string, peopleId?: string) => void;
   onHoverBlock: (blockId: string | null) => void;
   onClearSummary: () => void;
   year: number;
@@ -5163,6 +5168,7 @@ function ChinaCommanderyPuzzleMap({
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [tooltip, setTooltip] = useState<{ x: number; y: number; blockId: string } | null>(null);
   const showChanges = comparisonMode !== "off" && colorMode === "faction";
+  const northeastBlock = colorMode === "faction" ? blocks.find(block => isNortheastBlock(block.id, year)) : undefined;
   const activityBlocks = useMemo(() => {
     const byBlock = new Map<string, typeof yellowTurbanAccounts>();
     for (const account of yellowTurbanActivities(year)) {
@@ -5237,7 +5243,7 @@ function ChinaCommanderyPuzzleMap({
   const borderEdges = useMemo(() => sharedMapEdges(blocks, cmdProject), [blocks]);
 
   const labelCandidates = useMemo(() =>
-    blockEntries.map(({ block, province }) => ({
+    blockEntries.filter(({ block }) => block.id !== northeastBlock?.id).map(({ block, province }) => ({
       id: block.id,
       name: mapPlaceName(block, province.displayName),
       laterNameOnly: province.laterNameOnly,
@@ -5245,7 +5251,7 @@ function ChinaCommanderyPuzzleMap({
       center: getCommanderyCentroid(block),
     }))
       .filter(entry => entry.center && entry.area > 0)
-      .sort((left, right) => right.area - left.area), [blockEntries]);
+      .sort((left, right) => right.area - left.area), [blockEntries, northeastBlock]);
 
   const labelEntries = useMemo(() => {
     const selected = labelCandidates.find(entry => entry.id === activeBlockId);
@@ -5449,7 +5455,7 @@ function ChinaCommanderyPuzzleMap({
 
           const color = colorMode === "province" ? province.color
             : shared ? `url(#china-split-${block.id})` : changing ? "url(#china-annual-change)" : getChinaControllerColor(controllerColorMap, control?.controller);
-          const affiliationLabel = colorMode === "province" ? province.mapLabel : mapFactionLabel(period, year);
+          const affiliationLabel = colorMode === "province" ? province.mapLabel : mapFactionLabel(period, year, block.id);
           const rangeId = colorMode === "province" ? province.provinceId || "unverified" : shared ? "shared" : changing ? "changing" : control?.controller ?? "unverified";
           const inRange = rangeId === selectedRange || (colorMode === "faction" && shared?.controllers.includes(selectedRange));
           const isActive = activeBlockId === block.id;
@@ -5519,13 +5525,17 @@ function ChinaCommanderyPuzzleMap({
             </g>
           );
         })}
+        {northeastBlock && (!selectedRange || selectedRange === "unverified" || activeBlockId === northeastBlock.id) &&
+          <NortheastMapLabels center={cmdProject(...northeastBlock.center)} scale={viewWidth / 100} year={year}
+            selectedId={activeBlockId === northeastBlock.id ? selectedPeopleId : null}
+            onSelect={id => onSelectBlock(northeastBlock.id, id)} />}
       </svg>
 
       {tooltip && tooltipBlock && (
         <div className="cmd-tip" style={{ left: tooltip.x, top: tooltip.y }}>
           <b>{mapPlaceName(tooltipBlock, tooltipProvince?.displayName)}</b>
           <br />
-          <span>{colorMode === "province" ? tooltipProvince?.mapLabel : mapFactionLabel(tooltipPeriod, year)} · {year} 年</span>
+          <span>{colorMode === "province" ? tooltipProvince?.mapLabel : mapFactionLabel(tooltipPeriod, year, tooltipBlock.id)} · {year} 年</span>
           {tooltipChange && mapChangeLabels(tooltipChange, year).map(label => <div key={label}>{label}</div>)}
           {activityBlocks.get(tooltipBlock.id)?.map(row => <div key={row.key}>{row.group.label} · {row.kind}</div>)}
         </div>
@@ -5586,6 +5596,7 @@ function ChinaRegionMap({
   comparisonMode,
   onToggleComparison,
   activeBlockId,
+  selectedPeopleId,
   blocks,
   cities,
   controllerColorMap,
@@ -5614,7 +5625,8 @@ function ChinaRegionMap({
   controllerColorMap: Map<string, string>;
   hoveredBlockId: string | null;
   mapMode: ChinaMapMode;
-  onSelectBlock: (blockId: string) => void;
+  selectedPeopleId: string | null;
+  onSelectBlock: (blockId: string, peopleId?: string) => void;
   onHoverBlock: (blockId: string | null) => void;
   onClearSummary: () => void;
   physical: NaturalEarthPhysical;
@@ -5653,6 +5665,7 @@ function ChinaRegionMap({
         selectedProvince={selectedProvince}
         onSelectProvince={onSelectProvince}
         activeBlockId={activeBlockId}
+        selectedPeopleId={selectedPeopleId}
         blocks={blocks}
         blockById={blockById}
         controllerColorMap={controllerColorMap}
@@ -6055,6 +6068,7 @@ function App() {
   const [eventFilter, setEventFilter] = useState<ThreeKingdomsFilter>("all");
   const [eventDetailTab, setEventDetailTab] = useState<EventDetailTab>("overview");
   const [selectedChinaBlockId, restoreChinaBlockId] = useState<string | null>(initialPlace ? initialPlace.block : initialMap?.block ?? null);
+  const [selectedPeopleId, setSelectedPeopleId] = useState<string | null>(initialMap?.peopleId ?? null);
   const [chinaMapView, setChinaMapView] = useState(initialMap?.view ?? DEFAULT_MAP_VIEW);
   const [chinaMapFaction, setChinaMapFaction] = useState(initialMap?.faction ?? "");
   const [chinaMapColorMode, setChinaMapColorMode] = useState<MapColorMode>(initialMap?.colorMode ?? "faction");
@@ -6077,15 +6091,17 @@ function App() {
   const publishedContent = usePublishedRelease(page === "china" ? readerLink?.releaseId ?? null : null);
   const publishedPlace = publishedContent.release ? readerLink?.placeId ?? null : null;
   const isPublishedMapSelection = Boolean(readerLink);
-  function setSelectedChinaBlockId(id: string | null) {
+  function setSelectedChinaBlockId(id: string | null, peopleId?: string) {
     setMapPlaying(false);
     restoreChinaBlockId(id);
+    setSelectedPeopleId(peopleId ?? null);
     setReadingOrigin(null);
   }
   function restoreMapLocation(location: ChinaMapLocation) {
     setMapPlaying(false);
     setYear(location.year);
     restoreChinaBlockId(location.block);
+    setSelectedPeopleId(location.peopleId ?? null);
     setChinaMapView(location.view);
     setChinaMapMode(location.mapMode ?? "political");
     setChinaMapFaction(location.faction);
@@ -6127,17 +6143,18 @@ function App() {
   }, []);
   useEffect(() => {
     if (page !== "china") return;
-    const next = { year, block: selectedChinaBlockId, view: chinaMapView, faction: chinaMapFaction, trail: mapReadingTrail, colorMode: chinaMapColorMode, province: chinaMapProvince, mapMode: chinaMapMode };
+    const peopleId = northeastPeopleId(selectedChinaBlockId, year, selectedPeopleId);
+    const next = { year, block: selectedChinaBlockId, view: chinaMapView, faction: chinaMapFaction, trail: mapReadingTrail, colorMode: chinaMapColorMode, province: chinaMapProvince, mapMode: chinaMapMode, peopleId };
     const previous = mapLocationRef.current;
     const nextUrl = chinaMapUrl(next);
-    const changedReading = previous && ((previous.colorMode ?? "faction") !== next.colorMode || previous.block !== next.block || JSON.stringify(previous.trail) !== JSON.stringify(next.trail));
+    const changedReading = previous && ((previous.colorMode ?? "faction") !== next.colorMode || previous.block !== next.block || (previous.year === year && previous.peopleId !== peopleId) || JSON.stringify(previous.trail) !== JSON.stringify(next.trail));
     if (window.location.search !== nextUrl) {
       if (readChinaPlaceLocation(window.location.search)) window.history.pushState({ previousPlace: true }, "", nextUrl);
       else window.history[changedReading && !restoringMap.current ? "pushState" : "replaceState"](null, "", nextUrl);
     }
     mapLocationRef.current = next;
     restoringMap.current = false;
-  }, [page, year, selectedChinaBlockId, chinaMapView, chinaMapFaction, mapReadingTrail, chinaMapColorMode, chinaMapProvince, chinaMapMode]);
+  }, [page, year, selectedChinaBlockId, selectedPeopleId, chinaMapView, chinaMapFaction, mapReadingTrail, chinaMapColorMode, chinaMapProvince, chinaMapMode]);
   useEffect(() => {
     if (page !== "place-detail") return;
     const url = chinaPlaceUrl({ year, block: selectedChinaBlockId, fromMap: placeMapOrigin.current });
@@ -6535,6 +6552,8 @@ function App() {
   const hasChinaBlockIndexFilters =
     Boolean(blockIndexQuery) || blockIndexRegion !== "all" || blockIndexController !== "all";
   const selectedChinaBlock = selectedChinaBlockId ? (chinaBlockById.get(selectedChinaBlockId) ?? null) : null;
+  const showNortheastReading = page === "china" && chinaMapColorMode === "faction"
+    && (chinaMapMode === "political" || chinaMapMode === "commandery") && isNortheastBlock(selectedChinaBlock?.id, year);
   const chinaYearChanges = useMemo(() => page === "china" ? changesForMapYear(year) : new Map<string, MapYearChange>(), [page, year]);
   const selectedYearChange = selectedChinaBlock && chinaMapColorMode === "faction" ? chinaYearChanges.get(selectedChinaBlock.id) : undefined;
   const selectedChinaAffiliation = selectedChinaBlock ? chinaAffiliations.get(selectedChinaBlock.id) : undefined;
@@ -7052,7 +7071,7 @@ function App() {
       : null)
     : null;
   const selectedPlaceControlLabel = isChinaPlaceLayerAvailableForYear && selectedPlaceBlock
-    ? mapFactionLabel(selectedPeriod, year)
+    ? mapFactionLabel(selectedPeriod, year, selectedPlaceBlock.id)
     : selectedActivities.length ? "全年归属待考" : locale === "zh" ? "当前年份未覆盖" : "Year not covered";
   const selectedShared = selectedPeriod?.type === "shared" ? selectedPeriod : undefined;
   const selectedChange = selectedPeriod?.type === "changing";
@@ -8686,7 +8705,7 @@ function App() {
       nextUrl.searchParams.set("page", "governance");
       nextUrl.searchParams.delete("person");
     } else if (nextUrl.searchParams.get("page") === "china") {
-      for (const key of ["page", "year", "block", "mapView", "mapMode", "read", "faction", "colorBy", "province"]) nextUrl.searchParams.delete(key);
+      for (const key of ["page", "year", "block", "mapView", "mapMode", "read", "people", "faction", "colorBy", "province"]) nextUrl.searchParams.delete(key);
     } else if (["person-detail", "governance"].includes(nextUrl.searchParams.get("page") ?? "")) {
       nextUrl.searchParams.delete("page");
       nextUrl.searchParams.delete("person");
@@ -14584,6 +14603,7 @@ function App() {
                   setComparisonMode(current => current === "all" ? "off" : "all");
                 }}
                 activeBlockId={selectedChinaBlockId}
+                selectedPeopleId={selectedPeopleId}
                 blocks={chinaBlocks}
                 cities={runtimeChinaMap.cities}
                 controllerColorMap={chinaControllerColorMap}
@@ -14845,7 +14865,8 @@ function App() {
         </aside>
       ) : (
       <aside className="detail-panel" aria-label="区域与事件详情">
-        <div className="region-detail">
+        {showNortheastReading ? <NortheastPeoplesPanel year={year} selectedId={selectedPeopleId}
+          onSelect={id => setSelectedChinaBlockId(selectedChinaBlockId, id ?? undefined)} /> : <div className="region-detail">
           <div
             className="detail-eyebrow"
             style={{ color: page === "china" || page === "people" ? "#b94f32" : selectedRegionInfo.accent }}
@@ -14871,9 +14892,9 @@ function App() {
                 ? (chinaMapLayer?.summary ?? chinaRegionEra.summary)
                 : selectedRegionEra.summary}
           </p>}
-        </div>
+        </div>}
 
-        {page === "china" && selectedChinaBlock && <div id="china-map-local-notes" tabIndex={-1}>
+        {page === "china" && selectedChinaBlock && !showNortheastReading && <div id="china-map-local-notes" tabIndex={-1}>
           <MapYearChangeNotice change={selectedYearChange} year={year} />
           <MapControlNotes blockId={selectedChinaBlock.id} year={year} unresolved={selectedUnresolved} />
           {(chinaMapMode === "political" || chinaMapMode === "commandery") &&
@@ -14887,7 +14908,7 @@ function App() {
               <button type="button" key={block.id} aria-pressed={selectedChinaBlockId === block.id}
                 onClick={() => setSelectedChinaBlockId(block.id)}>{mapPlaceName(block, chinaAffiliations.get(block.id)?.displayName)}</button>)}
           </div>}
-        {page === "china" && selectedChinaAffiliation && <ProvinceAffiliation affiliation={selectedChinaAffiliation} year={year} showProvince={chinaMapColorMode === "province"} />}
+        {page === "china" && selectedChinaAffiliation && !showNortheastReading && <ProvinceAffiliation affiliation={selectedChinaAffiliation} year={year} showProvince={chinaMapColorMode === "province"} />}
 
         {page === "people" && (
           <section className="detail-section person-detail-section standalone-person-detail">
@@ -15203,7 +15224,7 @@ function App() {
                           >
                             <span className="controller-swatch" aria-hidden="true" />
                             <span>{displayName}</span>
-                            <small>{mapFactionLabel(mapPeriodAt(block.id, year), year)}</small>
+                            <small>{mapFactionLabel(mapPeriodAt(block.id, year), year, block.id)}</small>
                           </button>
                         ))}
                       </div>

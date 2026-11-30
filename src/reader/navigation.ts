@@ -1,8 +1,10 @@
+import { northeastPeopleId } from "./northeastPeoples.ts";
+
 export const RELEASE_ID = "red-cliffs-208-209.v2";
 export const DEFAULT_MAP_VIEW = "0 0 100 80";
 export type Panel = { kind: "place" | "event" | "person" | "faction"; id: string } | { kind: "source"; id: string; locator?: string };
 export type ChinaMapMode = "political" | "terrain" | "three-d" | "commandery";
-export type ChinaMapLocation = { year: number; block: string | null; view: string; faction: string; trail: Panel[]; colorMode?: "faction" | "province"; province?: string; mapMode?: ChinaMapMode };
+export type ChinaMapLocation = { year: number; block: string | null; view: string; faction: string; trail: Panel[]; colorMode?: "faction" | "province"; province?: string; mapMode?: ChinaMapMode; peopleId?: string };
 export type ChinaPlaceLocation = { year: number; block: string | null; fromMap: ChinaMapLocation | null };
 export function parseTrail(value: string | null): Panel[] {
   try {
@@ -22,8 +24,10 @@ export function readChinaMapLocation(search: string): ChinaMapLocation | null {
   const requestedYear = Number(params.get("year"));
   const year = Number.isInteger(requestedYear) && requestedYear >= 184 && requestedYear <= 317 ? requestedYear : 220;
   const mapMode = params.get("mapMode");
+  const block = legacy ? "南郡" : params.get("block")?.slice(0, 100) || null;
+  const peopleId = northeastPeopleId(block, year, params.get("people"));
   return {
-    year, block: legacy ? "南郡" : params.get("block")?.slice(0, 100) || null,
+    year, block, ...(peopleId ? { peopleId } : {}),
     // Withdrawn page used a different projection; never reuse its viewport.
     view: legacy ? DEFAULT_MAP_VIEW : normalizeMapView(params.get("mapView")),
     faction: legacy ? "" : (params.get("faction") ?? "").slice(0, 100),
@@ -36,6 +40,8 @@ export function readChinaMapLocation(search: string): ChinaMapLocation | null {
 export function chinaMapUrl(state: ChinaMapLocation): string {
   const params = new URLSearchParams({ page: "china", year: String(state.year) });
   if (state.block) params.set("block", state.block);
+  const peopleId = northeastPeopleId(state.block, state.year, state.peopleId);
+  if (peopleId) params.set("people", peopleId);
   params.set("mapView", normalizeMapView(state.view));
   if (state.faction) params.set("faction", state.faction);
   if (state.colorMode === "province") params.set("colorBy", "province");

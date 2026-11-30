@@ -1,0 +1,90 @@
+.northeast-peoples {
+  overflow-wrap: anywhere;
+}
+
+.northeast-peoples > section,
+.northeast-other-years {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--reader-line);
+}
+
+.northeast-peoples .northeast-swatch {
+  display: inline-block;
+  flex: none;
+  width: .82em;
+  height: .82em;
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+  border-radius: 50%;
+}
+
+.northeast-peoples h2 .northeast-swatch {
+  width: .5em;
+  height: .5em;
+  margin-inline-end: .4em;
+  vertical-align: .1em;
+}
+
+.northeast-choices {
+  display: grid;
+  margin-top: 1rem;
+  border-top: 1px solid var(--reader-line);
+}
+
+.northeast-peoples .northeast-choices button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  justify-content: start;
+  gap: .7rem;
+  padding: .7rem .25rem;
+  border: 0;
+  border-bottom: 1px solid var(--reader-line);
+  border-radius: 0;
+  text-align: start;
+}
+
+.northeast-choices small {
+  margin-top: .2rem;
+}
+
+.northeast-peoples .northeast-back {
+  padding-inline: .15rem;
+  margin-bottom: .6rem;
+  border: 0;
+  font-size: .85rem;
+}
+
+.northeast-peoples summary {
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.northeast-account h4 {
+  margin: 0;
+  font-size: 1em;
+}
+
+.northeast-account + .northeast-account,
+.northeast-other-years > .northeast-account {
+  margin-top: 1rem;
+}
+
+.northeast-passages {
+  font-size: .87em;
+}
+
+.northeast-passages ul {
+  padding: 0;
+  list-style: none;
+}
+
+.northeast-passages li + li {
+  margin-top: .65rem;
+}
+
+.northeast-passages blockquote {
+  margin: .35em 0 0;
+  padding-inline-start: .7em;
+  border-inline-start: 2px solid var(--reader-line);
+}
