@@ -44,7 +44,7 @@ export function mapSharedLabel(period: CompiledPeriod) {
 }
 
 export function mapFactionLabel(period: CompiledPeriod | undefined, year: number, blockId?: string) {
-  if (period?.type === "unresolved" && isNortheastBlock(blockId, year)) return "三地合绘 · 各地辖界待考";
+  if (period?.type === "unresolved" && isNortheastBlock(blockId, year)) return "活动地域示意 · 各地辖界待考";
   if (!period || period.type === "unresolved") return "全年归属待核实";
   if (period.type === "changing") return "年内局势有变";
   const names = period.controllers.map(id => mapControllerName(id, year)).join("、");

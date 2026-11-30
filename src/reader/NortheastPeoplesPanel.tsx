@@ -53,7 +53,7 @@ export default function NortheastPeoplesPanel({ year, selectedId, onSelect }: {
 
   if (!people) return <section className="map-reading-panel northeast-peoples" aria-label="东北合绘区">
     <h2>{northeastPeoples.map(item => item.name).join("、")}</h2>
-    <p>底图把三者画在同一轮廓内。各色标记分别指向它们的记载，疆界仍待考。</p>
+    <p>图上用三种底色示意史书记载的相对方位：高句丽在扶余以南，挹娄在扶余东北。颜色外缘渐淡，各年的辖界仍待考。</p>
     <nav ref={list} className="northeast-choices" aria-label={`${year} 年东北地区阅读`}>
       {northeastPeoples.map(item => {
         const events = item.events.filter(event => event.year === year);
@@ -89,6 +89,7 @@ export default function NortheastPeoplesPanel({ year, selectedId, onSelect }: {
       <h3>史书记述</h3>
       <p>{people.summary}</p>
       <p>{people.geography}</p>
+      <p className="reader-note">地块底色示意活动地域，逐年辖界待考。</p>
       <Passages refs={people.sourceRefs} />
     </section>
     {otherYears.length > 0 && <details key={people.id + "-others"} className="northeast-other-years">

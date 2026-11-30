@@ -73,24 +73,35 @@ test('the three peoples have separate identities and dated entries cite original
   assert.ok(new Set(embassy.sourceRefs.map(ref => ref.sourceId)).size >= 2);
 });
 
-test('the map and sidebar offer three separate readings and follow the selected year', async t => {
+test('the combined map fill uses all three regional colors and readings follow the selected year', async t => {
   const server = await createServer({
     configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null },
   });
   t.after(() => server.close());
   const { default: Panel } = await server.ssrLoadModule('/src/reader/NortheastPeoplesPanel.tsx');
-  const { default: MapLabels } = await server.ssrLoadModule('/src/reader/NortheastMapLabels.tsx');
-  const labels = year => renderToStaticMarkup(createElement('svg', null, createElement(MapLabels, {
-    center: [80, 8], scale: 1, year, selectedId: 'goguryeo', onSelect() {},
-  })));
-  const mapButtons = labels(242).match(/<g\b[^>]*role="button"[^>]*>[\s\S]*?<\/g>/g) ?? [];
+  const { default: MapFill, NortheastMapNames, northeastPeopleAtPoint } = await server.ssrLoadModule('/src/reader/NortheastMapLabels.tsx');
+  const fill = renderToStaticMarkup(createElement('svg', null, createElement('defs', null, createElement(MapFill))));
+  assert.match(fill, /<(?:pattern|linearGradient|radialGradient)\b[^>]*id="northeast-peoples-fill"/);
+  const labels = year => renderToStaticMarkup(createElement('svg', null, createElement(NortheastMapNames, { year })));
+  const mapNames = labels(242);
+  assert.doesNotMatch(mapNames, /role="button"|<button\b|tabindex="0"/i);
+  assert.match(mapNames, /pointer-events="none"/);
+  const positions = new Map();
+  for (const [, attrs, name] of mapNames.matchAll(/<text\b([^>]*)>([^<]+)/g)) {
+    positions.set(name, { x: Number(attrs.match(/\bx="([^"]+)"/)[1]), y: Number(attrs.match(/\by="([^"]+)"/)[1]) });
+  }
+  assert.ok(positions.get('扶余').y < positions.get('高句丽').y);
+  assert.ok(positions.get('挹娄').x > positions.get('扶余').x && positions.get('挹娄').y < positions.get('扶余').y);
+  // Both points are inside the old outline: the far northern mainland and the separate offshore ring.
+  assert.equal(northeastPeopleAtPoint(80, 6), undefined);
+  assert.equal(northeastPeopleAtPoint(114, 7), undefined);
   const render = (year, selectedId = null) => renderToStaticMarkup(createElement(Panel, { year, selectedId, onSelect() {} }));
   const overview = render(242);
   const buttons = overview.match(/<button\b[^>]*>[\s\S]*?<\/button>/g) ?? [];
   for (const people of northeastPeoples) {
-    const marker = mapButtons.find(entry => entry.includes(`aria-label="阅读${people.name}`));
-    assert.ok(marker?.includes(people.color), people.name);
-    assert.ok(marker.includes(`aria-pressed="${people.id === 'goguryeo'}"`));
+    assert.match(fill, new RegExp(`(?:fill|stop-color)="${people.color}"`), people.name);
+    const point = positions.get(people.name);
+    assert.equal(northeastPeopleAtPoint(point.x, point.y), people.id, people.name);
     const button = buttons.find(button => button.includes(`data-people-id="${people.id}"`));
     assert.ok(button?.includes(people.name) && button.includes(people.color), people.name);
     const detail = render(242, people.id);

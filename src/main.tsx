@@ -39,7 +39,7 @@ import type { ChinaMapLocation, ChinaMapMode, Panel } from "./reader/navigation"
 import ProvinceAffiliation from "./reader/ProvinceAffiliation";
 import MapControlNotes from "./reader/MapControlNotes";
 import NortheastPeoplesPanel from "./reader/NortheastPeoplesPanel";
-import NortheastMapLabels from "./reader/NortheastMapLabels";
+import NortheastMapFill, { NortheastMapNames, northeastLegendFill, northeastPeopleAtPoint } from "./reader/NortheastMapLabels";
 import { isNortheastBlock, northeastPeopleId } from "./reader/northeastPeoples";
 import { annualBorderPath, sharedMapEdges } from "./reader/factionBorders";
 import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yellowTurbanPeriodActivities, yellowTurbanUndatedAccounts } from "./reader/yellowTurbans";
@@ -5125,7 +5125,6 @@ function ChinaCommanderyPuzzleMap({
   comparisonMode,
   onToggleComparison,
   activeBlockId,
-  selectedPeopleId,
   blocks,
   blockById,
   controllerColorMap,
@@ -5151,7 +5150,6 @@ function ChinaCommanderyPuzzleMap({
   blockById: Map<string, ChinaBlock>;
   controllerColorMap: Map<string, string>;
   hoveredBlockId: string | null;
-  selectedPeopleId: string | null;
   onSelectBlock: (blockId: string, peopleId?: string) => void;
   onHoverBlock: (blockId: string | null) => void;
   onClearSummary: () => void;
@@ -5295,10 +5293,11 @@ function ChinaCommanderyPuzzleMap({
     const pending = blockEntries.find(entry => !entry.province.provinceId);
     if (pending) stateKeys.push({ id: "unverified", label: pendingLabel, color: pending.province.color });
   } else {
-    if (blockEntries.some(entry => !entry.control && !entry.changing && !entry.shared)) {
+    if (blockEntries.some(entry => entry.block !== northeastBlock && !entry.control && !entry.changing && !entry.shared)) {
       stateKeys.push({ id: "unverified", label: pendingLabel, color: getChinaControllerColor(controllerColorMap) });
     }
     const shared = blockEntries.flatMap(entry => entry.shared ? [entry.shared] : []);
+    if (northeastBlock) stateKeys.push({ id: "northeast-peoples", label: "活动地域示意", color: northeastLegendFill });
     if (shared.length) {
       const [a, b] = shared[0].controllers.map(name => getChinaControllerColor(controllerColorMap, name));
       const labels = new Set(shared.map(mapSharedLabel));
@@ -5311,7 +5310,7 @@ function ChinaCommanderyPuzzleMap({
   }
   const selectedRange = colorMode === "province" ? selectedProvince : selectedController;
   const selectedKey = [...stateKeys, ...namedRanges].find(item => item.id === selectedRange);
-  const statusLabels: Record<string, string> = { unverified: pendingLabel, shared: "双方分据", changing: "年内有变" };
+  const statusLabels: Record<string, string> = { unverified: pendingLabel, shared: "双方分据", changing: "年内有变", "northeast-peoples": "活动地域示意" };
   const selectedLabel = selectedKey?.label ?? statusLabels[selectedRange] ?? (colorMode === "province"
     ? provinceCatalog.provinces.find(item => item.id === selectedRange)?.name ?? "所选州"
     : mapControllerName(selectedRange, year));
@@ -5417,6 +5416,7 @@ function ChinaCommanderyPuzzleMap({
         onMouseLeave={() => setTooltip(null)}
       >
         <defs>
+          {northeastBlock && <NortheastMapFill />}
           {colorMode === "faction" && blockEntries.map(({ block, shared }) => shared &&
             <pattern id={`china-split-${block.id}`} key={block.id} patternUnits="userSpaceOnUse"
               width={sharedStripePeriod} height={sharedStripePeriod} patternTransform="rotate(45)">
@@ -5454,9 +5454,11 @@ function ChinaCommanderyPuzzleMap({
           }
 
           const color = colorMode === "province" ? province.color
+            : block === northeastBlock ? "url(#northeast-peoples-fill)"
             : shared ? `url(#china-split-${block.id})` : changing ? "url(#china-annual-change)" : getChinaControllerColor(controllerColorMap, control?.controller);
           const affiliationLabel = colorMode === "province" ? province.mapLabel : mapFactionLabel(period, year, block.id);
-          const rangeId = colorMode === "province" ? province.provinceId || "unverified" : shared ? "shared" : changing ? "changing" : control?.controller ?? "unverified";
+          const rangeId = colorMode === "province" ? province.provinceId || "unverified"
+            : block === northeastBlock ? "northeast-peoples" : shared ? "shared" : changing ? "changing" : control?.controller ?? "unverified";
           const inRange = rangeId === selectedRange || (colorMode === "faction" && shared?.controllers.includes(selectedRange));
           const isActive = activeBlockId === block.id;
           const isHovered = hoveredBlockId === block.id;
@@ -5478,7 +5480,9 @@ function ChinaCommanderyPuzzleMap({
               onMouseLeave={() => onHoverBlock(null)}
               onClick={(event) => {
                 event.stopPropagation();
-                onSelectBlock(block.id);
+                const transform = block === northeastBlock && event.detail > 0 ? event.currentTarget.getScreenCTM() : null;
+                const point = transform && new DOMPoint(event.clientX, event.clientY).matrixTransform(transform.inverse());
+                onSelectBlock(block.id, point ? northeastPeopleAtPoint(point.x, point.y) : undefined);
               }}
               tabIndex={0}
               role="button"
@@ -5525,10 +5529,8 @@ function ChinaCommanderyPuzzleMap({
             </g>
           );
         })}
-        {northeastBlock && (!selectedRange || selectedRange === "unverified" || activeBlockId === northeastBlock.id) &&
-          <NortheastMapLabels center={cmdProject(...northeastBlock.center)} scale={viewWidth / 100} year={year}
-            selectedId={activeBlockId === northeastBlock.id ? selectedPeopleId : null}
-            onSelect={id => onSelectBlock(northeastBlock.id, id)} />}
+        {northeastBlock && (!selectedRange || selectedRange === "northeast-peoples") &&
+          <NortheastMapNames year={year} fontSize={labelSize} />}
       </svg>
 
       {tooltip && tooltipBlock && (
@@ -5596,7 +5598,6 @@ function ChinaRegionMap({
   comparisonMode,
   onToggleComparison,
   activeBlockId,
-  selectedPeopleId,
   blocks,
   cities,
   controllerColorMap,
@@ -5625,7 +5626,6 @@ function ChinaRegionMap({
   controllerColorMap: Map<string, string>;
   hoveredBlockId: string | null;
   mapMode: ChinaMapMode;
-  selectedPeopleId: string | null;
   onSelectBlock: (blockId: string, peopleId?: string) => void;
   onHoverBlock: (blockId: string | null) => void;
   onClearSummary: () => void;
@@ -5665,7 +5665,6 @@ function ChinaRegionMap({
         selectedProvince={selectedProvince}
         onSelectProvince={onSelectProvince}
         activeBlockId={activeBlockId}
-        selectedPeopleId={selectedPeopleId}
         blocks={blocks}
         blockById={blockById}
         controllerColorMap={controllerColorMap}
@@ -14603,7 +14602,6 @@ function App() {
                   setComparisonMode(current => current === "all" ? "off" : "all");
                 }}
                 activeBlockId={selectedChinaBlockId}
-                selectedPeopleId={selectedPeopleId}
                 blocks={chinaBlocks}
                 cities={runtimeChinaMap.cities}
                 controllerColorMap={chinaControllerColorMap}

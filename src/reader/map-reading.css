@@ -127,11 +127,6 @@
 .map-activity-picker { display:inline-flex; align-items:center; gap:6px; }
 .map-activity-picker select { max-width:13em; padding:5px 6px; color:inherit; background:var(--collector-surface,var(--han-panel,#242627)); border:1px solid currentColor; border-radius:4px; font:inherit; }
 .map-activity-flag { cursor:pointer; }
-.northeast-map-name { cursor:pointer; }
-.northeast-map-tag { fill:#243230; stroke:#a29e88; stroke-width:.65px; vector-effect:non-scaling-stroke; }
-.northeast-map-name:is(:hover,:focus-visible,[aria-pressed="true"]) .northeast-map-tag { fill:#354441; stroke:#fff3ca; stroke-width:1.8px; }
-.northeast-map-name text { fill:#fcf4e0; font-size:1.95px; font-weight:650; }
-.northeast-map-name text.northeast-map-activity { fill:#f5d596; font-size:1.35px; }
 .map-activity-label { fill:#fff5d6; stroke:#262016; stroke-width:.38px; paint-order:stroke; stroke-linejoin:round; font-size:2px; font-weight:650; }
 .map-activity-back { color:inherit; font:inherit; background:transparent; border:0; text-decoration:underline; text-underline-offset:3px; cursor:pointer; margin-bottom:12px; }
 #china-map-local-notes { scroll-margin:60px; }
