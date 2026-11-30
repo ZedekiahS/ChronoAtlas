@@ -4401,20 +4401,6 @@ function chinaEventPlaceText(event: HistoricalEvent) {
   ].filter(Boolean).join(" "));
 }
 
-function eventMatchesChinaBlock(event: HistoricalEvent, block: ChinaBlock | null) {
-  if (!block || event.region !== "china") {
-    return false;
-  }
-
-  const blockControlId = getChinaBlockControlId(block);
-  if (event.mapFeatureIds?.some((featureId) => featureId === block.id || featureId === blockControlId)) {
-    return true;
-  }
-
-  const text = chinaEventPlaceText(event);
-  return getChinaBlockPlaceTerms(block).some((term) => text.includes(term));
-}
-
 function lifeEventMatchesChinaBlock(lifeEvent: PersonLifeEvent, block: ChinaBlock | null, relatedEventIds: Set<string>) {
   if (!block) {
     return false;
@@ -7092,14 +7078,24 @@ function App() {
 
     return mapControlHistory(selectedPlaceBlock.id).filter(record => yearRangesOverlap(record.startYear, record.endYear, yearMin, yearMax));
   }, [selectedPlaceBlock, yearMax, yearMin]);
-  const selectedPlaceEvents = useMemo(() => {
-    if (!selectedPlaceBlock) {
-      return [];
+  // Place links depend on the map dataset and selected period. Only their reading order depends on the year.
+  const periodEventsByBlock = useMemo(() => {
+    const byBlock = new Map<string, HistoricalEvent[]>();
+    if (!isChinaPlaceLayerAvailableForPeriod || !chinaBlocks.length) return byBlock;
+    const candidates = events.filter(event => event.region === "china" && event.startYear <= yearMax && event.endYear >= yearMin)
+      .map(event => ({ event, text: chinaEventPlaceText(event) }));
+    for (const block of chinaBlocks) {
+      const controlId = getChinaBlockControlId(block);
+      const terms = getChinaBlockPlaceTerms(block);
+      const matches = candidates.filter(({ event, text }) =>
+        event.mapFeatureIds?.some(id => id === block.id || id === controlId) || terms.some(term => text.includes(term)));
+      byBlock.set(block.id, matches.map(({ event }) => event));
     }
-
-    const matchedEvents = events.filter((event) => eventMatchesChinaBlock(event, selectedPlaceBlock));
-    const scopedEvents = matchedEvents.filter((event) => event.startYear <= yearMax && event.endYear >= yearMin);
-    return scopedEvents
+    return byBlock;
+  }, [chinaBlocks, events, isChinaPlaceLayerAvailableForPeriod, yearMax, yearMin]);
+  const selectedPlaceEvents = useMemo(() => {
+    if (!selectedPlaceBlock) return [];
+    return [...(periodEventsByBlock.get(selectedPlaceBlock.id) ?? [])]
       .sort(
         (left, right) =>
           Math.abs(left.startYear - year) - Math.abs(right.startYear - year) ||
@@ -7107,7 +7103,7 @@ function App() {
           sortEventsByYearThenTitle(left, right),
       )
       .slice(0, 24);
-  }, [events, selectedPlaceBlock, year, yearMax, yearMin]);
+  }, [periodEventsByBlock, selectedPlaceBlock, year]);
   const selectedPlaceCurrentYearEvents = useMemo(
     () => selectedPlaceEvents.filter((event) => isActiveInYear(event, year) || isPinnedToYear(event, year)),
     [selectedPlaceEvents, year],
@@ -7158,11 +7154,9 @@ function App() {
     });
     return [...refs.values()].slice(0, 12);
   }, [selectedPlaceEvents, selectedPlaceLifeEvents]);
-  const placeIndexItems = useMemo(() => {
-    return chinaBlockSnapshots.map(({ block, control, displayName }) => {
-      const relatedEvents = events.filter(
-        (event) => eventMatchesChinaBlock(event, block) && event.startYear <= yearMax && event.endYear >= yearMin,
-      );
+  const placeCountsByBlock = useMemo(() => {
+    const counts = new Map<string, { eventCount: number; personCount: number }>();
+    for (const [blockId, relatedEvents] of periodEventsByBlock) {
       const personIds = new Set<string>();
       relatedEvents.forEach((event) => {
         event.personIds?.forEach((personId) => personIds.add(resolvePersonIndexId(personId)));
@@ -7173,15 +7167,13 @@ function App() {
         });
       });
 
-      return {
-        block,
-        control,
-        displayName,
-        eventCount: relatedEvents.length,
-        personCount: personIds.size,
-      };
-    });
-  }, [chinaBlockSnapshots, events, personIdsByLookupKey, yearMax, yearMin]);
+      counts.set(blockId, { eventCount: relatedEvents.length, personCount: personIds.size });
+    }
+    return counts;
+  }, [periodEventsByBlock, personIdsByLookupKey]);
+  const placeIndexItems = useMemo(() => chinaBlockSnapshots.map(snapshot => ({
+    ...snapshot, ...placeCountsByBlock.get(snapshot.block.id)!,
+  })), [chinaBlockSnapshots, placeCountsByBlock]);
   const selectedPlaceRelatedBlocks = useMemo(() => {
     if (!selectedPlaceBlock) {
       return [];
@@ -7228,6 +7220,7 @@ function App() {
     ];
   }, [placeIndexItems]);
   const globalPlaceIndexItems = useMemo(() => {
+    if (page !== "places") return [];
     const macroEntries = geographyMacroPlaces.map((place) => ({
       ...place,
       selected: false,
@@ -7282,7 +7275,7 @@ function App() {
     });
 
     return [...macroEntries, ...timelineEntries];
-  }, [detailPeriodContext.timelineId, detailRegionId, events, personIndexItems, year, yearMax, yearMin]);
+  }, [page, detailPeriodContext.timelineId, detailRegionId, events, personIndexItems, year, yearMax, yearMin]);
   const localPlaceIndexItems = useMemo(() => {
     return placeIndexItems.map(({ block, control, displayName, eventCount, personCount }) => ({
       id: `local-${block.id}`,
@@ -7425,9 +7418,10 @@ function App() {
     const eventPeople = selectedEventPersonIds
       .map((personId) => personIndexItems.find((person) => person.id === personId))
       .filter((person): person is PersonIndexItem => Boolean(person));
+    const peopleWithLifeEventThisYear = new Set(chinaPersonLifeEvents.filter(event => isLifeEventInYear(event, year)).map(event => event.personId));
     const activePeople = scopedPersonIndexItems
       .map((person) => {
-        const hasLifeAtYear = chinaPersonLifeEvents.some((lifeEvent) => lifeEvent.personId === person.id && isLifeEventInYear(lifeEvent, year));
+        const hasLifeAtYear = peopleWithLifeEventThisYear.has(person.id);
         return {
           person,
           score:
@@ -7442,9 +7436,12 @@ function App() {
           left.person.name.localeCompare(right.person.name, "zh-Hans-CN"),
       )
       .map((item) => item.person);
-    return [...eventPeople, ...activePeople, ...visiblePersonIndex]
-      .filter((person, index, people) => people.findIndex((item) => item.id === person.id) === index)
-      .slice(0, 12);
+    const recommended = new Map<string, PersonIndexItem>();
+    for (const person of [...eventPeople, ...activePeople, ...visiblePersonIndex]) {
+      if (!recommended.has(person.id)) recommended.set(person.id, person);
+      if (recommended.size === 12) break;
+    }
+    return [...recommended.values()];
   }, [peopleDataVersion, personEventCounts, personIndexItems, scopedPersonIndexItems, selectedEventPersonIds, visiblePersonIndex, year]);
   const personSearchResults = useMemo(() => {
     if (!normalizedQuery) {
@@ -7465,6 +7462,7 @@ function App() {
   const agePersonById = useMemo(() => new Map(agePeople.map((person) => [person.id, person])), [agePeople]);
   const normalizedAgeQuery = ageQuery.trim().toLowerCase();
   const ageComparisonItems = useMemo(() => {
+    if (page !== "age") return [];
     return agePeople
       .map((person) => ({
         person,
@@ -7498,7 +7496,7 @@ function App() {
           );
         },
       );
-  }, [ageLineFilter, agePeople, ageRegionFilter, ageRoleFilter, normalizedAgeQuery, year]);
+  }, [page, ageLineFilter, agePeople, ageRegionFilter, ageRoleFilter, normalizedAgeQuery, year]);
   const selectedAgeComparisonItems = selectedAgePersonIds
     .map((personId) => agePersonById.get(personId))
     .filter((person): person is AgePerson => Boolean(person))
@@ -7532,36 +7530,36 @@ function App() {
     }
     return context;
   }, [selectedAgePersonIds, t.agePage.lifeAtYear, t.agePage.recentLife, year, peopleDataVersion]);
+  const livingPeopleForAgeFilters = useMemo(() => page === "age"
+    ? agePeople.filter(person => getAgePersonState(person, year).category === "alive")
+    : [], [page, agePeople, year]);
   const ageRegionCounts = Object.fromEntries(
     ageRegionFilters.map((filter) => [
       filter.id,
-      agePeople.filter((person) =>
+      livingPeopleForAgeFilters.filter((person) =>
         (filter.id === "all" || person.region === filter.id) &&
         matchesAgeLineFilter(person, ageLineFilter) &&
-        matchesAgeRoleFilter(person, ageRoleFilter) &&
-        getAgePersonState(person, year).category === "alive"
+        matchesAgeRoleFilter(person, ageRoleFilter)
       ).length,
     ]),
   ) as Record<AgeRegionFilter, number>;
   const ageLineCounts = Object.fromEntries(
     personIndexFilters.map((filter) => [
       filter.id,
-      agePeople.filter((person) =>
+      livingPeopleForAgeFilters.filter((person) =>
         (ageRegionFilter === "all" || person.region === ageRegionFilter) &&
         matchesAgeLineFilter(person, filter.id) &&
-        matchesAgeRoleFilter(person, ageRoleFilter) &&
-        getAgePersonState(person, year).category === "alive"
+        matchesAgeRoleFilter(person, ageRoleFilter)
       ).length,
     ]),
   ) as Record<PersonIndexFilter, number>;
   const ageRoleCounts = Object.fromEntries(
     personRoleFilters.map((filter) => [
       filter.id,
-      agePeople.filter((person) =>
+      livingPeopleForAgeFilters.filter((person) =>
         (ageRegionFilter === "all" || person.region === ageRegionFilter) &&
         matchesAgeLineFilter(person, ageLineFilter) &&
-        matchesAgeRoleFilter(person, filter.id) &&
-        getAgePersonState(person, year).category === "alive"
+        matchesAgeRoleFilter(person, filter.id)
       ).length,
     ]),
   ) as Record<PersonRoleFilter, number>;
