@@ -18,6 +18,12 @@
       "file": "xiapi-199-200.v1.json",
       "sha256": "acbec7c0d09a7ebe1c2a22236bf71e9309b42ab79bcaf02841256b6103c1689c",
       "status": "active"
+    },
+    {
+      "id": "wancheng-214.v1",
+      "file": "wancheng-214.v1.json",
+      "sha256": "db3675a85bc566a8bfc83b7a19891db1b4cdf519dc132f0c8f9791219d4e01d3",
+      "status": "active"
     }
   ]
 }

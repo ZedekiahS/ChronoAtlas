@@ -72,16 +72,70 @@ test('the rendered sidebar reads names, navigation, garrisons and citations from
   }
 });
 
-test('map links send 南郡 and 下邳郡 to their own active releases in the published years', () => {
+test('map links open each reading only on its published block and years', () => {
   const links = loadReaderReleases(releaseDir.pathname.replace(/^\/([A-Za-z]:)/, '$1')).mapLinks();
   assert.deepEqual(links.map(link => [link.featureId, link.year, link.releaseId, link.placeId]),
     [['南郡', 208, 'red-cliffs-208-209.v2', 'nanjun'], ['南郡', 209, 'red-cliffs-208-209.v2', 'nanjun'],
-     ['下邳郡', 199, 'xiapi-199-200.v1', 'xiapi-commandery'], ['下邳郡', 200, 'xiapi-199-200.v1', 'xiapi-commandery']]);
+     ['下邳郡', 199, 'xiapi-199-200.v1', 'xiapi-commandery'], ['下邳郡', 200, 'xiapi-199-200.v1', 'xiapi-commandery'],
+     ['庐江郡', 214, 'wancheng-214.v1', 'lujiang-commandery']]);
   for (const year of [198, 201]) assert.equal(readerLinkForBlock(links, '下邳郡', year), null);
+  for (const year of [213, 215]) assert.equal(readerLinkForBlock(links, '庐江郡', year), null);
+  assert.equal(readerLinkForBlock(links, '庐江郡-补片', 214), null);
   assert.equal(readerLinkForBlock(links, '南郡', 208)?.releaseId, 'red-cliffs-208-209.v2');
   assert.equal(readerLinkForBlock(links, '南郡', 210), null);
   assert.equal(readerLinkForBlock(links, '江夏郡', 208), null);
   assert.equal(readerLinkForBlock(null, '南郡', 208), null);
+});
+
+test('Wancheng dates the capture, links its participants to passages, and limits control to the city', async t => {
+  const catalog = loadReaderReleases(releaseDir.pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+  const release = catalog.get('wancheng-214.v1').data;
+  const city = release.places.find(p => p.id === 'wancheng');
+  assert.equal(city.kind, 'city');
+  assert.equal(city.parentId, 'lujiang-commandery');
+  assert.deepEqual(release.map.polygonControls, []);
+  assert.deepEqual(release.controls.map(phase => phase.factionId), ['cao-cao-force', 'sun-quan-force']);
+  assert.ok(release.appointments.some(a => a.personId === 'lu-meng' && a.title === '庐江太守' && a.placeId === city.parentId));
+  for (const phase of release.controls) {
+    assert.equal(phase.placeId, city.id);
+    assert.equal(phase.year, 214);
+    assert.equal(phase.fullYearEstablished, false);
+    assert.equal(phase.yearEndEstablished, false);
+  }
+
+  const server = await createServer({
+    configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null },
+  });
+  t.after(() => server.close());
+  const { default: Panel } = await server.ssrLoadModule('/src/reader/MapReadingPanel.tsx');
+  const render = (...trail) => renderToStaticMarkup(createElement(Panel, {
+    release, year: 214, placeId: city.parentId, trail, onTrailChange() {},
+  }));
+
+  const root = render();
+  assert.match(root, /看皖城/);
+  assert.ok(root.includes(release.map.coverageNote));
+  assert.match(release.map.coverageNote, /整郡|全郡|各县/);
+  assert.match(root, /北部|六县/);
+  assert.match(render({ kind: 'place', id: city.id }), /回到庐江/);
+
+  const events = release.events.filter(e => city.eventIds.includes(e.id) && e.startYear === 214 && e.endYear === 214);
+  assert.ok(events.length > 0);
+  const accounts = events.map(e => render({ kind: 'event', id: e.id })).join('');
+  for (const term of ['五月', '闰月', '吴主传', '吕蒙传', '甘宁传']) assert.ok(accounts.includes(term), term);
+  for (const name of ['孙权', '朱光', '吕蒙', '甘宁']) {
+    const person = release.people.find(p => p.name === name);
+    assert.ok(person && events.some(e => e.personIds.includes(person.id)), name);
+    assert.ok(root.includes('>' + name + '<small>'), name);
+    const milestone = person.milestones.find(m => m.year === 214 && events.some(e => e.id === m.eventId));
+    const ref = milestone?.sourceRefs.find(r => r.excerpt);
+    assert.ok(ref, name + ' needs a passage for the 214 event');
+    const trail = { kind: 'person', id: person.id };
+    assert.ok(render(trail).includes(ref.locator), name);
+    const source = render(trail, { kind: 'source', id: ref.sourceId, locator: ref.locator });
+    assert.ok(source.includes('<blockquote>' + ref.excerpt + '</blockquote>'), name);
+    assert.match(source, /oldid=\d+/);
+  }
 });
 
 test('Xiapi shows the current handover, people and passage while keeping Xiaopei outside the commandery', async () => {

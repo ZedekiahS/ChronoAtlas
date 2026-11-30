@@ -1,0 +1,498 @@
+{
+  "format": "chronoatlas-reader-release/1",
+  "id": "wancheng-214.v1",
+  "title": "孙权克皖与庐江太守的任命",
+  "releasedOn": "2026-11-29",
+  "scope": {
+    "years": [
+      214
+    ],
+    "regionIds": [
+      "china"
+    ],
+    "timePolicy": "annual-events-and-attested-phases",
+    "description": "建安十九年，孙权攻克朱光驻守的皖城。沿着城中守方和战后任命，看看这次易手在庐江地图上能画到哪里。"
+  },
+  "sources": [
+    {
+      "id": "sgz47",
+      "title": "三国志",
+      "locator": "卷四十七·吴主传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2602668&title=三國志/卷47#孫權",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "本传用五月、闰月分别记出征和克城，并列出被俘的朱光、董和。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz54",
+      "title": "三国志",
+      "locator": "卷五十四·吕蒙传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2387393&title=三國志/卷54#呂蒙",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "陈寿正文记朱光屯皖、吕蒙荐甘宁、张辽退军，以及战后授官和吕蒙的去向。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz55",
+      "title": "三国志",
+      "locator": "卷五十五·甘宁传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2603286&title=三國志/卷55#甘寧",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "本传从甘宁的行迹写登城与受赏，可以和同书《吕蒙传》对读。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "hhs112",
+      "title": "后汉书",
+      "locator": "志第二十二·郡国四·扬州庐江郡",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2604578&title=後漢書/卷112#廬江郡",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "庐江郡条分别列有舒、寻阳、皖等地。这里借它说明郡和城邑的关系。214 年的守军要查当年的记载。",
+      "display": "citation-and-project-summary"
+    }
+  ],
+  "events": [
+    {
+      "id": "sun-quan-marches-on-wan",
+      "regionId": "china",
+      "startYear": 214,
+      "endYear": 214,
+      "title": "五月，孙权出兵征皖",
+      "summary": "曹操派庐江太守朱光驻皖，开田种稻。吕蒙担心一旦有了收成，朱光的部众就会壮大，向孙权陈说原因。建安十九年五月，孙权亲自出征。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·朱光屯皖开田段",
+          "excerpt": "屯皖，大開稻田"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·建安十九年五月与闰月",
+          "excerpt": "十九年五月，權征皖城。閏月，克之。"
+        }
+      ],
+      "notes": [],
+      "previousId": null,
+      "nextId": "capture-of-wan",
+      "personIds": [
+        "sun-quan",
+        "zhu-guang",
+        "lu-meng"
+      ],
+      "placeIds": [
+        "wancheng",
+        "lujiang-commandery"
+      ]
+    },
+    {
+      "id": "capture-of-wan",
+      "regionId": "china",
+      "startYear": 214,
+      "endYear": 214,
+      "title": "闰月，皖城易手",
+      "summary": "吕蒙推荐甘宁任升城督。甘宁率先登城，吕蒙在后督军。天刚亮时进攻，到早饭时城已攻下。朱光和参军董和被俘。张辽赶到夹石，得知皖城已失，便退了回去。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·建安十九年五月与闰月",
+          "excerpt": "十九年五月，權征皖城。閏月，克之。"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·克皖后所俘官员",
+          "excerpt": "獲廬江太守朱光及參軍董和"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·吕蒙推荐甘宁段",
+          "excerpt": "蒙乃薦甘寧為升城督"
+        },
+        {
+          "sourceId": "sgz55",
+          "locator": "甘宁传·攻皖登城段",
+          "excerpt": "身緣城，爲吏士先"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·张辽至夹石段",
+          "excerpt": "聞城已拔，乃退"
+        }
+      ],
+      "notes": [],
+      "previousId": "sun-quan-marches-on-wan",
+      "nextId": "lu-meng-appointed",
+      "personIds": [
+        "sun-quan",
+        "zhu-guang",
+        "lu-meng",
+        "gan-ning",
+        "zhang-liao",
+        "dong-he-wan"
+      ],
+      "placeIds": [
+        "wancheng",
+        "lujiang-commandery"
+      ]
+    },
+    {
+      "id": "lu-meng-appointed",
+      "regionId": "china",
+      "startYear": 214,
+      "endYear": 214,
+      "title": "城破之后，吕蒙任庐江太守",
+      "summary": "孙权按战功任吕蒙为庐江太守，甘宁获授折冲将军。《吕蒙传》随后记吕蒙回到寻阳。《郡国志》在庐江郡下分列皖、舒等地。这次战事能确认皖城换了守方，其他县在何时由谁接管，三篇本传均未交代。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·破皖后授官段",
+          "excerpt": "即拜廬江太守"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·受任后返回寻阳段",
+          "excerpt": "蒙還尋陽"
+        },
+        {
+          "sourceId": "sgz55",
+          "locator": "甘宁传·克皖后论功段",
+          "excerpt": "寧次之，拜折衝將軍。"
+        },
+        {
+          "sourceId": "hhs112",
+          "locator": "郡国志四·扬州庐江郡所领城邑，舒、皖两条",
+          "excerpt": "皖，有鐵。"
+        }
+      ],
+      "notes": [],
+      "previousId": "capture-of-wan",
+      "nextId": null,
+      "personIds": [
+        "sun-quan",
+        "lu-meng",
+        "gan-ning"
+      ],
+      "placeIds": [
+        "wancheng",
+        "lujiang-commandery"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "sun-quan",
+      "name": "孙权",
+      "title": "五月亲征皖城",
+      "milestones": [
+        {
+          "id": "sun-quan-sun-quan-marches-on-wan",
+          "year": 214,
+          "title": "亲征朱光驻守的皖城",
+          "eventId": "sun-quan-marches-on-wan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz47",
+              "locator": "吴主传·建安十九年五月与闰月",
+              "excerpt": "十九年五月，權征皖城。閏月，克之。"
+            }
+          ]
+        },
+        {
+          "id": "sun-quan-lu-meng-appointed",
+          "year": 214,
+          "title": "克城后任吕蒙为庐江太守",
+          "eventId": "lu-meng-appointed",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz54",
+              "locator": "吕蒙传·破皖后授官段",
+              "excerpt": "即拜廬江太守"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zhu-guang",
+      "name": "朱光",
+      "title": "曹操所任庐江太守，驻守皖城",
+      "milestones": [
+        {
+          "id": "zhu-guang-sun-quan-marches-on-wan",
+          "year": 214,
+          "title": "驻皖开田",
+          "eventId": "sun-quan-marches-on-wan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz54",
+              "locator": "吕蒙传·朱光屯皖开田段",
+              "excerpt": "屯皖，大開稻田"
+            }
+          ]
+        },
+        {
+          "id": "zhu-guang-capture-of-wan",
+          "year": 214,
+          "title": "闰月城破时被俘",
+          "eventId": "capture-of-wan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz47",
+              "locator": "吴主传·克皖后所俘官员",
+              "excerpt": "獲廬江太守朱光及參軍董和"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lu-meng",
+      "name": "吕蒙",
+      "title": "请征皖城，战后任庐江太守",
+      "milestones": [
+        {
+          "id": "lu-meng-capture-of-wan",
+          "year": 214,
+          "title": "荐甘宁登城，随军克皖",
+          "eventId": "capture-of-wan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz54",
+              "locator": "吕蒙传·吕蒙推荐甘宁段",
+              "excerpt": "蒙乃薦甘寧為升城督"
+            }
+          ]
+        },
+        {
+          "id": "lu-meng-lu-meng-appointed",
+          "year": 214,
+          "title": "战后受任庐江太守，传中又记他回到寻阳",
+          "eventId": "lu-meng-appointed",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz54",
+              "locator": "吕蒙传·破皖后授官段",
+              "excerpt": "即拜廬江太守"
+            },
+            {
+              "sourceId": "sgz54",
+              "locator": "吕蒙传·受任后返回寻阳段",
+              "excerpt": "蒙還尋陽"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gan-ning",
+      "name": "甘宁",
+      "title": "攻皖时任升城督",
+      "milestones": [
+        {
+          "id": "gan-ning-capture-of-wan",
+          "year": 214,
+          "title": "率先登上皖城",
+          "eventId": "capture-of-wan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz55",
+              "locator": "甘宁传·攻皖登城段",
+              "excerpt": "身緣城，爲吏士先"
+            },
+            {
+              "sourceId": "sgz54",
+              "locator": "吕蒙传·吕蒙推荐甘宁段",
+              "excerpt": "蒙乃薦甘寧為升城督"
+            }
+          ]
+        },
+        {
+          "id": "gan-ning-lu-meng-appointed",
+          "year": 214,
+          "title": "论功受拜折冲将军",
+          "eventId": "lu-meng-appointed",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz55",
+              "locator": "甘宁传·克皖后论功段",
+              "excerpt": "寧次之，拜折衝將軍。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zhang-liao",
+      "name": "张辽",
+      "title": "进至夹石，闻皖城已破而退",
+      "milestones": [
+        {
+          "id": "zhang-liao-capture-of-wan",
+          "year": 214,
+          "title": "到夹石时得知皖城已失，随即退军",
+          "eventId": "capture-of-wan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz54",
+              "locator": "吕蒙传·张辽至夹石段",
+              "excerpt": "聞城已拔，乃退"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dong-he-wan",
+      "name": "董和",
+      "title": "皖城陷落时被俘的参军",
+      "milestones": [
+        {
+          "id": "dong-he-wan-capture-of-wan",
+          "year": 214,
+          "title": "与朱光同被俘，《吴主传》记其官为参军",
+          "eventId": "capture-of-wan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz47",
+              "locator": "吴主传·克皖后所俘官员",
+              "excerpt": "獲廬江太守朱光及參軍董和"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "lujiang-commandery",
+      "name": "庐江郡",
+      "kind": "commandery",
+      "parentId": null,
+      "eventIds": [
+        "sun-quan-marches-on-wan",
+        "capture-of-wan",
+        "lu-meng-appointed"
+      ],
+      "personIds": [
+        "sun-quan",
+        "zhu-guang",
+        "lu-meng",
+        "gan-ning",
+        "zhang-liao",
+        "dong-he-wan"
+      ]
+    },
+    {
+      "id": "wancheng",
+      "name": "皖城",
+      "kind": "city",
+      "parentId": "lujiang-commandery",
+      "eventIds": [
+        "sun-quan-marches-on-wan",
+        "capture-of-wan",
+        "lu-meng-appointed"
+      ],
+      "personIds": [
+        "sun-quan",
+        "zhu-guang",
+        "lu-meng",
+        "gan-ning",
+        "zhang-liao",
+        "dong-he-wan"
+      ]
+    }
+  ],
+  "factions": [
+    {
+      "id": "cao-cao-force",
+      "name": "曹操势力"
+    },
+    {
+      "id": "sun-quan-force",
+      "name": "孙权势力"
+    }
+  ],
+  "controls": [
+    {
+      "id": "wan-before-capture",
+      "placeId": "wancheng",
+      "factionId": "cao-cao-force",
+      "year": 214,
+      "kind": "city-garrison",
+      "timeLabel": "孙权出兵前",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "曹操任朱光为庐江太守，派他屯驻皖城，在当地开垦稻田。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·朱光屯皖开田段",
+          "excerpt": "屯皖，大開稻田"
+        }
+      ]
+    },
+    {
+      "id": "wan-after-capture",
+      "placeId": "wancheng",
+      "factionId": "sun-quan-force",
+      "year": 214,
+      "kind": "city-garrison",
+      "timeLabel": "建安十九年闰月，城破时",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "孙权军攻克皖城，俘获朱光。交接能落实到这一座城。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·建安十九年五月与闰月",
+          "excerpt": "十九年五月，權征皖城。閏月，克之。"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·克皖后所俘官员",
+          "excerpt": "獲廬江太守朱光及參軍董和"
+        },
+        {
+          "sourceId": "sgz55",
+          "locator": "甘宁传·攻皖登城段",
+          "excerpt": "身緣城，爲吏士先"
+        }
+      ]
+    }
+  ],
+  "appointments": [
+    {
+      "id": "lu-meng-lujiang-214",
+      "personId": "lu-meng",
+      "placeId": "lujiang-commandery",
+      "year": 214,
+      "title": "庐江太守",
+      "summary": "皖城攻克后，孙权任吕蒙为庐江太守。《吕蒙传》随后记他回到寻阳。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·破皖后授官段",
+          "excerpt": "即拜廬江太守"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·受任后返回寻阳段",
+          "excerpt": "蒙還尋陽"
+        }
+      ]
+    }
+  ],
+  "map": {
+    "geometry": null,
+    "polygonControls": [],
+    "featureLinks": [
+      {
+        "featureId": "庐江郡",
+        "placeId": "lujiang-commandery"
+      }
+    ],
+    "coverageNote": "庐江辖有多处城邑。《吴主传》明确记下攻克的是皖城，《吕蒙传》记吕蒙受任庐江太守后回到寻阳。史书没有逐县记录这次交接，北部地块及整郡的实际归属仍待考。",
+    "timeNote": "五月是出征之月，闰月是克城之月。两条守方记载分别对应战前与城破时。"
+  }
+}
