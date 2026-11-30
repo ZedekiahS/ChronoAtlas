@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { loadReaderReleases, createReaderReleaseHandler, validateReaderRelease } from './lib/reader-releases.mjs';
 import { readerLinkForBlock, readingTrailForBlock } from '../src/reader/navigation.ts';
+import { factionForReaderId } from '../src/reader/factions.ts';
 
 const releaseDir = new URL('../data/reader-releases/', import.meta.url);
 
@@ -71,14 +72,56 @@ test('the rendered sidebar reads names, navigation, garrisons and citations from
   }
 });
 
-test('map links send 南郡 208–209 to the latest active release', () => {
+test('map links send 南郡 and 下邳郡 to their own active releases in the published years', () => {
   const links = loadReaderReleases(releaseDir.pathname.replace(/^\/([A-Za-z]:)/, '$1')).mapLinks();
   assert.deepEqual(links.map(link => [link.featureId, link.year, link.releaseId, link.placeId]),
-    [['南郡', 208, 'red-cliffs-208-209.v2', 'nanjun'], ['南郡', 209, 'red-cliffs-208-209.v2', 'nanjun']]);
+    [['南郡', 208, 'red-cliffs-208-209.v2', 'nanjun'], ['南郡', 209, 'red-cliffs-208-209.v2', 'nanjun'],
+     ['下邳郡', 199, 'xiapi-199-200.v1', 'xiapi-commandery'], ['下邳郡', 200, 'xiapi-199-200.v1', 'xiapi-commandery']]);
+  for (const year of [198, 201]) assert.equal(readerLinkForBlock(links, '下邳郡', year), null);
   assert.equal(readerLinkForBlock(links, '南郡', 208)?.releaseId, 'red-cliffs-208-209.v2');
   assert.equal(readerLinkForBlock(links, '南郡', 210), null);
   assert.equal(readerLinkForBlock(links, '江夏郡', 208), null);
   assert.equal(readerLinkForBlock(null, '南郡', 208), null);
+});
+
+test('Xiapi shows the current handover, people and passage while keeping Xiaopei outside the commandery', async () => {
+  const catalog = loadReaderReleases(releaseDir.pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+  const release = catalog.get('xiapi-199-200.v1').data;
+  const [first, second] = release.events;
+  assert.equal(first.nextId, second.id);
+  assert.equal(second.previousId, first.id);
+  assert.equal(release.places.find(p => p.id === 'xiaopei').parentId, null);
+  assert.deepEqual(release.map.polygonControls, []);
+  assert.deepEqual(release.controls.map(c => [c.year, c.placeId, factionForReaderId(c.factionId)?.id, c.fullYearEstablished]),
+    [[199, 'xiapi-city', '蜀汉', false], [200, 'xiapi-city', '曹操', false]]);
+  const server = await createServer({
+    configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null },
+  });
+  try {
+    const { default: Panel } = await server.ssrLoadModule('/src/reader/MapReadingPanel.tsx');
+    const render = (year, trail = []) => renderToStaticMarkup(createElement(Panel, {
+      release, placeId: 'xiapi-commandery', year, trail, onTrailChange() {},
+    }));
+    for (const [year, event, other, person, absent, excerpt] of [
+      [199, first, second, '车胄', '曹操', '留關羽守下邳，而身還小沛。'],
+      [200, second, first, '曹操', '车胄', '備將關羽屯下邳，復進攻之，羽降。'],
+    ]) {
+      const root = render(year);
+      const phase = release.controls.find(c => c.year === year);
+      assert.ok(root.indexOf(phase.summary) >= 0 && root.indexOf(phase.summary) < root.indexOf('其他年份的驻守记载'));
+      assert.ok(root.includes(event.title) && !root.includes(other.title));
+      assert.ok(root.includes('>' + person + '<small>') && !root.includes('>' + absent + '<small>'));
+      const source = phase.sourceRefs[0];
+      const detail = render(year, [{ kind: 'event', id: event.id }, { kind: 'source', id: source.sourceId, locator: source.locator }]);
+      assert.ok(detail.includes('<blockquote>' + excerpt + '</blockquote>'));
+      assert.ok(detail.includes('oldid='));
+    }
+    assert.ok(render(199, [{ kind: 'event', id: first.id }]).includes('小沛'));
+    assert.doesNotMatch(render(199), /看小沛/);
+    assert.match(render(200, [{ kind: 'event', id: second.id }]), /《关羽传》记曹操擒羽而归/);
+  } finally {
+    await server.close();
+  }
 });
 
 test('a new release for another block needs no code change, only an index entry', () => {

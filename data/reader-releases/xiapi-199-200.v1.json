@@ -1,0 +1,365 @@
+{
+  "format": "chronoatlas-reader-release/1",
+  "id": "xiapi-199-200.v1",
+  "title": "下邳城的两次易手",
+  "releasedOn": "2026-11-29",
+  "scope": {
+    "years": [
+      199,
+      200
+    ],
+    "regionIds": [
+      "china"
+    ],
+    "timePolicy": "annual-events-and-attested-phases",
+    "description": "从关羽守城到曹操东征，沿着下邳城的守方读建安四年、五年的徐州局势。"
+  },
+  "sources": [
+    {
+      "id": "sgz32",
+      "title": "三国志",
+      "locator": "卷三十二·先主传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2583378&title=三國志/卷32",
+      "edition": "维基文库固定数字转写本，节引陈寿正文。",
+      "readingNote": "留关羽守下邳、刘备还小沛，两人的去处分见于同一句。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz01",
+      "title": "三国志",
+      "locator": "卷一·武帝纪",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2585429&title=三國志/卷01",
+      "edition": "维基文库固定数字转写本，节引陈寿正文。",
+      "readingNote": "建安五年事系于春正月，「公」指曹操。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz36",
+      "title": "三国志",
+      "locator": "卷三十六·关羽传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2583383&title=三國志/卷36",
+      "edition": "维基文库固定数字转写本，节引陈寿正文。",
+      "readingNote": "「行太守事」指代行太守职务。此传与《武帝纪》记述的是同一次东征。",
+      "display": "citation-and-project-summary"
+    }
+  ],
+  "events": [
+    {
+      "id": "liubei-takes-xiapi",
+      "regionId": "china",
+      "startYear": 199,
+      "endYear": 199,
+      "title": "刘备取下邳，留关羽守城",
+      "summary": "刘备到下邳后，朱灵等人还军。刘备杀徐州刺史车胄，把下邳城交给关羽驻守，自己返回小沛。《关羽传》还记载，关羽在下邳代行太守职务。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传·刘备据下邳段",
+          "excerpt": "先主乃殺徐州刺史車冑"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传·朱灵还军以后",
+          "excerpt": "留關羽守下邳，而身還小沛。"
+        },
+        {
+          "sourceId": "sgz36",
+          "locator": "关羽传·刘备留守段",
+          "excerpt": "使羽守下邳城，行太守事"
+        }
+      ],
+      "notes": [],
+      "previousId": null,
+      "nextId": "caocao-takes-xiapi",
+      "personIds": [
+        "liu-bei",
+        "guan-yu",
+        "che-zhou"
+      ],
+      "placeIds": [
+        "xiapi-city",
+        "xiaopei",
+        "xiapi-commandery"
+      ]
+    },
+    {
+      "id": "caocao-takes-xiapi",
+      "regionId": "china",
+      "startYear": 200,
+      "endYear": 200,
+      "title": "曹操东征，关羽降于下邳",
+      "summary": "建安五年正月，曹操率军东征，击败刘备。刘备投奔袁绍，关羽仍守下邳。曹军接着攻城，《武帝纪》记关羽投降，《关羽传》记曹操擒羽而归。两传都把这次守城的结局记在曹操东征之后。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪·建安五年春正月，刘备兵败段",
+          "excerpt": "備走奔紹"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪·建安五年春正月，曹操进攻下邳段",
+          "excerpt": "備將關羽屯下邳，復進攻之，羽降。"
+        },
+        {
+          "sourceId": "sgz36",
+          "locator": "关羽传·建安五年东征段",
+          "excerpt": "曹公禽羽以歸"
+        }
+      ],
+      "notes": [],
+      "previousId": "liubei-takes-xiapi",
+      "nextId": null,
+      "personIds": [
+        "cao-cao",
+        "guan-yu",
+        "liu-bei"
+      ],
+      "placeIds": [
+        "xiapi-city",
+        "xiapi-commandery"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "liu-bei",
+      "name": "刘备",
+      "title": "据下邳后，亲自还屯小沛",
+      "milestones": [
+        {
+          "id": "liu-bei-199",
+          "year": 199,
+          "title": "杀车胄，留关羽守下邳，自己还小沛",
+          "eventId": "liubei-takes-xiapi",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "先主传·刘备据下邳段",
+              "excerpt": "先主乃殺徐州刺史車冑"
+            },
+            {
+              "sourceId": "sgz32",
+              "locator": "先主传·朱灵还军以后",
+              "excerpt": "留關羽守下邳，而身還小沛。"
+            }
+          ]
+        },
+        {
+          "id": "liu-bei-200",
+          "year": 200,
+          "title": "东征中兵败，投奔袁绍",
+          "eventId": "caocao-takes-xiapi",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "武帝纪·建安五年春正月，刘备兵败段",
+              "excerpt": "備走奔紹"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guan-yu",
+      "name": "关羽",
+      "title": "刘备留在下邳的守将",
+      "milestones": [
+        {
+          "id": "guan-yu-199",
+          "year": 199,
+          "title": "守下邳城，代行太守职务",
+          "eventId": "liubei-takes-xiapi",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz36",
+              "locator": "关羽传·刘备留守段",
+              "excerpt": "使羽守下邳城，行太守事"
+            }
+          ]
+        },
+        {
+          "id": "guan-yu-200",
+          "year": 200,
+          "title": "曹军攻下邳时降于曹操",
+          "eventId": "caocao-takes-xiapi",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "武帝纪·建安五年春正月，曹操进攻下邳段",
+              "excerpt": "備將關羽屯下邳，復進攻之，羽降。"
+            },
+            {
+              "sourceId": "sgz36",
+              "locator": "关羽传·建安五年东征段",
+              "excerpt": "曹公禽羽以歸"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "che-zhou",
+      "name": "车胄",
+      "title": "徐州刺史",
+      "milestones": [
+        {
+          "id": "che-zhou-199",
+          "year": 199,
+          "title": "刘备据下邳时被杀",
+          "eventId": "liubei-takes-xiapi",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "先主传·刘备据下邳段",
+              "excerpt": "先主乃殺徐州刺史車冑"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cao-cao",
+      "name": "曹操",
+      "title": "建安五年正月率军东征",
+      "milestones": [
+        {
+          "id": "cao-cao-200",
+          "year": 200,
+          "title": "击败刘备，进攻关羽所守的下邳",
+          "eventId": "caocao-takes-xiapi",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "武帝纪·建安五年春正月，刘备兵败段",
+              "excerpt": "備走奔紹"
+            },
+            {
+              "sourceId": "sgz01",
+              "locator": "武帝纪·建安五年春正月，曹操进攻下邳段",
+              "excerpt": "備將關羽屯下邳，復進攻之，羽降。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "xiapi-commandery",
+      "name": "下邳郡",
+      "kind": "commandery",
+      "parentId": null,
+      "eventIds": [
+        "liubei-takes-xiapi",
+        "caocao-takes-xiapi"
+      ],
+      "personIds": [
+        "liu-bei",
+        "guan-yu",
+        "che-zhou",
+        "cao-cao"
+      ]
+    },
+    {
+      "id": "xiapi-city",
+      "name": "下邳城",
+      "kind": "city",
+      "parentId": "xiapi-commandery",
+      "eventIds": [
+        "liubei-takes-xiapi",
+        "caocao-takes-xiapi"
+      ],
+      "personIds": [
+        "liu-bei",
+        "guan-yu",
+        "che-zhou",
+        "cao-cao"
+      ]
+    },
+    {
+      "id": "xiaopei",
+      "name": "小沛",
+      "kind": "city",
+      "parentId": null,
+      "eventIds": [
+        "liubei-takes-xiapi"
+      ],
+      "personIds": [
+        "liu-bei"
+      ]
+    }
+  ],
+  "factions": [
+    {
+      "id": "liu-bei-force",
+      "name": "刘备势力"
+    },
+    {
+      "id": "cao-cao-force",
+      "name": "曹操势力"
+    }
+  ],
+  "controls": [
+    {
+      "id": "xiapi-199-guan-yu",
+      "placeId": "xiapi-city",
+      "factionId": "liu-bei-force",
+      "year": 199,
+      "kind": "city-garrison",
+      "timeLabel": "刘备杀车胄后",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "刘备留下关羽守下邳城，自己回到小沛。两人分别驻在两处。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传·朱灵还军以后",
+          "excerpt": "留關羽守下邳，而身還小沛。"
+        },
+        {
+          "sourceId": "sgz36",
+          "locator": "关羽传·刘备留守段",
+          "excerpt": "使羽守下邳城，行太守事"
+        }
+      ]
+    },
+    {
+      "id": "xiapi-200-cao-cao",
+      "placeId": "xiapi-city",
+      "factionId": "cao-cao-force",
+      "year": 200,
+      "kind": "city-garrison",
+      "timeLabel": "建安五年正月，曹军攻城时",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "关羽守下邳。曹操先击败刘备，再进攻下邳，关羽降，城由曹军取得。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪·建安五年春正月，曹操进攻下邳段",
+          "excerpt": "備將關羽屯下邳，復進攻之，羽降。"
+        },
+        {
+          "sourceId": "sgz36",
+          "locator": "关羽传·建安五年东征段",
+          "excerpt": "曹公禽羽以歸"
+        }
+      ]
+    }
+  ],
+  "appointments": [],
+  "map": {
+    "geometry": null,
+    "polygonControls": [],
+    "featureLinks": [
+      {
+        "featureId": "下邳郡",
+        "placeId": "xiapi-commandery"
+      }
+    ],
+    "coverageNote": "史书能指出谁守下邳城。下邳郡其他各县在这两年分别归谁，仍待逐地考证。",
+    "timeNote": "这里按史书所记的先后列出城中守方。199 年交接的具体月份待考，200 年的东征可系于正月。"
+  }
+}

@@ -6261,7 +6261,10 @@ function App() {
       return;
     }
     if (chinaControlDbStatus !== "ready") return;
-    const timer = window.setTimeout(() => setYear(year + 1), 1500);
+    const timer = window.setTimeout(() => {
+      setReadingOrigin(null);
+      setYear(year + 1);
+    }, 1500);
     return () => window.clearTimeout(timer);
   }, [mapPlaying, canPlayMap, year, playbackEnd, chinaControlDbStatus]);
   useEffect(() => {
@@ -6276,7 +6279,10 @@ function App() {
       setMapPlaying(false);
       return;
     }
-    if (year === playbackEnd) setYear(playbackStart);
+    if (year === playbackEnd) {
+      setReadingOrigin(null);
+      setYear(playbackStart);
+    }
     setComparisonMode("handovers");
     setMapPlaying(true);
   }

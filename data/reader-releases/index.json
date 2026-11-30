@@ -12,6 +12,12 @@
       "file": "red-cliffs-208-209.v2.json",
       "sha256": "30f095b38e38f94663323c3a6ec3589a024edbf7b5e6153a8101440652d1821b",
       "status": "active"
+    },
+    {
+      "id": "xiapi-199-200.v1",
+      "file": "xiapi-199-200.v1.json",
+      "sha256": "acbec7c0d09a7ebe1c2a22236bf71e9309b42ab79bcaf02841256b6103c1689c",
+      "status": "active"
     }
   ]
 }

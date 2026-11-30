@@ -282,6 +282,7 @@
     {
       "id": "蜀汉",
       "slug": "shu-han",
+      "readerFactionId": "liu-bei-force",
       "kind": "polity",
       "color": "#c4a040",
       "names": [

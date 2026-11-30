@@ -92,37 +92,44 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
       <button onClick={() => navigate(changeReading(panels, { kind: "source", id: ref.sourceId, locator: ref.locator }))}><BookOpen size={16} /><span>{sourceName(ref.sourceId)}<small>{ref.locator}</small></span><ChevronRight size={16} /></button>
     </li>)}</ul>;
   }
-  function eventLinks(ids: string[]) {
-    const events = release.events.filter(e => ids.includes(e.id) && e.startYear <= year && e.endYear >= year);
-    return <ul className="reader-event-list">{events.map(e => <li key={e.id}><button onClick={() => open("event", e.id)}><span><small>{e.startYear === e.endYear ? e.startYear : `${e.startYear}—${e.endYear}`} 年</small>{e.title}</span><ArrowRight size={18} /></button></li>)}</ul>;
+  function phaseList(phases: ReaderRelease["controls"]) {
+    return <ol className="reader-life">{phases.map(phase => <li key={phase.id} className={phase.year === year ? "is-current" : ""}>
+      <div className="reader-life-year">{phase.year} 年{phase.year === year && <span>地图当前年份</span>}</div>
+      <p className="reader-faction-line"><span className="reader-dot" style={{ background: factionForReaderId(phase.factionId)?.color }} />
+        {phase.year === year ? <button className="reader-text-link" onClick={() => open("faction", phase.factionId)}>{factionName(phase.factionId)}</button> : factionName(phase.factionId)}
+        {" · "}{placeName(phase.placeId)} · {phase.timeLabel}</p>
+      <p>{phase.summary}</p>
+      <details><summary>查看 {phase.year} 年的出处</summary>{refs(phase.sourceRefs)}</details>
+    </li>)}</ol>;
   }
   function renderPanel() {
     if (current.kind === "place") {
       const place = release.places.find(p => p.id === current.id);
       const parent = release.places.find(p => p.id === place?.parentId);
       const children = release.places.filter(p => p.parentId === current.id);
-      if (place) return <><h2 ref={panelHeading} tabIndex={-1}>{place.name}<span>{place.kind === "city" ? "城邑" : "郡域"}</span></h2>
-        <p className="reader-intro">{release.scope.description || release.title}</p>
-        <div className="reader-place-switch">
-          {parent && <button onClick={() => selectPlace(parent.id)}><MapPinned size={16} />回到{parent.name}<ArrowRight size={16} /></button>}
-          {children.map(child => <button key={child.id} onClick={() => selectPlace(child.id)}><MapPinned size={16} />看{child.name}<ArrowRight size={16} /></button>)}
-        </div>
-        {localPhases.length > 0 && <section><h3>驻守记载</h3><ol className="reader-life">
-          {localPhases.map(phase => <li key={phase.id} className={phase.year === year ? "is-current" : ""}>
-            <div className="reader-life-year">{phase.year} 年{phase.year === year && <span>地图当前年份</span>}</div>
-            <p className="reader-faction-line"><span className="reader-dot" style={{ background: factionForReaderId(phase.factionId)?.color }} />
-              {phase.year === year ? <button className="reader-text-link" onClick={() => open("faction", phase.factionId)}>{factionName(phase.factionId)}</button> : factionName(phase.factionId)}
-              {" · "}{placeName(phase.placeId)} · {phase.timeLabel}</p>
-            <p>{phase.summary}</p>
-            <details><summary>查看 {phase.year} 年的出处</summary>{refs(phase.sourceRefs)}</details>
-          </li>)}
-        </ol><p className="reader-note">{release.map.timeNote}</p></section>}
-        {place.kind === "commandery" && <p className="reader-note">{release.map.coverageNote}</p>}
-        <section><h3>这一年的相关事件</h3>{eventLinks(place.eventIds)}</section>
-        {place.personIds.length > 0 && <section><h3>{place.name}相关人物</h3>{peopleById(place.personIds).map(person =>
-          <button key={person.id} className="reader-person-link" onClick={() => open("person", person.id)}><UserRound size={20} /><span>{person.name}<small>{person.title}</small></span><ArrowRight size={18} /></button>
-        )}</section>}
-      </>;
+      if (place) {
+        const events = release.events.filter(e => place.eventIds.includes(e.id) && e.startYear <= year && e.endYear >= year);
+        const eventPeople = new Set(events.flatMap(e => e.personIds));
+        const people = peopleById(place.personIds).filter(p => eventPeople.has(p.id)
+          || p.milestones.some(m => m.year === year && m.eventId && place.eventIds.includes(m.eventId)));
+        const otherPhases = localPhases.filter(phase => phase.year !== year);
+        return <><h2 ref={panelHeading} tabIndex={-1}>{place.name}<span>{place.kind === "city" ? "城邑" : "郡域"}</span></h2>
+          <p className="reader-intro">{release.scope.description || release.title}</p>
+          <div className="reader-place-switch">
+            {parent && <button onClick={() => selectPlace(parent.id)}><MapPinned size={16} />回到{parent.name}<ArrowRight size={16} /></button>}
+            {children.map(child => <button key={child.id} onClick={() => selectPlace(child.id)}><MapPinned size={16} />看{child.name}<ArrowRight size={16} /></button>)}
+          </div>
+          {localPhases.length > 0 && <section><h3>驻守记载</h3>
+            {currentPhases.length > 0 ? phaseList(currentPhases) : <p>这一年在此地尚无已整理的驻守记录。</p>}
+            {otherPhases.length > 0 && <details key={year}><summary>其他年份的驻守记载</summary>{phaseList(otherPhases)}</details>}
+            <p className="reader-note">{release.map.timeNote}</p></section>}
+          {place.kind === "commandery" && <p className="reader-note">{release.map.coverageNote}</p>}
+          {events.length > 0 && <section><h3>这一年的相关事件</h3><ul className="reader-event-list">{events.map(e => <li key={e.id}><button onClick={() => open("event", e.id)}><span><small>{e.startYear === e.endYear ? e.startYear : `${e.startYear}—${e.endYear}`} 年</small>{e.title}</span><ArrowRight size={18} /></button></li>)}</ul></section>}
+          {people.length > 0 && <section><h3>{place.name}相关人物</h3>{people.map(person =>
+            <button key={person.id} className="reader-person-link" onClick={() => open("person", person.id)}><UserRound size={20} /><span>{person.name}<small>{person.title}</small></span><ArrowRight size={18} /></button>
+          )}</section>}
+        </>;
+      }
     }
     if (current.kind === "event") {
       const event = release.events.find(e => e.id === current.id);
