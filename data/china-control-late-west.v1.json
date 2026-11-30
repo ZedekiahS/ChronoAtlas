@@ -685,6 +685,7 @@
       "featureId": "jin-280-317:安定郡",
       "year": 311,
       "place": "临泾、阴密",
+      "handoverPlace": "临泾",
       "phases": [
         {
           "when": "长安初陷",
@@ -776,6 +777,7 @@
       "featureId": "jin-280-317:冯翊郡",
       "year": 315,
       "place": "冯翊郡府",
+      "handoverPlace": "冯翊郡府",
       "phases": [
         {
           "when": "汉军再攻关中前",
@@ -798,6 +800,7 @@
       "featureId": "jin-280-317:北地郡",
       "year": 316,
       "place": "北地郡城",
+      "handoverPlace": "北地郡城",
       "phases": [
         {
           "when": "七月",

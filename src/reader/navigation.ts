@@ -1,6 +1,6 @@
-export const RELEASE_ID = "red-cliffs-208-209.v1";
+export const RELEASE_ID = "red-cliffs-208-209.v2";
 export const DEFAULT_MAP_VIEW = "0 0 100 80";
-export type Panel = { kind: "place" | "event" | "person" | "source" | "faction"; id: string };
+export type Panel = { kind: "place" | "event" | "person" | "faction"; id: string } | { kind: "source"; id: string; locator?: string };
 export type ChinaMapMode = "political" | "terrain" | "three-d" | "commandery";
 export type ChinaMapLocation = { year: number; block: string | null; view: string; faction: string; trail: Panel[]; colorMode?: "faction" | "province"; province?: string; mapMode?: ChinaMapMode };
 export type ChinaPlaceLocation = { year: number; block: string | null; fromMap: ChinaMapLocation | null };
@@ -17,7 +17,7 @@ export function normalizeMapView(value: string | null): string {
 }
 export function readChinaMapLocation(search: string): ChinaMapLocation | null {
   const params = new URLSearchParams(search);
-  const legacy = params.get("reading") === RELEASE_ID;
+  const legacy = params.get("reading") === "red-cliffs-208-209.v1";
   if (params.get("page") !== "china" && !legacy) return null;
   const requestedYear = Number(params.get("year"));
   const year = Number.isInteger(requestedYear) && requestedYear >= 184 && requestedYear <= 317 ? requestedYear : 220;
@@ -63,6 +63,19 @@ export function chinaPlaceUrl(state: ChinaPlaceLocation): string {
   return `?${params}`;
 }
 export function changeReading(trail: Panel[], panel: Panel): Panel[] { return [...trail, panel].slice(-12); }
+export type ReaderMapLink = { featureId: string; year: number; releaseId: string; placeId: string };
+/** The published reading for a map block in a year, from /api/reader/map-links. */
+export function readerLinkForBlock(links: readonly ReaderMapLink[] | null, block: string | null, year: number): ReaderMapLink | null {
+  if (!links || !block) return null;
+  return links.find(link => link.featureId === block && link.year === year) ?? null;
+}
+export function readingTrailForBlock(links: readonly ReaderMapLink[] | null, origin: Pick<ChinaMapLocation, "block" | "year" | "trail"> | null, block: string | null, year: number): Panel[] {
+  if (!origin?.trail.length || origin.block !== block) return [];
+  if (origin.year === year) return origin.trail;
+  const from = readerLinkForBlock(links, block, origin.year);
+  const to = readerLinkForBlock(links, block, year);
+  return from && to && from.releaseId === to.releaseId && from.placeId === to.placeId ? origin.trail : [];
+}
 export function publishedPlaceForBlock(release: { scope: { years: number[] }; map: { featureLinks: { featureId: string; placeId: string }[] } } | null, block: string | null, year: number): string | null {
   if (!release?.scope.years.includes(year)) return null;
   return release.map.featureLinks.find(link => link.featureId === block)?.placeId ?? null;

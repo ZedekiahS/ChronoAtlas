@@ -689,6 +689,7 @@
       "featureId": "jin-280-317:辽东郡",
       "year": 311,
       "place": "辽东郡西安平",
+      "handoverPlace": "西安平",
       "phases": [
         {
           "when": "此前",
@@ -787,6 +788,7 @@
       "featureId": "jin-280-317:淮南郡",
       "year": 311,
       "place": "寿春军府",
+      "handoverPlace": "寿春",
       "phases": [
         {
           "when": "战前",
@@ -810,6 +812,7 @@
       "featureId": "jin-280-317:扬州-吴",
       "year": 305,
       "place": "历阳",
+      "handoverPlace": "历阳",
       "phases": [
         {
           "when": "起事前",

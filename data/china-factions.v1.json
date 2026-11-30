@@ -1,0 +1,709 @@
+{
+  "schemaVersion": 1,
+  "description": "中国地图势力实体。id 与控制数据中的 controller 字符串一致；slug 供数据库和链接使用。names 为按年份的显示名，未覆盖的年份显示 id。templateTenure 限定旧底图记录可信的年份。personPolityAliases 把人物 primary_polity 中的写法对应到势力。",
+  "kinds": {
+    "court": "朝廷",
+    "polity": "政权",
+    "warlord": "军阀集团",
+    "regional": "地方势力",
+    "rebel": "起事或叛军",
+    "group": "部众",
+    "aggregate": "多方势力的统称，不能当作单一守方",
+    "ethnonym-label": "地域或族群称呼，不能确定整块地区的守方"
+  },
+  "factions": [
+    {
+      "id": "东汉",
+      "slug": "eastern-han-court",
+      "kind": "court",
+      "color": "#ae684d",
+      "personPolityAliases": [
+        "东汉",
+        "东汉朝廷"
+      ]
+    },
+    {
+      "id": "董卓",
+      "slug": "dong-zhuo",
+      "kind": "warlord",
+      "color": "#9a657a"
+    },
+    {
+      "id": "李傕郭汜",
+      "slug": "li-jue-guo-si",
+      "kind": "warlord",
+      "color": "#9a6a4d",
+      "templateTenure": [
+        193,
+        195
+      ]
+    },
+    {
+      "id": "张济",
+      "slug": "zhang-ji",
+      "kind": "warlord",
+      "color": "#9d778e",
+      "personPolityAliases": [
+        "张济旧部"
+      ]
+    },
+    {
+      "id": "张绣",
+      "slug": "zhang-xiu",
+      "kind": "warlord",
+      "color": "#9f7658",
+      "personPolityAliases": [
+        "张绣集团"
+      ]
+    },
+    {
+      "id": "袁绍",
+      "slug": "yuan-shao",
+      "kind": "warlord",
+      "color": "#8b6cb8",
+      "templateTenure": [
+        184,
+        201
+      ],
+      "personPolityAliases": [
+        "袁绍集团",
+        "袁绍集团相关"
+      ]
+    },
+    {
+      "id": "袁谭",
+      "slug": "yuan-tan",
+      "kind": "warlord",
+      "color": "#b47f4c"
+    },
+    {
+      "id": "袁尚",
+      "slug": "yuan-shang",
+      "kind": "warlord",
+      "color": "#867bad"
+    },
+    {
+      "id": "袁熙",
+      "slug": "yuan-xi",
+      "kind": "warlord",
+      "color": "#577b91"
+    },
+    {
+      "id": "高干",
+      "slug": "gao-gan",
+      "kind": "warlord",
+      "color": "#719369"
+    },
+    {
+      "id": "韩馥",
+      "slug": "han-fu",
+      "kind": "warlord",
+      "color": "#577ba0"
+    },
+    {
+      "id": "王匡",
+      "slug": "wang-kuang",
+      "kind": "warlord",
+      "color": "#9e9063"
+    },
+    {
+      "id": "张杨",
+      "slug": "zhang-yang",
+      "kind": "warlord",
+      "color": "#789399",
+      "personPolityAliases": [
+        "河内张杨集团",
+        "张杨集团"
+      ]
+    },
+    {
+      "id": "刘虞",
+      "slug": "liu-yu",
+      "kind": "warlord",
+      "color": "#9c8b52"
+    },
+    {
+      "id": "公孙瓒",
+      "slug": "gongsun-zan",
+      "kind": "warlord",
+      "color": "#6878b0",
+      "personPolityAliases": [
+        "公孙瓒集团"
+      ]
+    },
+    {
+      "id": "刘岱",
+      "slug": "liu-dai",
+      "kind": "warlord",
+      "color": "#697faa"
+    },
+    {
+      "id": "孔融",
+      "slug": "kong-rong",
+      "kind": "warlord",
+      "color": "#679c83"
+    },
+    {
+      "id": "陶谦",
+      "slug": "tao-qian",
+      "kind": "warlord",
+      "color": "#7d8b6f",
+      "personPolityAliases": [
+        "陶谦部",
+        "徐州陶谦集团"
+      ]
+    },
+    {
+      "id": "吕布",
+      "slug": "lyu-bu",
+      "kind": "warlord",
+      "color": "#905880",
+      "personPolityAliases": [
+        "吕布集团"
+      ]
+    },
+    {
+      "id": "袁术",
+      "slug": "yuan-shu",
+      "kind": "warlord",
+      "color": "#c09040",
+      "personPolityAliases": [
+        "袁术集团"
+      ]
+    },
+    {
+      "id": "曹操",
+      "slug": "cao-cao",
+      "readerFactionId": "cao-cao-force",
+      "kind": "warlord",
+      "color": "#9d5238",
+      "personPolityAliases": [
+        "曹操集团"
+      ]
+    },
+    {
+      "id": "刘表",
+      "slug": "liu-biao",
+      "kind": "warlord",
+      "color": "#5088a0",
+      "personPolityAliases": [
+        "荆州刘表集团",
+        "刘表集团"
+      ]
+    },
+    {
+      "id": "刘焉",
+      "slug": "liu-yan",
+      "kind": "warlord",
+      "color": "#848948"
+    },
+    {
+      "id": "刘璋",
+      "slug": "liu-zhang",
+      "kind": "warlord",
+      "color": "#6f9659",
+      "templateTenure": [
+        195,
+        213
+      ],
+      "personPolityAliases": [
+        "益州刘璋集团",
+        "刘璋集团"
+      ]
+    },
+    {
+      "id": "张鲁",
+      "slug": "zhang-lu",
+      "kind": "regional",
+      "color": "#8d7435",
+      "personPolityAliases": [
+        "汉中张鲁集团"
+      ]
+    },
+    {
+      "id": "马腾韩遂",
+      "slug": "ma-teng-han-sui",
+      "kind": "warlord",
+      "color": "#a08850",
+      "templateTenure": [
+        184,
+        207
+      ]
+    },
+    {
+      "id": "王朗",
+      "slug": "wang-lang",
+      "kind": "warlord",
+      "color": "#83749a"
+    },
+    {
+      "id": "孙坚",
+      "slug": "sun-jian",
+      "kind": "warlord",
+      "personPolityAliases": [
+        "孙坚集团"
+      ]
+    },
+    {
+      "id": "孙策",
+      "slug": "sun-ce",
+      "kind": "warlord",
+      "color": "#438374",
+      "personPolityAliases": [
+        "孙策集团"
+      ]
+    },
+    {
+      "id": "孙吴",
+      "slug": "sun-wu",
+      "readerFactionId": "sun-quan-force",
+      "kind": "polity",
+      "color": "#408870",
+      "names": [
+        {
+          "startYear": -9999,
+          "endYear": 200,
+          "name": "孙氏"
+        },
+        {
+          "startYear": 201,
+          "endYear": 228,
+          "name": "孙权"
+        }
+      ],
+      "templateTenure": [
+        195,
+        279
+      ],
+      "personPolityAliases": [
+        "孙吴"
+      ]
+    },
+    {
+      "id": "蜀汉",
+      "slug": "shu-han",
+      "kind": "polity",
+      "color": "#c4a040",
+      "names": [
+        {
+          "startYear": -9999,
+          "endYear": 220,
+          "name": "刘备"
+        }
+      ],
+      "personPolityAliases": [
+        "蜀汉",
+        "刘备集团"
+      ]
+    },
+    {
+      "id": "曹魏",
+      "slug": "cao-wei",
+      "kind": "polity",
+      "color": "#b0653a",
+      "templateTenure": [
+        221,
+        264
+      ],
+      "personPolityAliases": [
+        "曹魏"
+      ]
+    },
+    {
+      "id": "士燮",
+      "slug": "shi-xie",
+      "kind": "regional",
+      "color": "#508870",
+      "templateTenure": [
+        184,
+        225
+      ],
+      "personPolityAliases": [
+        "交州士氏"
+      ]
+    },
+    {
+      "id": "公孙氏",
+      "slug": "gongsun-liaodong",
+      "kind": "regional",
+      "color": "#6d88a8",
+      "personPolityAliases": [
+        "辽东公孙氏"
+      ]
+    },
+    {
+      "id": "三郡乌桓",
+      "slug": "wuhuan-three-commanderies",
+      "kind": "regional",
+      "color": "#8a7a52",
+      "personPolityAliases": [
+        "三郡乌丸",
+        "乌桓"
+      ]
+    },
+    {
+      "id": "南中叛军",
+      "slug": "nanzhong-rebels",
+      "kind": "rebel",
+      "color": "#8a6a50"
+    },
+    {
+      "id": "黄巾",
+      "slug": "yellow-turbans",
+      "kind": "rebel",
+      "personPolityAliases": [
+        "太平道",
+        "黄巾",
+        "黄巾军"
+      ]
+    },
+    {
+      "id": "黑山军",
+      "slug": "heishan",
+      "kind": "rebel",
+      "personPolityAliases": [
+        "黑山军"
+      ]
+    },
+    {
+      "id": "张邈",
+      "slug": "zhang-miao",
+      "kind": "warlord",
+      "personPolityAliases": [
+        "陈留张邈集团"
+      ]
+    },
+    {
+      "id": "鲍信部",
+      "slug": "bao-xin",
+      "kind": "group",
+      "personPolityAliases": [
+        "鲍信部"
+      ]
+    },
+    {
+      "id": "杨奉部",
+      "slug": "yang-feng",
+      "kind": "group",
+      "personPolityAliases": [
+        "杨奉部"
+      ]
+    },
+    {
+      "id": "西晋",
+      "slug": "western-jin",
+      "kind": "polity",
+      "color": "#728ca1",
+      "templateTenure": [
+        266,
+        316
+      ],
+      "personPolityAliases": [
+        "西晋"
+      ]
+    },
+    {
+      "id": "西晋诸王",
+      "slug": "western-jin-princes",
+      "kind": "aggregate",
+      "color": "#a88a58"
+    },
+    {
+      "id": "西晋残余",
+      "slug": "western-jin-remnants",
+      "kind": "aggregate",
+      "color": "#9a8f78"
+    },
+    {
+      "id": "秦州晋室",
+      "slug": "jin-qinzhou",
+      "kind": "regional",
+      "color": "#92745a"
+    },
+    {
+      "id": "东晋",
+      "slug": "eastern-jin",
+      "kind": "polity",
+      "color": "#5c8792",
+      "personPolityAliases": [
+        "东晋"
+      ]
+    },
+    {
+      "id": "汉赵",
+      "slug": "han-zhao",
+      "kind": "polity",
+      "color": "#6f6a8e",
+      "names": [
+        {
+          "startYear": -9999,
+          "endYear": 318,
+          "name": "汉（刘氏）"
+        }
+      ],
+      "personPolityAliases": [
+        "汉赵"
+      ]
+    },
+    {
+      "id": "石勒集团",
+      "slug": "shi-le",
+      "kind": "polity",
+      "color": "#7d628f"
+    },
+    {
+      "id": "李特部",
+      "slug": "li-te",
+      "kind": "rebel",
+      "color": "#af7950"
+    },
+    {
+      "id": "成汉",
+      "slug": "cheng-han",
+      "kind": "polity",
+      "color": "#5f947d",
+      "names": [
+        {
+          "startYear": -9999,
+          "endYear": 305,
+          "name": "李雄（成都王）"
+        },
+        {
+          "startYear": 306,
+          "endYear": 317,
+          "name": "成（李雄）"
+        }
+      ],
+      "personPolityAliases": [
+        "成汉"
+      ]
+    },
+    {
+      "id": "张氏凉州",
+      "slug": "zhang-liangzhou",
+      "kind": "regional",
+      "color": "#8a8f5c"
+    },
+    {
+      "id": "慕容辽东",
+      "slug": "murong-liaodong",
+      "kind": "regional",
+      "color": "#6a8195"
+    },
+    {
+      "id": "段部鲜卑",
+      "slug": "duan-xianbei",
+      "kind": "regional",
+      "color": "#7d905a"
+    },
+    {
+      "id": "拓跋代地",
+      "slug": "tuoba-dai",
+      "kind": "regional",
+      "color": "#6f7f6a"
+    },
+    {
+      "id": "仇池杨氏",
+      "slug": "qiuchi-yang",
+      "kind": "regional",
+      "color": "#988048"
+    },
+    {
+      "id": "高句丽",
+      "slug": "goguryeo",
+      "kind": "polity",
+      "color": "#b68253"
+    },
+    {
+      "id": "陈敏",
+      "slug": "chen-min",
+      "kind": "rebel",
+      "color": "#a48059"
+    },
+    {
+      "id": "杜弢部",
+      "slug": "du-tao",
+      "kind": "rebel",
+      "color": "#a57078"
+    },
+    {
+      "id": "王机",
+      "slug": "wang-ji",
+      "kind": "rebel",
+      "color": "#917f9c"
+    },
+    {
+      "id": "梁硕",
+      "slug": "liang-shuo",
+      "kind": "rebel",
+      "color": "#548b83"
+    },
+    {
+      "id": "曹嶷",
+      "slug": "cao-yi",
+      "kind": "warlord",
+      "color": "#988055"
+    },
+    {
+      "id": "张统部",
+      "slug": "zhang-tong",
+      "kind": "group",
+      "color": "#836d94"
+    },
+    {
+      "id": "蒲洪部",
+      "slug": "pu-hong",
+      "kind": "group",
+      "color": "#8968a4"
+    },
+    {
+      "id": "姚弋仲部",
+      "slug": "yao-yizhong",
+      "kind": "group",
+      "color": "#96d9cf"
+    },
+    {
+      "id": "陈川部",
+      "slug": "chen-chuan",
+      "kind": "group",
+      "color": "#947590"
+    },
+    {
+      "id": "鞠彭部",
+      "slug": "ju-peng",
+      "kind": "group",
+      "color": "#8e925a"
+    },
+    {
+      "id": "氐羌诸部",
+      "slug": "di-qiang-groups",
+      "kind": "group",
+      "color": "#8f7a55"
+    },
+    {
+      "id": "地方势力",
+      "slug": "local-powers",
+      "kind": "aggregate",
+      "color": "#8a7962"
+    },
+    {
+      "id": "蛮族",
+      "slug": "man-peoples",
+      "kind": "ethnonym-label",
+      "color": "#6a6050"
+    },
+    {
+      "id": "西域",
+      "slug": "western-regions",
+      "kind": "ethnonym-label",
+      "color": "#5a6060"
+    },
+    {
+      "id": "鲜卑",
+      "slug": "xianbei",
+      "kind": "ethnonym-label",
+      "color": "#5a5040",
+      "personPolityAliases": [
+        "鲜卑"
+      ]
+    }
+  ],
+  "provincialAppointments": [
+    {
+      "from": "袁绍",
+      "to": "袁谭",
+      "province": "青州",
+      "timeLabel": "袁绍在世时，始领确年待考",
+      "note": "袁绍遣长子袁谭主青州。裴注引《九州春秋》记其初至为都督，后拜刺史。建安元年（196）已在青州攻破孔融。",
+      "citations": [
+        { "sourceId": "han-audit-dong", "locator": "袁绍传，出长子谭为青州及裴注引《九州春秋》论其初任。" },
+        { "sourceId": "han-audit-h62", "locator": "汉献帝建安元年，袁谭攻北海孔融。" }
+      ]
+    },
+    {
+      "from": "袁绍",
+      "to": "袁熙",
+      "province": "幽州",
+      "timeLabel": "袁绍在世时，始领确年待考",
+      "note": "袁绍令次子袁熙主幽州，与袁谭分领不同的州。",
+      "citations": [
+        { "sourceId": "han-audit-dong", "locator": "袁绍传，分遣诸子领州，以中子熙为幽州。" }
+      ]
+    }
+  ],
+  "successions": [
+    {
+      "from": "刘焉",
+      "to": "刘璋",
+      "year": 194,
+      "relation": "succession",
+      "note": "刘焉卒，刘璋继领益州。"
+    },
+    {
+      "from": "孙坚",
+      "to": "孙策",
+      "year": 194,
+      "relation": "regrouping",
+      "note": "孙坚死后部众归袁术，孙策从袁术处得孙坚余部。"
+    },
+    {
+      "from": "张济",
+      "to": "张绣",
+      "year": 196,
+      "relation": "succession",
+      "note": "张济战死，族子张绣领其众。"
+    },
+    {
+      "from": "孙策",
+      "to": "孙吴",
+      "year": 200,
+      "relation": "succession",
+      "note": "孙策遇刺身亡，孙权继统其众。"
+    },
+    {
+      "from": "袁绍",
+      "to": "袁尚",
+      "year": 202,
+      "relation": "succession",
+      "note": "建安七年袁绍病卒，审配、逢纪等拥立袁尚。袁谭未获立，自号车骑将军。",
+      "citations": [
+        { "sourceId": "han-audit-dong", "locator": "袁绍传，建安七年绍薨，审配等奉尚代绍位、谭不得立。" }
+      ]
+    },
+    {
+      "from": "曹操",
+      "to": "曹魏",
+      "year": 220,
+      "relation": "succession",
+      "note": "曹操卒，曹丕嗣魏王，同年受禅。"
+    },
+    {
+      "from": "东汉",
+      "to": "曹魏",
+      "year": 220,
+      "relation": "abdication",
+      "note": "汉献帝禅位于曹丕。"
+    },
+    {
+      "from": "曹魏",
+      "to": "西晋",
+      "year": 265,
+      "relation": "abdication",
+      "note": "魏元帝禅位于司马炎。"
+    },
+    {
+      "from": "李特部",
+      "to": "成汉",
+      "year": 303,
+      "relation": "succession",
+      "note": "李特战死，部众由李流、李雄相继统领。"
+    },
+    {
+      "from": "西晋",
+      "to": "东晋",
+      "year": 317,
+      "relation": "succession",
+      "note": "长安陷落后，司马睿在建康称晋王。"
+    }
+  ]
+}

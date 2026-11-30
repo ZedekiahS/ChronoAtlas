@@ -7,6 +7,7 @@ import { chinaYearContext, controlChangeForFeature, localAccounts, sharedAreas, 
 import factionTimeline from '../data/china-block-control-timeline-190-280.json' with { type: 'json' };
 import controlChanges from '../data/china-map-control-changes.v1.json' with { type: 'json' };
 import baseMap from '../data/china-admin-blocks-190-280.json' with { type: 'json' };
+import warlords190 from '../data/china-control-warlords-190-219.v1.json' with { type: 'json' };
 import grayReview from '../data/china-map-evidence-208-209.v1.json' with { type: 'json' };
 import transitions from '../data/china-faction-transitions.v1.json' with { type: 'json' };
 import reviewed220 from '../data/china-faction-220-229.v1.json' with { type: 'json' };
@@ -148,9 +149,11 @@ test('missing, conflicting or unreviewed evidence never yields province color', 
 test('faction history excludes only the unsupported years for the affected feature', () => {
   const other = {blockId:'无关地块',startYear:207,endYear:210,controller:'某势力'};
   const nanjun = {...other,blockId:'南郡'};
-  assert.deepEqual(reviewedFactionTimeline([nanjun,other]), [
-    {...nanjun,endYear:207}, other,
-  ]);
+  // 207 now carries sourced 刘表 control (warlord batch), 208–209 stay withheld and 210 is an in-year handover,
+  // so nothing of the unsupported 南郡 span survives while the unrelated block is untouched.
+  const rows = reviewedFactionTimeline([nanjun,other]);
+  assert.deepEqual(rows.filter(r => r.blockId === '无关地块'), [other]);
+  assert.deepEqual(rows.filter(r => r.blockId === '南郡').map(r => [r.controller, r.startYear, r.endYear]), [['刘表', 207, 207]]);
   assert.match(mapChanges.records.find(r => r.featureId === '南郡' && r.year === 210).phases.at(-1).summary, /江陵.*交接/);
   const later = {blockId:'建平郡',startYear:208,endYear:209,controller:'蜀汉'};
   assert.deepEqual(reviewedFactionTimeline([later]), []);
@@ -180,8 +183,10 @@ test('each of the seven formerly interrupted regions has dated, sourced control 
       assert.ok(evidence.sources.every(source => source.summary.trim() && new URL(source.url).protocol === 'https:'));
       assert.equal(provinceForFeature(id, year).withholdFaction, false);
     }
-    assert.equal(factionEvidenceForFeature(id, 207), undefined);
-    const continuation = transitions.factions.find(r => r.featureIds.includes(id) && r.startYear <= 210 && r.endYear >= 210);
+    // Neighbouring years come only from the transition review or the 190–219 warlord batch.
+    const later = warlords190.factions.find(r => r.featureIds.includes(id) && r.startYear <= 207 && r.endYear >= 207);
+    assert.equal(factionEvidenceForFeature(id, 207)?.controller, later?.controller);
+    const continuation = [...transitions.factions, ...warlords190.factions].find(r => r.featureIds.includes(id) && r.startYear <= 210 && r.endYear >= 210);
     assert.equal(factionEvidenceForFeature(id, 210)?.controller, continuation?.controller, id);
   }
   for (const id of ['阳平郡','乐陵国']) {

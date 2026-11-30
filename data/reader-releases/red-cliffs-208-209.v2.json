@@ -1,0 +1,463 @@
+{
+  "format": "chronoatlas-reader-release/1",
+  "id": "red-cliffs-208-209.v2",
+  "title": "赤壁之后：江陵与南郡",
+  "releasedOn": "2026-11-28",
+  "scope": {
+    "years": [
+      208,
+      209
+    ],
+    "regionIds": [
+      "china",
+      "rome"
+    ],
+    "timePolicy": "annual-events-and-attested-phases",
+    "description": "208—209 年赤壁战后的江陵攻防，以及曹仁、徐晃、周瑜在其间的行迹。"
+  },
+  "sources": [
+    {
+      "id": "sgz54",
+      "title": "三国志",
+      "locator": "卷五十四·周瑜传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2387393&title=三國志/卷54#周瑜",
+      "edition": "维基文库固定数字转写版本；未核对底本影像，不宣称为武英殿原版",
+      "readingNote": null,
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz47",
+      "title": "三国志",
+      "locator": "卷四十七·吴主传·建安十三、十四年",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2602668&title=三國志/卷47#孫權",
+      "edition": "维基文库固定数字转写版本",
+      "readingNote": "与卷五十四同属一书的平行记载，不计为两部独立史料",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "zztj66",
+      "title": "资治通鉴",
+      "locator": "卷六十六·建安十四、十五年",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2563650&title=資治通鑑/卷066",
+      "edition": "维基文库固定数字转写版本",
+      "readingNote": "用于编年定位；后出编纂，不自动作为独立见证票数",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "herodian314",
+      "title": "Herodian, History of the Empire since the Death of Marcus",
+      "locator": "3.14.1–3（赴不列颠）；3.14.9–10（军事行动）",
+      "url": "https://www.livius.org/sources/content/herodian-s-roman-history/herodian-3.14/",
+      "edition": "Edward C. Echols 英译，Livius 网页；动态外部页面，核对日 2026-11-13",
+      "readingNote": "208 是该数字版编辑所加的年标，与正文叙事分开记录；此处只发布远征启动，不把整个战争限定在 208 年",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz09",
+      "title": "三国志",
+      "locator": "卷九·曹仁传·留屯江陵段",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2274283&title=三國志/卷09#曹仁",
+      "edition": "维基文库固定数字转写版本；未核对底本影像",
+      "readingNote": "与吴主传、周瑜传同属一书的平行叙述，不自动计为独立来源。",
+      "display": "citation-and-project-summary"
+    }
+  ],
+  "events": [
+    {
+      "id": "china-208-sun-liu-alliance-formed",
+      "regionId": "china",
+      "startYear": 208,
+      "endYear": 208,
+      "title": "孙刘联合抗曹",
+      "summary": "刘备派诸葛亮与孙权接洽，孙权派周瑜、程普等与刘备共同迎击曹操。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传·刘备南渡、联合出兵段"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "建安十三年"
+        }
+      ],
+      "notes": [],
+      "previousId": null,
+      "nextId": "china-208-red-cliffs",
+      "personIds": [
+        "zhou-yu"
+      ],
+      "placeIds": [
+        "nanjun"
+      ]
+    },
+    {
+      "id": "china-208-red-cliffs",
+      "regionId": "china",
+      "startYear": 208,
+      "endYear": 208,
+      "title": "赤壁之战",
+      "summary": "孙刘联军在赤壁击败曹军。《周瑜传》记载了军中疾病及黄盖火攻。曹操北还，留下曹仁等守江陵。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传·赤壁交战、火攻与北还段"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "建安十三年"
+        }
+      ],
+      "notes": [
+        "不发布未经核对的兵力、伤亡数字或精确战场坐标",
+        "赤壁获胜不等于控制整个南郡",
+        "具体火攻叙述保留来源归属，不抹平各传的差异"
+      ],
+      "previousId": "china-208-sun-liu-alliance-formed",
+      "nextId": "reading-jiangling-208-209",
+      "personIds": [
+        "zhou-yu"
+      ],
+      "placeIds": [
+        "nanjun"
+      ]
+    },
+    {
+      "id": "reading-jiangling-208-209",
+      "regionId": "china",
+      "startYear": 208,
+      "endYear": 209,
+      "title": "江陵攻防与周瑜领南郡",
+      "summary": "建安十三年（208），赤壁战后曹操北还，留下曹仁、徐晃守江陵。周瑜进攻，与曹仁相持一年有余。《吴主传》将曹仁弃城和周瑜受任南郡太守记在建安十四年（209）。《周瑜传》又记周瑜驻军江陵。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "建安十三年，曹操北还、留曹仁徐晃段",
+          "excerpt": "留曹仁、徐晃於江陵"
+        },
+        {
+          "sourceId": "sgz09",
+          "locator": "曹仁传，留屯江陵拒周瑜段",
+          "excerpt": "以仁行征南將軍，留屯江陵"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "建安十四年，曹仁委城及周瑜任官段",
+          "excerpt": "仁委城走。權以瑜為南郡太守。"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传，领南郡太守、屯据江陵段",
+          "excerpt": "屯據江陵"
+        },
+        {
+          "sourceId": "zztj66",
+          "locator": "建安十四年，周瑜攻曹仁后任官段"
+        }
+      ],
+      "notes": [
+        "209 年有明确编年依据；攻防起于赤壁之后，208–209 是叙述区间，不是假定具体起止日",
+        "任官与驻屯可读，不据此推定整幅后期郡界内每处均为有效控制"
+      ],
+      "previousId": "china-208-red-cliffs",
+      "nextId": null,
+      "personIds": [
+        "cao-ren",
+        "xu-huang",
+        "zhou-yu"
+      ],
+      "placeIds": [
+        "jiangling",
+        "nanjun"
+      ]
+    },
+    {
+      "id": "rome-208-severus-british-campaign",
+      "regionId": "rome",
+      "startYear": 208,
+      "endYear": 208,
+      "title": "塞维鲁赴不列颠",
+      "summary": "同一时期，塞维鲁带着儿子前往不列颠，准备对当地部族展开军事行动。",
+      "sourceRefs": [
+        {
+          "sourceId": "herodian314",
+          "locator": "3.14.1–3"
+        }
+      ],
+      "notes": [
+        "只做同年地区简表，不随附未经审核的不列颠势力地图或完整人物传记",
+        "208 年依所引数字版的编辑年标；本条只记录远征启动。"
+      ],
+      "previousId": null,
+      "nextId": null,
+      "personIds": [],
+      "placeIds": []
+    }
+  ],
+  "people": [
+    {
+      "id": "zhou-yu",
+      "name": "周瑜",
+      "title": "攻江陵，后领南郡太守",
+      "milestones": [
+        {
+          "id": "zhou-yu-milestone-198",
+          "year": 198,
+          "title": "返回吴地，受孙策任用",
+          "eventId": null,
+          "sourceRefs": [
+            {
+              "sourceId": "sgz54",
+              "locator": "建安三年归吴及授建威中郎将段"
+            }
+          ]
+        },
+        {
+          "id": "zhou-yu-milestone-200",
+          "year": 200,
+          "title": "孙策去世后辅佐孙权",
+          "eventId": null,
+          "sourceRefs": [
+            {
+              "sourceId": "sgz54",
+              "locator": "五年策薨段"
+            }
+          ]
+        },
+        {
+          "id": "zhou-yu-milestone-208",
+          "year": 208,
+          "title": "参与赤壁之战",
+          "eventId": "china-208-red-cliffs",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz54",
+              "locator": "建安十三年赤壁段"
+            }
+          ]
+        },
+        {
+          "id": "zhou-yu-milestone-209",
+          "year": 209,
+          "title": "领南郡太守，屯据江陵",
+          "eventId": "reading-jiangling-208-209",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz47",
+              "locator": "建安十四年，曹仁委城及周瑜任官段",
+              "excerpt": "仁委城走。權以瑜為南郡太守。"
+            },
+            {
+              "sourceId": "sgz54",
+              "locator": "周瑜传，领南郡太守、屯据江陵段",
+              "excerpt": "屯據江陵"
+            }
+          ]
+        },
+        {
+          "id": "zhou-yu-milestone-210",
+          "year": 210,
+          "title": "在巴丘病逝",
+          "eventId": null,
+          "sourceRefs": [
+            {
+              "sourceId": "zztj66",
+              "locator": "建安十五年周瑜卒段"
+            },
+            {
+              "sourceId": "sgz54",
+              "locator": "病卒、年三十六段"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cao-ren",
+      "name": "曹仁",
+      "title": "守江陵的曹军将领",
+      "milestones": [
+        {
+          "id": "cao-ren-milestone-208",
+          "year": 208,
+          "title": "行征南将军，留守江陵抵御周瑜",
+          "eventId": "reading-jiangling-208-209",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz09",
+              "locator": "曹仁传，留屯江陵拒周瑜段",
+              "excerpt": "以仁行征南將軍，留屯江陵"
+            },
+            {
+              "sourceId": "sgz47",
+              "locator": "建安十三年，曹操北还、留曹仁徐晃段",
+              "excerpt": "留曹仁、徐晃於江陵"
+            }
+          ]
+        },
+        {
+          "id": "cao-ren-milestone-209",
+          "year": 209,
+          "title": "与周瑜相持岁余后撤出江陵",
+          "eventId": "reading-jiangling-208-209",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz47",
+              "locator": "建安十四年，曹仁委城及周瑜任官段",
+              "excerpt": "仁委城走。權以瑜為南郡太守。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xu-huang",
+      "name": "徐晃",
+      "title": "赤壁战后与曹仁同守江陵",
+      "milestones": [
+        {
+          "id": "xu-huang-milestone-208",
+          "year": 208,
+          "title": "曹操北还时，与曹仁一同留驻江陵",
+          "eventId": "reading-jiangling-208-209",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz47",
+              "locator": "建安十三年，曹操北还、留曹仁徐晃段",
+              "excerpt": "留曹仁、徐晃於江陵"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "jiangling",
+      "name": "江陵",
+      "kind": "city",
+      "parentId": "nanjun",
+      "eventIds": [
+        "reading-jiangling-208-209"
+      ],
+      "personIds": [
+        "cao-ren",
+        "xu-huang",
+        "zhou-yu"
+      ]
+    },
+    {
+      "id": "nanjun",
+      "name": "南郡",
+      "kind": "commandery",
+      "parentId": null,
+      "eventIds": [
+        "china-208-sun-liu-alliance-formed",
+        "china-208-red-cliffs",
+        "reading-jiangling-208-209"
+      ],
+      "personIds": [
+        "cao-ren",
+        "xu-huang",
+        "zhou-yu"
+      ]
+    }
+  ],
+  "factions": [
+    {
+      "id": "cao-cao-force",
+      "name": "曹操势力"
+    },
+    {
+      "id": "sun-quan-force",
+      "name": "孙权势力"
+    }
+  ],
+  "controls": [
+    {
+      "id": "jiangling-after-red-cliffs",
+      "placeId": "jiangling",
+      "factionId": "cao-cao-force",
+      "year": 208,
+      "kind": "city-garrison",
+      "timeLabel": "建安十三年，赤壁战后",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "赤壁战后，曹操北还，留曹仁、徐晃守江陵。曹仁代理征南将军，在江陵抵御周瑜。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "建安十三年，曹操北还、留曹仁徐晃段",
+          "excerpt": "留曹仁、徐晃於江陵"
+        },
+        {
+          "sourceId": "sgz09",
+          "locator": "曹仁传，留屯江陵拒周瑜段",
+          "excerpt": "以仁行征南將軍，留屯江陵"
+        }
+      ]
+    },
+    {
+      "id": "jiangling-after-cao-ren-withdrawal",
+      "placeId": "jiangling",
+      "factionId": "sun-quan-force",
+      "year": 209,
+      "kind": "city-garrison",
+      "timeLabel": "建安十四年，曹仁撤离后",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "周瑜与曹仁相持一年有余，曹仁随后撤出江陵。孙权任周瑜为南郡太守，周瑜驻军江陵。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "建安十四年，曹仁委城及周瑜任官段",
+          "excerpt": "仁委城走。權以瑜為南郡太守。"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传，领南郡太守、屯据江陵段",
+          "excerpt": "屯據江陵"
+        },
+        {
+          "sourceId": "zztj66",
+          "locator": "建安十四年，周瑜攻曹仁后任官段"
+        }
+      ]
+    }
+  ],
+  "appointments": [
+    {
+      "id": "zhou-yu-nanjun-209",
+      "personId": "zhou-yu",
+      "placeId": "nanjun",
+      "year": 209,
+      "title": "南郡太守",
+      "summary": "孙权任周瑜为南郡太守。任官记载不等于整郡每处均为有效控制。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "建安十四年，曹仁委城及周瑜任官段",
+          "excerpt": "仁委城走。權以瑜為南郡太守。"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传，领南郡太守、屯据江陵段",
+          "excerpt": "屯據江陵"
+        }
+      ]
+    }
+  ],
+  "map": {
+    "geometry": null,
+    "polygonControls": [],
+    "featureLinks": [
+      {
+        "featureId": "南郡",
+        "placeId": "nanjun"
+      }
+    ],
+    "coverageNote": "已整理江陵驻守与易手记载；南郡的具体控制范围尚待核实。",
+    "timeNote": "这里记录年内阶段，不将驻守记载扩展为全年或年末的整郡控制。"
+  }
+}

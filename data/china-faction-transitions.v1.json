@@ -1679,6 +1679,17 @@
       ]
     }
   ],
+  "siteHandovers": [
+    {
+      "featureId": "南郡",
+      "year": 209,
+      "handoverPlace": "江陵城",
+      "citations": [
+        { "sourceId": "rc219-jing-zhouyu", "locator": "周瑜传，曹仁委城走、周瑜屯据江陵段。" },
+        { "sourceId": "rc219-jing-tongjian66", "locator": "建安十四年，曹仁撤离、周瑜领南郡太守段。" }
+      ]
+    }
+  ],
   "changes": [
     {
       "featureId": "梓潼郡",
@@ -1754,6 +1765,7 @@
       "featureId": "梓潼郡",
       "year": 214,
       "place": "葭萌、梓潼",
+      "handoverPlace": "梓潼县",
       "phases": [
         {
           "when": "成都降服之前",
@@ -1780,6 +1792,7 @@
       "featureId": "东广汉郡",
       "year": 214,
       "place": "郪县、广汉县",
+      "handoverPlace": "广汉县",
       "phases": [
         {
           "when": "刘备取蜀期间",
@@ -1846,6 +1859,7 @@
       "featureId": "鄱阳郡",
       "year": 226,
       "place": "鄱阳",
+      "handoverPlace": "鄱阳境内数县",
       "phases": [
         {
           "when": "黄武四年冬十二月（公元 226 年初）",
@@ -1950,6 +1964,7 @@
       "featureId": "长沙郡",
       "year": 215,
       "place": "长沙郡",
+      "handoverPlace": "长沙郡",
       "phases": [
         {
           "when": "建安二十年，吕蒙进兵",
@@ -1973,6 +1988,7 @@
       "featureId": "桂阳郡",
       "year": 215,
       "place": "桂阳郡",
+      "handoverPlace": "桂阳郡",
       "phases": [
         {
           "when": "建安二十年，吕蒙进兵",
@@ -1996,6 +2012,7 @@
       "featureId": "零陵郡",
       "year": 215,
       "place": "零陵郡",
+      "handoverPlace": "零陵郡城",
       "phases": [
         {
           "when": "建安二十年，吕蒙进兵",
@@ -2091,6 +2108,7 @@
       "featureId": "南郡",
       "year": 219,
       "place": "江陵、公安",
+      "handoverPlace": "江陵、公安",
       "phases": [
         {
           "when": "孙权出兵以前",
@@ -2205,6 +2223,7 @@
       "featureId": "宜都郡",
       "year": 219,
       "place": "宜都、夷陵",
+      "handoverPlace": "宜都郡、夷道",
       "phases": [
         {
           "when": "孙权进兵以前",
@@ -2228,6 +2247,7 @@
       "featureId": "建平郡",
       "year": 219,
       "place": "秭归、巫县",
+      "handoverPlace": "秭归",
       "phases": [
         {
           "when": "孙权西进以前",
@@ -2303,6 +2323,7 @@
       "featureId": "南阳郡",
       "year": 218,
       "place": "南阳郡治宛城",
+      "handoverPlace": "宛城",
       "phases": [
         {
           "when": "建安二十三年十月以前",
@@ -2326,6 +2347,7 @@
       "featureId": "南阳郡",
       "year": 219,
       "place": "南阳郡治宛城",
+      "handoverPlace": "宛城",
       "phases": [
         {
           "when": "承上年之围",
@@ -2349,6 +2371,7 @@
       "featureId": "江夏郡",
       "year": 208,
       "place": "江夏、沔口与夏口",
+      "handoverPlace": "沔口、黄祖所守城邑",
       "phases": [
         {
           "when": "建安十三年春",
@@ -2380,6 +2403,7 @@
       "featureId": "汉中郡",
       "year": 215,
       "place": "阳平关、南郑",
+      "handoverPlace": "阳平关、南郑",
       "phases": [
         {
           "when": "曹军攻阳平关时",
@@ -2432,6 +2456,7 @@
       "featureId": "汉中郡",
       "year": 219,
       "place": "定军山、阳平",
+      "handoverPlace": "汉中",
       "phases": [
         {
           "when": "春",
@@ -2586,6 +2611,7 @@
       "featureId": "新城郡",
       "year": 219,
       "place": "房陵",
+      "handoverPlace": "房陵",
       "phases": [
         {
           "when": "孟达北进前",
@@ -2608,6 +2634,7 @@
       "featureId": "上庸郡",
       "year": 219,
       "place": "上庸",
+      "handoverPlace": "上庸",
       "phases": [
         {
           "when": "孟达攻下房陵后",
@@ -2654,6 +2681,7 @@
       "featureId": "广汉郡",
       "year": 213,
       "place": "绵竹、雒城",
+      "handoverPlace": "绵竹",
       "phases": [
         {
           "when": "建安十八年，刘备向成都进兵",
@@ -2677,6 +2705,7 @@
       "featureId": "广汉郡",
       "year": 214,
       "place": "雒城",
+      "handoverPlace": "雒城",
       "phases": [
         {
           "when": "年初",
@@ -2699,6 +2728,7 @@
       "featureId": "蜀郡",
       "year": 214,
       "place": "成都",
+      "handoverPlace": "成都",
       "phases": [
         {
           "when": "雒城失守后",
@@ -2724,6 +2754,7 @@
       "featureId": "巴东郡",
       "year": 214,
       "place": "白帝、鱼复",
+      "handoverPlace": "白帝",
       "phases": [
         {
           "when": "荆州军入峡前",
@@ -2747,6 +2778,7 @@
       "featureId": "巴郡",
       "year": 214,
       "place": "江州",
+      "handoverPlace": "江州",
       "phases": [
         {
           "when": "荆州军沿江抵达",
@@ -2770,6 +2802,7 @@
       "featureId": "江阳郡",
       "year": 214,
       "place": "江阳",
+      "handoverPlace": "江阳",
       "phases": [
         {
           "when": "江州军西来之前",
@@ -2792,6 +2825,7 @@
       "featureId": "犍为郡",
       "year": 214,
       "place": "犍为",
+      "handoverPlace": "犍为",
       "phases": [
         {
           "when": "刘备与刘璋交战时",
@@ -2815,6 +2849,7 @@
       "featureId": "巴西郡",
       "year": 214,
       "place": "巴西",
+      "handoverPlace": "巴西郡府",
       "phases": [
         {
           "when": "刘璋治蜀时",

@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { readChinaMapLocation, chinaMapUrl, readChinaPlaceLocation, chinaPlaceUrl, changeReading, normalizeMapView, DEFAULT_MAP_VIEW, publishedPlaceForBlock } from '../src/reader/navigation.ts';
+import { readChinaMapLocation, chinaMapUrl, readChinaPlaceLocation, chinaPlaceUrl, changeReading, normalizeMapView, DEFAULT_MAP_VIEW, RELEASE_ID, publishedPlaceForBlock } from '../src/reader/navigation.ts';
 import { reviewedFactionTimeline } from '../src/reader/provinces.ts';
-const release=JSON.parse(fs.readFileSync(new URL('../data/reader-releases/red-cliffs-208-209.v1.json',import.meta.url),'utf8'));
+const release=JSON.parse(fs.readFileSync(new URL(`../data/reader-releases/${RELEASE_ID}.json`,import.meta.url),'utf8'));
 
 test('main map restores year, selected block, viewport and faction through reading and refresh',()=>{
  let state={year:209,block:'南郡',view:'12 8 64 51.2',faction:'曹操',colorMode:'faction',province:'',trail:[{kind:'place',id:'nanjun'}]};
@@ -18,6 +18,12 @@ test('other blocks and years remain navigable, not redirected to the content pil
  assert.equal(state.block,'江夏郡'); assert.equal(state.year,220); assert.equal(publishedPlaceForBlock(release,state.block,state.year),null);
  assert.equal(readChinaMapLocation('?page=china&year=208').block,null);
  assert.equal(readChinaMapLocation('?page=people'),null);
+});
+test('reading a 209 passage keeps the 208 map and the selected passage on refresh', () => {
+ const map = readChinaMapLocation('?page=china&year=208&block=南郡&mapView=12,8,64,51.2');
+ const passage = release.controls.find(c => c.year === 209).sourceRefs.find(r => r.sourceId === 'sgz47');
+ const trail = [{kind:'place',id:'nanjun'}, {kind:'person',id:'cao-ren'}, {kind:'source',id:passage.sourceId,locator:passage.locator}];
+ assert.deepEqual(readChinaMapLocation(chinaMapUrl({...map, trail})), {...map, trail});
 });
 test('reloading a different place and year retains the exact return map', () => {
  const map = readChinaMapLocation('?page=china&year=316&block=jin-280-317:扶风郡&mapView=12,8,64,51.2&faction=西晋&colorBy=province&province=雍州&mapMode=commandery');
@@ -49,8 +55,8 @@ test('published sidebar is scoped by geometry binding and release years',()=>{
  assert.equal(publishedPlaceForBlock(release,'南郡',210),null); assert.equal(publishedPlaceForBlock(release,'江夏郡',208),null);
  assert.equal(publishedPlaceForBlock(null,'南郡',208),null);
 });
-test('disputed Nanjun and divided Jiangxia preserve the unrelated Nanyang record and input objects',()=>{
- const records=[{blockId:'南郡',controller:'蜀汉'},{blockId:'江夏郡',controller:'孙权'},{blockId:'南阳郡',controller:'曹操'}].map(r=>({...r,startYear:208,endYear:209}));
+test('disputed Nanjun and divided Jiangxia preserve an unrelated base-map record and input objects',()=>{
+ const records=[{blockId:'南郡',controller:'蜀汉'},{blockId:'江夏郡',controller:'孙权'},{blockId:'郁林郡',controller:'士燮'}].map(r=>({...r,startYear:208,endYear:209}));
  const before=structuredClone(records);
  const visible=reviewedFactionTimeline(records);
  assert.deepEqual(visible,[records[2]]); assert.equal(visible[0],records[2]);

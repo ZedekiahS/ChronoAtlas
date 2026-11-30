@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "validate:data": "node --no-warnings scripts/validate-data.mjs",
     "validate:db": "node --no-warnings scripts/build-history-db.mjs --check",
+    "build:map-control": "node --no-warnings scripts/build-china-map-control.mjs",
+    "check:map-control": "node --no-warnings scripts/build-china-map-control.mjs --check",
     "test:first-batch": "node --no-warnings --test scripts/lib/seed-bundle.test.mjs scripts/lib/map-validation.test.mjs scripts/lib/http-request-boundary.test.mjs scripts/first-batch-safety.test.mjs",
     "audit:identity-links": "node --no-warnings scripts/verify-stable-identity-links.mjs --check",
     "audit:imports": "node --no-warnings scripts/audit-import-drafts.mjs",

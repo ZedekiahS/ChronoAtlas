@@ -1,0 +1,3981 @@
+{
+  "description": "190—219 年群雄控制补录（冀、青、兖、豫、徐、幽、并、辽东；荆州、江东、交州；司隶、关陇；益州、汉中）。只填补沿用底图或待考的地块年，已有逐地依据、年内易手、分据和待考说明的年份不覆盖。",
+  "sources": [
+    {
+      "id": "wl-sgz-wudi",
+      "title": "《三国志·武帝纪》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷01",
+      "summary": "记曹操领兖州、迎天子都许、破吕布、官渡后平定河北与青州，以及建安十八年以冀州十郡封魏公。"
+    },
+    {
+      "id": "wl-sgz-yuanshao",
+      "title": "《三国志·袁绍传》及裴注",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷06",
+      "summary": "记袁绍以长子袁谭出领青州、袁绍死后谭尚相争，以及袁谭在南皮被杀。"
+    },
+    {
+      "id": "wl-sgz-lvbu",
+      "title": "《三国志·吕布传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷07",
+      "summary": "记吕布袭取下邳、自称徐州刺史，建安三年被曹操围于下邳并被杀。"
+    },
+    {
+      "id": "wl-sgz-liubiao",
+      "title": "《三国志·刘表传》及裴注",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷06#劉表",
+      "summary": "记初平元年刘表任荆州刺史、单马入宜城，平定江南宗贼后治襄阳；长沙太守张羡叛表，连年不下；建安十三年刘表病卒。"
+    },
+    {
+      "id": "wl-sgz-huanjie",
+      "title": "《三国志·桓阶传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷22#桓階",
+      "summary": "记曹操与袁绍相拒官渡时，桓阶劝长沙太守张羡举长沙及旁三郡拒刘表。"
+    },
+    {
+      "id": "wl-sgz-wuzhu",
+      "title": "《三国志·吴主传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷47",
+      "summary": "记建安五年孙策死、孙权统事，时仅有会稽、吴郡、丹杨、豫章、庐陵，深险之地犹未尽从。"
+    },
+    {
+      "id": "wl-sgz-xiahouyuan",
+      "title": "《三国志·夏侯渊传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷09#夏侯淵",
+      "summary": "记建安十九年夏侯渊救冀城、击破马超韩遂余众，平陇右，又讨平枹罕宋建。"
+    },
+    {
+      "id": "wl-sgz-zangba",
+      "title": "《三国志·臧霸传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷18",
+      "summary": "记吕布败后，曹操以臧霸为琅邪相，孙观、吴敦、尹礼等分守北海、利城、东莞等郡，青徐沿海委付臧霸诸将。"
+    },
+    {
+      "id": "wl-sgz-ergongsun",
+      "title": "《三国志·公孙瓒传》《公孙度传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷08",
+      "summary": "记公孙瓒杀刘虞、据幽州，易京被袁绍攻灭；公孙度据辽东，子康、孙渊相继。"
+    },
+    {
+      "id": "wl-sgz-wuhuan",
+      "title": "《三国志·乌丸鲜卑东夷传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷30",
+      "summary": "记辽西、右北平、辽东属国三郡乌丸受袁绍封拜，袁尚、袁熙往投蹋顿，建安十二年曹操破之于柳城。"
+    },
+    {
+      "id": "wl-sgz-liuyan",
+      "title": "《三国志·刘二牧传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷31",
+      "summary": "记刘焉出为益州牧，遣张鲁据汉中；兴平元年刘焉死，子璋代立，建安十九年降刘备。"
+    },
+    {
+      "id": "wl-sgz-sunce",
+      "title": "《三国志·孙策传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷46#孫策",
+      "summary": "记孙策渡江破刘繇、取会稽，攻刘勋取庐江皖城，华歆以豫章降。"
+    },
+    {
+      "id": "wl-sgz-liufu",
+      "title": "《三国志·刘馥传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷15#劉馥",
+      "summary": "记孙策所置庐江太守李术杀扬州刺史严象，曹操以刘馥为扬州刺史，单马造合肥空城，建立州治。"
+    },
+    {
+      "id": "wl-sgz-lumeng",
+      "title": "《三国志·吕蒙传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷54#呂蒙",
+      "summary": "记建安十九年吕蒙攻破皖城，擒庐江太守朱光；二十四年袭取南郡。"
+    },
+    {
+      "id": "wl-sgz-heqi",
+      "title": "《三国志·贺齐传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷60#賀齊",
+      "summary": "记贺齐讨平建安、汉兴、南平诸县山越，置建安都尉；又讨鄱阳、丹杨山越。"
+    },
+    {
+      "id": "wl-sgz-huaxin",
+      "title": "《三国志·华歆传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷13#華歆",
+      "summary": "记华歆为豫章太守，孙策略地江东，歆幅巾奉迎。"
+    },
+    {
+      "id": "wl-sgz-zhongyao",
+      "title": "《三国志·钟繇传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷13#鍾繇",
+      "summary": "记钟繇以侍中守司隶校尉，持节督关中诸军，镇抚马腾、韩遂，使送子入侍。"
+    },
+    {
+      "id": "wl-sgz-duji",
+      "title": "《三国志·杜畿传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷16#杜畿",
+      "summary": "记建安十年卫固、范先据河东应高干，曹操以杜畿为河东太守，单车赴任平定。"
+    },
+    {
+      "id": "wl-sgz-manchong",
+      "title": "《三国志·满宠传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷26#滿寵",
+      "summary": "记满宠为汝南太守，开示招降袁氏门生宾客所领壁垒。"
+    },
+    {
+      "id": "wl-sgz-liufeng",
+      "title": "《三国志·刘封传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷40#劉封",
+      "summary": "记建安二十四年孟达攻房陵，刘封自汉中乘沔水下攻上庸，太守申耽举众降。"
+    },
+    {
+      "id": "wl-sgz-shixie",
+      "title": "《三国志·士燮传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷49#士燮",
+      "summary": "记士燮为交趾太守，兄弟分领合浦、九真、南海；建安十五年步骘为交州刺史，燮率兄弟奉承节度。"
+    },
+    {
+      "id": "wl-sgz-buzhi",
+      "title": "《三国志·步骘传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷52#步騭",
+      "summary": "记建安十五年步骘出领交州刺史，斩苍梧太守吴巨，南土之宾自此始。"
+    },
+    {
+      "id": "wl-sgz-xianzhu3",
+      "title": "《三国志·先主传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷32",
+      "summary": "记建安四年刘备杀车胄据下邳，五年为曹操所破；十六年入益州，十九年围成都，刘璋出降。"
+    }
+  ],
+  "factions": [
+    {
+      "featureIds": [
+        "东郡"
+      ],
+      "startYear": 193,
+      "endYear": 193,
+      "controller": "曹操",
+      "note": "初平三年曹操击破青州黄巾，被迎领兖州牧，治鄄城一带。兴平元年张邈、陈宫迎吕布后，兖州诸城一度只剩鄄城、范、东阿，此处只推定到 193 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "初平三年领兖州牧、追黄巾至济北；兴平元年张邈叛迎吕布段。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "济阴郡"
+      ],
+      "startYear": 193,
+      "endYear": 193,
+      "controller": "曹操",
+      "note": "初平三年曹操击破青州黄巾，被迎领兖州牧，治鄄城一带。兴平元年张邈、陈宫迎吕布后，兖州诸城一度只剩鄄城、范、东阿，此处只推定到 193 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "初平三年领兖州牧、追黄巾至济北；兴平元年张邈叛迎吕布段。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "山阳郡"
+      ],
+      "startYear": 193,
+      "endYear": 193,
+      "controller": "曹操",
+      "note": "初平三年曹操击破青州黄巾，被迎领兖州牧，治鄄城一带。兴平元年张邈、陈宫迎吕布后，兖州诸城一度只剩鄄城、范、东阿，此处只推定到 193 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "初平三年领兖州牧、追黄巾至济北；兴平元年张邈叛迎吕布段。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东平国"
+      ],
+      "startYear": 193,
+      "endYear": 193,
+      "controller": "曹操",
+      "note": "初平三年曹操击破青州黄巾，被迎领兖州牧，治鄄城一带。兴平元年张邈、陈宫迎吕布后，兖州诸城一度只剩鄄城、范、东阿，此处只推定到 193 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "初平三年领兖州牧、追黄巾至济北；兴平元年张邈叛迎吕布段。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "济北国"
+      ],
+      "startYear": 193,
+      "endYear": 193,
+      "controller": "曹操",
+      "note": "初平三年曹操击破青州黄巾，被迎领兖州牧，治鄄城一带。兴平元年张邈、陈宫迎吕布后，兖州诸城一度只剩鄄城、范、东阿，此处只推定到 193 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "初平三年领兖州牧、追黄巾至济北；兴平元年张邈叛迎吕布段。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "任城郡"
+      ],
+      "startYear": 193,
+      "endYear": 193,
+      "controller": "曹操",
+      "note": "初平三年曹操击破青州黄巾，被迎领兖州牧，治鄄城一带。兴平元年张邈、陈宫迎吕布后，兖州诸城一度只剩鄄城、范、东阿，此处只推定到 193 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "初平三年领兖州牧、追黄巾至济北；兴平元年张邈叛迎吕布段。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东郡"
+      ],
+      "startYear": 196,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "兴平二年曹操败吕布于定陶、钜野，十二月拔雍丘，兖州平定。此后兖州是曹操的根据地。郡县守令多由曹操任命，泰山一带另有臧霸诸将，此处按州域推定为曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平二年破吕布于钜野、拔定陶，冬十月天子拜太祖兖州牧，十二月雍丘溃、张超自杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "济阴郡"
+      ],
+      "startYear": 196,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "兴平二年曹操败吕布于定陶、钜野，十二月拔雍丘，兖州平定。此后兖州是曹操的根据地。郡县守令多由曹操任命，泰山一带另有臧霸诸将，此处按州域推定为曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平二年破吕布于钜野、拔定陶，冬十月天子拜太祖兖州牧，十二月雍丘溃、张超自杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "山阳郡"
+      ],
+      "startYear": 196,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "兴平二年曹操败吕布于定陶、钜野，十二月拔雍丘，兖州平定。此后兖州是曹操的根据地。郡县守令多由曹操任命，泰山一带另有臧霸诸将，此处按州域推定为曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平二年破吕布于钜野、拔定陶，冬十月天子拜太祖兖州牧，十二月雍丘溃、张超自杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "任城郡"
+      ],
+      "startYear": 196,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "兴平二年曹操败吕布于定陶、钜野，十二月拔雍丘，兖州平定。此后兖州是曹操的根据地。郡县守令多由曹操任命，泰山一带另有臧霸诸将，此处按州域推定为曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平二年破吕布于钜野、拔定陶，冬十月天子拜太祖兖州牧，十二月雍丘溃、张超自杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东平国"
+      ],
+      "startYear": 196,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "兴平二年曹操败吕布于定陶、钜野，十二月拔雍丘，兖州平定。此后兖州是曹操的根据地。郡县守令多由曹操任命，泰山一带另有臧霸诸将，此处按州域推定为曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平二年破吕布于钜野、拔定陶，冬十月天子拜太祖兖州牧，十二月雍丘溃、张超自杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "济北国"
+      ],
+      "startYear": 196,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "兴平二年曹操败吕布于定陶、钜野，十二月拔雍丘，兖州平定。此后兖州是曹操的根据地。郡县守令多由曹操任命，泰山一带另有臧霸诸将，此处按州域推定为曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平二年破吕布于钜野、拔定陶，冬十月天子拜太祖兖州牧，十二月雍丘溃、张超自杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "陈留国"
+      ],
+      "startYear": 196,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "兴平二年曹操败吕布于定陶、钜野，十二月拔雍丘，兖州平定。此后兖州是曹操的根据地。郡县守令多由曹操任命，泰山一带另有臧霸诸将，此处按州域推定为曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平二年破吕布于钜野、拔定陶，冬十月天子拜太祖兖州牧，十二月雍丘溃、张超自杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "泰山郡"
+      ],
+      "startYear": 196,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "兴平二年曹操败吕布于定陶、钜野，十二月拔雍丘，兖州平定。此后兖州是曹操的根据地。郡县守令多由曹操任命，泰山一带另有臧霸诸将，此处按州域推定为曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平二年破吕布于钜野、拔定陶，冬十月天子拜太祖兖州牧，十二月雍丘溃、张超自杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "颍川郡"
+      ],
+      "startYear": 198,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安元年曹操迎汉献帝，自洛阳移都于许。许县属颍川，此后颍川为曹操中枢所在。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安元年九月车驾出轘辕而东，以太祖为大将军，迁都许。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "梁国"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "曹操于建安二年、四年先后击退袁术，五年官渡获胜，豫州东部诸郡此后在曹操势力范围内。谯是曹氏乡里，建安七年曹操还军谯。各县守令到任年份不一，此处按地区推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安二年东征袁术、四年袁术死；七年春正月公军谯，令曰「吾起义兵……」。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "鲁郡"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "曹操于建安二年、四年先后击退袁术，五年官渡获胜，豫州东部诸郡此后在曹操势力范围内。谯是曹氏乡里，建安七年曹操还军谯。各县守令到任年份不一，此处按地区推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安二年东征袁术、四年袁术死；七年春正月公军谯，令曰「吾起义兵……」。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "谯郡"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "曹操于建安二年、四年先后击退袁术，五年官渡获胜，豫州东部诸郡此后在曹操势力范围内。谯是曹氏乡里，建安七年曹操还军谯。各县守令到任年份不一，此处按地区推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安二年东征袁术、四年袁术死；七年春正月公军谯，令曰「吾起义兵……」。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "沛国"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "曹操于建安二年、四年先后击退袁术，五年官渡获胜，豫州东部诸郡此后在曹操势力范围内。谯是曹氏乡里，建安七年曹操还军谯。各县守令到任年份不一，此处按地区推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安二年东征袁术、四年袁术死；七年春正月公军谯，令曰「吾起义兵……」。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "陈郡"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "曹操于建安二年、四年先后击退袁术，五年官渡获胜，豫州东部诸郡此后在曹操势力范围内。谯是曹氏乡里，建安七年曹操还军谯。各县守令到任年份不一，此处按地区推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安二年东征袁术、四年袁术死；七年春正月公军谯，令曰「吾起义兵……」。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "下邳郡"
+      ],
+      "startYear": 197,
+      "endYear": 197,
+      "controller": "吕布",
+      "note": "建安元年吕布乘刘备与袁术相持，袭取下邳，自称徐州刺史。次年仍据下邳、彭城，建安三年被曹操攻破。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-lvbu",
+          "locator": "布袭取下邳，自称徐州刺史；建安三年太祖自征布至下邳。"
+        },
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安三年冬十月屠彭城，获其相侯谐，进至下邳。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "彭城国"
+      ],
+      "startYear": 197,
+      "endYear": 197,
+      "controller": "吕布",
+      "note": "建安元年吕布乘刘备与袁术相持，袭取下邳，自称徐州刺史。次年仍据下邳、彭城，建安三年被曹操攻破。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-lvbu",
+          "locator": "布袭取下邳，自称徐州刺史；建安三年太祖自征布至下邳。"
+        },
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安三年冬十月屠彭城，获其相侯谐，进至下邳。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "下邳郡"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安五年正月曹操东征，击破据下邳的刘备，徐州复归曹操。东海昌豨此后又数度叛服，至建安十一年被于禁所斩，此处按州域推定为曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安五年东征备，破之，获其妻子，又拔下邳；十一年昌豨复叛，于禁斩之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "彭城国"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安五年正月曹操东征，击破据下邳的刘备，徐州复归曹操。东海昌豨此后又数度叛服，至建安十一年被于禁所斩，此处按州域推定为曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安五年东征备，破之，获其妻子，又拔下邳；十一年昌豨复叛，于禁斩之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东海国"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安五年正月曹操东征，击破据下邳的刘备，徐州复归曹操。东海昌豨此后又数度叛服，至建安十一年被于禁所斩，此处按州域推定为曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安五年东征备，破之，获其妻子，又拔下邳；十一年昌豨复叛，于禁斩之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "琅琊国"
+      ],
+      "startYear": 199,
+      "endYear": 219,
+      "controller": "曹操",
+      "status": "nominal-control",
+      "note": "吕布败后，曹操招降臧霸，以臧霸为琅邪相，尹礼为东莞太守等，并分琅邪、东海、北海增置城阳等郡。这些地方名义上归曹操，实际由臧霸诸将统领。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-zangba",
+          "locator": "太祖以霸为琅邪相，敦利城、礼东莞、观北海、康城阳太守，割青、徐二州委于霸。"
+        },
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安三年分琅邪、东海、北海为城阳、利城、昌虑郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东莞郡"
+      ],
+      "startYear": 199,
+      "endYear": 219,
+      "controller": "曹操",
+      "status": "nominal-control",
+      "note": "吕布败后，曹操招降臧霸，以臧霸为琅邪相，尹礼为东莞太守等，并分琅邪、东海、北海增置城阳等郡。这些地方名义上归曹操，实际由臧霸诸将统领。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-zangba",
+          "locator": "太祖以霸为琅邪相，敦利城、礼东莞、观北海、康城阳太守，割青、徐二州委于霸。"
+        },
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安三年分琅邪、东海、北海为城阳、利城、昌虑郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "城阳郡"
+      ],
+      "startYear": 199,
+      "endYear": 219,
+      "controller": "曹操",
+      "status": "nominal-control",
+      "note": "吕布败后，曹操招降臧霸，以臧霸为琅邪相，尹礼为东莞太守等，并分琅邪、东海、北海增置城阳等郡。这些地方名义上归曹操，实际由臧霸诸将统领。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-zangba",
+          "locator": "太祖以霸为琅邪相，敦利城、礼东莞、观北海、康城阳太守，割青、徐二州委于霸。"
+        },
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安三年分琅邪、东海、北海为城阳、利城、昌虑郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "齐国"
+      ],
+      "startYear": 199,
+      "endYear": 201,
+      "controller": "袁绍",
+      "note": "袁绍以长子袁谭出领青州。公孙瓒于建安四年败亡后，其所署青州刺史田楷不复见，青州黄河以南诸郡归袁谭统领。此处推定为袁绍一方。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "出长子谭为青州；裴注引《九州春秋》谭始至青州、北排田楷、东攻孔融段。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "济南国"
+      ],
+      "startYear": 199,
+      "endYear": 201,
+      "controller": "袁绍",
+      "note": "袁绍以长子袁谭出领青州。公孙瓒于建安四年败亡后，其所署青州刺史田楷不复见，青州黄河以南诸郡归袁谭统领。此处推定为袁绍一方。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "出长子谭为青州；裴注引《九州春秋》谭始至青州、北排田楷、东攻孔融段。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐安郡"
+      ],
+      "startYear": 199,
+      "endYear": 201,
+      "controller": "袁绍",
+      "note": "袁绍以长子袁谭出领青州。公孙瓒于建安四年败亡后，其所署青州刺史田楷不复见，青州黄河以南诸郡归袁谭统领。此处推定为袁绍一方。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "出长子谭为青州；裴注引《九州春秋》谭始至青州、北排田楷、东攻孔融段。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "平原郡"
+      ],
+      "startYear": 199,
+      "endYear": 201,
+      "controller": "袁绍",
+      "note": "袁绍以长子袁谭出领青州。公孙瓒于建安四年败亡后，其所署青州刺史田楷不复见，青州黄河以南诸郡归袁谭统领。此处推定为袁绍一方。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "出长子谭为青州；裴注引《九州春秋》谭始至青州、北排田楷、东攻孔融段。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐陵国"
+      ],
+      "startYear": 199,
+      "endYear": 201,
+      "controller": "袁绍",
+      "note": "袁绍以长子袁谭出领青州。公孙瓒于建安四年败亡后，其所署青州刺史田楷不复见，青州黄河以南诸郡归袁谭统领。此处推定为袁绍一方。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "出长子谭为青州；裴注引《九州春秋》谭始至青州、北排田楷、东攻孔融段。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "齐国"
+      ],
+      "startYear": 202,
+      "endYear": 204,
+      "controller": "袁谭",
+      "note": "建安七年袁绍病死，袁尚继位，袁谭自号车骑将军，仍以青州为根据地，与袁尚相攻。九年末曹操取平原后，袁谭退保南皮，十年被杀。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "审配等立尚，谭自号车骑将军；谭走保南皮，太祖攻之，斩谭。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "济南国"
+      ],
+      "startYear": 202,
+      "endYear": 204,
+      "controller": "袁谭",
+      "note": "建安七年袁绍病死，袁尚继位，袁谭自号车骑将军，仍以青州为根据地，与袁尚相攻。九年末曹操取平原后，袁谭退保南皮，十年被杀。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "审配等立尚，谭自号车骑将军；谭走保南皮，太祖攻之，斩谭。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐安郡"
+      ],
+      "startYear": 202,
+      "endYear": 204,
+      "controller": "袁谭",
+      "note": "建安七年袁绍病死，袁尚继位，袁谭自号车骑将军，仍以青州为根据地，与袁尚相攻。九年末曹操取平原后，袁谭退保南皮，十年被杀。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "审配等立尚，谭自号车骑将军；谭走保南皮，太祖攻之，斩谭。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "平原郡"
+      ],
+      "startYear": 202,
+      "endYear": 202,
+      "controller": "袁谭",
+      "note": "建安七年袁绍病死，袁尚继位，袁谭自号车骑将军，仍以青州为根据地，与袁尚相攻。九年末曹操取平原后，袁谭退保南皮，十年被杀。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "审配等立尚，谭自号车骑将军；谭走保南皮，太祖攻之，斩谭。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐陵国"
+      ],
+      "startYear": 202,
+      "endYear": 204,
+      "controller": "袁谭",
+      "note": "建安七年袁绍病死，袁尚继位，袁谭自号车骑将军，仍以青州为根据地，与袁尚相攻。九年末曹操取平原后，袁谭退保南皮，十年被杀。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "审配等立尚，谭自号车骑将军；谭走保南皮，太祖攻之，斩谭。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "齐国"
+      ],
+      "startYear": 206,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十年曹操在南皮斩袁谭，青州归附。十一年曹操东征海贼管承至淳于，遣乐进、李典击破之。此后青州诸郡在曹操势力范围内，沿海仍有臧霸诸将。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十年春正月攻谭，破之，斩谭；十一年八月东征海贼管承，至淳于。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "济南国"
+      ],
+      "startYear": 206,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十年曹操在南皮斩袁谭，青州归附。十一年曹操东征海贼管承至淳于，遣乐进、李典击破之。此后青州诸郡在曹操势力范围内，沿海仍有臧霸诸将。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十年春正月攻谭，破之，斩谭；十一年八月东征海贼管承，至淳于。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐安郡"
+      ],
+      "startYear": 206,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十年曹操在南皮斩袁谭，青州归附。十一年曹操东征海贼管承至淳于，遣乐进、李典击破之。此后青州诸郡在曹操势力范围内，沿海仍有臧霸诸将。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十年春正月攻谭，破之，斩谭；十一年八月东征海贼管承，至淳于。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "北海国"
+      ],
+      "startYear": 206,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十年曹操在南皮斩袁谭，青州归附。十一年曹操东征海贼管承至淳于，遣乐进、李典击破之。此后青州诸郡在曹操势力范围内，沿海仍有臧霸诸将。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十年春正月攻谭，破之，斩谭；十一年八月东征海贼管承，至淳于。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "平原郡"
+      ],
+      "startYear": 206,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十年曹操在南皮斩袁谭，青州归附。十一年曹操东征海贼管承至淳于，遣乐进、李典击破之。此后青州诸郡在曹操势力范围内，沿海仍有臧霸诸将。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十年春正月攻谭，破之，斩谭；十一年八月东征海贼管承，至淳于。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐陵国"
+      ],
+      "startYear": 206,
+      "endYear": 207,
+      "controller": "曹操",
+      "note": "建安十年曹操在南皮斩袁谭，青州归附。十一年曹操东征海贼管承至淳于，遣乐进、李典击破之。此后青州诸郡在曹操势力范围内，沿海仍有臧霸诸将。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十年春正月攻谭，破之，斩谭；十一年八月东征海贼管承，至淳于。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐陵国"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十年曹操在南皮斩袁谭，青州归附。十一年曹操东征海贼管承至淳于，遣乐进、李典击破之。此后青州诸郡在曹操势力范围内，沿海仍有臧霸诸将。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十年春正月攻谭，破之，斩谭；十一年八月东征海贼管承，至淳于。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "魏郡"
+      ],
+      "startYear": 205,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安九年曹操攻克邺城，天子以曹操领冀州牧；十年斩袁谭，冀州平定。十八年以冀州之河东、河内、魏郡、赵国、中山、常山、钜鹿、安平、甘陵、平原十郡封曹操为魏公。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安九年八月邺定，九月天子以公领冀州牧；十年冀州平；十八年以冀州十郡封魏公。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "赵国"
+      ],
+      "startYear": 205,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安九年曹操攻克邺城，天子以曹操领冀州牧；十年斩袁谭，冀州平定。十八年以冀州之河东、河内、魏郡、赵国、中山、常山、钜鹿、安平、甘陵、平原十郡封曹操为魏公。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安九年八月邺定，九月天子以公领冀州牧；十年冀州平；十八年以冀州十郡封魏公。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巨鹿郡"
+      ],
+      "startYear": 205,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安九年曹操攻克邺城，天子以曹操领冀州牧；十年斩袁谭，冀州平定。十八年以冀州之河东、河内、魏郡、赵国、中山、常山、钜鹿、安平、甘陵、平原十郡封曹操为魏公。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安九年八月邺定，九月天子以公领冀州牧；十年冀州平；十八年以冀州十郡封魏公。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "常山郡"
+      ],
+      "startYear": 205,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安九年曹操攻克邺城，天子以曹操领冀州牧；十年斩袁谭，冀州平定。十八年以冀州之河东、河内、魏郡、赵国、中山、常山、钜鹿、安平、甘陵、平原十郡封曹操为魏公。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安九年八月邺定，九月天子以公领冀州牧；十年冀州平；十八年以冀州十郡封魏公。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "中山国"
+      ],
+      "startYear": 205,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安九年曹操攻克邺城，天子以曹操领冀州牧；十年斩袁谭，冀州平定。十八年以冀州之河东、河内、魏郡、赵国、中山、常山、钜鹿、安平、甘陵、平原十郡封曹操为魏公。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安九年八月邺定，九月天子以公领冀州牧；十年冀州平；十八年以冀州十郡封魏公。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "安平郡"
+      ],
+      "startYear": 205,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安九年曹操攻克邺城，天子以曹操领冀州牧；十年斩袁谭，冀州平定。十八年以冀州之河东、河内、魏郡、赵国、中山、常山、钜鹿、安平、甘陵、平原十郡封曹操为魏公。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安九年八月邺定，九月天子以公领冀州牧；十年冀州平；十八年以冀州十郡封魏公。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "清河郡"
+      ],
+      "startYear": 205,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安九年曹操攻克邺城，天子以曹操领冀州牧；十年斩袁谭，冀州平定。十八年以冀州之河东、河内、魏郡、赵国、中山、常山、钜鹿、安平、甘陵、平原十郡封曹操为魏公。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安九年八月邺定，九月天子以公领冀州牧；十年冀州平；十八年以冀州十郡封魏公。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河间郡"
+      ],
+      "startYear": 205,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安九年曹操攻克邺城，天子以曹操领冀州牧；十年斩袁谭，冀州平定。十八年以冀州之河东、河内、魏郡、赵国、中山、常山、钜鹿、安平、甘陵、平原十郡封曹操为魏公。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安九年八月邺定，九月天子以公领冀州牧；十年冀州平；十八年以冀州十郡封魏公。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "渤海郡"
+      ],
+      "startYear": 206,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安九年曹操攻克邺城，天子以曹操领冀州牧；十年斩袁谭，冀州平定。十八年以冀州之河东、河内、魏郡、赵国、中山、常山、钜鹿、安平、甘陵、平原十郡封曹操为魏公。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安九年八月邺定，九月天子以公领冀州牧；十年冀州平；十八年以冀州十郡封魏公。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河内郡"
+      ],
+      "startYear": 213,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十八年曹操受封魏公，河东、河内二郡列入魏国十郡。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十八年五月策命以冀州之河东、河内、魏郡……凡十郡封君为魏公。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河东郡"
+      ],
+      "startYear": 213,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十八年曹操受封魏公，河东、河内二郡列入魏国十郡。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十八年五月策命以冀州之河东、河内、魏郡……凡十郡封君为魏公。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "襄阳郡"
+      ],
+      "startYear": 190,
+      "endYear": 207,
+      "controller": "刘表",
+      "note": "初平元年刘表为荆州刺史，单马入宜城，诱诛宗贼，后移治襄阳。江夏由黄祖镇守，南郡、江陵一带亦属刘表，直到建安十三年刘表病卒、刘琮降曹。宜都、建平后来才从南郡分出，此处按南郡旧县推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liubiao",
+          "locator": "初平元年表为荆州刺史，单马入宜城，诛宗贼，治襄阳；十三年表病死。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南郡"
+      ],
+      "startYear": 190,
+      "endYear": 207,
+      "controller": "刘表",
+      "note": "初平元年刘表为荆州刺史，单马入宜城，诱诛宗贼，后移治襄阳。江夏由黄祖镇守，南郡、江陵一带亦属刘表，直到建安十三年刘表病卒、刘琮降曹。宜都、建平后来才从南郡分出，此处按南郡旧县推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liubiao",
+          "locator": "初平元年表为荆州刺史，单马入宜城，诛宗贼，治襄阳；十三年表病死。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "江夏郡"
+      ],
+      "startYear": 190,
+      "endYear": 207,
+      "controller": "刘表",
+      "note": "初平元年刘表为荆州刺史，单马入宜城，诱诛宗贼，后移治襄阳。江夏由黄祖镇守，南郡、江陵一带亦属刘表，直到建安十三年刘表病卒、刘琮降曹。宜都、建平后来才从南郡分出，此处按南郡旧县推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liubiao",
+          "locator": "初平元年表为荆州刺史，单马入宜城，诛宗贼，治襄阳；十三年表病死。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "宜都郡"
+      ],
+      "startYear": 190,
+      "endYear": 207,
+      "controller": "刘表",
+      "note": "初平元年刘表为荆州刺史，单马入宜城，诱诛宗贼，后移治襄阳。江夏由黄祖镇守，南郡、江陵一带亦属刘表，直到建安十三年刘表病卒、刘琮降曹。宜都、建平后来才从南郡分出，此处按南郡旧县推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liubiao",
+          "locator": "初平元年表为荆州刺史，单马入宜城，诛宗贼，治襄阳；十三年表病死。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建平郡"
+      ],
+      "startYear": 190,
+      "endYear": 207,
+      "controller": "刘表",
+      "note": "初平元年刘表为荆州刺史，单马入宜城，诱诛宗贼，后移治襄阳。江夏由黄祖镇守，南郡、江陵一带亦属刘表，直到建安十三年刘表病卒、刘琮降曹。宜都、建平后来才从南郡分出，此处按南郡旧县推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liubiao",
+          "locator": "初平元年表为荆州刺史，单马入宜城，诛宗贼，治襄阳；十三年表病死。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "长沙郡"
+      ],
+      "startYear": 192,
+      "endYear": 199,
+      "controller": "刘表",
+      "note": "刘表平定江南诸郡，长沙等地在其治下。建安五年曹操与袁绍相拒官渡时，长沙太守张羡举长沙及旁郡拒刘表，连年不下，平定的具体年份未详，因此 200 年以后不作推定。湘东、衡阳后来才从长沙分出。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liubiao",
+          "locator": "江南悉平；长沙太守张羡叛表，表围之连年不下。"
+        },
+        {
+          "sourceId": "wl-sgz-huanjie",
+          "locator": "太祖与袁绍相拒于官渡，表举州以应绍，阶说张羡举长沙及旁三郡以拒表。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "湘东郡"
+      ],
+      "startYear": 192,
+      "endYear": 199,
+      "controller": "刘表",
+      "note": "刘表平定江南诸郡，长沙等地在其治下。建安五年曹操与袁绍相拒官渡时，长沙太守张羡举长沙及旁郡拒刘表，连年不下，平定的具体年份未详，因此 200 年以后不作推定。湘东、衡阳后来才从长沙分出。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liubiao",
+          "locator": "江南悉平；长沙太守张羡叛表，表围之连年不下。"
+        },
+        {
+          "sourceId": "wl-sgz-huanjie",
+          "locator": "太祖与袁绍相拒于官渡，表举州以应绍，阶说张羡举长沙及旁三郡以拒表。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "衡阳郡"
+      ],
+      "startYear": 192,
+      "endYear": 199,
+      "controller": "刘表",
+      "note": "刘表平定江南诸郡，长沙等地在其治下。建安五年曹操与袁绍相拒官渡时，长沙太守张羡举长沙及旁郡拒刘表，连年不下，平定的具体年份未详，因此 200 年以后不作推定。湘东、衡阳后来才从长沙分出。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liubiao",
+          "locator": "江南悉平；长沙太守张羡叛表，表围之连年不下。"
+        },
+        {
+          "sourceId": "wl-sgz-huanjie",
+          "locator": "太祖与袁绍相拒于官渡，表举州以应绍，阶说张羡举长沙及旁三郡以拒表。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "零陵郡"
+      ],
+      "startYear": 192,
+      "endYear": 199,
+      "controller": "刘表",
+      "note": "刘表平定江南诸郡，长沙等地在其治下。建安五年曹操与袁绍相拒官渡时，长沙太守张羡举长沙及旁郡拒刘表，连年不下，平定的具体年份未详，因此 200 年以后不作推定。湘东、衡阳后来才从长沙分出。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liubiao",
+          "locator": "江南悉平；长沙太守张羡叛表，表围之连年不下。"
+        },
+        {
+          "sourceId": "wl-sgz-huanjie",
+          "locator": "太祖与袁绍相拒于官渡，表举州以应绍，阶说张羡举长沙及旁三郡以拒表。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "桂阳郡"
+      ],
+      "startYear": 192,
+      "endYear": 199,
+      "controller": "刘表",
+      "note": "刘表平定江南诸郡，长沙等地在其治下。建安五年曹操与袁绍相拒官渡时，长沙太守张羡举长沙及旁郡拒刘表，连年不下，平定的具体年份未详，因此 200 年以后不作推定。湘东、衡阳后来才从长沙分出。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liubiao",
+          "locator": "江南悉平；长沙太守张羡叛表，表围之连年不下。"
+        },
+        {
+          "sourceId": "wl-sgz-huanjie",
+          "locator": "太祖与袁绍相拒于官渡，表举州以应绍，阶说张羡举长沙及旁三郡以拒表。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "武陵郡"
+      ],
+      "startYear": 192,
+      "endYear": 199,
+      "controller": "刘表",
+      "note": "刘表平定江南诸郡，长沙等地在其治下。建安五年曹操与袁绍相拒官渡时，长沙太守张羡举长沙及旁郡拒刘表，连年不下，平定的具体年份未详，因此 200 年以后不作推定。湘东、衡阳后来才从长沙分出。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liubiao",
+          "locator": "江南悉平；长沙太守张羡叛表，表围之连年不下。"
+        },
+        {
+          "sourceId": "wl-sgz-huanjie",
+          "locator": "太祖与袁绍相拒于官渡，表举州以应绍，阶说张羡举长沙及旁三郡以拒表。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "吴郡"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "建安五年孙策遇刺，孙权继统其众。《吴主传》记当时孙权所有仅会稽、吴郡、丹杨、豫章、庐陵五郡，深险之地犹未尽从，此后孙权陆续讨平山越。各郡郡治在孙权控制下，山区县邑另有山越，此处按郡推定为孙权势力范围。毗陵按旧属吴郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuzhu",
+          "locator": "五年策薨，以事授权；是时惟有会稽、吴郡、丹杨、豫章、庐陵，然深险之地犹未尽从。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "会稽郡"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "建安五年孙策遇刺，孙权继统其众。《吴主传》记当时孙权所有仅会稽、吴郡、丹杨、豫章、庐陵五郡，深险之地犹未尽从，此后孙权陆续讨平山越。各郡郡治在孙权控制下，山区县邑另有山越，此处按郡推定为孙权势力范围。毗陵按旧属吴郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuzhu",
+          "locator": "五年策薨，以事授权；是时惟有会稽、吴郡、丹杨、豫章、庐陵，然深险之地犹未尽从。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "丹阳郡"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "建安五年孙策遇刺，孙权继统其众。《吴主传》记当时孙权所有仅会稽、吴郡、丹杨、豫章、庐陵五郡，深险之地犹未尽从，此后孙权陆续讨平山越。各郡郡治在孙权控制下，山区县邑另有山越，此处按郡推定为孙权势力范围。毗陵按旧属吴郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuzhu",
+          "locator": "五年策薨，以事授权；是时惟有会稽、吴郡、丹杨、豫章、庐陵，然深险之地犹未尽从。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "毗陵典农校尉"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "建安五年孙策遇刺，孙权继统其众。《吴主传》记当时孙权所有仅会稽、吴郡、丹杨、豫章、庐陵五郡，深险之地犹未尽从，此后孙权陆续讨平山越。各郡郡治在孙权控制下，山区县邑另有山越，此处按郡推定为孙权势力范围。毗陵按旧属吴郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuzhu",
+          "locator": "五年策薨，以事授权；是时惟有会稽、吴郡、丹杨、豫章、庐陵，然深险之地犹未尽从。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "豫章郡"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "建安五年孙策遇刺，孙权继统其众。《吴主传》记当时孙权所有仅会稽、吴郡、丹杨、豫章、庐陵五郡，深险之地犹未尽从，此后孙权陆续讨平山越。各郡郡治在孙权控制下，山区县邑另有山越，此处按郡推定为孙权势力范围。毗陵按旧属吴郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuzhu",
+          "locator": "五年策薨，以事授权；是时惟有会稽、吴郡、丹杨、豫章、庐陵，然深险之地犹未尽从。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "庐陵郡"
+      ],
+      "startYear": 201,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "建安五年孙策遇刺，孙权继统其众。《吴主传》记当时孙权所有仅会稽、吴郡、丹杨、豫章、庐陵五郡，深险之地犹未尽从，此后孙权陆续讨平山越。各郡郡治在孙权控制下，山区县邑另有山越，此处按郡推定为孙权势力范围。毗陵按旧属吴郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuzhu",
+          "locator": "五年策薨，以事授权；是时惟有会稽、吴郡、丹杨、豫章、庐陵，然深险之地犹未尽从。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "冯翊郡"
+      ],
+      "startYear": 212,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十六年曹操于潼关、渭南击破马超、韩遂，冬围安定，杨秋投降，关中平定。此后三辅与安定在曹操势力范围内，以夏侯渊等镇守长安。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十六年九月进军渡渭，大破之，超等走凉州；冬十月军自长安北征杨秋，围安定，秋降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "扶风郡"
+      ],
+      "startYear": 212,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十六年曹操于潼关、渭南击破马超、韩遂，冬围安定，杨秋投降，关中平定。此后三辅与安定在曹操势力范围内，以夏侯渊等镇守长安。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十六年九月进军渡渭，大破之，超等走凉州；冬十月军自长安北征杨秋，围安定，秋降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "安定郡"
+      ],
+      "startYear": 212,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十六年曹操于潼关、渭南击破马超、韩遂，冬围安定，杨秋投降，关中平定。此后三辅与安定在曹操势力范围内，以夏侯渊等镇守长安。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十六年九月进军渡渭，大破之，超等走凉州；冬十月军自长安北征杨秋，围安定，秋降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "京兆郡"
+      ],
+      "startYear": 212,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十六年曹操于潼关、渭南击破马超、韩遂，冬围安定，杨秋投降，关中平定。此后三辅与安定在曹操势力范围内，以夏侯渊等镇守长安。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "建安十六年九月进军渡渭，大破之，超等走凉州；冬十月军自长安北征杨秋，围安定，秋降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "天水郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十八年马超攻陷冀城，十九年杨阜等起兵逐超，夏侯渊进军击破马超、韩遂余众，又讨平枹罕宋建，陇右平定。此后天水、南安、陇西诸郡属曹操。广魏郡为后来所置，按汉阳旧县推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-xiahouyuan",
+          "locator": "十九年赵衢等谋讨超，渊救之；遂走，渊进军；又讨宋建于枹罕，屠之，陇右平。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南安郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十八年马超攻陷冀城，十九年杨阜等起兵逐超，夏侯渊进军击破马超、韩遂余众，又讨平枹罕宋建，陇右平定。此后天水、南安、陇西诸郡属曹操。广魏郡为后来所置，按汉阳旧县推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-xiahouyuan",
+          "locator": "十九年赵衢等谋讨超，渊救之；遂走，渊进军；又讨宋建于枹罕，屠之，陇右平。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "陇西郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十八年马超攻陷冀城，十九年杨阜等起兵逐超，夏侯渊进军击破马超、韩遂余众，又讨平枹罕宋建，陇右平定。此后天水、南安、陇西诸郡属曹操。广魏郡为后来所置，按汉阳旧县推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-xiahouyuan",
+          "locator": "十九年赵衢等谋讨超，渊救之；遂走，渊进军；又讨宋建于枹罕，屠之，陇右平。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广魏郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十八年马超攻陷冀城，十九年杨阜等起兵逐超，夏侯渊进军击破马超、韩遂余众，又讨平枹罕宋建，陇右平定。此后天水、南安、陇西诸郡属曹操。广魏郡为后来所置，按汉阳旧县推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-xiahouyuan",
+          "locator": "十九年赵衢等谋讨超，渊救之；遂走，渊进军；又讨宋建于枹罕，屠之，陇右平。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "渤海郡"
+      ],
+      "startYear": 190,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "袁绍于中平六年出为渤海太守，初平元年以渤海起兵讨董卓，渤海为其起家之郡。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "卓以绍为勃海太守，封邟乡侯；绍遂以勃海起兵。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "清河郡"
+      ],
+      "startYear": 193,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "初平二年韩馥让冀州于袁绍，绍领冀州牧；此后虽与公孙瓒相争于界桥、龙凑，冀州诸郡大体在袁绍手中，自 193 年起按州域推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "馥遂让绍，绍遂领冀州牧；绍自出拒瓒，战于界桥南，大破之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河间郡"
+      ],
+      "startYear": 193,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "初平二年韩馥让冀州于袁绍，绍领冀州牧；此后虽与公孙瓒相争于界桥、龙凑，冀州诸郡大体在袁绍手中，自 193 年起按州域推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "馥遂让绍，绍遂领冀州牧；绍自出拒瓒，战于界桥南，大破之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "安平郡"
+      ],
+      "startYear": 193,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "初平二年韩馥让冀州于袁绍，绍领冀州牧；此后虽与公孙瓒相争于界桥、龙凑，冀州诸郡大体在袁绍手中，自 193 年起按州域推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "馥遂让绍，绍遂领冀州牧；绍自出拒瓒，战于界桥南，大破之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巨鹿郡"
+      ],
+      "startYear": 193,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "初平二年韩馥让冀州于袁绍，绍领冀州牧；此后虽与公孙瓒相争于界桥、龙凑，冀州诸郡大体在袁绍手中，自 193 年起按州域推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "馥遂让绍，绍遂领冀州牧；绍自出拒瓒，战于界桥南，大破之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "赵国"
+      ],
+      "startYear": 193,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "初平二年韩馥让冀州于袁绍，绍领冀州牧；此后虽与公孙瓒相争于界桥、龙凑，冀州诸郡大体在袁绍手中，自 193 年起按州域推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "馥遂让绍，绍遂领冀州牧；绍自出拒瓒，战于界桥南，大破之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "常山郡"
+      ],
+      "startYear": 193,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "初平二年韩馥让冀州于袁绍，绍领冀州牧；此后虽与公孙瓒相争于界桥、龙凑，冀州诸郡大体在袁绍手中，自 193 年起按州域推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "馥遂让绍，绍遂领冀州牧；绍自出拒瓒，战于界桥南，大破之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "中山国"
+      ],
+      "startYear": 193,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "初平二年韩馥让冀州于袁绍，绍领冀州牧；此后虽与公孙瓒相争于界桥、龙凑，冀州诸郡大体在袁绍手中，自 193 年起按州域推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "馥遂让绍，绍遂领冀州牧；绍自出拒瓒，战于界桥南，大破之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广平郡"
+      ],
+      "startYear": 193,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "初平二年韩馥让冀州于袁绍，绍领冀州牧；此后虽与公孙瓒相争于界桥、龙凑，冀州诸郡大体在袁绍手中，自 193 年起按州域推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "馥遂让绍，绍遂领冀州牧；绍自出拒瓒，战于界桥南，大破之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "西河郡"
+      ],
+      "startYear": 200,
+      "endYear": 201,
+      "controller": "袁绍",
+      "note": "袁绍以外甥高干为并州刺史，并州在袁绍势力范围内。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "出长子谭为青州，中子熙为幽州，甥高干为并州。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "新兴郡"
+      ],
+      "startYear": 200,
+      "endYear": 201,
+      "controller": "袁绍",
+      "note": "袁绍以外甥高干为并州刺史，并州在袁绍势力范围内。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "出长子谭为青州，中子熙为幽州，甥高干为并州。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐平郡"
+      ],
+      "startYear": 200,
+      "endYear": 201,
+      "controller": "袁绍",
+      "note": "袁绍以外甥高干为并州刺史，并州在袁绍势力范围内。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "出长子谭为青州，中子熙为幽州，甥高干为并州。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "西河郡"
+      ],
+      "startYear": 202,
+      "endYear": 203,
+      "controller": "高干",
+      "note": "袁绍死后，高干仍以并州刺史据并州，至建安九年邺城陷落后方举州降曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "九年……高干以并州降，复以干为刺史。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "新兴郡"
+      ],
+      "startYear": 202,
+      "endYear": 203,
+      "controller": "高干",
+      "note": "袁绍死后，高干仍以并州刺史据并州，至建安九年邺城陷落后方举州降曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "九年……高干以并州降，复以干为刺史。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐平郡"
+      ],
+      "startYear": 202,
+      "endYear": 203,
+      "controller": "高干",
+      "note": "袁绍死后，高干仍以并州刺史据并州，至建安九年邺城陷落后方举州降曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "九年……高干以并州降，复以干为刺史。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "西河郡"
+      ],
+      "startYear": 204,
+      "endYear": 204,
+      "controller": "曹操",
+      "status": "nominal-control",
+      "note": "建安九年高干以并州降曹操，曹操仍以干为刺史，次年高干又叛，此年只能算名义归附。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "高干以并州降，复以干为刺史；干闻公讨乌丸，乃以州叛。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "新兴郡"
+      ],
+      "startYear": 204,
+      "endYear": 204,
+      "controller": "曹操",
+      "status": "nominal-control",
+      "note": "建安九年高干以并州降曹操，曹操仍以干为刺史，次年高干又叛，此年只能算名义归附。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "高干以并州降，复以干为刺史；干闻公讨乌丸，乃以州叛。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐平郡"
+      ],
+      "startYear": 204,
+      "endYear": 204,
+      "controller": "曹操",
+      "status": "nominal-control",
+      "note": "建安九年高干以并州降曹操，曹操仍以干为刺史，次年高干又叛，此年只能算名义归附。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "高干以并州降，复以干为刺史；干闻公讨乌丸，乃以州叛。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "太原郡"
+      ],
+      "startYear": 207,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十一年曹操亲征高干，拔壶关，高干走死，并州平定，以梁习为刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "十一年春正月，公征干；三月，壶关降；干走荆州，上洛都尉王琰捕斩之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "上党郡"
+      ],
+      "startYear": 207,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十一年曹操亲征高干，拔壶关，高干走死，并州平定，以梁习为刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "十一年春正月，公征干；三月，壶关降；干走荆州，上洛都尉王琰捕斩之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "雁门郡"
+      ],
+      "startYear": 207,
+      "endYear": 207,
+      "controller": "曹操",
+      "note": "建安十一年曹操亲征高干，拔壶关，高干走死，并州平定，以梁习为刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "十一年春正月，公征干；三月，壶关降；干走荆州，上洛都尉王琰捕斩之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "雁门郡"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十一年曹操亲征高干，拔壶关，高干走死，并州平定，以梁习为刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "十一年春正月，公征干；三月，壶关降；干走荆州，上洛都尉王琰捕斩之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "西河郡"
+      ],
+      "startYear": 206,
+      "endYear": 207,
+      "controller": "曹操",
+      "note": "建安十一年曹操亲征高干，拔壶关，高干走死，并州平定，以梁习为刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "十一年春正月，公征干；三月，壶关降；干走荆州，上洛都尉王琰捕斩之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "西河郡"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十一年曹操亲征高干，拔壶关，高干走死，并州平定，以梁习为刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "十一年春正月，公征干；三月，壶关降；干走荆州，上洛都尉王琰捕斩之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "新兴郡"
+      ],
+      "startYear": 206,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十一年曹操亲征高干，拔壶关，高干走死，并州平定，以梁习为刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "十一年春正月，公征干；三月，壶关降；干走荆州，上洛都尉王琰捕斩之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐平郡"
+      ],
+      "startYear": 206,
+      "endYear": 207,
+      "controller": "曹操",
+      "note": "建安十一年曹操亲征高干，拔壶关，高干走死，并州平定，以梁习为刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "十一年春正月，公征干；三月，壶关降；干走荆州，上洛都尉王琰捕斩之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐平郡"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十一年曹操亲征高干，拔壶关，高干走死，并州平定，以梁习为刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "十一年春正月，公征干；三月，壶关降；干走荆州，上洛都尉王琰捕斩之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "渔阳郡"
+      ],
+      "startYear": 190,
+      "endYear": 192,
+      "controller": "刘虞",
+      "note": "刘虞为幽州牧，治蓟，以恩信抚绥乌丸鲜卑，幽州东部诸郡属其节制。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "虞为幽州牧……虞恩信素著。"
+        },
+        {
+          "sourceId": "wl-sgz-wuhuan",
+          "locator": "刘虞为州，丘力居等皆降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "辽西郡"
+      ],
+      "startYear": 190,
+      "endYear": 192,
+      "controller": "刘虞",
+      "note": "刘虞为幽州牧，治蓟，以恩信抚绥乌丸鲜卑，幽州东部诸郡属其节制。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "虞为幽州牧……虞恩信素著。"
+        },
+        {
+          "sourceId": "wl-sgz-wuhuan",
+          "locator": "刘虞为州，丘力居等皆降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "右北平郡"
+      ],
+      "startYear": 192,
+      "endYear": 192,
+      "controller": "刘虞",
+      "note": "刘虞为幽州牧，治蓟，以恩信抚绥乌丸鲜卑，幽州东部诸郡属其节制。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "虞为幽州牧……虞恩信素著。"
+        },
+        {
+          "sourceId": "wl-sgz-wuhuan",
+          "locator": "刘虞为州，丘力居等皆降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "范阳郡"
+      ],
+      "startYear": 193,
+      "endYear": 194,
+      "controller": "公孙瓒",
+      "note": "初平四年公孙瓒攻杀刘虞，尽有幽州之地；兴平二年鲜于辅、阎柔与袁绍合兵击瓒，幽州诸郡多叛瓒，故只推定到 194 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "瓒遂执虞……斩之；瓒遂尽有幽州之地。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "燕国"
+      ],
+      "startYear": 194,
+      "endYear": 194,
+      "controller": "公孙瓒",
+      "note": "初平四年公孙瓒攻杀刘虞，尽有幽州之地；兴平二年鲜于辅、阎柔与袁绍合兵击瓒，幽州诸郡多叛瓒，故只推定到 194 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "瓒遂执虞……斩之；瓒遂尽有幽州之地。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "代郡"
+      ],
+      "startYear": 193,
+      "endYear": 194,
+      "controller": "公孙瓒",
+      "note": "初平四年公孙瓒攻杀刘虞，尽有幽州之地；兴平二年鲜于辅、阎柔与袁绍合兵击瓒，幽州诸郡多叛瓒，故只推定到 194 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "瓒遂执虞……斩之；瓒遂尽有幽州之地。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "上谷郡"
+      ],
+      "startYear": 194,
+      "endYear": 194,
+      "controller": "公孙瓒",
+      "note": "初平四年公孙瓒攻杀刘虞，尽有幽州之地；兴平二年鲜于辅、阎柔与袁绍合兵击瓒，幽州诸郡多叛瓒，故只推定到 194 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "瓒遂执虞……斩之；瓒遂尽有幽州之地。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "渔阳郡"
+      ],
+      "startYear": 193,
+      "endYear": 194,
+      "controller": "公孙瓒",
+      "note": "初平四年公孙瓒攻杀刘虞，尽有幽州之地；兴平二年鲜于辅、阎柔与袁绍合兵击瓒，幽州诸郡多叛瓒，故只推定到 194 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "瓒遂执虞……斩之；瓒遂尽有幽州之地。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "右北平郡"
+      ],
+      "startYear": 193,
+      "endYear": 194,
+      "controller": "公孙瓒",
+      "note": "初平四年公孙瓒攻杀刘虞，尽有幽州之地；兴平二年鲜于辅、阎柔与袁绍合兵击瓒，幽州诸郡多叛瓒，故只推定到 194 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "瓒遂执虞……斩之；瓒遂尽有幽州之地。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "辽西郡"
+      ],
+      "startYear": 193,
+      "endYear": 194,
+      "controller": "公孙瓒",
+      "note": "初平四年公孙瓒攻杀刘虞，尽有幽州之地；兴平二年鲜于辅、阎柔与袁绍合兵击瓒，幽州诸郡多叛瓒，故只推定到 194 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "瓒遂执虞……斩之；瓒遂尽有幽州之地。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "范阳郡"
+      ],
+      "startYear": 195,
+      "endYear": 198,
+      "controller": "公孙瓒",
+      "note": "鲍丘之败后公孙瓒退保易京，固守数年，易京在幽冀之界，这里按范阳一带推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "瓒军败走，乃筑京于易……积谷三百万斛。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "范阳郡"
+      ],
+      "startYear": 199,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "建安四年袁绍攻破易京，公孙瓒自焚，幽州归袁绍，以次子袁熙为幽州刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "绍为地道，突坏其楼……瓒自知必败，尽杀其妻子，乃自杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "燕国"
+      ],
+      "startYear": 199,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "建安四年袁绍攻破易京，公孙瓒自焚，幽州归袁绍，以次子袁熙为幽州刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "绍为地道，突坏其楼……瓒自知必败，尽杀其妻子，乃自杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "代郡"
+      ],
+      "startYear": 199,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "建安四年袁绍攻破易京，公孙瓒自焚，幽州归袁绍，以次子袁熙为幽州刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "绍为地道，突坏其楼……瓒自知必败，尽杀其妻子，乃自杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "上谷郡"
+      ],
+      "startYear": 199,
+      "endYear": 199,
+      "controller": "袁绍",
+      "note": "建安四年袁绍攻破易京，公孙瓒自焚，幽州归袁绍，以次子袁熙为幽州刺史。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "绍为地道，突坏其楼……瓒自知必败，尽杀其妻子，乃自杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "渔阳郡"
+      ],
+      "startYear": 200,
+      "endYear": 204,
+      "controller": "袁熙",
+      "status": "nominal-control",
+      "note": "袁熙以幽州刺史镇幽州，渔阳一带鲜于辅、阎柔等原刘虞旧部各拥兵，袁氏控制只能算名义。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-yuanshao",
+          "locator": "中子熙为幽州。"
+        },
+        {
+          "sourceId": "wl-sgz-wuhuan",
+          "locator": "阎柔……鲜于辅……"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "辽西郡"
+      ],
+      "startYear": 200,
+      "endYear": 206,
+      "controller": "三郡乌桓",
+      "note": "袁绍矫制赐蹋顿、峭王、汗鲁王单于印绶，辽西、右北平、辽东属国三郡乌丸自成一方，袁尚兄弟败后投奔蹋顿。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuhuan",
+          "locator": "袁绍与公孙瓒连战不决，蹋顿遣使诣绍求和亲……绍矫制赐蹋顿、峭王、汗鲁王印绶，皆以为单于。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "右北平郡"
+      ],
+      "startYear": 200,
+      "endYear": 206,
+      "controller": "三郡乌桓",
+      "note": "袁绍矫制赐蹋顿、峭王、汗鲁王单于印绶，辽西、右北平、辽东属国三郡乌丸自成一方，袁尚兄弟败后投奔蹋顿。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuhuan",
+          "locator": "袁绍与公孙瓒连战不决，蹋顿遣使诣绍求和亲……绍矫制赐蹋顿、峭王、汗鲁王印绶，皆以为单于。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "辽西郡"
+      ],
+      "startYear": 207,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十二年曹操出卢龙塞，大破乌丸于柳城，斩蹋顿，三郡乌丸归附，辽西、右北平入曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "十二年……八月，登白狼山，卒与虏遇……斩蹋顿及名王已下。"
+        },
+        {
+          "sourceId": "wl-sgz-wuhuan",
+          "locator": "太祖潜军诣柳城……斩蹋顿首。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "右北平郡"
+      ],
+      "startYear": 207,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十二年曹操出卢龙塞，大破乌丸于柳城，斩蹋顿，三郡乌丸归附，辽西、右北平入曹操势力范围。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "十二年……八月，登白狼山，卒与虏遇……斩蹋顿及名王已下。"
+        },
+        {
+          "sourceId": "wl-sgz-wuhuan",
+          "locator": "太祖潜军诣柳城……斩蹋顿首。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "渔阳郡"
+      ],
+      "startYear": 206,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十年袁熙、袁尚为部将焦触、张南所攻，奔辽西乌丸，焦触等举幽州降曹操；十一年后幽州诸郡归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "熙、尚为其将焦触、张南所攻，奔三郡乌丸；触等举其县降，封为列侯。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "代郡"
+      ],
+      "startYear": 206,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十年袁熙、袁尚为部将焦触、张南所攻，奔辽西乌丸，焦触等举幽州降曹操；十一年后幽州诸郡归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "熙、尚为其将焦触、张南所攻，奔三郡乌丸；触等举其县降，封为列侯。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "上谷郡"
+      ],
+      "startYear": 206,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十年袁熙、袁尚为部将焦触、张南所攻，奔辽西乌丸，焦触等举幽州降曹操；十一年后幽州诸郡归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "熙、尚为其将焦触、张南所攻，奔三郡乌丸；触等举其县降，封为列侯。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "燕国"
+      ],
+      "startYear": 206,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十年袁熙、袁尚为部将焦触、张南所攻，奔辽西乌丸，焦触等举幽州降曹操；十一年后幽州诸郡归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "熙、尚为其将焦触、张南所攻，奔三郡乌丸；触等举其县降，封为列侯。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "范阳郡"
+      ],
+      "startYear": 206,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安十年袁熙、袁尚为部将焦触、张南所攻，奔辽西乌丸，焦触等举幽州降曹操；十一年后幽州诸郡归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "熙、尚为其将焦触、张南所攻，奔三郡乌丸；触等举其县降，封为列侯。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "辽东郡"
+      ],
+      "startYear": 190,
+      "endYear": 219,
+      "controller": "公孙氏",
+      "note": "中平六年公孙度为辽东太守，东伐高句丽、西击乌丸，自立为辽东侯、平州牧；子康、恭相继，名义上受朝廷官爵而实际自立。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "度……为辽东太守……分辽东郡为辽西中辽郡……自立为辽东侯、平州牧。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "玄菟郡"
+      ],
+      "startYear": 190,
+      "endYear": 219,
+      "controller": "公孙氏",
+      "note": "中平六年公孙度为辽东太守，东伐高句丽、西击乌丸，自立为辽东侯、平州牧；子康、恭相继，名义上受朝廷官爵而实际自立。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "度……为辽东太守……分辽东郡为辽西中辽郡……自立为辽东侯、平州牧。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "乐浪郡"
+      ],
+      "startYear": 190,
+      "endYear": 219,
+      "controller": "公孙氏",
+      "note": "中平六年公孙度为辽东太守，东伐高句丽、西击乌丸，自立为辽东侯、平州牧；子康、恭相继，名义上受朝廷官爵而实际自立。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-ergongsun",
+          "locator": "度……为辽东太守……分辽东郡为辽西中辽郡……自立为辽东侯、平州牧。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "带方郡"
+      ],
+      "startYear": 205,
+      "endYear": 219,
+      "controller": "公孙氏",
+      "note": "建安中公孙康分乐浪屯有县以南荒地为带方郡，带方属公孙氏。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuhuan",
+          "locator": "建安中，公孙康分屯有县以南荒地为带方郡。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "下邳郡"
+      ],
+      "startYear": 190,
+      "endYear": 192,
+      "controller": "陶谦",
+      "note": "陶谦为徐州刺史，后迁徐州牧，治郯，兴平元年病死前徐州诸郡属陶谦。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平元年……太祖征陶谦，拔五城，遂略地至东海。"
+        },
+        {
+          "sourceId": "wl-sgz-xianzhu3",
+          "locator": "谦病笃，谓别驾麋竺曰：非刘备不能安此州也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "彭城国"
+      ],
+      "startYear": 190,
+      "endYear": 192,
+      "controller": "陶谦",
+      "note": "陶谦为徐州刺史，后迁徐州牧，治郯，兴平元年病死前徐州诸郡属陶谦。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平元年……太祖征陶谦，拔五城，遂略地至东海。"
+        },
+        {
+          "sourceId": "wl-sgz-xianzhu3",
+          "locator": "谦病笃，谓别驾麋竺曰：非刘备不能安此州也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东海国"
+      ],
+      "startYear": 190,
+      "endYear": 192,
+      "controller": "陶谦",
+      "note": "陶谦为徐州刺史，后迁徐州牧，治郯，兴平元年病死前徐州诸郡属陶谦。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平元年……太祖征陶谦，拔五城，遂略地至东海。"
+        },
+        {
+          "sourceId": "wl-sgz-xianzhu3",
+          "locator": "谦病笃，谓别驾麋竺曰：非刘备不能安此州也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "琅琊国"
+      ],
+      "startYear": 190,
+      "endYear": 192,
+      "controller": "陶谦",
+      "note": "陶谦为徐州刺史，后迁徐州牧，治郯，兴平元年病死前徐州诸郡属陶谦。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平元年……太祖征陶谦，拔五城，遂略地至东海。"
+        },
+        {
+          "sourceId": "wl-sgz-xianzhu3",
+          "locator": "谦病笃，谓别驾麋竺曰：非刘备不能安此州也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东莞郡"
+      ],
+      "startYear": 190,
+      "endYear": 192,
+      "controller": "陶谦",
+      "note": "陶谦为徐州刺史，后迁徐州牧，治郯，兴平元年病死前徐州诸郡属陶谦。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平元年……太祖征陶谦，拔五城，遂略地至东海。"
+        },
+        {
+          "sourceId": "wl-sgz-xianzhu3",
+          "locator": "谦病笃，谓别驾麋竺曰：非刘备不能安此州也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "城阳郡"
+      ],
+      "startYear": 190,
+      "endYear": 192,
+      "controller": "陶谦",
+      "note": "陶谦为徐州刺史，后迁徐州牧，治郯，兴平元年病死前徐州诸郡属陶谦。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平元年……太祖征陶谦，拔五城，遂略地至东海。"
+        },
+        {
+          "sourceId": "wl-sgz-xianzhu3",
+          "locator": "谦病笃，谓别驾麋竺曰：非刘备不能安此州也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广陵郡"
+      ],
+      "startYear": 190,
+      "endYear": 192,
+      "controller": "陶谦",
+      "note": "陶谦为徐州刺史，后迁徐州牧，治郯，兴平元年病死前徐州诸郡属陶谦。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "兴平元年……太祖征陶谦，拔五城，遂略地至东海。"
+        },
+        {
+          "sourceId": "wl-sgz-xianzhu3",
+          "locator": "谦病笃，谓别驾麋竺曰：非刘备不能安此州也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东海国"
+      ],
+      "startYear": 199,
+      "endYear": 199,
+      "controller": "蜀汉",
+      "note": "建安四年刘备杀徐州刺史车胄，据下邳，东海昌豨等郡县多叛曹操应刘备。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-xianzhu3",
+          "locator": "先主乃杀徐州刺史车胄，留关羽守下邳，而身还小沛；东海昌霸反，郡县多叛曹公为先主。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "彭城国"
+      ],
+      "startYear": 200,
+      "endYear": 200,
+      "controller": "曹操",
+      "note": "建安五年正月曹操东征刘备，破之，擒关羽，徐州复归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "五年春正月……公东征备，破之，生禽其将夏侯博；备走奔绍，获其妻子；备将关羽屯下邳，复进攻之，羽降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东海国"
+      ],
+      "startYear": 200,
+      "endYear": 200,
+      "controller": "曹操",
+      "note": "建安五年正月曹操东征刘备，破之，擒关羽，徐州复归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "五年春正月……公东征备，破之，生禽其将夏侯博；备走奔绍，获其妻子；备将关羽屯下邳，复进攻之，羽降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广陵郡"
+      ],
+      "startYear": 197,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安二年起陈登为广陵太守，受曹操之命，屡败孙策、孙权之兵；此后广陵江北在曹操势力范围，但人口多已南徙。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-lvbu",
+          "locator": "登……太祖以登为广陵太守。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东郡"
+      ],
+      "startYear": 191,
+      "endYear": 192,
+      "controller": "曹操",
+      "note": "初平二年曹操击破黑山军于濮阳，袁绍表操为东郡太守，治东武阳。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "二年秋……太祖入东郡，击白绕于濮阳，破之；袁绍因表太祖为东郡太守，治东武阳。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "济阴郡"
+      ],
+      "startYear": 190,
+      "endYear": 191,
+      "controller": "刘岱",
+      "note": "兖州刺史刘岱参与讨董卓，初平三年为青州黄巾所杀，此前兖州诸郡属刘岱。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "三年夏四月……青州黄巾众百万入兖州，杀任城相郑遂，转入东平；刘岱欲击之……岱遂与战，果为所杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "山阳郡"
+      ],
+      "startYear": 190,
+      "endYear": 191,
+      "controller": "刘岱",
+      "note": "兖州刺史刘岱参与讨董卓，初平三年为青州黄巾所杀，此前兖州诸郡属刘岱。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "三年夏四月……青州黄巾众百万入兖州，杀任城相郑遂，转入东平；刘岱欲击之……岱遂与战，果为所杀。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "济阴郡"
+      ],
+      "startYear": 192,
+      "endYear": 192,
+      "controller": "曹操",
+      "note": "初平三年曹操被迎为兖州牧，收降青州黄巾三十余万，兖州诸郡归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "鲍信等乃迎太祖领兖州牧……冬，受降卒三十余万。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "山阳郡"
+      ],
+      "startYear": 192,
+      "endYear": 192,
+      "controller": "曹操",
+      "note": "初平三年曹操被迎为兖州牧，收降青州黄巾三十余万，兖州诸郡归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "鲍信等乃迎太祖领兖州牧……冬，受降卒三十余万。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "泰山郡"
+      ],
+      "startYear": 192,
+      "endYear": 193,
+      "controller": "曹操",
+      "note": "初平三年曹操被迎为兖州牧，收降青州黄巾三十余万，兖州诸郡归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "鲍信等乃迎太祖领兖州牧……冬，受降卒三十余万。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "济阴郡"
+      ],
+      "startYear": 194,
+      "endYear": 194,
+      "controller": "吕布",
+      "note": "兴平元年曹操东征陶谦时，张邈、陈宫叛迎吕布，郡县皆应，唯鄄城、范、东阿三城为曹操固守。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "张邈与陈宫叛迎吕布，郡县皆应；荀彧、程昱保鄄城，范、东阿二县固守。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "山阳郡"
+      ],
+      "startYear": 194,
+      "endYear": 194,
+      "controller": "吕布",
+      "note": "兴平元年曹操东征陶谦时，张邈、陈宫叛迎吕布，郡县皆应，唯鄄城、范、东阿三城为曹操固守。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "张邈与陈宫叛迎吕布，郡县皆应；荀彧、程昱保鄄城，范、东阿二县固守。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "任城郡"
+      ],
+      "startYear": 194,
+      "endYear": 194,
+      "controller": "吕布",
+      "note": "兴平元年曹操东征陶谦时，张邈、陈宫叛迎吕布，郡县皆应，唯鄄城、范、东阿三城为曹操固守。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "张邈与陈宫叛迎吕布，郡县皆应；荀彧、程昱保鄄城，范、东阿二县固守。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东平国"
+      ],
+      "startYear": 194,
+      "endYear": 194,
+      "controller": "吕布",
+      "note": "兴平元年曹操东征陶谦时，张邈、陈宫叛迎吕布，郡县皆应，唯鄄城、范、东阿三城为曹操固守。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "张邈与陈宫叛迎吕布，郡县皆应；荀彧、程昱保鄄城，范、东阿二县固守。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "济北国"
+      ],
+      "startYear": 194,
+      "endYear": 194,
+      "controller": "吕布",
+      "note": "兴平元年曹操东征陶谦时，张邈、陈宫叛迎吕布，郡县皆应，唯鄄城、范、东阿三城为曹操固守。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "张邈与陈宫叛迎吕布，郡县皆应；荀彧、程昱保鄄城，范、东阿二县固守。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "泰山郡"
+      ],
+      "startYear": 194,
+      "endYear": 194,
+      "controller": "吕布",
+      "note": "兴平元年曹操东征陶谦时，张邈、陈宫叛迎吕布，郡县皆应，唯鄄城、范、东阿三城为曹操固守。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "张邈与陈宫叛迎吕布，郡县皆应；荀彧、程昱保鄄城，范、东阿二县固守。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "梁国"
+      ],
+      "startYear": 198,
+      "endYear": 200,
+      "controller": "曹操",
+      "note": "建安二年曹操击破袁术于陈，袁术退保淮南，陈、梁、谯、鲁一带入曹操之手。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "二年……九月，术侵陈，公东征之；术闻公自来，弃军走，留其将桥蕤等，公到，击破蕤等，皆斩之；术走渡淮。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "谯郡"
+      ],
+      "startYear": 198,
+      "endYear": 200,
+      "controller": "曹操",
+      "note": "建安二年曹操击破袁术于陈，袁术退保淮南，陈、梁、谯、鲁一带入曹操之手。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "二年……九月，术侵陈，公东征之；术闻公自来，弃军走，留其将桥蕤等，公到，击破蕤等，皆斩之；术走渡淮。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "鲁郡"
+      ],
+      "startYear": 198,
+      "endYear": 200,
+      "controller": "曹操",
+      "note": "建安二年曹操击破袁术于陈，袁术退保淮南，陈、梁、谯、鲁一带入曹操之手。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "二年……九月，术侵陈，公东征之；术闻公自来，弃军走，留其将桥蕤等，公到，击破蕤等，皆斩之；术走渡淮。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "陈郡"
+      ],
+      "startYear": 198,
+      "endYear": 200,
+      "controller": "曹操",
+      "note": "建安二年曹操击破袁术于陈，袁术退保淮南，陈、梁、谯、鲁一带入曹操之手。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "二年……九月，术侵陈，公东征之；术闻公自来，弃军走，留其将桥蕤等，公到，击破蕤等，皆斩之；术走渡淮。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "沛国"
+      ],
+      "startYear": 199,
+      "endYear": 200,
+      "controller": "曹操",
+      "note": "建安三年曹操破吕布后，沛国归曹操，建安四年刘备一度还屯小沛，次年被曹操击走。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "五年春正月……公东征备，破之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汝南郡"
+      ],
+      "startYear": 202,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "官渡后刘备在汝南与龚都合兵，建安六年曹操南征，刘备奔刘表；满宠为汝南太守，招降袁氏旧部壁垒，汝南归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "六年……九月，公还许；备闻公自行，走奔刘表，都等皆散。"
+        },
+        {
+          "sourceId": "wl-sgz-manchong",
+          "locator": "汝南袁氏门生宾客布在诸县，拥兵拒守；宠募其服从者五百人，率攻下二十余壁。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "淮南郡"
+      ],
+      "startYear": 200,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安四年袁术死，曹操以刘馥为扬州刺史，于合肥建立州治，淮南北部归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liufu",
+          "locator": "太祖方有袁绍之难，谓馥可任以东南之事，遂表为扬州刺史；馥既受命，单马造合肥空城，建立州治。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "庐江郡"
+      ],
+      "startYear": 195,
+      "endYear": 198,
+      "controller": "袁术",
+      "note": "兴平元年袁术使孙策攻破庐江太守陆康，以刘勋为庐江太守，庐江属袁术。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-sunce",
+          "locator": "术使策攻庐江太守陆康，拔之……术更用其故吏刘勋为太守。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "庐江郡-补片"
+      ],
+      "startYear": 195,
+      "endYear": 198,
+      "controller": "袁术",
+      "note": "兴平元年袁术使孙策攻破庐江太守陆康，以刘勋为庐江太守，庐江属袁术。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-sunce",
+          "locator": "术使策攻庐江太守陆康，拔之……术更用其故吏刘勋为太守。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "丹阳郡"
+      ],
+      "startYear": 196,
+      "endYear": 196,
+      "controller": "孙吴",
+      "note": "兴平二年孙策渡江破刘繇，建安元年取会稽，王朗出降，吴、会、丹杨三郡归孙氏。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-sunce",
+          "locator": "策渡江转斗，所向皆破……策遂引兵渡浙江，据会稽。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "临海郡"
+      ],
+      "startYear": 201,
+      "endYear": 207,
+      "controller": "孙吴",
+      "note": "孙权统事后，临海（会稽东部）、临川（豫章东部）与鄱阳一带名属孙氏诸郡，后来才析置为郡；山越众多，这里按所属旧郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuzhu",
+          "locator": "是时惟有会稽、吴郡、丹杨、豫章、庐陵，然深险之地犹未尽从。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "临川郡"
+      ],
+      "startYear": 201,
+      "endYear": 207,
+      "controller": "孙吴",
+      "note": "孙权统事后，临海（会稽东部）、临川（豫章东部）与鄱阳一带名属孙氏诸郡，后来才析置为郡；山越众多，这里按所属旧郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuzhu",
+          "locator": "是时惟有会稽、吴郡、丹杨、豫章、庐陵，然深险之地犹未尽从。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "鄱阳郡"
+      ],
+      "startYear": 201,
+      "endYear": 207,
+      "controller": "孙吴",
+      "note": "孙权统事后，临海（会稽东部）、临川（豫章东部）与鄱阳一带名属孙氏诸郡，后来才析置为郡；山越众多，这里按所属旧郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuzhu",
+          "locator": "是时惟有会稽、吴郡、丹杨、豫章、庐陵，然深险之地犹未尽从。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建安郡"
+      ],
+      "startYear": 204,
+      "endYear": 207,
+      "controller": "孙吴",
+      "note": "建安八年贺齐讨平建安、汉兴、南平诸县山越，置建安都尉。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-heqi",
+          "locator": "建安八年……齐进兵建安，立都尉府……凡讨治斩首六千级，名帅尽禽，复立县邑。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建安郡"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "赤壁之后孙权势力稳固，建安、临海、临川一带续为孙氏所辖。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuzhu",
+          "locator": "十五年……分豫章为鄱阳郡。"
+        },
+        {
+          "sourceId": "wl-sgz-heqi",
+          "locator": "讨平山越，复立县邑。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "临海郡"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "赤壁之后孙权势力稳固，建安、临海、临川一带续为孙氏所辖。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuzhu",
+          "locator": "十五年……分豫章为鄱阳郡。"
+        },
+        {
+          "sourceId": "wl-sgz-heqi",
+          "locator": "讨平山越，复立县邑。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "临川郡"
+      ],
+      "startYear": 210,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "赤壁之后孙权势力稳固，建安、临海、临川一带续为孙氏所辖。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wuzhu",
+          "locator": "十五年……分豫章为鄱阳郡。"
+        },
+        {
+          "sourceId": "wl-sgz-heqi",
+          "locator": "讨平山越，复立县邑。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "鄱阳郡"
+      ],
+      "startYear": 217,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "建安十五年孙权分豫章置鄱阳郡，二十一年鄱阳尤突受曹操印绶作乱，被陆逊、贺齐讨平。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-heqi",
+          "locator": "二十一年，鄱阳民尤突受曹公印绶，化民为贼……齐讨平之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南阳郡"
+      ],
+      "startYear": 198,
+      "endYear": 198,
+      "controller": "张绣",
+      "note": "张绣据宛城，建安二年降而复叛，三年曹操再围穰城未下，至四年才举众降曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "三年春正月……三月，公围张绣于穰；四年……冬十一月，张绣率众降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南阳郡"
+      ],
+      "startYear": 208,
+      "endYear": 217,
+      "controller": "曹操",
+      "note": "建安十三年刘琮以荆州降曹操，赤壁之后曹操仍保有南阳；二十三年宛城侯音叛、二十四年关羽北伐时局势动荡，这里推定到 217 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "九月，公到新野，琮遂降。"
+        },
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "二十三年春正月……宛守将侯音等反。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "襄阳郡"
+      ],
+      "startYear": 209,
+      "endYear": 218,
+      "controller": "曹操",
+      "note": "赤壁之后曹操退守襄阳，以乐进、曹仁等镇守，襄阳北岸始终属曹操，直至建安二十四年关羽围樊、襄。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "公自江陵征备……公至赤壁……引军还；留曹仁守江陵，乐进守襄阳。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河内郡"
+      ],
+      "startYear": 200,
+      "endYear": 212,
+      "controller": "曹操",
+      "note": "建安四年曹操遣史涣、曹仁击斩眭固，以魏种为河内太守，河内属曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "四年……夏四月，进军临河，使史涣、曹仁渡河击之……斩固；以魏种为河内太守，属以河北事。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河南尹"
+      ],
+      "startYear": 200,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安元年曹操迎汉献帝都许，洛阳、弘农一带随即归曹操统辖，以钟繇等镇关中、司隶。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "天子之东也……公遂至洛阳，卫京都……天子拜公大将军，遂移驾都许。"
+        },
+        {
+          "sourceId": "wl-sgz-zhongyao",
+          "locator": "太祖以繇为侍中守司隶校尉，持节督关中诸军。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "弘农郡"
+      ],
+      "startYear": 200,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安元年曹操迎汉献帝都许，洛阳、弘农一带随即归曹操统辖，以钟繇等镇关中、司隶。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "天子之东也……公遂至洛阳，卫京都……天子拜公大将军，遂移驾都许。"
+        },
+        {
+          "sourceId": "wl-sgz-zhongyao",
+          "locator": "太祖以繇为侍中守司隶校尉，持节督关中诸军。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "河东郡"
+      ],
+      "startYear": 206,
+      "endYear": 212,
+      "controller": "曹操",
+      "note": "建安十年卫固、范先据河东应高干，杜畿单车赴任，次年平定，河东归曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-duji",
+          "locator": "太祖以畿为河东太守……畿遂诣郡……固等走，一郡尽定。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "平阳郡"
+      ],
+      "startYear": 203,
+      "endYear": 207,
+      "controller": "曹操",
+      "note": "建安七年高干、郭援与南单于攻平阳，钟繇、马超击斩郭援，南单于降；平阳一带此后属曹操。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-zhongyao",
+          "locator": "繇率诸军围之，未拔；而袁尚所置河东太守郭援到河东……超将庞德斩援首，单于降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "金城郡"
+      ],
+      "startYear": 216,
+      "endYear": 219,
+      "controller": "曹操",
+      "note": "建安二十年韩遂死，金城麴演、蒋石等斩送遂首，金城归附曹操，以苏则为金城太守。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "二十年……五月……西平、金城诸将麴演、蒋石等共斩送韩遂首。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "蜀郡"
+      ],
+      "startYear": 195,
+      "endYear": 213,
+      "controller": "刘璋",
+      "note": "兴平元年刘焉死，赵韪等推刘璋为益州刺史，治成都，至建安十九年成都被围、刘璋出降。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "州大吏赵韪等贪璋温仁，共上璋为益州刺史。"
+        },
+        {
+          "sourceId": "wl-sgz-xianzhu3",
+          "locator": "十九年夏……璋出降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汶山郡"
+      ],
+      "startYear": 195,
+      "endYear": 213,
+      "controller": "刘璋",
+      "note": "兴平元年刘焉死，赵韪等推刘璋为益州刺史，治成都，至建安十九年成都被围、刘璋出降。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "州大吏赵韪等贪璋温仁，共上璋为益州刺史。"
+        },
+        {
+          "sourceId": "wl-sgz-xianzhu3",
+          "locator": "十九年夏……璋出降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汉嘉郡"
+      ],
+      "startYear": 195,
+      "endYear": 213,
+      "controller": "刘璋",
+      "note": "兴平元年刘焉死，赵韪等推刘璋为益州刺史，治成都，至建安十九年成都被围、刘璋出降。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "州大吏赵韪等贪璋温仁，共上璋为益州刺史。"
+        },
+        {
+          "sourceId": "wl-sgz-xianzhu3",
+          "locator": "十九年夏……璋出降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "犍为郡"
+      ],
+      "startYear": 195,
+      "endYear": 211,
+      "controller": "刘璋",
+      "note": "刘璋据益州，巴郡一带赵韪曾叛而被平定；建安十七年刘备与刘璋交兵后，广汉、巴郡一带陆续易手，故只推定到 211 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "韪……还攻璋，蜀郡、广汉、犍为皆应韪；璋……击韪，韪败走，追至江州，杀之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴郡"
+      ],
+      "startYear": 195,
+      "endYear": 211,
+      "controller": "刘璋",
+      "note": "刘璋据益州，巴郡一带赵韪曾叛而被平定；建安十七年刘备与刘璋交兵后，广汉、巴郡一带陆续易手，故只推定到 211 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "韪……还攻璋，蜀郡、广汉、犍为皆应韪；璋……击韪，韪败走，追至江州，杀之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴西郡"
+      ],
+      "startYear": 195,
+      "endYear": 211,
+      "controller": "刘璋",
+      "note": "刘璋据益州，巴郡一带赵韪曾叛而被平定；建安十七年刘备与刘璋交兵后，广汉、巴郡一带陆续易手，故只推定到 211 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "韪……还攻璋，蜀郡、广汉、犍为皆应韪；璋……击韪，韪败走，追至江州，杀之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "巴东郡"
+      ],
+      "startYear": 195,
+      "endYear": 211,
+      "controller": "刘璋",
+      "note": "刘璋据益州，巴郡一带赵韪曾叛而被平定；建安十七年刘备与刘璋交兵后，广汉、巴郡一带陆续易手，故只推定到 211 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "韪……还攻璋，蜀郡、广汉、犍为皆应韪；璋……击韪，韪败走，追至江州，杀之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "江阳郡"
+      ],
+      "startYear": 195,
+      "endYear": 211,
+      "controller": "刘璋",
+      "note": "刘璋据益州，巴郡一带赵韪曾叛而被平定；建安十七年刘备与刘璋交兵后，广汉、巴郡一带陆续易手，故只推定到 211 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "韪……还攻璋，蜀郡、广汉、犍为皆应韪；璋……击韪，韪败走，追至江州，杀之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "涪陵郡"
+      ],
+      "startYear": 195,
+      "endYear": 211,
+      "controller": "刘璋",
+      "note": "刘璋据益州，巴郡一带赵韪曾叛而被平定；建安十七年刘备与刘璋交兵后，广汉、巴郡一带陆续易手，故只推定到 211 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "韪……还攻璋，蜀郡、广汉、犍为皆应韪；璋……击韪，韪败走，追至江州，杀之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "广汉郡"
+      ],
+      "startYear": 195,
+      "endYear": 211,
+      "controller": "刘璋",
+      "note": "刘璋据益州，巴郡一带赵韪曾叛而被平定；建安十七年刘备与刘璋交兵后，广汉、巴郡一带陆续易手，故只推定到 211 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "韪……还攻璋，蜀郡、广汉、犍为皆应韪；璋……击韪，韪败走，追至江州，杀之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "梓潼郡"
+      ],
+      "startYear": 195,
+      "endYear": 207,
+      "controller": "刘璋",
+      "note": "刘璋据益州，巴郡一带赵韪曾叛而被平定；建安十七年刘备与刘璋交兵后，广汉、巴郡一带陆续易手，故只推定到 211 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "韪……还攻璋，蜀郡、广汉、犍为皆应韪；璋……击韪，韪败走，追至江州，杀之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "东广汉郡"
+      ],
+      "startYear": 195,
+      "endYear": 207,
+      "controller": "刘璋",
+      "note": "刘璋据益州，巴郡一带赵韪曾叛而被平定；建安十七年刘备与刘璋交兵后，广汉、巴郡一带陆续易手，故只推定到 211 年。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "韪……还攻璋，蜀郡、广汉、犍为皆应韪；璋……击韪，韪败走，追至江州，杀之。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "越嶲郡"
+      ],
+      "startYear": 195,
+      "endYear": 213,
+      "controller": "刘璋",
+      "status": "nominal-control",
+      "note": "南中诸郡名属益州，由大姓与夷帅分据，刘璋只有名义节制。建宁、云南、兴古、朱提为后来所置，按旧郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "璋……为益州刺史。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "牂柯郡"
+      ],
+      "startYear": 195,
+      "endYear": 213,
+      "controller": "刘璋",
+      "status": "nominal-control",
+      "note": "南中诸郡名属益州，由大姓与夷帅分据，刘璋只有名义节制。建宁、云南、兴古、朱提为后来所置，按旧郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "璋……为益州刺史。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "永昌郡"
+      ],
+      "startYear": 195,
+      "endYear": 213,
+      "controller": "刘璋",
+      "status": "nominal-control",
+      "note": "南中诸郡名属益州，由大姓与夷帅分据，刘璋只有名义节制。建宁、云南、兴古、朱提为后来所置，按旧郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "璋……为益州刺史。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "建宁郡"
+      ],
+      "startYear": 195,
+      "endYear": 207,
+      "controller": "刘璋",
+      "status": "nominal-control",
+      "note": "南中诸郡名属益州，由大姓与夷帅分据，刘璋只有名义节制。建宁、云南、兴古、朱提为后来所置，按旧郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "璋……为益州刺史。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "云南郡"
+      ],
+      "startYear": 195,
+      "endYear": 207,
+      "controller": "刘璋",
+      "status": "nominal-control",
+      "note": "南中诸郡名属益州，由大姓与夷帅分据，刘璋只有名义节制。建宁、云南、兴古、朱提为后来所置，按旧郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "璋……为益州刺史。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "兴古郡"
+      ],
+      "startYear": 195,
+      "endYear": 207,
+      "controller": "刘璋",
+      "status": "nominal-control",
+      "note": "南中诸郡名属益州，由大姓与夷帅分据，刘璋只有名义节制。建宁、云南、兴古、朱提为后来所置，按旧郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "璋……为益州刺史。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "朱提郡"
+      ],
+      "startYear": 195,
+      "endYear": 207,
+      "controller": "刘璋",
+      "status": "nominal-control",
+      "note": "南中诸郡名属益州，由大姓与夷帅分据，刘璋只有名义节制。建宁、云南、兴古、朱提为后来所置，按旧郡推定。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "璋……为益州刺史。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "汉中郡"
+      ],
+      "startYear": 192,
+      "endYear": 207,
+      "controller": "张鲁",
+      "note": "初平中刘焉遣张鲁为督义司马，袭杀汉中太守苏固，断绝斜谷；刘璋即位后张鲁不服，自据汉中，以五斗米道治民。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-liuyan",
+          "locator": "焉遣鲁为督义司马，住汉中，断绝谷阁，杀害汉使。"
+        },
+        {
+          "sourceId": "wl-sgz-wudi",
+          "locator": "二十年……张鲁降。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "交趾郡"
+      ],
+      "startYear": 190,
+      "endYear": 209,
+      "controller": "士燮",
+      "note": "士燮为交趾太守，表弟壹领合浦、䵋领九真、武领南海，兄弟雄长一州，名义受汉官爵。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-shixie",
+          "locator": "燮乃表壹领合浦太守，次弟徐闻令䵋领九真太守，䵋弟武，领南海太守；燮体器宽厚……雄长一州。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "九真郡"
+      ],
+      "startYear": 190,
+      "endYear": 209,
+      "controller": "士燮",
+      "note": "士燮为交趾太守，表弟壹领合浦、䵋领九真、武领南海，兄弟雄长一州，名义受汉官爵。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-shixie",
+          "locator": "燮乃表壹领合浦太守，次弟徐闻令䵋领九真太守，䵋弟武，领南海太守；燮体器宽厚……雄长一州。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "合浦郡"
+      ],
+      "startYear": 190,
+      "endYear": 209,
+      "controller": "士燮",
+      "note": "士燮为交趾太守，表弟壹领合浦、䵋领九真、武领南海，兄弟雄长一州，名义受汉官爵。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-shixie",
+          "locator": "燮乃表壹领合浦太守，次弟徐闻令䵋领九真太守，䵋弟武，领南海太守；燮体器宽厚……雄长一州。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南海郡"
+      ],
+      "startYear": 190,
+      "endYear": 209,
+      "controller": "士燮",
+      "note": "士燮为交趾太守，表弟壹领合浦、䵋领九真、武领南海，兄弟雄长一州，名义受汉官爵。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-shixie",
+          "locator": "燮乃表壹领合浦太守，次弟徐闻令䵋领九真太守，䵋弟武，领南海太守；燮体器宽厚……雄长一州。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "交趾郡"
+      ],
+      "startYear": 211,
+      "endYear": 219,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "建安十五年孙权以步骘为交州刺史，士燮率兄弟奉承节度，名义归孙权，实际仍由士氏治理至 226 年士燮死。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-shixie",
+          "locator": "建安十五年，孙权遣步骘为交州刺史；骘到，燮率兄弟奉承节度。"
+        },
+        {
+          "sourceId": "wl-sgz-buzhi",
+          "locator": "骘……南土之宾，自此始也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "九真郡"
+      ],
+      "startYear": 211,
+      "endYear": 219,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "建安十五年孙权以步骘为交州刺史，士燮率兄弟奉承节度，名义归孙权，实际仍由士氏治理至 226 年士燮死。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-shixie",
+          "locator": "建安十五年，孙权遣步骘为交州刺史；骘到，燮率兄弟奉承节度。"
+        },
+        {
+          "sourceId": "wl-sgz-buzhi",
+          "locator": "骘……南土之宾，自此始也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "合浦郡"
+      ],
+      "startYear": 211,
+      "endYear": 219,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "建安十五年孙权以步骘为交州刺史，士燮率兄弟奉承节度，名义归孙权，实际仍由士氏治理至 226 年士燮死。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-shixie",
+          "locator": "建安十五年，孙权遣步骘为交州刺史；骘到，燮率兄弟奉承节度。"
+        },
+        {
+          "sourceId": "wl-sgz-buzhi",
+          "locator": "骘……南土之宾，自此始也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "日南郡"
+      ],
+      "startYear": 211,
+      "endYear": 219,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "建安十五年孙权以步骘为交州刺史，士燮率兄弟奉承节度，名义归孙权，实际仍由士氏治理至 226 年士燮死。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-shixie",
+          "locator": "建安十五年，孙权遣步骘为交州刺史；骘到，燮率兄弟奉承节度。"
+        },
+        {
+          "sourceId": "wl-sgz-buzhi",
+          "locator": "骘……南土之宾，自此始也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "郁林郡"
+      ],
+      "startYear": 211,
+      "endYear": 219,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "建安十五年孙权以步骘为交州刺史，士燮率兄弟奉承节度，名义归孙权，实际仍由士氏治理至 226 年士燮死。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-shixie",
+          "locator": "建安十五年，孙权遣步骘为交州刺史；骘到，燮率兄弟奉承节度。"
+        },
+        {
+          "sourceId": "wl-sgz-buzhi",
+          "locator": "骘……南土之宾，自此始也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "高凉郡"
+      ],
+      "startYear": 211,
+      "endYear": 219,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "建安十五年孙权以步骘为交州刺史，士燮率兄弟奉承节度，名义归孙权，实际仍由士氏治理至 226 年士燮死。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-shixie",
+          "locator": "建安十五年，孙权遣步骘为交州刺史；骘到，燮率兄弟奉承节度。"
+        },
+        {
+          "sourceId": "wl-sgz-buzhi",
+          "locator": "骘……南土之宾，自此始也。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "南海郡"
+      ],
+      "startYear": 211,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "步骘到交州后斩苍梧太守吴巨，移州治番禺，南海、苍梧直接归孙权。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-buzhi",
+          "locator": "吴巨阴怀异心，外附内违；骘降意怀诱，请与相见，因斩徇之，威声大震。"
+        }
+      ]
+    },
+    {
+      "featureIds": [
+        "苍梧郡"
+      ],
+      "startYear": 211,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "步骘到交州后斩苍梧太守吴巨，移州治番禺，南海、苍梧直接归孙权。",
+      "citations": [
+        {
+          "sourceId": "wl-sgz-buzhi",
+          "locator": "吴巨阴怀异心，外附内违；骘降意怀诱，请与相见，因斩徇之，威声大震。"
+        }
+      ]
+    }
+  ],
+  "factionHolds": [
+    {
+      "featureIds": [
+        "齐国"
+      ],
+      "startYear": 190,
+      "endYear": 195,
+      "note": "初平至兴平年间，公孙瓒所置青州刺史田楷、平原相刘备与袁绍之子袁谭在青州相攻连年，各郡归属逐年不明，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-ergongsun",
+        "wl-sgz-yuanshao"
+      ]
+    },
+    {
+      "featureIds": [
+        "济南国"
+      ],
+      "startYear": 190,
+      "endYear": 195,
+      "note": "初平至兴平年间，公孙瓒所置青州刺史田楷、平原相刘备与袁绍之子袁谭在青州相攻连年，各郡归属逐年不明，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-ergongsun",
+        "wl-sgz-yuanshao"
+      ]
+    },
+    {
+      "featureIds": [
+        "乐安郡"
+      ],
+      "startYear": 190,
+      "endYear": 195,
+      "note": "初平至兴平年间，公孙瓒所置青州刺史田楷、平原相刘备与袁绍之子袁谭在青州相攻连年，各郡归属逐年不明，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-ergongsun",
+        "wl-sgz-yuanshao"
+      ]
+    },
+    {
+      "featureIds": [
+        "平原郡"
+      ],
+      "startYear": 190,
+      "endYear": 195,
+      "note": "初平至兴平年间，公孙瓒所置青州刺史田楷、平原相刘备与袁绍之子袁谭在青州相攻连年，各郡归属逐年不明，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-ergongsun",
+        "wl-sgz-yuanshao"
+      ]
+    },
+    {
+      "featureIds": [
+        "乐陵国"
+      ],
+      "startYear": 190,
+      "endYear": 195,
+      "note": "初平至兴平年间，公孙瓒所置青州刺史田楷、平原相刘备与袁绍之子袁谭在青州相攻连年，各郡归属逐年不明，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-ergongsun",
+        "wl-sgz-yuanshao"
+      ]
+    },
+    {
+      "featureIds": [
+        "太原郡"
+      ],
+      "startYear": 190,
+      "endYear": 199,
+      "note": "初平至建安初，并州有张杨、白波诸部与南匈奴出没，袁绍何时以高干领并州史无确年，整州归属暂作待考。",
+      "sourceIds": [
+        "wl-sgz-yuanshao",
+        "wl-sgz-wudi"
+      ]
+    },
+    {
+      "featureIds": [
+        "上党郡"
+      ],
+      "startYear": 190,
+      "endYear": 199,
+      "note": "初平至建安初，并州有张杨、白波诸部与南匈奴出没，袁绍何时以高干领并州史无确年，整州归属暂作待考。",
+      "sourceIds": [
+        "wl-sgz-yuanshao",
+        "wl-sgz-wudi"
+      ]
+    },
+    {
+      "featureIds": [
+        "雁门郡"
+      ],
+      "startYear": 190,
+      "endYear": 199,
+      "note": "初平至建安初，并州有张杨、白波诸部与南匈奴出没，袁绍何时以高干领并州史无确年，整州归属暂作待考。",
+      "sourceIds": [
+        "wl-sgz-yuanshao",
+        "wl-sgz-wudi"
+      ]
+    },
+    {
+      "featureIds": [
+        "西河郡"
+      ],
+      "startYear": 190,
+      "endYear": 199,
+      "note": "初平至建安初，并州有张杨、白波诸部与南匈奴出没，袁绍何时以高干领并州史无确年，整州归属暂作待考。",
+      "sourceIds": [
+        "wl-sgz-yuanshao",
+        "wl-sgz-wudi"
+      ]
+    },
+    {
+      "featureIds": [
+        "新兴郡"
+      ],
+      "startYear": 190,
+      "endYear": 199,
+      "note": "初平至建安初，并州有张杨、白波诸部与南匈奴出没，袁绍何时以高干领并州史无确年，整州归属暂作待考。",
+      "sourceIds": [
+        "wl-sgz-yuanshao",
+        "wl-sgz-wudi"
+      ]
+    },
+    {
+      "featureIds": [
+        "乐平郡"
+      ],
+      "startYear": 190,
+      "endYear": 199,
+      "note": "初平至建安初，并州有张杨、白波诸部与南匈奴出没，袁绍何时以高干领并州史无确年，整州归属暂作待考。",
+      "sourceIds": [
+        "wl-sgz-yuanshao",
+        "wl-sgz-wudi"
+      ]
+    },
+    {
+      "featureIds": [
+        "东莱郡"
+      ],
+      "startYear": 190,
+      "endYear": 207,
+      "note": "东莱郡初平至建安初先后有青州刺史焦和、孔融、袁谭及海上管承等势力出入，郡治归属未见逐年记载，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-zangba",
+        "wl-sgz-yuanshao"
+      ]
+    },
+    {
+      "featureIds": [
+        "阳平郡"
+      ],
+      "startYear": 200,
+      "endYear": 203,
+      "note": "阳平郡（魏郡东部）在官渡后至邺城陷落前处于袁、曹交界，黎阳一带反复争夺，整年守方无法确定，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-wudi",
+        "wl-sgz-yuanshao"
+      ]
+    },
+    {
+      "featureIds": [
+        "庐江郡"
+      ],
+      "startYear": 201,
+      "endYear": 213,
+      "note": "孙权讨杀李术后，庐江南部皖城一带由曹操所置太守朱光屯守，北部舒、六安一带属刘馥扬州，南北分属且多变，至建安十九年吕蒙破皖前暂作待考。",
+      "sourceIds": [
+        "wl-sgz-liufu",
+        "wl-sgz-lumeng"
+      ]
+    },
+    {
+      "featureIds": [
+        "庐江郡-补片"
+      ],
+      "startYear": 201,
+      "endYear": 213,
+      "note": "孙权讨杀李术后，庐江南部皖城一带由曹操所置太守朱光屯守，北部舒、六安一带属刘馥扬州，南北分属且多变，至建安十九年吕蒙破皖前暂作待考。",
+      "sourceIds": [
+        "wl-sgz-liufu",
+        "wl-sgz-lumeng"
+      ]
+    },
+    {
+      "featureIds": [
+        "豫章郡"
+      ],
+      "startYear": 197,
+      "endYear": 198,
+      "note": "兴平至建安初，豫章太守诸葛玄、朱皓与刘繇、笮融相攻，华歆继任后孙策尚未取豫章，郡守所附势力不明，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-huaxin",
+        "wl-sgz-sunce"
+      ]
+    },
+    {
+      "featureIds": [
+        "蕲春郡"
+      ],
+      "startYear": 201,
+      "endYear": 207,
+      "note": "蕲春一带为江夏黄祖与孙权交界，蕲春郡为后置，建安前期守方不明，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-wuzhu"
+      ]
+    },
+    {
+      "featureIds": [
+        "上庸郡"
+      ],
+      "startYear": 190,
+      "endYear": 207,
+      "note": "房陵、上庸、西城一带由申耽、申仪等地方豪强据守，史书只记其后来降刘备、降曹操，此前所附势力不明，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-liufeng"
+      ]
+    },
+    {
+      "featureIds": [
+        "魏兴郡"
+      ],
+      "startYear": 190,
+      "endYear": 207,
+      "note": "房陵、上庸、西城一带由申耽、申仪等地方豪强据守，史书只记其后来降刘备、降曹操，此前所附势力不明，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-liufeng"
+      ]
+    },
+    {
+      "featureIds": [
+        "新城郡"
+      ],
+      "startYear": 190,
+      "endYear": 207,
+      "note": "房陵、上庸、西城一带由申耽、申仪等地方豪强据守，史书只记其后来降刘备、降曹操，此前所附势力不明，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-liufeng"
+      ]
+    },
+    {
+      "featureIds": [
+        "天水郡"
+      ],
+      "startYear": 212,
+      "endYear": 214,
+      "note": "建安十七、十八年马超据陇上诸郡、攻杀凉州刺史韦康，十九年杨阜等起兵、夏侯渊入陇，三年间各郡反复易手，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-xiahouyuan"
+      ]
+    },
+    {
+      "featureIds": [
+        "南安郡"
+      ],
+      "startYear": 212,
+      "endYear": 214,
+      "note": "建安十七、十八年马超据陇上诸郡、攻杀凉州刺史韦康，十九年杨阜等起兵、夏侯渊入陇，三年间各郡反复易手，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-xiahouyuan"
+      ]
+    },
+    {
+      "featureIds": [
+        "陇西郡"
+      ],
+      "startYear": 212,
+      "endYear": 214,
+      "note": "建安十七、十八年马超据陇上诸郡、攻杀凉州刺史韦康，十九年杨阜等起兵、夏侯渊入陇，三年间各郡反复易手，暂作待考。",
+      "sourceIds": [
+        "wl-sgz-xiahouyuan"
+      ]
+    },
+    {
+      "featureIds": [
+        "庐江郡"
+      ],
+      "startYear": 215,
+      "endYear": 219,
+      "note": "《吴主传》记建安十九年（214）孙权克皖，《吕蒙传》记吕蒙受任庐江太守后还寻阳。两传能落实皖城的交接；此后五年整块郡域由谁管辖、皖城逐年的守将，仍待逐地记载。",
+      "sourceIds": [
+        "wl-sgz-wuzhu",
+        "wl-sgz-lumeng"
+      ]
+    },
+    {
+      "featureIds": [
+        "庐江郡-补片"
+      ],
+      "startYear": 214,
+      "endYear": 219,
+      "note": "此块用于定位庐江北部六县一带。建安十九年（214）孙权攻取的皖城在南面的庐江地块。记载止于皖城战事和吕蒙受任太守，北部各县这几年的守方仍待核。",
+      "sourceIds": [
+        "wl-sgz-wuzhu",
+        "wl-sgz-lumeng"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "featureId": "下邳郡",
+      "year": 199,
+      "place": "下邳城",
+      "handoverPlace": "下邳城",
+      "phases": [
+        {
+          "when": "建安四年，袁术北行时",
+          "summary": "曹操遣刘备与朱灵等迎击袁术。车胄时任徐州刺史。",
+          "sourceIds": [
+            "wl-sgz-wudi",
+            "wl-sgz-xianzhu3"
+          ]
+        },
+        {
+          "when": "朱灵等还军后",
+          "summary": "刘备据下邳，杀车胄，留关羽守下邳城，自己还屯小沛。史料能落实到城中守方，郡内各县仍待核。",
+          "sourceIds": [
+            "wl-sgz-xianzhu3"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "下邳郡",
+      "year": 200,
+      "place": "下邳城",
+      "handoverPlace": "下邳城",
+      "phases": [
+        {
+          "when": "建安五年正月，曹操东征前",
+          "summary": "刘备部将关羽驻守下邳。",
+          "sourceIds": [
+            "wl-sgz-wudi",
+            "wl-sgz-xianzhu3"
+          ]
+        },
+        {
+          "when": "刘备兵败后",
+          "summary": "刘备奔袁绍，曹操进攻下邳，关羽投降，城转入曹操一方。郡内其他地点的交接时间待考。",
+          "sourceIds": [
+            "wl-sgz-wudi"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": "庐江郡",
+      "year": 214,
+      "place": "皖城",
+      "handoverPlace": "皖城",
+      "phases": [
+        {
+          "when": "建安十九年，孙权出兵前",
+          "summary": "曹操遣庐江太守朱光屯守皖城，在当地开田。",
+          "sourceIds": [
+            "wl-sgz-lumeng"
+          ]
+        },
+        {
+          "when": "五月出兵，闰月克城",
+          "summary": "孙权征皖，甘宁、吕蒙等攻克皖城，俘朱光。吕蒙随后受任庐江太守。这次交接可落实到皖城，郡内其他城邑须另考。",
+          "sourceIds": [
+            "wl-sgz-wuzhu",
+            "wl-sgz-lumeng"
+          ]
+        }
+      ]
+    }
+  ],
+  "shared": []
+}

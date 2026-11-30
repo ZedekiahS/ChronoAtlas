@@ -339,6 +339,7 @@
       "featureId": "交趾郡",
       "year": 264,
       "place": "交趾郡",
+      "handoverPlace": "交趾郡府",
       "phases": [
         {
           "when": "吕兴归附后",
@@ -363,6 +364,7 @@
       "featureId": "交趾郡",
       "year": 271,
       "place": "交趾郡城",
+      "handoverPlace": "交趾郡城",
       "phases": [
         {
           "when": "年初至夏",
@@ -387,6 +389,7 @@
       "featureId": "九真郡",
       "year": 271,
       "place": "九真郡",
+      "handoverPlace": "九真郡府",
       "phases": [
         {
           "when": "四月",
@@ -409,6 +412,7 @@
       "featureId": "日南郡",
       "year": 271,
       "place": "日南郡",
+      "handoverPlace": "日南郡",
       "phases": [
         {
           "when": "交趾陷落前",
@@ -452,6 +456,7 @@
       "featureId": "淮南郡",
       "year": 257,
       "place": "寿春",
+      "handoverPlace": "寿春",
       "phases": [
         {
           "when": "五月以前",
@@ -473,6 +478,7 @@
       "featureId": "淮南郡",
       "year": 258,
       "place": "寿春",
+      "handoverPlace": "寿春",
       "phases": [
         {
           "when": "年初",
@@ -494,6 +500,7 @@
       "featureId": "梓潼郡",
       "year": 263,
       "place": "梓潼、剑阁一带",
+      "handoverPlace": "剑阁防线",
       "phases": [
         {
           "when": "秋",
@@ -517,6 +524,7 @@
       "featureId": "蜀郡",
       "year": 263,
       "place": "成都",
+      "handoverPlace": "成都",
       "phases": [
         {
           "when": "魏军进逼前",
@@ -540,6 +548,7 @@
       "featureId": "汉中郡",
       "year": 263,
       "place": "汉中、阳安关口及汉、乐二城",
+      "handoverPlace": "阳安关口、汉中诸城",
       "phases": [
         {
           "when": "秋",
@@ -591,6 +600,7 @@
       ],
       "year": 263,
       "place": "{地块}",
+      "handoverPlaces": {"交趾郡": "交趾郡府", "九真郡": "九真", "日南郡": "日南"},
       "phases": [
         {
           "when": "五月以前",
@@ -719,6 +729,7 @@
       ],
       "year": 228,
       "place": "{地块}",
+      "handoverPlaces": {"南安郡": "南安", "天水郡": "天水", "安定郡": "安定"},
       "phases": [
         {
           "when": "春，诸葛亮出祁山",

@@ -18,6 +18,8 @@ import lateEast from "../../data/china-control-late-east.v1.json" with { type: "
 import lateWest from "../../data/china-control-late-west.v1.json" with { type: "json" };
 import lateNorth from "../../data/china-control-late-north.v1.json" with { type: "json" };
 import lateSouth from "../../data/china-control-late-south.v1.json" with { type: "json" };
+import warlords190 from "../../data/china-control-warlords-190-219.v1.json" with { type: "json" };
+import { factionById, factionColors, factionDisplayName, factionTemplateTenure } from "./factions.ts";
 
 export type MapColorMode = "faction" | "province";
 export const UNVERIFIED_PROVINCE_COLOR = "#656967";
@@ -56,68 +58,38 @@ export const provinceCatalog: ProvinceCatalog = {
 };
 
 type ControlPeriod = { blockId: string; startYear: number; endYear: number; controller?: string; status?: string };
-type AnnualChange = typeof changes208.records[number];
+type AnnualChange = Omit<typeof changes208.records[number], "handoverPlace"> & { handoverPlace?: string };
 type SharedArea = DatedEvidence & { controllers: string[]; basis: string; note: string };
 type YearReview = {
   sources: ProvinceCatalog["sources"]; factions: RegionalRecord[];
   factionHolds: (DatedEvidence & { note: string })[];
   changes: AnnualChange[]; shared: SharedArea[];
-  groupedChanges?: (Omit<AnnualChange, "featureId"> & { featureIds: string[] })[];
+  groupedChanges?: (Omit<AnnualChange, "featureId"> & { featureIds: string[]; handoverPlaces?: Record<string, string> })[];
   localAccounts?: AnnualChange[];
 };
 const yearReviews: YearReview[] = [
   hanAudit, threeKingdomsAudit, hexiAudit, jinAudit, jiangnanAudit, weiCore, southernCore,
-  lateEast, lateWest, lateNorth, lateSouth,
+  lateEast, lateWest, lateNorth, lateSouth, warlords190,
 ];
 const sourcesById = new Map(provinceCatalog.sources.map(source => [source.id, source]));
 const factionReviews = [transitions, reviewed220, reviewed230, yellowTurbanControl, ...yearReviews];
 export function reviewedFactionPalette(controllers: { id: string; color: string }[]): Map<string, string> {
+  // Colors are defined once per faction in data/china-factions.v1.json; dataset colors fill any gaps.
   const palette = new Map(controllers.map(controller => [controller.id, controller.color]));
-  palette.set("刘岱", "#697faa");
-  palette.set("孔融", "#679c83");
-  palette.set("东汉", "#ae684d");
-  palette.set("刘焉", "#848948");
-  palette.set("董卓", "#9a657a");
-  palette.set("张绣", "#9f7658");
-  palette.set("西晋", "#728ca1");
-  palette.set("孙吴", "#408870");
-  palette.set("曹魏", "#b0653a");
-  palette.set("张杨", "#789399");
-  palette.set("王匡", "#9e9063");
-  palette.set("韩馥", "#577ba0");
-  palette.set("袁尚", "#867bad");
-  palette.set("袁谭", "#b47f4c");
-  palette.set("袁熙", "#577b91");
-  palette.set("高干", "#719369");
-  palette.set("刘虞", "#9c8b52");
-  palette.set("张济", "#9d778e");
-  palette.set("王朗", "#83749a");
-  palette.set("孙策", "#438374");
-  palette.set("段部鲜卑", "#7d905a");
-  palette.set("陈敏", "#a48059");
-  palette.set("杜弢部", "#a57078");
-  palette.set("曹嶷", "#988055");
-  palette.set("王机", "#917f9c");
-  palette.set("梁硕", "#548b83");
-  palette.set("高句丽", "#b68253");
-  palette.set("张统部", "#836d94");
-  palette.set("仇池杨氏", "#988048");
-  palette.set("蒲洪部", "#8968a4");
-  palette.set("姚弋仲部", "#96d9cf");
-  palette.set("陈川部", "#947590");
-  palette.set("鞠彭部", "#8e925a");
-  palette.set("李特部", "#af7950");
+  for (const [id, color] of factionColors()) palette.set(id, color);
   return palette;
 }
 const factionSourcesById = new Map([...provinceCatalog.sources, ...factionRegions.sources, ...factionReviews.flatMap(review => review.sources)].map(source => [source.id, source]));
 // Expeditions and raids can be read even when the area's annual control did not change.
 export const localAccounts = [...reviewed230.localAccounts, ...yearReviews.flatMap(review => review.localAccounts ?? [])];
 export const controlChanges = {
+  siteHandovers: transitions.siteHandovers,
   records: [...changes208.records, ...factionReviews.flatMap(review => review.changes),
     ...yearReviews.flatMap(review => (review.groupedChanges ?? []).flatMap(row => row.featureIds.map(featureId => ({
       featureId, year: row.year, phases: row.phases,
       place: row.place.replace("{地块}", featureId.split(":").at(-1)!),
-    }))))],
+      handoverPlace: row.handoverPlaces?.[featureId],
+    }))))] as AnnualChange[],
   sources: [...changes208.sources, ...factionSourcesById.values()],
 };
 const changesByDate = new Map(controlChanges.records.map(row => [row.year + "/" + row.featureId, row]));
@@ -137,24 +109,20 @@ export function sharedFactionForFeature(featureId: string, year: number) {
 
 // A broad base span must not outlive its ruler or cover a succession year as uninterrupted rule.
 // Independently sourced local inferences and dated accounts are applied after these base limits.
-const baseTenure: Record<string, [number, number]> = {
-  "刘璋": [195, 213], "李傕郭汜": [193, 195], "袁绍": [184, 201],
-  "马腾韩遂": [184, 207], "士燮": [184, 225], "孙吴": [195, 279],
-  "曹魏": [221, 264], "西晋": [266, 316],
-};
+// The limits live with each faction as templateTenure.
 export function unsupportedTemplateReason(record?: { blockId?: string; controller?: string; status?: string; sources?: readonly string[] } | null, year?: number) {
   if (!record) return undefined;
   if (record.blockId?.startsWith("jin-280-317:") && record.sources?.includes("Derived from QGIS 262CE commandery timeline")) {
     return "当地守方还缺少能落实到本地的记载。";
   }
-  const tenure = baseTenure[record.controller ?? ""];
+  const tenure = factionTemplateTenure(record.controller ?? "");
   if (year !== undefined && tenure && (year < tenure[0] || year > tenure[1])) {
     return "这一年跨越任职、政权更替或部众分合的时间界限，当地守方及交接时间仍待核实。";
   }
-  if (["西晋诸王", "西晋残余", "地方势力"].includes(record.controller ?? "")) {
+  if (factionById(record.controller ?? "")?.kind === "aggregate") {
     return "这一时期各地的守方不同。现有记载尚不足以确定本地全年由谁控制。";
   }
-  if (["蛮族", "西域", "鲜卑"].includes(record.controller ?? "")) return "史料中的地域或族群称呼不能确定这一整块地区的守方。";
+  if (factionById(record.controller ?? "")?.kind === "ethnonym-label") return "史料中的地域或族群称呼不能确定这一整块地区的守方。";
   if (record.status === "contested") return "当地有势力争夺。各方所据城邑和控制时段仍待核实。";
   return undefined;
 }
@@ -234,7 +202,7 @@ for (const gap of controlGaps) {
 export function reviewedFactionTimeline<T extends ControlPeriod>(records: T[], mapBlockIds?: Iterable<string>, inherited = false) {
   const keptPeriods = records.flatMap(record => {
     if (!inherited && unsupportedTemplateReason(record)) return [];
-    const tenure = inherited ? undefined : baseTenure[record.controller ?? ""];
+    const tenure = inherited ? undefined : factionTemplateTenure(record.controller ?? "");
     const startYear = Math.max(record.startYear, tenure?.[0] ?? record.startYear);
     const endYear = Math.min(record.endYear, tenure?.[1] ?? record.endYear);
     if (startYear > endYear) return [];
@@ -353,12 +321,7 @@ export function provinceForFeature(featureId: string, year: number, data = provi
 }
 
 export function mapControllerName(controller: string, year: number) {
-  if (controller === "孙吴" && year >= 201 && year < 229) return "孙权";
-  if (controller === "孙吴" && year < 201) return "孙氏";
-  if (controller === "蜀汉" && year < 221) return "刘备";
-  if (controller === "汉赵" && year < 319) return "汉（刘氏）";
-  if (controller === "成汉" && year <= 317) return year < 306 ? "李雄（成都王）" : "成（李雄）";
-  return controller;
+  return factionDisplayName(controller, year);
 }
 
 export function chinaYearContext(year: number) {

@@ -1,0 +1,184 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { basisChangedBlocks, changedBlocks, compileMapControl, compiledControlAt, mapYearChanges } from '../src/reader/mapControlAnnual.ts';
+import { controlChanges, controlChangeForFeature, factionEvidenceForFeature, factionEvidenceIdForMapBlock,
+  mapControllerName, reviewedMapFactionTimeline, sharedFactionForFeature, sharedFactionLabel } from '../src/reader/provinces.ts';
+import { mapControlAt, mapControlHistory, mapFactionLabel, mapPeriodAt } from '../src/reader/publishedMapControl.ts';
+import { chinaMapControlDatasets, compiledMapControlUrl } from './lib/china-map-control-inputs.mjs';
+
+const datasets = chinaMapControlDatasets();
+const table = JSON.parse(fs.readFileSync(compiledMapControlUrl, 'utf8'));
+
+test('the map reader preserves annual labels, controllers and original control spans for every visible block', () => {
+  let checked = 0;
+  for (const { records, blocks, startYear, endYear } of datasets) {
+    const reviewed = reviewedMapFactionTimeline(records, blocks);
+    for (const block of blocks) {
+      const history = reviewed.filter(r => r.blockId === block.id && r.startYear <= endYear && r.endYear >= startYear)
+        .map(({ blockId, startYear, endYear, controller, status, confidence }) =>
+          ({ blockId, startYear, endYear, controller, status, confidence }))
+        .sort((a, b) => a.startYear - b.startYear);
+      assert.deepEqual(mapControlHistory(block.id), history, block.id);
+      for (let year = startYear; year <= endYear; year++) {
+        const id = factionEvidenceIdForMapBlock(block, year);
+        const shared = sharedFactionForFeature(id, year);
+        const entry = history.find(r => r.startYear <= year && year <= r.endYear);
+        const change = controlChangeForFeature(id, year);
+        const period = mapPeriodAt(block.id, year);
+        const location = year + '/' + block.id;
+        const type = shared ? 'shared' : change ? 'changing' : !entry ? 'unresolved'
+          : factionEvidenceForFeature(id, year) ? 'evidence' : 'template';
+        assert.equal(period.type, type, location);
+        assert.equal(period.evidenceFeatureId ?? block.id, id, location);
+        assert.deepEqual(mapControlAt(block.id, year), entry ?? null, location);
+        let label = change ? '年内局势有变' : '全年归属待核实';
+        if (shared) {
+          label = shared.controllers.map(name => mapControllerName(name, year)).join('、') + '（' + sharedFactionLabel(shared) + '）';
+          assert.deepEqual(period.controlRange, [shared.startYear, shared.endYear], location);
+        } else if (entry) {
+          label = mapControllerName(entry.controller, year);
+          if (type === 'template') label += '（据旧图推定）';
+          else if (entry.status === 'regional-influence') label += '势力范围（推定）';
+          else if (entry.status === 'nominal-control') label += '（名义管辖）';
+        }
+        assert.equal(mapFactionLabel(period, year), label, location);
+        checked++;
+      }
+    }
+  }
+  assert.equal(checked, 21038);
+});
+
+test('the checked-in annual control table matches the current rules and data', () => {
+  // If this fails after a data edit, run: npm run build:map-control
+  assert.deepEqual(table, JSON.parse(JSON.stringify(compileMapControl(datasets))));
+});
+
+test('every block has exactly one state for every year of its map period', () => {
+  for (const dataset of datasets) {
+    for (const block of dataset.blocks) {
+      const periods = table.blocks[block.id].periods;
+      assert.equal(periods[0].startYear, dataset.startYear, block.id);
+      assert.equal(periods.at(-1).endYear, dataset.endYear, block.id);
+      for (let i = 1; i < periods.length; i++) assert.equal(periods[i].startYear, periods[i - 1].endYear + 1, block.id);
+    }
+  }
+});
+
+test('annual counts match the published 184–317 audit', () => {
+  const count = year => {
+    const counts = { evidence: 0, shared: 0, changing: 0, template: 0, unresolved: 0 };
+    for (const id of Object.keys(table.blocks)) {
+      const state = compiledControlAt(table, id, year);
+      if (state) counts[state.type]++;
+    }
+    return counts;
+  };
+  assert.deepEqual(count(184), { evidence: 125, shared: 0, changing: 5, template: 0, unresolved: 27 });
+  // 190 rose from 39 to 64 with the third warlord batch, which also marks 青州, 并州, 东莱 and 上庸/魏兴/新城 as 待考.
+  assert.deepEqual(count(190), { evidence: 64, shared: 0, changing: 2, template: 41, unresolved: 50 });
+  // 208 rose from 12 to 91 evidence blocks with the 190–219 warlord batches (data/china-control-warlords-190-219.v1.json).
+  assert.deepEqual(count(208), { evidence: 91, shared: 0, changing: 10, template: 5, unresolved: 51 });
+  assert.deepEqual(count(250), { evidence: 66, shared: 0, changing: 0, template: 80, unresolved: 11 });
+});
+
+test('every confirmed handover has an explicitly sourced account for the mapped place', () => {
+  const sources = new Set(controlChanges.sources.map(source => source.id));
+  for (let year = table.years[0]; year <= table.years[1]; year++) {
+    const changes = mapYearChanges(table, year);
+    for (const [id, change] of changes) {
+      if (change.kind !== 'handover') continue;
+      const account = controlChangeForFeature(id, year);
+      const site = controlChanges.siteHandovers.find(row => row.featureId === id && row.year === year);
+      assert.equal(change.now.handoverPlace, site?.handoverPlace ?? account?.handoverPlace);
+      const refs = site?.citations.map(c => c.sourceId) ?? account.phases.flatMap(p => p.sourceIds);
+      assert.ok(refs.length && refs.every(ref => sources.has(ref)), year + ' ' + id);
+    }
+  }
+  assert.deepEqual(changedBlocks(table, 250), []);
+  assert.ok(changedBlocks(table, 220).includes('张掖郡'));
+  assert.equal(mapYearChanges(table, 280).get('jin-280-317:南郡').now.handoverPlace, '江陵');
+});
+
+test('a defended city stays readable without a handover; a documented surrender highlights only its place', () => {
+  for (const [year, id] of [[226, '江夏郡-补片'], [213, '梓潼郡']]) {
+    assert.equal(compiledControlAt(table, id, year).type, 'changing');
+    assert.ok(!changedBlocks(table, year).includes(id));
+  }
+  assert.equal(mapYearChanges(table, 219).get('南郡').now.handoverPlace, '江陵、公安');
+  const jiangling = mapYearChanges(table, 209).get('南郡');
+  assert.equal(jiangling.kind, 'handover');
+  assert.equal(jiangling.now.type, 'unresolved');
+  assert.equal(jiangling.now.handoverPlace, '江陵城');
+  assert.equal(mapYearChanges(table, 184).get('南阳郡').now.handoverPlace, '宛城');
+});
+
+test('a base-map transition remains an inference, with a separate confidence notice', () => {
+  // 齐国 is sourced to 袁谭 through 204; the 205 switch to 曹操 still comes from the base map.
+  const qi = mapYearChanges(table, 205).get('齐国');
+  assert.equal(qi.kind, 'template');
+  assert.deepEqual([qi.before.controllers, qi.now.controllers], [['袁谭'], ['曹操']]);
+  assert.equal(qi.confidenceChanged, true);
+  assert.ok(!changedBlocks(table, 205).includes('齐国'));
+});
+
+test('a change of sources or confidence is visible even with the same controller and status', () => {
+  const shangyong = mapYearChanges(table, 188).get('上庸郡');
+  assert.equal(shangyong.kind, 'basis');
+  assert.equal(shangyong.sourcesChanged, true);
+  assert.equal(shangyong.confidenceChanged, false);
+  assert.equal(table.sourceSets[shangyong.before.sourceSet].length, 1);
+  assert.equal(table.sourceSets[shangyong.now.sourceSet].length, 3);
+  assert.ok(basisChangedBlocks(table, 208).includes('朱崖郡'));
+  const changsha = mapYearChanges(table, 220).get('长沙郡');
+  assert.equal(changsha.kind, 'basis');
+  assert.equal(changsha.sourcesChanged, false);
+  assert.equal(changsha.confidenceChanged, true);
+  assert.deepEqual([changsha.before.confidence, changsha.now.confidence], ['medium', 'high']);
+});
+
+test('the table keeps the record confidence used by the detail page', () => {
+  const datasetsById = new Map(datasets.map(d => [d.id, d]));
+  for (const [id, block] of Object.entries(table.blocks)) {
+    for (const period of block.periods) {
+      if (!period.controllers.length || period.type === 'shared') continue;
+      assert.match(period.confidence, /^(high|medium|low)$/, id + ' ' + period.startYear);
+    }
+  }
+  assert.ok(datasetsById.size === 2);
+});
+
+test('playback marks the two transfers of Xiapi city without filling the surrounding commandery', () => {
+  for (const [year, outcome, source] of [[199, /留关羽守下邳城/, 'wl-sgz-xianzhu3'], [200, /关羽投降/, 'wl-sgz-wudi']]) {
+    const change = mapYearChanges(table, year).get('下邳郡');
+    assert.equal(change.kind, 'handover');
+    assert.equal(change.now.handoverPlace, '下邳城');
+    assert.equal(change.now.type, 'changing');
+    assert.deepEqual(change.now.controllers, []);
+    const phase = controlChangeForFeature('下邳郡', year).phases.at(-1);
+    assert.match(phase.summary, outcome);
+    assert.ok(phase.sourceIds.includes(source));
+    assert.ok(changedBlocks(table, year).includes('下邳郡'));
+  }
+});
+
+test('the capture of Wan in 214 is local to the southern block; both whole areas remain unassigned afterward', () => {
+  const south = '庐江郡', north = '庐江郡-补片';
+  const change = mapYearChanges(table, 214).get(south);
+  assert.equal(change.kind, 'handover');
+  assert.equal(change.now.handoverPlace, '皖城');
+  assert.equal(change.now.type, 'changing');
+  const phases = controlChangeForFeature(south, 214).phases;
+  assert.match(phases[0].summary, /朱光屯守皖城/);
+  assert.match(phases.at(-1).summary, /攻克皖城/);
+  for (let year = 214; year <= 219; year++) {
+    for (const id of year === 214 ? [north] : [south, north]) {
+      const period = mapPeriodAt(id, year);
+      assert.equal(period.type, 'unresolved');
+      assert.deepEqual(period.controllers, []);
+      assert.ok(table.sourceSets[period.sourceSet].includes('wl-sgz-lumeng'));
+      assert.ok(!changedBlocks(table, year).includes(id));
+    }
+  }
+});

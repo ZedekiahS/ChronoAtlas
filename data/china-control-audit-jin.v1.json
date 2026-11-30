@@ -1816,6 +1816,7 @@
       "featureId": "jin-280-317:丹阳郡",
       "year": 280,
       "place": "建业石头城",
+      "handoverPlace": "建业石头城",
       "phases": [
         {
           "when": "吴天纪四年初",
@@ -1833,6 +1834,7 @@
       "featureId": "jin-280-317:南郡",
       "year": 280,
       "place": "江陵",
+      "handoverPlace": "江陵",
       "phases": [
         {
           "when": "晋军出师",
@@ -1850,6 +1852,7 @@
       "featureId": "jin-280-317:宜都郡",
       "year": 280,
       "place": "西陵、夷道",
+      "handoverPlace": "西陵、夷道",
       "phases": [
         {
           "when": "二月以前",
@@ -1867,6 +1870,7 @@
       "featureId": "jin-280-317:江夏郡",
       "year": 280,
       "place": "夏口、武昌",
+      "handoverPlace": "夏口、武昌",
       "phases": [
         {
           "when": "晋军分道南下",
@@ -1884,6 +1888,7 @@
       "featureId": "jin-280-317:建平郡",
       "year": 280,
       "place": "巫、秭归一带",
+      "handoverPlace": "吴建平郡府",
       "phases": [
         {
           "when": "年初",
@@ -1906,6 +1911,7 @@
       "featureId": "宜都郡",
       "year": 272,
       "place": "西陵",
+      "handoverPlace": "西陵",
       "phases": [
         {
           "when": "八月至九月",
@@ -1940,6 +1946,7 @@
       "featureId": "jin-280-317:蜀郡",
       "year": 300,
       "place": "成都",
+      "handoverPlace": "成都",
       "phases": [
         {
           "when": "任命新刺史后",
@@ -1957,6 +1964,7 @@
       "featureId": "jin-280-317:蜀郡",
       "year": 301,
       "place": "成都",
+      "handoverPlace": "成都",
       "phases": [
         {
           "when": "年初",
@@ -1974,6 +1982,7 @@
       "featureId": "jin-280-317:蜀郡",
       "year": 303,
       "place": "成都、郫县",
+      "handoverPlace": "成都",
       "phases": [
         {
           "when": "正月至春",
@@ -1996,6 +2005,7 @@
       "featureId": "jin-280-317:阴平郡",
       "year": 312,
       "place": "阴平",
+      "handoverPlace": "阴平郡府",
       "phases": [
         {
           "when": "此前",
@@ -2013,6 +2023,7 @@
       "featureId": "jin-280-317:汉中郡",
       "year": 313,
       "place": "汉中、汉中州城",
+      "handoverPlace": "汉中州城",
       "phases": [
         {
           "when": "上半年",
@@ -2030,6 +2041,7 @@
       "featureId": "jin-280-317:汉中郡",
       "year": 314,
       "place": "汉中",
+      "handoverPlace": "汉中",
       "phases": [
         {
           "when": "年初",
@@ -2047,6 +2059,7 @@
       "featureId": "jin-280-317:河南尹",
       "year": 301,
       "place": "洛阳",
+      "handoverPlace": "洛阳",
       "phases": [
         {
           "when": "正月",
@@ -2064,6 +2077,7 @@
       "featureId": "jin-280-317:河南尹",
       "year": 311,
       "place": "洛阳",
+      "handoverPlace": "洛阳",
       "phases": [
         {
           "when": "春",
@@ -2081,6 +2095,7 @@
       "featureId": "jin-280-317:河南尹",
       "year": 317,
       "place": "洛阳",
+      "handoverPlace": "洛阳",
       "phases": [
         {
           "when": "此前",
@@ -2098,6 +2113,7 @@
       "featureId": "jin-280-317:京兆郡",
       "year": 311,
       "place": "长安",
+      "handoverPlace": "长安",
       "phases": [
         {
           "when": "年初",
@@ -2115,6 +2131,7 @@
       "featureId": "jin-280-317:京兆郡",
       "year": 312,
       "place": "长安",
+      "handoverPlace": "长安",
       "phases": [
         {
           "when": "年初",
@@ -2132,6 +2149,7 @@
       "featureId": "jin-280-317:京兆郡",
       "year": 316,
       "place": "长安",
+      "handoverPlace": "长安",
       "phases": [
         {
           "when": "入秋",
@@ -2166,6 +2184,7 @@
       "featureId": "jin-280-317:平阳郡",
       "year": 308,
       "place": "平阳、蒲子",
+      "handoverPlace": "平阳",
       "phases": [
         {
           "when": "此前",
@@ -2183,6 +2202,7 @@
       "featureId": "jin-280-317:太原郡",
       "year": 312,
       "place": "晋阳、阳曲",
+      "handoverPlace": "晋阳",
       "phases": [
         {
           "when": "七月至八月",
@@ -2200,6 +2220,7 @@
       "featureId": "jin-280-317:太原郡",
       "year": 316,
       "place": "阳曲、并州军府",
+      "handoverPlace": "阳曲",
       "phases": [
         {
           "when": "年内",
@@ -2217,6 +2238,7 @@
       "featureId": "jin-280-317:广平郡",
       "year": 312,
       "place": "襄国",
+      "handoverPlace": "襄国",
       "phases": [
         {
           "when": "此前",
@@ -2234,6 +2256,7 @@
       "featureId": "jin-280-317:燕国",
       "year": 314,
       "place": "蓟",
+      "handoverPlace": "蓟",
       "phases": [
         {
           "when": "三月",
@@ -2251,6 +2274,7 @@
       "featureId": "jin-280-317:梓潼郡",
       "year": 309,
       "place": "梓潼",
+      "handoverPlace": "梓潼",
       "phases": [
         {
           "when": "此前",
@@ -2268,6 +2292,7 @@
       "featureId": "jin-280-317:巴西郡",
       "year": 310,
       "place": "巴西",
+      "handoverPlace": "巴西",
       "phases": [
         {
           "when": "此前",
@@ -2285,6 +2310,7 @@
       "featureId": "jin-280-317:汉中郡",
       "year": 307,
       "place": "南郑、成固",
+      "handoverPlace": "汉中州城",
       "phases": [
         {
           "when": "春",
@@ -2319,6 +2345,7 @@
       "featureId": "jin-280-317:丹阳郡",
       "year": 305,
       "place": "建邺",
+      "handoverPlace": "建邺",
       "phases": [
         {
           "when": "此前",
@@ -2336,6 +2363,7 @@
       "featureId": "jin-280-317:丹阳郡",
       "year": 307,
       "place": "建邺",
+      "handoverPlace": "建邺",
       "phases": [
         {
           "when": "春",
@@ -2370,6 +2398,7 @@
       "featureId": "jin-280-317:长沙郡",
       "year": 311,
       "place": "长沙、湘州治",
+      "handoverPlace": "长沙",
       "phases": [
         {
           "when": "此前",
@@ -2387,6 +2416,7 @@
       "featureId": "jin-280-317:长沙郡",
       "year": 315,
       "place": "长沙",
+      "handoverPlace": "长沙",
       "phases": [
         {
           "when": "此前",
@@ -2421,6 +2451,7 @@
       "featureId": "jin-280-317:谯郡",
       "year": 317,
       "place": "谯城、太丘",
+      "handoverPlace": "太丘、谯城",
       "phases": [
         {
           "when": "此前",
@@ -2472,6 +2503,7 @@
       "featureId": "jin-280-317:上党郡",
       "year": 309,
       "place": "壶关、屯留、长子",
+      "handoverPlace": "壶关、屯留、长子",
       "phases": [
         {
           "when": "此前",
@@ -2489,6 +2521,7 @@
       "featureId": "jin-280-317:上党郡",
       "year": 312,
       "place": "上党",
+      "handoverPlace": "上党郡府",
       "phases": [
         {
           "when": "此前",
@@ -2506,6 +2539,7 @@
       "featureId": "jin-280-317:河东郡",
       "year": 311,
       "place": "蒲坂",
+      "handoverPlace": "蒲坂渡口",
       "phases": [
         {
           "when": "此前",
@@ -2523,6 +2557,7 @@
       "featureId": "jin-280-317:雁门郡",
       "year": 310,
       "place": "陉北五县",
+      "handoverPlace": "陉北五县",
       "phases": [
         {
           "when": "此前",
@@ -2557,6 +2592,7 @@
       "featureId": "jin-280-317:魏郡",
       "year": 304,
       "place": "邺",
+      "handoverPlace": "邺",
       "phases": [
         {
           "when": "年内",
@@ -2574,6 +2610,7 @@
       "featureId": "jin-280-317:魏郡",
       "year": 307,
       "place": "邺",
+      "handoverPlace": "邺",
       "phases": [
         {
           "when": "此前",
@@ -2591,6 +2628,7 @@
       "featureId": "jin-280-317:魏郡",
       "year": 313,
       "place": "邺",
+      "handoverPlace": "邺",
       "phases": [
         {
           "when": "此前",
@@ -2608,6 +2646,7 @@
       "featureId": "jin-280-317:乐平郡",
       "year": 316,
       "place": "乐平、沾城",
+      "handoverPlace": "乐平郡城",
       "phases": [
         {
           "when": "年内",
@@ -2746,6 +2785,7 @@
       "featureIds": ["jin-280-317:梓潼郡", "jin-280-317:巴西郡"],
       "year": 311,
       "place": "{地块}",
+      "handoverPlaces": {"jin-280-317:梓潼郡": "涪城", "jin-280-317:巴西郡": "巴西"},
       "phases": [
         {
           "when": "年初",
@@ -2763,6 +2803,7 @@
       "featureIds": ["jin-280-317:南海郡", "jin-280-317:苍梧郡", "jin-280-317:高凉郡", "jin-280-317:郁林郡", "jin-280-317:合浦郡"],
       "year": 312,
       "place": "{地块}",
+      "handoverPlaces": {"jin-280-317:南海郡": "番禺州府"},
       "phases": [
         {
           "when": "原属广州时",
@@ -2780,6 +2821,7 @@
       "featureIds": ["jin-280-317:南海郡", "jin-280-317:苍梧郡", "jin-280-317:高凉郡", "jin-280-317:合浦郡"],
       "year": 315,
       "place": "{地块}",
+      "handoverPlaces": {"jin-280-317:南海郡": "番禺州府"},
       "phases": [
         {
           "when": "此前",

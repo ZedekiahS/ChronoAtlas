@@ -41,6 +41,7 @@
       "featureId": "襄阳郡",
       "year": 208,
       "place": "襄阳",
+      "handoverPlace": "襄阳",
       "phases": [
         {
           "when": "建安十三年八月",
@@ -63,6 +64,7 @@
       "featureId": "宜都郡",
       "year": 208,
       "place": "夷陵城",
+      "handoverPlace": "夷陵城",
       "phases": [
         {
           "when": "赤壁战后",
@@ -80,6 +82,7 @@
       "featureId": "新都郡",
       "year": 208,
       "place": "黟、歙",
+      "handoverPlace": "黟、歙一带",
       "phases": [
         {
           "when": "贺齐进军时",
@@ -97,6 +100,7 @@
       "featureId": "长沙郡",
       "year": 208,
       "place": "长沙郡",
+      "handoverPlace": "长沙郡",
       "phases": [
         {
           "when": "赤壁战后（《通鉴》系于本年）",
@@ -109,6 +113,7 @@
       "featureId": "桂阳郡",
       "year": 208,
       "place": "桂阳郡",
+      "handoverPlace": "桂阳郡",
       "phases": [
         {
           "when": "赤壁战后（《通鉴》系于本年）",
@@ -121,6 +126,7 @@
       "featureId": "零陵郡",
       "year": 208,
       "place": "零陵郡",
+      "handoverPlace": "零陵郡",
       "phases": [
         {
           "when": "赤壁战后（《通鉴》系于本年）",
@@ -133,6 +139,7 @@
       "featureId": "武陵郡",
       "year": 208,
       "place": "武陵郡",
+      "handoverPlace": "武陵郡",
       "phases": [
         {
           "when": "赤壁战后（《通鉴》系于本年）",

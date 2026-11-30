@@ -1465,6 +1465,7 @@
       "featureId": "交趾郡",
       "year": 248,
       "place": "交趾境内城邑",
+      "handoverPlace": "交趾境内城邑",
       "phases": [
         {
           "when": "赤乌十一年",
@@ -1486,6 +1487,7 @@
       "featureId": "九真郡",
       "year": 248,
       "place": "九真境内城邑",
+      "handoverPlace": "九真境内城邑",
       "phases": [
         {
           "when": "赤乌十一年",
@@ -1529,6 +1531,7 @@
       "featureId": "鄱阳郡",
       "year": 237,
       "place": "鄱阳境内诸县",
+      "handoverPlace": "鄱阳境内数县",
       "phases": [
         {
           "when": "嘉禾六年二月",
@@ -1558,6 +1561,7 @@
       "featureId": "临贺郡",
       "year": 239,
       "place": "临贺郡府（今广西贺街一带）",
+      "handoverPlace": "临贺郡府",
       "phases": [
         {
           "when": "赤乌二年冬十月",
@@ -1582,6 +1586,7 @@
       "featureId": "辽东郡",
       "year": 238,
       "place": "辽隧、首山与襄平",
+      "handoverPlace": "襄平",
       "phases": [
         {
           "when": "春正月",
@@ -1614,6 +1619,7 @@
       "featureId": "玄菟郡",
       "year": 238,
       "place": "玄菟郡府",
+      "handoverPlace": "玄菟郡府",
       "phases": [
         {
           "when": "魏军征辽东时",
@@ -1637,6 +1643,7 @@
       "featureId": "乐浪郡",
       "year": 238,
       "place": "乐浪郡府",
+      "handoverPlace": "乐浪郡府",
       "phases": [
         {
           "when": "魏接收以前",
@@ -1660,6 +1667,7 @@
       "featureId": "带方郡",
       "year": 238,
       "place": "带方郡府",
+      "handoverPlace": "带方郡府",
       "phases": [
         {
           "when": "魏接收以前",
@@ -1729,6 +1737,7 @@
       "featureId": "武陵郡",
       "year": 234,
       "place": "武陵五溪",
+      "handoverPlace": "五溪部分地区",
       "phases": [
         {
           "when": "平定以前",
@@ -1752,6 +1761,7 @@
       "featureId": "武都郡",
       "year": 263,
       "place": "武都故地",
+      "handoverPlace": "武都",
       "phases": [
         {
           "when": "魏军伐蜀以前",

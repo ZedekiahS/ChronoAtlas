@@ -1123,6 +1123,7 @@
       "featureId": "武都郡",
       "year": 229,
       "place": "武都、建威",
+      "handoverPlace": "武都郡",
       "phases": [
         {
           "when": "建兴七年春",
@@ -1147,6 +1148,7 @@
       "featureId": "阴平郡",
       "year": 229,
       "place": "阴平",
+      "handoverPlace": "阴平郡",
       "phases": [
         {
           "when": "建兴七年春",
@@ -1171,6 +1173,7 @@
       "featureId": "建宁郡",
       "year": 225,
       "place": "益州郡、滇池一带",
+      "handoverPlace": "益州郡府",
       "phases": [
         {
           "when": "南征开始时",
@@ -1203,6 +1206,7 @@
       "featureId": "牂柯郡",
       "year": 223,
       "place": "牂牁郡府与平夷",
+      "handoverPlace": "牂牁郡府",
       "phases": [
         {
           "when": "起事前",
@@ -1227,6 +1231,7 @@
       "featureId": "牂柯郡",
       "year": 225,
       "place": "牂牁郡府",
+      "handoverPlace": "牂牁郡府",
       "phases": [
         {
           "when": "三月，诸葛亮出兵",
@@ -1252,6 +1257,7 @@
       "featureId": "越嶲郡",
       "year": 223,
       "place": "越嶲郡",
+      "handoverPlace": "越嶲郡府",
       "phases": [
         {
           "when": "高定举兵前后",
@@ -1351,6 +1357,7 @@
       "featureId": "汉嘉郡",
       "year": 222,
       "place": "汉嘉郡府",
+      "handoverPlace": "汉嘉郡府",
       "phases": [
         {
           "when": "起兵以前",
@@ -1397,6 +1404,7 @@
       "featureId": "建平郡",
       "year": 221,
       "place": "巫、秭归",
+      "handoverPlace": "秭归",
       "phases": [
         {
           "when": "东征前",
@@ -1441,6 +1449,7 @@
       "featureId": "宜都郡",
       "year": 222,
       "place": "夷陵、猇亭",
+      "handoverPlace": "夷陵一线",
       "phases": [
         {
           "when": "春正月、二月",
@@ -1464,6 +1473,7 @@
       "featureId": "武陵郡",
       "year": 221,
       "place": "武陵五溪",
+      "handoverPlace": "武陵部分县、溪部",
       "phases": [
         {
           "when": "刘备东征之前",
@@ -1557,6 +1567,7 @@
       "featureId": "上庸郡",
       "year": 220,
       "place": "上庸",
+      "handoverPlace": "上庸",
       "phases": [
         {
           "when": "魏军进攻以前",
@@ -1580,6 +1591,7 @@
       "featureId": "魏兴郡",
       "year": 220,
       "place": "西城、洵口",
+      "handoverPlace": "西城郡府",
       "phases": [
         {
           "when": "刘备领有东部三郡时",
@@ -1695,6 +1707,7 @@
       "featureId": "交趾郡",
       "year": 226,
       "place": "交趾",
+      "handoverPlace": "交趾郡府",
       "phases": [
         {
           "when": "士燮去世后",
@@ -1748,6 +1761,7 @@
       "featureId": "蕲春郡",
       "year": 223,
       "place": "蕲春郡治",
+      "handoverPlace": "蕲春郡治",
       "phases": [
         {
           "when": "六月以前",

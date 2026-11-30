@@ -6,10 +6,10 @@
   ],
   "factions": [], "factionHolds": [], "shared": [],
   "changes": [
-    {"featureId":"张掖郡","year":220,"place":"张掖","phases":[
+    {"featureId":"张掖郡","year":220,"place":"张掖","handoverPlace": "张掖郡府","phases":[
       {"when":"曹丕继魏王后","summary":"张进拘执太守杜通，自称太守，响应西平麴演。","sourceIds":["hexi-su","hexi-zhang"]},
       {"when":"苏则进军后","summary":"苏则与武威太守毋丘兴等进击张掖，围城破敌，张进被杀。曹丕到这年冬十月才受汉禅。","sourceIds":["hexi-su","hexi-wen"]}]},
-    {"featureId":"酒泉郡","year":220,"place":"酒泉","phases":[
+    {"featureId":"酒泉郡","year":220,"place":"酒泉","handoverPlace": "酒泉郡府","phases":[
       {"when":"河西响应西平时","summary":"黄华拒绝新任太守辛机，自称太守，与张掖张进响应麴演。","sourceIds":["hexi-su","hexi-zhang"]},
       {"when":"张掖战后","summary":"麴演、张进败亡，黄华释放所拘人员，向苏则降服。曹丕受禅建立魏朝是在该年冬十月。","sourceIds":["hexi-su","hexi-wen"]}]},
     {"featureId":"西平郡","year":220,"place":"西平","phases":[

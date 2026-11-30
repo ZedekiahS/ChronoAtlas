@@ -33,14 +33,17 @@ import {
 } from "lucide-react";
 import { CaoFamilyAtlas } from "./CaoFamilyAtlas";
 import ContentGovernanceWorkbench from "./ContentGovernanceWorkbench";
-import MapReadingPanel, { usePublishedRelease } from "./reader/MapReadingPanel";
-import { chinaMapUrl, chinaPlaceUrl, DEFAULT_MAP_VIEW, normalizeMapView, publishedPlaceForBlock, readChinaMapLocation, readChinaPlaceLocation } from "./reader/navigation";
+import MapReadingPanel, { usePublishedRelease, useReaderMapLinks } from "./reader/MapReadingPanel";
+import { chinaMapUrl, chinaPlaceUrl, DEFAULT_MAP_VIEW, normalizeMapView, readChinaMapLocation, readChinaPlaceLocation, readerLinkForBlock, readingTrailForBlock } from "./reader/navigation";
 import type { ChinaMapLocation, ChinaMapMode, Panel } from "./reader/navigation";
 import ProvinceAffiliation from "./reader/ProvinceAffiliation";
 import MapControlNotes from "./reader/MapControlNotes";
 import { annualBorderPath, sharedMapEdges } from "./reader/factionBorders";
 import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yellowTurbanPeriodActivities, yellowTurbanUndatedAccounts } from "./reader/yellowTurbans";
-import { chinaYearContext, controlChangeForFeature, factionEvidenceForFeature, factionEvidenceIdForMapBlock, mapControllerName, provinceCatalog, provinceForFeature, reviewedFactionPalette, reviewedMapFactionTimeline, sharedFactionForFeature, sharedFactionLabel, unsupportedTemplateReason } from "./reader/provinces";
+import { mapChangeLabels, MapYearChangeNotice } from "./reader/MapYearComparison";
+import { changesForMapYear, mapPeriodAt, mapPlaybackRange, mapFactionLabel, mapSharedLabel, mapControlAt, mapControlHistory, singleMapControl, type DisplayedControl, type MapControlStatus } from "./reader/publishedMapControl";
+import type { MapYearChange } from "./reader/mapControlAnnual";
+import { chinaYearContext, mapControllerName, provinceCatalog, provinceForFeature, reviewedFactionPalette, unsupportedTemplateReason } from "./reader/provinces";
 import type { MapColorMode } from "./reader/provinces";
 import "./styles.css";
 import "./archive-context-pages.css";
@@ -877,7 +880,7 @@ type ChinaMapEra = {
 };
 
 type ChinaBlockLevel = "province" | "commandery" | "county-seat";
-type ChinaControlStatus = "effective-control" | "contested" | "frontier" | "nominal-control" | "regional-influence";
+type ChinaControlStatus = MapControlStatus;
 type ChinaBlockGeometry = {
   type: "Polygon";
   coordinates: LonLat[][];
@@ -4305,19 +4308,6 @@ function getChinaControllerColor(controllerColorMap: Map<string, string>, contro
   return controller ? (controllerColorMap.get(controller) ?? "#7d8578") : "#7d8578";
 }
 
-function mapFactionLabel(control: ChinaControlRecord | null, blockId: string, year: number) {
-  const shared = sharedFactionForFeature(blockId, year);
-  if (shared) return shared.controllers.map(name => mapControllerName(name, year)).join("、") + "（" + sharedFactionLabel(shared) + "）";
-  if (control) {
-    const name = mapControllerName(control.controller, year);
-    if (!factionEvidenceForFeature(blockId, year)) return `${name}（据旧图推定）`;
-    if (control.status === "regional-influence") return `${name}势力范围（推定）`;
-    if (control.status === "nominal-control") return `${name}（名义管辖）`;
-    return name;
-  }
-  return controlChangeForFeature(blockId, year) ? "年内局势有变" : "全年归属待核实";
-}
-
 function getChinaBlockPath(block: ChinaBlock) {
   const blockFeature = {
     type: "Feature",
@@ -4450,7 +4440,7 @@ function getChinaPlaceSourceKey(ref: SourceRef) {
   return `${ref.sourceId}::${ref.locator ?? ""}`;
 }
 
-function getPlaceIndexSearchText(block: ChinaBlock, control: ChinaControlRecord | null) {
+function getPlaceIndexSearchText(block: ChinaBlock, control: DisplayedControl | null) {
   return normalizeChinaPlaceText([
     block.name,
     stripChinaAdminSuffix(block.name),
@@ -4461,7 +4451,7 @@ function getPlaceIndexSearchText(block: ChinaBlock, control: ChinaControlRecord 
   ].filter(Boolean).join(" ")).toLowerCase();
 }
 
-function placeMatchesIndexQuery(block: ChinaBlock, control: ChinaControlRecord | null, normalizedPlaceQuery: string) {
+function placeMatchesIndexQuery(block: ChinaBlock, control: DisplayedControl | null, normalizedPlaceQuery: string) {
   if (!normalizedPlaceQuery) {
     return true;
   }
@@ -5120,14 +5110,16 @@ function getCommanderyArea(block: ChinaBlock): number {
 
 const PUZZLE_VIEWBOX = "0 0 100 80";
 
-function ChinaMapYearInput({ year, min, max, onSelect }: {
-  year: number; min: number; max: number; onSelect: (year: number) => void;
+type MapComparisonMode = "off" | "all" | "handovers";
+
+function ChinaMapYearInput({ year, min, max, onSelect, onEdit }: {
+  year: number; min: number; max: number; onSelect: (year: number) => void; onEdit: () => void;
 }) {
   const [draft, setDraft] = useState(String(year));
   useEffect(() => setDraft(String(year)), [year]);
   return (
     <label>年份 <input className="main-map-year-select" type="number" aria-label="地图年份"
-      min={min} max={max} value={draft}
+      min={min} max={max} value={draft} onFocus={onEdit}
       onChange={event => {
         setDraft(event.currentTarget.value);
         const next = event.currentTarget.valueAsNumber;
@@ -5140,11 +5132,13 @@ function ChinaMapYearInput({ year, min, max, onSelect }: {
 }
 
 function ChinaCommanderyPuzzleMap({
+  yearChanges,
+  comparisonMode,
+  onToggleComparison,
   activeBlockId,
   blocks,
   blockById,
   controllerColorMap,
-  controlTimeline,
   hoveredBlockId,
   onSelectBlock,
   onHoverBlock,
@@ -5159,11 +5153,13 @@ function ChinaCommanderyPuzzleMap({
   selectedProvince,
   onSelectProvince,
 }: {
+  yearChanges: Map<string, MapYearChange>;
+  comparisonMode: MapComparisonMode;
+  onToggleComparison: () => void;
   activeBlockId: string | null;
   blocks: ChinaBlock[];
   blockById: Map<string, ChinaBlock>;
   controllerColorMap: Map<string, string>;
-  controlTimeline: ChinaControlTimeline;
   hoveredBlockId: string | null;
   onSelectBlock: (blockId: string) => void;
   onHoverBlock: (blockId: string | null) => void;
@@ -5180,6 +5176,7 @@ function ChinaCommanderyPuzzleMap({
 }) {
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [tooltip, setTooltip] = useState<{ x: number; y: number; blockId: string } | null>(null);
+  const showChanges = comparisonMode !== "off" && colorMode === "faction";
   const activityBlocks = useMemo(() => {
     const byBlock = new Map<string, typeof yellowTurbanAccounts>();
     for (const account of yellowTurbanActivities(year)) {
@@ -5243,14 +5240,13 @@ function ChinaCommanderyPuzzleMap({
 
   const blockEntries = useMemo(
     () =>
-      blocks.map((block) => ({
-        block,
-        changing: Boolean(controlChangeForFeature(factionEvidenceIdForMapBlock(block, year), year)),
-        shared: sharedFactionForFeature(factionEvidenceIdForMapBlock(block, year), year),
-        province: provinceForFeature(block.id, year),
-        control: getChinaBlockControl(controlTimeline, block.id, year),
-      })),
-    [blocks, controlTimeline, year],
+      blocks.map(block => {
+        const period = mapPeriodAt(block.id, year);
+        return { block, period, changing: period?.type === "changing",
+          shared: period?.type === "shared" ? period : null,
+          province: provinceForFeature(block.id, year), control: singleMapControl(block.id, period) };
+      }),
+    [blocks, year],
   );
   const borderEdges = useMemo(() => sharedMapEdges(blocks, cmdProject), [blocks]);
 
@@ -5313,8 +5309,8 @@ function ChinaCommanderyPuzzleMap({
     const shared = blockEntries.flatMap(entry => entry.shared ? [entry.shared] : []);
     if (shared.length) {
       const [a, b] = shared[0].controllers.map(name => getChinaControllerColor(controllerColorMap, name));
-      const labels = new Set(shared.map(sharedFactionLabel));
-      stateKeys.push({ id: "shared", label: labels.size === 1 ? sharedFactionLabel(shared[0]) : "同期或推定分据",
+      const labels = new Set(shared.map(mapSharedLabel));
+      stateKeys.push({ id: "shared", label: labels.size === 1 ? mapSharedLabel(shared[0]) : "同期或推定分据",
         color: `repeating-linear-gradient(135deg, ${a} 0 4px, ${b} 4px 7px, #3b3831 7px 8px)` });
     }
     if (blockEntries.some(entry => entry.changing)) {
@@ -5373,10 +5369,18 @@ function ChinaCommanderyPuzzleMap({
 
   const tooltipBlock = tooltip ? (blockById.get(tooltip.blockId) ?? null) : null;
   const tooltipProvince = tooltipBlock ? provinceForFeature(tooltipBlock.id, year) : null;
-  const tooltipControl = tooltipBlock ? getChinaBlockControl(controlTimeline, tooltipBlock.id, year) : null;
+  const tooltipPeriod = tooltipBlock ? mapPeriodAt(tooltipBlock.id, year) : undefined;
+  const showHandovers = showChanges && comparisonMode === "handovers";
+  const handoverSites = showHandovers ? blockEntries.flatMap(({ block, province }) => {
+    const change = yearChanges.get(block.id);
+    return change?.kind === "handover"
+      ? [{ block, name: mapPlaceName(block, province.displayName), place: change.now.handoverPlace }]
+      : [];
+  }) : [];
+  const tooltipChange = tooltipBlock && colorMode === "faction" ? yearChanges.get(tooltipBlock.id) : undefined;
 
   return (
-    <div className="map-frame map-mode-commandery">
+    <div className="map-frame map-mode-commandery" data-comparing={showChanges || undefined}>
       <svg
         ref={svgRef}
         id="china-commandery-map"
@@ -5451,7 +5455,7 @@ function ChinaCommanderyPuzzleMap({
           );
         })}
 
-        {blockEntries.map(({ block, control, province, changing, shared }) => {
+        {blockEntries.map(({ block, period, control, province, changing, shared }) => {
           const blockPath = pathCache.get(block.id);
           if (!blockPath) {
             return null;
@@ -5459,16 +5463,18 @@ function ChinaCommanderyPuzzleMap({
 
           const color = colorMode === "province" ? province.color
             : shared ? `url(#china-split-${block.id})` : changing ? "url(#china-annual-change)" : getChinaControllerColor(controllerColorMap, control?.controller);
-          const affiliationLabel = colorMode === "province" ? province.mapLabel : mapFactionLabel(control, factionEvidenceIdForMapBlock(block, year), year);
+          const affiliationLabel = colorMode === "province" ? province.mapLabel : mapFactionLabel(period, year);
           const rangeId = colorMode === "province" ? province.provinceId || "unverified" : shared ? "shared" : changing ? "changing" : control?.controller ?? "unverified";
           const inRange = rangeId === selectedRange || (colorMode === "faction" && shared?.controllers.includes(selectedRange));
           const isActive = activeBlockId === block.id;
           const isHovered = hoveredBlockId === block.id;
           const activity = activityBlocks.get(block.id)?.map(row => `${row.group.label} · ${row.kind}`).join("、");
+          const annualChange = showChanges ? yearChanges.get(block.id) : undefined;
+          const change = comparisonMode === "all" || annualChange?.kind === "handover" ? annualChange : undefined;
 
           return (
             <path
-              className={`cmd ${isActive ? "active" : ""} ${isHovered ? "hovered" : ""} ${selectedRange ? (inRange ? "range-selected" : "outside-faction") : ""}`}
+              className={`cmd ${isActive ? "active" : ""} ${isHovered ? "hovered" : ""} ${selectedRange ? (inRange ? "range-selected" : "outside-faction") : ""} ${change ? "year-change-" + change.kind : ""}`}
               d={blockPath}
               data-block-id={block.id}
               fill={color}
@@ -5485,13 +5491,14 @@ function ChinaCommanderyPuzzleMap({
               tabIndex={0}
               role="button"
               aria-pressed={isActive}
-              aria-label={`选择地块 · ${mapPlaceName(block, province.displayName)} · ${affiliationLabel}` + (activity ? ` · ${activity}` : "")}
+              aria-label={`选择地块 · ${mapPlaceName(block, province.displayName)} · ${affiliationLabel}` + (activity ? ` · ${activity}` : "") + (change ? " · " + mapChangeLabels(change, year).join("，") : "")}
               onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelectBlock(block.id); } }}
             />
           );
         })}
 
         {borderPath && <path className="cmd-faction-border" d={borderPath} aria-hidden="true" />}
+        {handoverSites.map(({ block }) => <path key={block.id} className="cmd-handover-outline" d={pathCache.get(block.id)} aria-hidden="true" />)}
         {activeBlockId && <path className="cmd-selected-outline" d={pathCache.get(activeBlockId)} aria-hidden="true" />}
         {labelEntries.filter(entry => !activityBlocks.has(entry.id) && (year >= 190 || entry.id === activeBlockId)).map((entry) => (
           <text
@@ -5532,7 +5539,8 @@ function ChinaCommanderyPuzzleMap({
         <div className="cmd-tip" style={{ left: tooltip.x, top: tooltip.y }}>
           <b>{mapPlaceName(tooltipBlock, tooltipProvince?.displayName)}</b>
           <br />
-          <span>{colorMode === "province" ? tooltipProvince?.mapLabel : mapFactionLabel(tooltipControl, factionEvidenceIdForMapBlock(tooltipBlock, year), year)} · {year} 年</span>
+          <span>{colorMode === "province" ? tooltipProvince?.mapLabel : mapFactionLabel(tooltipPeriod, year)} · {year} 年</span>
+          {tooltipChange && mapChangeLabels(tooltipChange, year).map(label => <div key={label}>{label}</div>)}
           {activityBlocks.get(tooltipBlock.id)?.map(row => <div key={row.key}>{row.group.label} · {row.kind}</div>)}
         </div>
       )}
@@ -5540,6 +5548,7 @@ function ChinaCommanderyPuzzleMap({
       <div className="main-map-color-switch" role="group" aria-label="地图着色">
         <button type="button" aria-pressed={colorMode === "faction"} onClick={() => onColorModeChange("faction")}>势力</button>
         <button type="button" aria-pressed={colorMode === "province"} onClick={() => onColorModeChange("province")}>州</button>
+        {colorMode === "faction" && <button type="button" aria-pressed={comparisonMode === "all"} onClick={onToggleComparison}>年度变化</button>}
       </div>
       <div className="main-map-tools" aria-label="地图视野">
         <button type="button" aria-label="放大地图" onClick={() => zoomMap(.8)}>放大</button>
@@ -5547,6 +5556,16 @@ function ChinaCommanderyPuzzleMap({
         <button type="button" aria-label="恢复地图视野" onClick={() => setPuzzleViewBox(PUZZLE_VIEWBOX)}>全图</button>
       </div>
       <div className="cmd-legend" role="group" aria-label={colorMode === "province" ? "州属分布" : "势力范围"}>
+        {showChanges && <div className="map-year-change-key" aria-label="年度变化图例">
+          <span className="handover">当地有据易手</span>
+          {comparisonMode === "all" && <><span className="inferred">推定归属变化</span><span className="basis">依据或状态变化</span></>}
+        </div>}
+        {showHandovers && (handoverSites.length ? <details className="map-handover-list">
+            <summary>{year} 年 · {handoverSites.length} 个地块有易手记载</summary>
+            <div>{handoverSites.map(({ block, name, place }) => <button type="button" key={block.id} onClick={() => onSelectBlock(block.id)}>
+              {name}{place && name !== place && ` · ${place}`}
+            </button>)}</div>
+          </details> : <div className="map-handover-list">{year} 年 · 暂无当地易手记载</div>)}
         <div className="map-state-keys">
           {stateKeys.map(({ id, label, color }) => (
             <button type="button" key={id} aria-pressed={selectedRange === id} onClick={() => selectRange(id)}>
@@ -5577,11 +5596,13 @@ function ChinaCommanderyPuzzleMap({
 }
 
 function ChinaRegionMap({
+  yearChanges,
+  comparisonMode,
+  onToggleComparison,
   activeBlockId,
   blocks,
   cities,
   controllerColorMap,
-  controlTimeline,
   hoveredBlockId,
   mapMode,
   onSelectBlock,
@@ -5601,8 +5622,10 @@ function ChinaRegionMap({
   activeBlockId: string | null;
   blocks: ChinaBlock[];
   cities: ChinaMapLayer["cities"];
+  yearChanges: Map<string, MapYearChange>;
+  comparisonMode: MapComparisonMode;
+  onToggleComparison: () => void;
   controllerColorMap: Map<string, string>;
-  controlTimeline: ChinaControlTimeline;
   hoveredBlockId: string | null;
   mapMode: ChinaMapMode;
   onSelectBlock: (blockId: string) => void;
@@ -5622,7 +5645,7 @@ function ChinaRegionMap({
   const blockById = useMemo(() => new Map(blocks.map((block) => [block.id, block])), [blocks]);
   const blockEntries = blocks.map((block) => ({
     block,
-    control: getChinaBlockControl(controlTimeline, block.id, year),
+    control: mapControlAt(block.id, year),
   }));
 
   if (mapMode === "three-d") {
@@ -5632,6 +5655,9 @@ function ChinaRegionMap({
   if (mapMode === "commandery") {
     return (
       <ChinaCommanderyPuzzleMap
+        yearChanges={yearChanges}
+        comparisonMode={comparisonMode}
+        onToggleComparison={onToggleComparison}
         viewBox={viewBox}
         onViewChange={onViewChange}
         selectedController={selectedController}
@@ -5644,7 +5670,6 @@ function ChinaRegionMap({
         blocks={blocks}
         blockById={blockById}
         controllerColorMap={controllerColorMap}
-        controlTimeline={controlTimeline}
         hoveredBlockId={hoveredBlockId}
         onSelectBlock={onSelectBlock}
         onHoverBlock={onHoverBlock}
@@ -6047,8 +6072,10 @@ function App() {
   const [chinaMapView, setChinaMapView] = useState(initialMap?.view ?? DEFAULT_MAP_VIEW);
   const [chinaMapFaction, setChinaMapFaction] = useState(initialMap?.faction ?? "");
   const [chinaMapColorMode, setChinaMapColorMode] = useState<MapColorMode>(initialMap?.colorMode ?? "faction");
+  const [mapPlaying, setMapPlaying] = useState(false);
+  const [comparisonMode, setComparisonMode] = useState<MapComparisonMode>("off");
   const [chinaMapProvince, setChinaMapProvince] = useState(initialMap?.province ?? "");
-  const [mapReadingTrail, setMapReadingTrail] = useState<Panel[]>(initialMap?.trail ?? []);
+  const [readingOrigin, setReadingOrigin] = useState<Pick<ChinaMapLocation, "block" | "year" | "trail"> | null>(initialMap);
   const [mapPlaceQuery, setMapPlaceQuery] = useState("");
   const lastSelectedMapFeature = useRef<{ id: string; canonicalId: string } | null>(null);
   const mapLocationRef = useRef<ChinaMapLocation | null>(initialMap);
@@ -6056,20 +6083,27 @@ function App() {
   const mapPeriod = useRef(detailPeriodContext);
   const lastPlaceDetail = useRef<{ year: number; block: string | null; period: DetailPeriodContext } | null>(null);
   const restoringMap = useRef(false);
-  const publishedContent = usePublishedRelease(page === "china");
-  const publishedPlace = publishedPlaceForBlock(publishedContent.release, selectedChinaBlockId, year);
-  const isPublishedMapSelection = Boolean(publishedPlace) || ((year === 208 || year === 209) && selectedChinaBlockId === "南郡");
+  // Any block can carry a published reading: the link list says which release covers it this year.
+  const readerMapLinks = useReaderMapLinks(page === "china");
+  const readerLink = readerLinkForBlock(readerMapLinks, selectedChinaBlockId, year);
+  const mapReadingTrail = useMemo(() => readingTrailForBlock(readerMapLinks, readingOrigin, selectedChinaBlockId, year),
+    [readerMapLinks, readingOrigin, selectedChinaBlockId, year]);
+  const publishedContent = usePublishedRelease(page === "china" ? readerLink?.releaseId ?? null : null);
+  const publishedPlace = publishedContent.release ? readerLink?.placeId ?? null : null;
+  const isPublishedMapSelection = Boolean(readerLink);
   function setSelectedChinaBlockId(id: string | null) {
+    setMapPlaying(false);
     restoreChinaBlockId(id);
-    setMapReadingTrail([]);
+    setReadingOrigin(null);
   }
   function restoreMapLocation(location: ChinaMapLocation) {
+    setMapPlaying(false);
     setYear(location.year);
     restoreChinaBlockId(location.block);
     setChinaMapView(location.view);
     setChinaMapMode(location.mapMode ?? "political");
     setChinaMapFaction(location.faction);
-    setMapReadingTrail(location.trail);
+    setReadingOrigin(location);
     setChinaMapColorMode(location.colorMode ?? "faction");
     setChinaMapProvince(location.province ?? "");
   }
@@ -6216,6 +6250,36 @@ function App() {
   const loadedChinaDataset = chinaDatasets[chinaDatasetYear];
   const runtimeChinaControlDb = loadedChinaDataset ?? emptyChinaControlDb;
   const chinaControlDbStatus = loadedChinaDataset ? "ready" : failedChinaDataset === chinaDatasetYear ? "error" : "loading";
+  const playbackStart = Math.max(yearMin, mapPlaybackRange[0]);
+  const playbackEnd = Math.min(yearMax, mapPlaybackRange[1]);
+  const canPlayMap = page === "china" && (chinaMapMode === "commandery" || chinaMapMode === "political") &&
+    chinaMapColorMode === "faction" && year >= playbackStart && year <= playbackEnd && playbackStart < playbackEnd;
+  useEffect(() => {
+    if (!mapPlaying) return;
+    if (!canPlayMap || year >= playbackEnd || chinaControlDbStatus === "error" || document.hidden) {
+      setMapPlaying(false);
+      return;
+    }
+    if (chinaControlDbStatus !== "ready") return;
+    const timer = window.setTimeout(() => setYear(year + 1), 1500);
+    return () => window.clearTimeout(timer);
+  }, [mapPlaying, canPlayMap, year, playbackEnd, chinaControlDbStatus]);
+  useEffect(() => {
+    if (!mapPlaying) return;
+    const pauseWhenHidden = () => { if (document.hidden) setMapPlaying(false); };
+    document.addEventListener("visibilitychange", pauseWhenHidden);
+    return () => document.removeEventListener("visibilitychange", pauseWhenHidden);
+  }, [mapPlaying]);
+
+  function toggleMapPlayback() {
+    if (mapPlaying) {
+      setMapPlaying(false);
+      return;
+    }
+    if (year === playbackEnd) setYear(playbackStart);
+    setComparisonMode("handovers");
+    setMapPlaying(true);
+  }
   const [runtimeRomanControlDb, setRuntimeRomanControlDb] = useState<FrontendRomanControlDb>(emptyRomanControlDb);
   const [romanControlDbStatus, setRomanControlDbStatus] = useState<"loading" | "ready" | "error">("loading");
   const [selectedRomanProvinceId, setSelectedRomanProvinceId] = useState<number | null>(null);
@@ -6256,10 +6320,7 @@ function App() {
   const chinaBlocks = runtimeChinaControlDb.adminBlocks.blocks;
   const chinaAffiliations = useMemo(() => new Map(chinaBlocks.map(block =>
     [block.id, provinceForFeature(block.id, year)] as const)), [chinaBlocks, year]);
-  const chinaControlTimeline = useMemo(() => ({
-    ...runtimeChinaControlDb.controlTimeline,
-    records: reviewedMapFactionTimeline(runtimeChinaControlDb.controlTimeline.records, chinaBlocks),
-  }), [runtimeChinaControlDb.controlTimeline, chinaBlocks]);
+  const chinaControlTimeline = runtimeChinaControlDb.controlTimeline;
   const baseLayerRange = getOverlappingYearRange(runtimeChinaControlDb.adminBlocks.range, chinaControlTimeline.range);
   const chinaPlaceLayerRange: [number, number] | null = baseLayerRange?.[0] === 190 ? [184, baseLayerRange[1]] : baseLayerRange;
   const isChinaPlaceLayerAvailableForPeriod = Boolean(
@@ -6429,11 +6490,11 @@ function App() {
         block,
         displayName: mapPlaceName(block, chinaAffiliations.get(block.id)?.displayName),
         control: isChinaPlaceLayerAvailableForYear
-          ? getChinaBlockControl(chinaControlTimeline, block.id, year)
+          ? mapControlAt(block.id, year)
           : null,
       }));
     },
-    [chinaBlocks, chinaAffiliations, chinaControlTimeline, isChinaPlaceLayerAvailableForPeriod, isChinaPlaceLayerAvailableForYear, year],
+    [chinaBlocks, chinaAffiliations, isChinaPlaceLayerAvailableForPeriod, isChinaPlaceLayerAvailableForYear, year],
   );
   const mapPlaceMatches = useMemo(() => {
     const search = mapPlaceQuery.trim();
@@ -6482,12 +6543,14 @@ function App() {
   const hasChinaBlockIndexFilters =
     Boolean(blockIndexQuery) || blockIndexRegion !== "all" || blockIndexController !== "all";
   const selectedChinaBlock = selectedChinaBlockId ? (chinaBlockById.get(selectedChinaBlockId) ?? null) : null;
+  const chinaYearChanges = useMemo(() => page === "china" ? changesForMapYear(year) : new Map<string, MapYearChange>(), [page, year]);
+  const selectedYearChange = selectedChinaBlock && chinaMapColorMode === "faction" ? chinaYearChanges.get(selectedChinaBlock.id) : undefined;
   const selectedChinaAffiliation = selectedChinaBlock ? chinaAffiliations.get(selectedChinaBlock.id) : undefined;
   const selectedChinaName = selectedChinaBlock && mapPlaceName(selectedChinaBlock, selectedChinaAffiliation?.displayName);
   const hoveredChinaBlock = hoveredChinaBlockId ? (chinaBlockById.get(hoveredChinaBlockId) ?? null) : null;
   const inspectedChinaBlock = (hoveredChinaBlock ?? selectedChinaBlock)!;
   const inspectedChinaControl = inspectedChinaBlock
-    ? getChinaBlockControl(chinaControlTimeline, inspectedChinaBlock.id, year)
+    ? mapControlAt(inspectedChinaBlock.id, year)
     : null;
 
   const detailRegionAllEvents = matchingEvents.filter((event) => event.region === detailRegionId);
@@ -6650,10 +6713,10 @@ function App() {
     }
   });
   const selectedEventPlaceLinks = useMemo(() => {
-    const links = new Map<string, { label: string; role: string; block: ChinaBlock | null; control: ChinaControlRecord | null }>();
+    const links = new Map<string, { label: string; role: string; block: ChinaBlock | null; control: DisplayedControl | null }>();
     const mergeLink = (
       key: string,
-      next: { label: string; role: string; block: ChinaBlock | null; control: ChinaControlRecord | null },
+      next: { label: string; role: string; block: ChinaBlock | null; control: DisplayedControl | null },
     ) => {
       const current = links.get(key);
       if (!current || getEventPlaceRolePriority(next.role) > getEventPlaceRolePriority(current.role)) {
@@ -6666,7 +6729,7 @@ function App() {
         role,
         block,
         control: yearInRange(selectedEvent.startYear, chinaPlaceLayerRange)
-          ? getChinaBlockControl(chinaControlTimeline, block.id, selectedEvent.startYear)
+          ? mapControlAt(block.id, selectedEvent.startYear)
           : null,
       });
     };
@@ -6713,7 +6776,6 @@ function App() {
   }, [
     chinaBlockById,
     chinaBlocks,
-    chinaControlTimeline,
     chinaPlaceLayerRange,
     isChinaPlaceLayerAvailableForPeriod,
     selectedEvent,
@@ -6991,29 +7053,29 @@ function App() {
   const selectedPlaceAffiliation = selectedPlaceBlock ? chinaAffiliations.get(selectedPlaceBlock.id) : undefined;
   const selectedActivities = selectedPlaceBlock ? yellowTurbanActivities(year, selectedPlaceBlock.id) : [];
   const selectedActivity = selectedActivities[0] ?? (selectedPlaceBlock && yellowTurbanPeriodActivities(year, selectedPlaceBlock.id)[0]);
+  const selectedPeriod = selectedPlaceBlock && isChinaPlaceLayerAvailableForYear ? mapPeriodAt(selectedPlaceBlock.id, year) : undefined;
   const selectedPlaceControl = selectedPlaceBlock
     ? (isChinaPlaceLayerAvailableForYear
-      ? getChinaBlockControl(chinaControlTimeline, selectedPlaceBlock.id, year)
+      ? singleMapControl(selectedPlaceBlock.id, selectedPeriod)
       : null)
     : null;
   const selectedPlaceControlLabel = isChinaPlaceLayerAvailableForYear && selectedPlaceBlock
-    ? mapFactionLabel(selectedPlaceControl, factionEvidenceIdForMapBlock(selectedPlaceBlock, year), year)
+    ? mapFactionLabel(selectedPeriod, year)
     : selectedActivities.length ? "全年归属待考" : locale === "zh" ? "当前年份未覆盖" : "Year not covered";
-  const selectedEvidenceId = selectedPlaceBlock ? factionEvidenceIdForMapBlock(selectedPlaceBlock, year) : "";
-  const selectedShared = sharedFactionForFeature(selectedEvidenceId, year);
-  const selectedChange = controlChangeForFeature(selectedEvidenceId, year);
+  const selectedShared = selectedPeriod?.type === "shared" ? selectedPeriod : undefined;
+  const selectedChange = selectedPeriod?.type === "changing";
   const selectedBaseRecord = selectedPlaceBlock && (getChinaBlockControl(runtimeChinaControlDb.controlTimeline, selectedPlaceBlock.id, year)
     ?? getChinaBlockControl(runtimeChinaControlDb.controlTimeline, getChinaBlockControlId(selectedPlaceBlock), year));
   const selectedUnresolved = !selectedPlaceControl ? unsupportedTemplateReason(selectedBaseRecord, year) : undefined;
-  const selectedMapInference = !!selectedPlaceControl && !factionEvidenceForFeature(selectedEvidenceId, year);
-  const selectedPlaceControlStatusLabel = selectedShared ? sharedFactionLabel(selectedShared) : selectedChange ? "年内有变" : selectedMapInference ? "据旧图推定" : isChinaPlaceLayerAvailableForYear
+  const selectedMapInference = selectedPeriod?.type === "template";
+  const selectedPlaceControlStatusLabel = selectedShared ? mapSharedLabel(selectedShared) : selectedChange ? "年内有变" : selectedMapInference ? "据旧图推定" : isChinaPlaceLayerAvailableForYear
     ? getChinaControlStatusLabel(selectedPlaceControl?.status)
     : selectedActivities.length ? "有当地部众活动记载" : locale === "zh"
       ? "当前年份未覆盖"
       : "Year not covered";
   const selectedPlaceControlRangeLabel = selectedPlaceControl
     ? formatChinaControlRange(selectedPlaceControl)
-    : selectedShared ? formatChinaControlRange(selectedShared) : selectedChange ? `${year} 年`
+    : selectedShared?.controlRange ? formatChinaControlRange({ startYear: selectedShared.controlRange[0], endYear: selectedShared.controlRange[1] }) : selectedChange ? `${year} 年`
     : selectedActivities.length ? "借用后世地块定位" : locale === "zh"
       ? `图层范围 ${chinaPlaceLayerRangeLabel}`
       : `layer range ${chinaPlaceLayerRangeLabel}`;
@@ -7022,14 +7084,8 @@ function App() {
       return [];
     }
 
-    return chinaControlTimeline.records
-      .filter(
-        (record) =>
-          record.blockId === selectedPlaceBlock.id &&
-          yearRangesOverlap(record.startYear, record.endYear, yearMin, yearMax),
-      )
-      .sort((left, right) => left.startYear - right.startYear || left.endYear - right.endYear);
-  }, [chinaControlTimeline.records, selectedPlaceBlock, yearMax, yearMin]);
+    return mapControlHistory(selectedPlaceBlock.id).filter(record => yearRangesOverlap(record.startYear, record.endYear, yearMin, yearMax));
+  }, [selectedPlaceBlock, yearMax, yearMin]);
   const selectedPlaceEvents = useMemo(() => {
     if (!selectedPlaceBlock) {
       return [];
@@ -8658,7 +8714,8 @@ function App() {
     const canonicalId = previous?.id === selectedChinaBlockId ? previous.canonicalId : selectedChinaBlockId;
     const counterpart = chinaBlocks.find(item => (item.canonicalBlockId ?? item.id) === canonicalId);
     restoringMap.current = true;
-    setSelectedChinaBlockId(counterpart?.id ?? null);
+    restoreChinaBlockId(counterpart?.id ?? null);
+    setReadingOrigin(null);
   }, [chinaBlocks, chinaBlockById, chinaControlDbStatus, chinaMapMode, page, selectedChinaBlockId, year]);
 
   function syncDetailPeriodToRegion(region: Region, entryYear = year) {
@@ -10132,6 +10189,8 @@ function App() {
           <input
             aria-label="选择年份"
             type="range"
+            onFocus={() => setMapPlaying(false)}
+            onPointerDown={() => setMapPlaying(false)}
             min={yearMin}
             max={yearMax}
             step={1}
@@ -10428,10 +10487,12 @@ function App() {
           <div className="main-map-location-search">
             <Search size={16} aria-hidden="true" />
             <input type="search" aria-label="在地图上查找地块" placeholder="查找地名" value={mapPlaceQuery} onChange={event => setMapPlaceQuery(event.target.value)} />
-            <ChinaMapYearInput year={year} min={Math.min(184, yearMin)} max={Math.max(317, yearMax)} onSelect={next => {
+            <ChinaMapYearInput year={year} min={Math.min(184, yearMin)} max={Math.max(317, yearMax)} onEdit={() => setMapPlaying(false)} onSelect={next => {
               if (next < yearMin || next > yearMax) syncDetailPeriodToRegion("china", next);
               else setYear(next);
             }} />
+            {canPlayMap && <button type="button" className="map-playback" disabled={!mapPlaying && chinaControlDbStatus !== "ready"}
+              onClick={toggleMapPlayback}>{mapPlaying ? "暂停播放" : year === playbackEnd ? `从 ${playbackStart} 年重播` : "逐年播放"}</button>}
             {(chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220 && (
               <label className="map-activity-picker">黄巾部众
                 <select aria-label="按黄巾部众前往记载地点" value={selectedActivity?.key ?? ""} disabled={!chinaBlocks.length} onInput={event => {
@@ -12716,7 +12777,7 @@ function App() {
                     <p>
                       {selectedPlaceName}的轮廓为近似范围。
                     </p>
-                    <MapControlNotes featureId={factionEvidenceIdForMapBlock(selectedPlaceBlock, year)} year={year} unresolved={selectedUnresolved} mapInference={selectedMapInference} />
+                    <MapControlNotes blockId={selectedPlaceBlock.id} year={year} unresolved={selectedUnresolved} />
                     {selectedPlaceAffiliation && <ProvinceAffiliation affiliation={selectedPlaceAffiliation} year={year} showProvince />}
                   </section>
 
@@ -14512,11 +14573,16 @@ function App() {
           ) : (
             chinaBlocks.length ? (
               <ChinaRegionMap
+                yearChanges={chinaYearChanges}
+                comparisonMode={comparisonMode}
+                onToggleComparison={() => {
+                  setMapPlaying(false);
+                  setComparisonMode(current => current === "all" ? "off" : "all");
+                }}
                 activeBlockId={selectedChinaBlockId}
                 blocks={chinaBlocks}
                 cities={runtimeChinaMap.cities}
                 controllerColorMap={chinaControllerColorMap}
-                controlTimeline={chinaControlTimeline}
                 viewBox={chinaMapView}
                 onViewChange={setChinaMapView}
                 selectedController={chinaMapFaction}
@@ -14768,8 +14834,10 @@ function App() {
 
       {showDetailPanel && (page === "china" && isPublishedMapSelection ? (
         <aside className="detail-panel map-reading-detail" aria-label="区域与事件详情">
+          <MapYearChangeNotice change={selectedYearChange} year={year} />
           {selectedChinaAffiliation && <ProvinceAffiliation affiliation={selectedChinaAffiliation} year={year} showProvince={chinaMapColorMode === "province"} />}
-          {publishedContent.release && publishedPlace ? <MapReadingPanel release={publishedContent.release} year={year} placeId={publishedPlace} trail={mapReadingTrail} onTrailChange={setMapReadingTrail} /> : <div role={publishedContent.error ? "alert" : "status"}><h2>南郡</h2><p>{publishedContent.error ? "这段记载暂时无法载入，请重试。" : "正在载入记载…"}</p>{publishedContent.error && <button type="button" onClick={publishedContent.retry}>重新载入</button>}</div>}
+          {publishedContent.release && publishedPlace ? <MapReadingPanel key={publishedContent.release.id + "/" + publishedPlace} release={publishedContent.release} year={year} placeId={publishedPlace}
+            trail={mapReadingTrail} onTrailChange={trail => setReadingOrigin({ block: selectedChinaBlockId, year, trail })} /> : <div role={publishedContent.error ? "alert" : "status"}><h2>{selectedPlaceName ?? selectedChinaBlockId}</h2><p>{publishedContent.error ? "这段记载暂时无法载入，请重试。" : "正在载入记载…"}</p>{publishedContent.error && <button type="button" onClick={publishedContent.retry}>重新载入</button>}</div>}
         </aside>
       ) : (
       <aside className="detail-panel" aria-label="区域与事件详情">
@@ -14802,15 +14870,16 @@ function App() {
         </div>
 
         {page === "china" && selectedChinaBlock && <div id="china-map-local-notes" tabIndex={-1}>
-          <MapControlNotes featureId={factionEvidenceIdForMapBlock(selectedChinaBlock, year)} year={year} unresolved={selectedUnresolved} mapInference={selectedMapInference} />
+          <MapYearChangeNotice change={selectedYearChange} year={year} />
+          <MapControlNotes blockId={selectedChinaBlock.id} year={year} unresolved={selectedUnresolved} />
           {(chinaMapMode === "political" || chinaMapMode === "commandery") &&
             (selectedActivities.length > 0 || yellowTurbanPeriodActivities(year, selectedChinaBlock.id).length > 0) &&
             <button type="button" className="map-activity-back" onClick={() => document.getElementById("china-commandery-map")?.focus()}>返回本年地图 ↑</button>}
         </div>}
         {page === "china" && chinaMapColorMode === "faction" && chinaMapFaction === "shared" &&
-          chinaBlocks.some(block => sharedFactionForFeature(factionEvidenceIdForMapBlock(block, year), year)) &&
+          chinaBlocks.some(block => mapPeriodAt(block.id, year)?.type === "shared") &&
           <div className="main-map-matches" aria-label="本年双方分据的地块">
-            {chinaBlocks.filter(block => sharedFactionForFeature(factionEvidenceIdForMapBlock(block, year), year)).map(block =>
+            {chinaBlocks.filter(block => mapPeriodAt(block.id, year)?.type === "shared").map(block =>
               <button type="button" key={block.id} aria-pressed={selectedChinaBlockId === block.id}
                 onClick={() => setSelectedChinaBlockId(block.id)}>{mapPlaceName(block, chinaAffiliations.get(block.id)?.displayName)}</button>)}
           </div>}
@@ -15130,7 +15199,7 @@ function App() {
                           >
                             <span className="controller-swatch" aria-hidden="true" />
                             <span>{displayName}</span>
-                            <small>{mapFactionLabel(control, factionEvidenceIdForMapBlock(block, year), year)}</small>
+                            <small>{mapFactionLabel(mapPeriodAt(block.id, year), year)}</small>
                           </button>
                         ))}
                       </div>

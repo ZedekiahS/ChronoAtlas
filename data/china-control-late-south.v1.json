@@ -1447,6 +1447,7 @@
       "featureId": "jin-280-317:广汉郡",
       "year": 301,
       "place": "雒城、绵竹",
+      "handoverPlace": "广汉郡城",
       "phases": [
         {
           "when": "冬，晋军出战",
@@ -1468,6 +1469,7 @@
       "featureId": "jin-280-317:广汉郡",
       "year": 303,
       "place": "繁城、绵竹",
+      "handoverPlace": "繁城",
       "phases": [
         {
           "when": "二月",
@@ -1489,6 +1491,7 @@
       "featureId": "jin-280-317:东广汉郡",
       "year": 302,
       "place": "德阳县",
+      "handoverPlace": "德阳",
       "phases": [
         {
           "when": "春",
@@ -1637,6 +1640,7 @@
       "featureId": "jin-280-317:犍为郡",
       "year": 303,
       "place": "犍为郡",
+      "handoverPlace": "犍为郡府",
       "phases": [
         {
           "when": "秋",
@@ -1658,6 +1662,7 @@
       "featureId": "jin-280-317:犍为郡",
       "year": 311,
       "place": "僰道、江阳",
+      "handoverPlace": "僰道",
       "phases": [
         {
           "when": "春",
@@ -1679,6 +1684,7 @@
       "featureId": "jin-280-317:江阳郡",
       "year": 311,
       "place": "僰道、江阳",
+      "handoverPlace": "江阳郡府",
       "phases": [
         {
           "when": "春",
@@ -1903,6 +1909,7 @@
       "featureId": "jin-280-317:南阳郡",
       "year": 315,
       "place": "宛、穰",
+      "handoverPlace": "穰",
       "phases": [
         {
           "when": "杜曾来攻",

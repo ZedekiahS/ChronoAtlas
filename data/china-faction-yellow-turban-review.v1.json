@@ -275,6 +275,7 @@
       "featureId": "北海国",
       "year": 196,
       "place": "北海",
+      "handoverPlace": "北海郡内守城",
       "phases": [
         {
           "when": "春至夏",
@@ -297,6 +298,7 @@
       "featureId": "北海国",
       "year": 199,
       "place": "北海",
+      "handoverPlace": "北海",
       "phases": [
         {
           "when": "此前",
@@ -342,6 +344,7 @@
       "featureId": "汝南郡",
       "year": 200,
       "place": "汝南诸县",
+      "handoverPlace": "汝南部分县",
       "phases": [
         {
           "when": "官渡相持时",

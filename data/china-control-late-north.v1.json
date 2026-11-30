@@ -842,6 +842,7 @@
       "featureId": "jin-280-317:东郡",
       "year": 315,
       "place": "濮阳、廪丘",
+      "handoverPlace": "濮阳",
       "phases": [
         {
           "when": "旧历七月",
@@ -865,6 +866,7 @@
       "featureId": "jin-280-317:东郡",
       "year": 316,
       "place": "濮阳、廪丘",
+      "handoverPlace": "廪丘",
       "phases": [
         {
           "when": "年初",

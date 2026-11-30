@@ -89,6 +89,21 @@
 .map-mode-commandery .commandery-puzzle-svg .cmd:is(.active,.hovered) { stroke-width:2px; }
 .cmd-faction-border { fill:none; stroke:#e8dcc8; stroke-opacity:.65; stroke-width:1px; stroke-dasharray:3 3; stroke-linejoin:round; vector-effect:non-scaling-stroke; pointer-events:none; }
 .cmd-selected-outline { fill:none; stroke:#ffe3a4; stroke-width:2px; stroke-linejoin:round; vector-effect:non-scaling-stroke; pointer-events:none; }
+.map-mode-commandery .cmd.year-change-handover { stroke:#ffdb82; stroke-width:2.8px; }
+.cmd-handover-outline { fill:none; stroke:#ffdb82; stroke-width:2.8px; stroke-linejoin:round; vector-effect:non-scaling-stroke; pointer-events:none; }
+.map-mode-commandery[data-comparing] .cmd-selected-outline { stroke:#fff; stroke-width:1.3px; stroke-dasharray:4 3; }
+.map-mode-commandery .cmd:is(.year-change-template,.year-change-inferred) { stroke:#ffd5ad; stroke-width:2px; stroke-dasharray:6 3; }
+.map-mode-commandery .cmd.year-change-basis { stroke:#c2dded; stroke-width:1.6px; stroke-dasharray:1.5 3; }
+.map-year-change-key { display:flex; flex-wrap:wrap; gap:6px 14px; width:100%; }
+.map-year-change-key span { display:inline-flex; align-items:center; gap:6px; }
+.map-year-change-key span::before { content:""; width:1.4em; border-top:3px solid #ffdb82; }
+.map-year-change-key .inferred::before { border-top:2px dashed #ffd5ad; }
+.map-year-change-key .basis::before { border-top:2px dotted #c2dded; }
+.map-handover-list { width:100%; }
+.map-handover-list summary { cursor:pointer; }
+.map-handover-list > div { display:flex; flex-wrap:wrap; gap:4px; max-height:8em; overflow:auto; margin-top:5px; }
+.map-year-change-notice h3 { margin:.5em 0 .25em; font-size:1em; }
+.map-year-change-notice ul { margin:0 0 .8em; padding-inline-start:1.4em; }
 .commandery-puzzle-svg .cmd-label-text { paint-order:stroke; stroke:#332d27; stroke-width:2px; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
 .map-frontier-key { display:inline-flex; flex:0 0 auto; white-space:nowrap; align-items:center; gap:.4em; font-size:12px; }
 .map-frontier-key::before { content:""; width:1.2em; border-top:1px dashed #c4b8a8; }
@@ -101,7 +116,8 @@
 .commandery-puzzle-svg { touch-action:none; }
 .main-map-tools { position:absolute; top:12px; right:12px; display:flex; gap:5px; }
 .main-map-tools button { color:#e8dcc8; background:#1a2228; border:1px solid #5a4a34; border-radius:3px; padding:6px 10px; min-height:34px; cursor:pointer; }
-.main-map-location-search { display:flex; gap:7px; align-items:center; margin:10px 0; }
+.main-map-location-search { display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin:10px 0; }
+.main-map-location-search .map-playback { min-height:36px; cursor:pointer; white-space:nowrap; }
 .main-map-location-search input { min-width:0; max-width:240px; color:inherit; background:transparent; border:1px solid currentColor; border-radius:4px; padding:7px 10px; font:inherit; }
 .main-map-location-search button, .main-map-year-select { font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:4px; padding:6px 10px; }
 .main-map-matches { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }

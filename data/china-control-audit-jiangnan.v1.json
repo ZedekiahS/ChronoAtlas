@@ -314,6 +314,7 @@
       "featureId": "jin-280-317:江夏郡",
       "year": 303,
       "place": "武昌郡（武昌县一带）",
+      "handoverPlace": "武昌",
       "phases": [
         {"when": "太安二年秋以前", "summary": "《宋书·州郡志》引《晋起居注》，记平吴后改江夏为武昌郡。此处以武昌县一带定位。", "sourceIds": ["a3-sg37", "ja-gd"]},
         {"when": "秋七月", "summary": "陈贞等为张昌攻陷武昌。《通鉴》随后记晋军击败张昌部众，武昌当地恢复郡政的日期未详。", "sourceIds": ["ja-z85"]}
@@ -323,6 +324,7 @@
       "featureId": "jin-280-317:豫章郡",
       "year": 303,
       "place": "豫章（南昌一带）",
+      "handoverPlace": "豫章郡治",
       "phases": [
         {
           "when": "张昌起兵以前",
@@ -386,6 +388,7 @@
       "featureId": "jin-280-317:豫章郡",
       "year": 311,
       "place": "彭泽、豫章及安成",
+      "handoverPlace": "豫章郡府",
       "phases": [
         {
           "when": "华轶在江州时",
@@ -410,6 +413,7 @@
       "featureId": "jin-280-317:豫章郡",
       "year": 315,
       "place": "海昏、豫章城邑",
+      "handoverPlace": "豫章城邑",
       "phases": [
         {
           "when": "二月",
@@ -459,6 +463,7 @@
       "featureIds": ["jin-280-317:长沙郡", "jin-280-317:武陵郡", "jin-280-317:零陵郡"],
       "year": 303,
       "place": "{地块}",
+      "handoverPlaces": {"jin-280-317:长沙郡": "长沙", "jin-280-317:武陵郡": "武陵", "jin-280-317:零陵郡": "零陵"},
       "phases": [
         {"when": "太安二年秋以前", "summary": "长沙、武陵、零陵原列于晋的荆州郡县。", "sourceIds": ["ja-gd"]},
         {"when": "秋七月", "summary": "陈贞等奉张昌命攻取诸郡，史书逐名记载长沙、武陵、零陵均陷。随后刘弘、陶侃等击败张昌部众；各郡收复日期没有分别记载。", "sourceIds": ["ja-z85"]}

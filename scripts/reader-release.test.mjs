@@ -23,7 +23,11 @@ function fixture(t) {
     assert.ok(path.basename(dir).startsWith("reader-release-test-"));
     rmSync(dir, { recursive: true, force: true });
   });
-  for (const file of ["index.json", `${releaseId}.json`]) writeFileSync(path.join(dir, file), readFileSync(path.join(directory, file)));
+  const manifest = JSON.parse(readFileSync(path.join(directory, "index.json"), "utf8"));
+  for (const entry of manifest.releases.filter(r => r.status === "active")) {
+    writeFileSync(path.join(dir, entry.file), readFileSync(path.join(directory, entry.file)));
+  }
+  writeFileSync(path.join(dir, "index.json"), JSON.stringify(manifest));
   return dir;
 }
 
@@ -71,14 +75,37 @@ test("a fixed version is immutable in memory and changed bytes fail on reload", 
 test("withdrawn versions and path traversal are never loaded", t => {
   const dir = fixture(t);
   const manifest = JSON.parse(readFileSync(path.join(dir, "index.json"), "utf8"));
-  manifest.releases[0].status = "withdrawn";
+  const entry = manifest.releases.find(r => r.id === releaseId);
+  const otherVersions = loadReaderReleases(dir).list().filter(r => r.id !== releaseId);
+  entry.status = "withdrawn";
   writeFileSync(path.join(dir, "index.json"), JSON.stringify(manifest));
-  assert.deepEqual(loadReaderReleases(dir).list(), []);
+  assert.deepEqual(loadReaderReleases(dir).list(), otherVersions);
   assert.equal(loadReaderReleases(dir).get(releaseId), undefined);
-  manifest.releases[0].status = "active";
-  manifest.releases[0].file = "../other.json";
+  entry.status = "active";
+  entry.file = "../other.json";
   writeFileSync(path.join(dir, "index.json"), JSON.stringify(manifest));
   assert.throws(() => loadReaderReleases(dir), /invalid release file/);
+});
+
+test("Jiangling links both sides and keeps Xu Huang's evidence in the post-Red Cliffs garrison", () => {
+  const catalog = loadReaderReleases(directory);
+  const release = catalog.get("red-cliffs-208-209.v2").data;
+  assert.equal(catalog.get(releaseId).sha256, "169381bee977fc2fc8ac19c2f107434707d3e0966de25a7f9501f5cf98d8a5c3");
+  const event = release.events.find(e => e.id === "reading-jiangling-208-209");
+  for (const item of [event, ...release.places]) {
+    assert.deepEqual(item.personIds, ["cao-ren", "xu-huang", "zhou-yu"]);
+  }
+  for (const [id, years] of [["cao-ren", [208, 209]], ["xu-huang", [208]], ["zhou-yu", [209]]]) {
+    const milestones = release.people.find(p => p.id === id).milestones.filter(m => m.eventId === event.id);
+    assert.deepEqual(milestones.map(m => m.year), years);
+    for (const m of milestones) {
+      const phase = release.controls.find(c => c.year === m.year && c.placeId === "jiangling");
+      for (const ref of m.sourceRefs) {
+        assert.ok(ref.excerpt && phase.sourceRefs.some(r => r.sourceId === ref.sourceId && r.locator === ref.locator && r.excerpt === ref.excerpt));
+      }
+    }
+  }
+  assert.deepEqual(release.map.polygonControls, []);
 });
 
 test("all scoped reading paths stay on one version and unknown objects fail closed", async t => {

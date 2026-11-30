@@ -120,9 +120,22 @@ export function loadReaderReleases(directory) {
     requireValue(data.id === entry.id, "release identity mismatch");
     loaded.set(entry.id, freeze({ data, sha256: entry.sha256 }));
   }
+  // Which release a reader opens from a map block in a year. When active releases overlap,
+  // the one listed later in index.json wins, so a corrected version replaces the old one
+  // on the map while the old id keeps serving existing links.
+  const mapLinks = new Map();
+  for (const { data } of loaded.values()) {
+    for (const link of data.map.featureLinks) {
+      for (const year of data.scope.years) {
+        mapLinks.set(link.featureId + "/" + year, { featureId: link.featureId, year, releaseId: data.id, placeId: link.placeId });
+      }
+    }
+  }
+  const frozenLinks = Object.freeze([...mapLinks.values()].map(Object.freeze));
   return Object.freeze({
     list: () => [...loaded.values()].map(({ data }) => ({ id: data.id, title: data.title, releasedOn: data.releasedOn, scope: data.scope })),
     get: (id) => loaded.get(id),
+    mapLinks: () => frozenLinks,
   });
 }
 
@@ -137,6 +150,7 @@ export function createReaderReleaseHandler(catalog) {
     const send = (status, data) => { readerJson(response, status, data); return true; };
     if (request.method !== "GET") return send(405, { error: "Published content is read-only" });
     if (pathname === "/api/reader/releases") return send(200, { releases: catalog.list() });
+    if (pathname === "/api/reader/map-links") return send(200, { links: catalog.mapLinks() });
     const parts = pathname.split("/");
     const [, , , collection, releaseId, resource, objectId, extra] = parts;
     if (collection !== "releases" || extra !== undefined) return send(404, { error: "Not found in this release" });
@@ -196,7 +210,7 @@ export function createReaderReleaseHandler(catalog) {
           }
         }
         for (const control of filterControls(data.controls)) candidates.push({ type: "place-control", id: control.id,
-          placeId: control.placeId, title: `${control.year} 年江陵`, text: control.summary, sourceRefs: control.sourceRefs });
+          placeId: control.placeId, title: `${control.year} 年${data.places.find((place) => place.id === control.placeId)?.name ?? ""}`, text: control.summary, sourceRefs: control.sourceRefs });
       }
       const results = candidates.filter((item) => `${item.title} ${item.text}`.toLocaleLowerCase().includes(query));
       // Citation retrieval is an extractive subset; no call to the legacy RAG/model.

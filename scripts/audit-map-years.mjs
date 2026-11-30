@@ -5,6 +5,7 @@ import {
   sharedFactionForFeature, sharedFactionLabel, unsupportedTemplateReason,
 } from '../src/reader/provinces.ts';
 import { yellowTurbanActivities, yellowTurbanPeriodActivities } from '../src/reader/yellowTurbans.ts';
+import { annualControlResolver, annualControlTypeLabels } from '../src/reader/mapControlAnnual.ts';
 
 // The SQL runtime can differ from the checked-in map. --api audits the same two datasets as the reader.
 const detail = process.argv.includes('--details');
@@ -33,22 +34,21 @@ for (const [period, first, last] of [['190-280',184,279], ['280-317',280,317]]) 
     timeline = json('china-block-control-timeline-' + period);
   }
   if (!blocks.length || !timeline.records.length) throw new Error('Empty map: ' + period);
-  const reviewed = reviewedMapFactionTimeline(timeline.records, blocks);
+  const resolve = annualControlResolver(timeline.records, blocks);
   for (let year = first; year <= last; year++) {
     const counts = new Map(types.map(type => [type, 0]));
     const current = new Map();
     let changed = 0, low = 0;
     for (const block of blocks) {
-      const id = factionEvidenceIdForMapBlock(block, year);
       const match = row => row.startYear <= year && year <= row.endYear;
-      const rows = reviewed.filter(row => row.blockId === block.id && match(row));
-      const single = rows[0], shared = sharedFactionForFeature(id, year), change = controlChangeForFeature(id, year);
-      if (rows.length + Number(!!shared) + Number(!!change) > 1) throw new Error('Conflicting display: ' + year + '/' + block.id);
+      const state = resolve(block, year), id = state.evidenceFeatureId, single = state.record;
+      const shared = state.type === 'shared' ? sharedFactionForFeature(id, year) : undefined;
+      const change = state.type === 'changing' ? controlChangeForFeature(id, year) : undefined;
       const evidence = factionEvidenceForFeature(id, year), hold = factionHoldForFeature(id, year);
-      const type = shared ? '同期分据' : change ? '年内有变' : evidence && single ? '逐地有据' : single ? '沿用底图' : '待考';
+      const type = annualControlTypeLabels[state.type];
       counts.set(type, counts.get(type) + 1);
-      if (type === '沿用底图' && single.confidence === 'low') low++;
-      const controllers = (shared?.controllers ?? (single ? [single.controller] : [])).map(name => mapControllerName(name, year)).join('、');
+      if (state.lowConfidence) low++;
+      const controllers = state.controllers.map(name => mapControllerName(name, year)).join('、');
       const key = block.canonicalBlockId ?? block.id.replace(/^jin-280-317:/, '');
       const signature = [type, controllers, single?.status ?? ''].join('/');
       if (previous.has(key) && signature !== previous.get(key)) changed++;
