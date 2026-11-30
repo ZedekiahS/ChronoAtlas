@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { frontierAreaAt } from "./frontierAreas.ts";
 import { controlChanges as changes, controlChangeForFeature, factionEvidenceForFeature, factionHoldForFeature, localAccounts, mapControllerName, sharedFactionForFeature } from "./provinces";
 import { mapPeriodAt, mapSharedLabel } from "./publishedMapControl";
 import type { CompiledPeriod } from "./mapControlAnnual";
@@ -68,14 +69,30 @@ function FactionBasis({ featureId, year, period, unresolved }: { featureId: stri
   );
 }
 
-export default function MapControlNotes({ blockId, year, unresolved }: { blockId: string; year: number; unresolved?: string }) {
+export default function MapControlNotes({ blockId, year, unresolved, showActivityArea = true }: {
+  blockId: string; year: number; unresolved?: string; showActivityArea?: boolean;
+}) {
   const period = mapPeriodAt(blockId, year);
+  const area = showActivityArea ? frontierAreaAt(blockId, year, period) : undefined;
+  const datedArea = area?.periods?.find(row => row.startYear <= year && year <= row.endYear);
   const featureId = period?.evidenceFeatureId ?? blockId;
   const change = period?.type === "changing" && controlChangeForFeature(featureId, year);
   const account = localAccounts.find(row => row.featureId === featureId && row.year === year);
   const activities = yellowTurbanActivities(year, featureId);
   const datedChange = change && <YearAccount key={featureId + year} account={change} label="年内局势" />;
   return <>
+    {area && <section className="map-control-notes" aria-label="活动地域">
+      <h3>{area.label}</h3>
+      <p>{area.note}</p>
+      {datedArea && <p>{datedArea.note}</p>}
+      <details key={area.label}>
+        <summary>活动地域的史料依据</summary>
+        {area.sources.map(source => <p key={source.url + source.locator}>
+          <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} <ExternalLink size={13} aria-hidden="true" /></a>
+          <small>{source.locator}</small>
+        </p>)}
+      </details>
+    </section>}
     {activities.map(activity =>
       <YearAccount key={activity.key} account={activity} label={activity.group.label}
         heading={`${activity.group.label} · ${activity.place}`} intro={activity.group.description} sources={yellowTurbanSources} />

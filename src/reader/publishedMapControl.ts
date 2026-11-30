@@ -2,6 +2,7 @@ import data from "../../data/generated/china-map-control-annual.v1.json" with { 
 import { compiledControlAt, mapYearChanges, type CompiledMapControl, type CompiledPeriod } from "./mapControlAnnual.ts";
 import { mapControllerName, sharedFactionLabel } from "./provinces.ts";
 import { isNortheastBlock } from "./northeastPeoples.ts";
+import { frontierAreaAt } from "./frontierAreas.ts";
 
 const table = data as unknown as CompiledMapControl;
 export const mapPlaybackRange = table.years;
@@ -44,6 +45,8 @@ export function mapSharedLabel(period: CompiledPeriod) {
 }
 
 export function mapFactionLabel(period: CompiledPeriod | undefined, year: number, blockId?: string) {
+  const area = frontierAreaAt(blockId, year, period);
+  if (area) return area.label + "活动地域 · 各地辖界待考";
   if (period?.type === "unresolved" && isNortheastBlock(blockId, year)) return "活动地域示意 · 各地辖界待考";
   if (!period || period.type === "unresolved") return "全年归属待核实";
   if (period.type === "changing") return "年内局势有变";

@@ -40,6 +40,8 @@ import ProvinceAffiliation from "./reader/ProvinceAffiliation";
 import MapControlNotes from "./reader/MapControlNotes";
 import NortheastPeoplesPanel from "./reader/NortheastPeoplesPanel";
 import NortheastMapFill, { NortheastMapNames, northeastLegendFill, northeastPeopleAtPoint } from "./reader/NortheastMapLabels";
+import FrontierMapFills from "./reader/FrontierMapFills";
+import { frontierAreaAt, frontierAreaFill } from "./reader/frontierAreas";
 import { isNortheastBlock, northeastPeopleId } from "./reader/northeastPeoples";
 import { annualBorderPath, sharedMapEdges } from "./reader/factionBorders";
 import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yellowTurbanPeriodActivities, yellowTurbanUndatedAccounts } from "./reader/yellowTurbans";
@@ -5166,7 +5168,6 @@ function ChinaCommanderyPuzzleMap({
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [tooltip, setTooltip] = useState<{ x: number; y: number; blockId: string } | null>(null);
   const showChanges = comparisonMode !== "off" && colorMode === "faction";
-  const northeastBlock = colorMode === "faction" ? blocks.find(block => isNortheastBlock(block.id, year)) : undefined;
   const activityBlocks = useMemo(() => {
     const byBlock = new Map<string, typeof yellowTurbanAccounts>();
     for (const account of yellowTurbanActivities(year)) {
@@ -5233,17 +5234,22 @@ function ChinaCommanderyPuzzleMap({
       blocks.map(block => {
         const period = mapPeriodAt(block.id, year);
         return { block, period, changing: period?.type === "changing",
+          frontier: colorMode === "faction" ? frontierAreaAt(block.id, year, period) : undefined,
           shared: period?.type === "shared" ? period : null,
           province: provinceForFeature(block.id, year), control: singleMapControl(block.id, period) };
       }),
-    [blocks, year],
+    [blocks, year, colorMode],
   );
+  const northeastBlock = colorMode === "faction" ? blockEntries.find(({ block, period }) =>
+    period?.type === "unresolved" && isNortheastBlock(block.id, year))?.block : undefined;
+  const hasFrontierAreas = blockEntries.some(entry => entry.frontier);
   const borderEdges = useMemo(() => sharedMapEdges(blocks, cmdProject), [blocks]);
 
   const labelCandidates = useMemo(() =>
-    blockEntries.filter(({ block }) => block.id !== northeastBlock?.id).map(({ block, province }) => ({
+    blockEntries.filter(({ block }) => block.id !== northeastBlock?.id).map(({ block, province, frontier }) => ({
       id: block.id,
-      name: mapPlaceName(block, province.displayName),
+      name: frontier?.label ?? mapPlaceName(block, province.displayName),
+      isFrontier: Boolean(frontier),
       laterNameOnly: province.laterNameOnly,
       area: getCommanderyArea(block),
       center: getCommanderyCentroid(block),
@@ -5254,13 +5260,13 @@ function ChinaCommanderyPuzzleMap({
   const labelEntries = useMemo(() => {
     const selected = labelCandidates.find(entry => entry.id === activeBlockId);
     const ordinary = labelCandidates.filter(entry => entry !== selected && !entry.laterNameOnly);
-    const labels: { id: string; name: string; x: number; y: number; halfWidth: number }[] = [];
+    const labels: { id: string; name: string; x: number; y: number; halfWidth: number; isFrontier: boolean }[] = [];
     for (const candidate of selected ? [selected, ...ordinary] : ordinary) {
       if (!candidate.center) continue;
       const [x, y] = candidate.center;
       const halfWidth = Array.from(candidate.name).length * labelSize / 2;
       if (labels.some(label => Math.abs(label.x - x) < halfWidth + label.halfWidth + labelSize / 4 && Math.abs(label.y - y) < labelSize * 1.25)) continue;
-      labels.push({ id: candidate.id, name: candidate.name, x, y, halfWidth });
+      labels.push({ id: candidate.id, name: candidate.name, x, y, halfWidth, isFrontier: candidate.isFrontier });
       if (labels.length === 25) break;
     }
     return labels;
@@ -5293,11 +5299,11 @@ function ChinaCommanderyPuzzleMap({
     const pending = blockEntries.find(entry => !entry.province.provinceId);
     if (pending) stateKeys.push({ id: "unverified", label: pendingLabel, color: pending.province.color });
   } else {
-    if (blockEntries.some(entry => entry.block !== northeastBlock && !entry.control && !entry.changing && !entry.shared)) {
+    if (blockEntries.some(entry => entry.block !== northeastBlock && !entry.frontier && !entry.control && !entry.changing && !entry.shared)) {
       stateKeys.push({ id: "unverified", label: pendingLabel, color: getChinaControllerColor(controllerColorMap) });
     }
     const shared = blockEntries.flatMap(entry => entry.shared ? [entry.shared] : []);
-    if (northeastBlock) stateKeys.push({ id: "northeast-peoples", label: "活动地域示意", color: northeastLegendFill });
+    if (northeastBlock || hasFrontierAreas) stateKeys.push({ id: "northeast-peoples", label: "活动地域示意", color: northeastLegendFill });
     if (shared.length) {
       const [a, b] = shared[0].controllers.map(name => getChinaControllerColor(controllerColorMap, name));
       const labels = new Set(shared.map(mapSharedLabel));
@@ -5417,6 +5423,7 @@ function ChinaCommanderyPuzzleMap({
       >
         <defs>
           {northeastBlock && <NortheastMapFill />}
+          {hasFrontierAreas && <FrontierMapFills />}
           {colorMode === "faction" && blockEntries.map(({ block, shared }) => shared &&
             <pattern id={`china-split-${block.id}`} key={block.id} patternUnits="userSpaceOnUse"
               width={sharedStripePeriod} height={sharedStripePeriod} patternTransform="rotate(45)">
@@ -5447,7 +5454,7 @@ function ChinaCommanderyPuzzleMap({
           );
         })}
 
-        {blockEntries.map(({ block, period, control, province, changing, shared }) => {
+        {blockEntries.map(({ block, period, control, province, changing, shared, frontier }) => {
           const blockPath = pathCache.get(block.id);
           if (!blockPath) {
             return null;
@@ -5455,10 +5462,11 @@ function ChinaCommanderyPuzzleMap({
 
           const color = colorMode === "province" ? province.color
             : block === northeastBlock ? "url(#northeast-peoples-fill)"
+            : frontier ? frontierAreaFill(frontier)
             : shared ? `url(#china-split-${block.id})` : changing ? "url(#china-annual-change)" : getChinaControllerColor(controllerColorMap, control?.controller);
           const affiliationLabel = colorMode === "province" ? province.mapLabel : mapFactionLabel(period, year, block.id);
           const rangeId = colorMode === "province" ? province.provinceId || "unverified"
-            : block === northeastBlock ? "northeast-peoples" : shared ? "shared" : changing ? "changing" : control?.controller ?? "unverified";
+            : block === northeastBlock || frontier ? "northeast-peoples" : shared ? "shared" : changing ? "changing" : control?.controller ?? "unverified";
           const inRange = rangeId === selectedRange || (colorMode === "faction" && shared?.controllers.includes(selectedRange));
           const isActive = activeBlockId === block.id;
           const isHovered = hoveredBlockId === block.id;
@@ -5496,7 +5504,7 @@ function ChinaCommanderyPuzzleMap({
         {borderPath && <path className="cmd-faction-border" d={borderPath} aria-hidden="true" />}
         {handoverSites.map(({ block }) => <path key={block.id} className="cmd-handover-outline" d={pathCache.get(block.id)} aria-hidden="true" />)}
         {activeBlockId && <path className="cmd-selected-outline" d={pathCache.get(activeBlockId)} aria-hidden="true" />}
-        {labelEntries.filter(entry => !activityBlocks.has(entry.id) && (year >= 190 || entry.id === activeBlockId)).map((entry) => (
+        {labelEntries.filter(entry => !activityBlocks.has(entry.id) && (year >= 190 || entry.isFrontier || entry.id === activeBlockId)).map((entry) => (
           <text
             className="cmd-label-text"
             style={{ fontSize: labelSize }}
@@ -14894,7 +14902,7 @@ function App() {
 
         {page === "china" && selectedChinaBlock && !showNortheastReading && <div id="china-map-local-notes" tabIndex={-1}>
           <MapYearChangeNotice change={selectedYearChange} year={year} />
-          <MapControlNotes blockId={selectedChinaBlock.id} year={year} unresolved={selectedUnresolved} />
+          <MapControlNotes blockId={selectedChinaBlock.id} year={year} unresolved={selectedUnresolved} showActivityArea={chinaMapColorMode === "faction"} />
           {(chinaMapMode === "political" || chinaMapMode === "commandery") &&
             (selectedActivities.length > 0 || yellowTurbanPeriodActivities(year, selectedChinaBlock.id).length > 0) &&
             <button type="button" className="map-activity-back" onClick={() => document.getElementById("china-commandery-map")?.focus()}>返回本年地图 ↑</button>}
