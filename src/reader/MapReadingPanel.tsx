@@ -70,6 +70,8 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
   const open = (kind: Panel["kind"], id: string) => navigate(changeReading(panels, { kind, id }));
   const selectPlace = (id: string) => open("place", id);
   useEffect(() => {
+    // Keep the playback button ready for a second Enter/Space as the year changes.
+    if (document.activeElement?.closest(".map-playback")) return;
     const scroll = element.current?.closest<HTMLElement>(".detail-panel");
     if (scroll) scroll.scrollTop = scrollPositions.current.get(key) ?? 0;
     panelHeading.current?.focus({ preventScroll: true });
