@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { focusPeriodForYear, focusRange, focusYears } from '../src/reader/threeKingdomsPeriod.ts';
+import { loadReaderReleases } from './lib/reader-releases.mjs';
 
 test('the comparison covers 193 through 284, including imperial succession after the fall of Wu', () => {
   assert.deepEqual(focusRange, { start: 193, end: 284 });
@@ -30,7 +32,7 @@ test('the focused home pairs the selected year with two maps and keeps the full 
     const { default: Home } = await server.ssrLoadModule('/src/reader/ThreeKingdomsHome.tsx');
     for (const locale of ['zh','en']) {
       const renderYear = initialYear => renderToStaticMarkup(createElement(Home, { initialYear, locale, geography: null,
-        anchors: { china: {}, rome: {} }, onOpen() {}, onBrowseAll() {} }));
+        anchors: { china: {}, rome: {} }, readingLinks: null, onOpenReading() {}, onOpen() {}, onBrowseAll() {} }));
       const html = renderYear(280);
       assert.match(html, /min="193" max="284" value="280"/);
       assert.match(html, /193–284/);
@@ -40,5 +42,27 @@ test('the focused home pairs the selected year with two maps and keeps the full 
       for (const expected of locale === 'zh' ? ['晋灭吴','普罗布斯','全部时期','进入中国地图','进入罗马地图'] : ['Jin conquers Wu','Probus','All periods','Open map of China','Open map of Rome']) assert.ok(html.includes(expected), expected);
       assert.match(html, /<details[^>]*><summary>[^<]*[\s\S]*293/);
     }
+  } finally { await server.close(); }
+});
+
+test('the China year card offers only its published opening stop for Wancheng and the fall of Shu', async () => {
+  const links = loadReaderReleases(fileURLToPath(new URL('../data/reader-releases/', import.meta.url))).mapLinks();
+  const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null } });
+  try {
+    const { default: Home } = await server.ssrLoadModule('/src/reader/ThreeKingdomsHome.tsx');
+    const render = (initialYear, locale, readingLinks) => renderToStaticMarkup(createElement(Home, { initialYear, locale, readingLinks,
+      geography: null, anchors: { china: {}, rome: {} }, onOpenReading() {}, onOpen() {}, onBrowseAll() {} }));
+    for (const [year, block, zh, en] of [[214, '庐江郡', '读皖城', 'Read the capture of Wancheng'], [263, '汉中郡', '读魏灭蜀', 'Read the fall of Shu']]) {
+      const otherStops = links.filter(link => link.year !== year || link.featureId !== block);
+      for (const [locale, label] of [['zh', zh], ['en', en]]) {
+        const page = render(year, locale, links);
+        const china = page.split('<section class="period-focus-entry china">')[1].split('</section>')[0];
+        assert.ok(china.includes(label));
+        assert.equal(page.split(label).length, 2);
+        assert.ok(!render(year, locale, otherStops).includes(label));
+        for (const adjacent of [year - 1, year + 1]) assert.ok(!render(adjacent, locale, links).includes(label));
+      }
+    }
+    assert.ok(!render(263, 'zh', null).includes('读魏灭蜀'));
   } finally { await server.close(); }
 });

@@ -134,8 +134,12 @@ export function loadReaderReleases(directory) {
   const mapLinks = new Map();
   for (const { data } of loaded.values()) {
     for (const link of data.map.featureLinks) {
+      const place = data.places.find(item => item.id === link.placeId);
       for (const year of link.years ?? data.scope.years) {
-        mapLinks.set(link.featureId + "/" + year, { featureId: link.featureId, year, releaseId: data.id, placeId: link.placeId });
+        const opening = data.events.find(event => place.eventIds.includes(event.id) && event.startYear <= year && year <= event.endYear);
+        mapLinks.set(link.featureId + "/" + year, {
+          featureId: link.featureId, year, releaseId: data.id, placeId: link.placeId, openingEventId: opening?.id,
+        });
       }
     }
   }

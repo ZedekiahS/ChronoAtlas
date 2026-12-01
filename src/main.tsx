@@ -39,7 +39,7 @@ import MapReadingPanel, { usePublishedRelease, useReaderMapLinks } from "./reade
 import { ReadingRouteNeighbors, ReadingRoutePicker } from "./reader/MapReadingRoutes";
 import { focusedReadingView, publishedReadingRoutes, stepKey, type PublishedStep } from "./reader/readingRoutes";
 import { chinaMapUrl, chinaPlaceUrl, DEFAULT_MAP_VIEW, normalizeMapView, readChinaMapLocation, readChinaPlaceLocation, readerLinkForBlock, readingTrailForBlock } from "./reader/navigation";
-import type { ChinaMapLocation, ChinaMapMode, Panel } from "./reader/navigation";
+import type { ChinaMapLocation, ChinaMapMode, Panel, ReaderMapLink } from "./reader/navigation";
 import ProvinceAffiliation from "./reader/ProvinceAffiliation";
 import MapControlNotes from "./reader/MapControlNotes";
 import NortheastPeoplesPanel from "./reader/NortheastPeoplesPanel";
@@ -6089,7 +6089,7 @@ function App() {
   const lastPlaceDetail = useRef<{ year: number; block: string | null; period: DetailPeriodContext } | null>(null);
   const restoringMap = useRef(false);
   // Any block can carry a published reading: the link list says which release covers it this year.
-  const readerMapLinks = useReaderMapLinks(page === "china");
+  const readerMapLinks = useReaderMapLinks(page === "china" || (page === "home" && !allPeriodsOpen));
   const readingRoutes = useMemo(() => publishedReadingRoutes(readerMapLinks), [readerMapLinks]);
   const selectedReadingStep = selectedChinaBlockId ? stepKey({ featureId: selectedChinaBlockId, year }) : "";
   const readingIds = useMemo(() => new Set(readerMapLinks?.filter(link => link.year === year).map(link => link.featureId)), [readerMapLinks, year]);
@@ -6298,6 +6298,15 @@ function App() {
     }
     setComparisonMode("handovers");
     setMapPlaying(true);
+  }
+
+  function pauseForMapSource(event: React.MouseEvent<HTMLElement>) {
+    if (!(event.target instanceof Element)) return;
+    const disclosure = event.target.closest("summary")?.parentElement;
+    if (event.target.closest("a[href]") ||
+      (disclosure instanceof HTMLDetailsElement && !disclosure.open && disclosure.querySelector("a[href], blockquote, .reader-sources, .ai-citation-list"))) {
+      setMapPlaying(false);
+    }
   }
   const [runtimeRomanControlDb, setRuntimeRomanControlDb] = useState<FrontendRomanControlDb>(emptyRomanControlDb);
   const [romanControlDbStatus, setRomanControlDbStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -8758,6 +8767,10 @@ function App() {
   function visitReadingStep(step: PublishedStep) {
     if (step.year < yearMin || step.year > yearMax) syncDetailPeriodToRegion("china", step.year);
     else setYear(step.year);
+    focusReadingBlock(step);
+  }
+
+  function focusReadingBlock(step: ReaderMapLink) {
     setSelectedChinaBlockId(step.featureId);
     setChinaMapMode("political");
     setChinaMapColorMode("faction");
@@ -8920,6 +8933,16 @@ function App() {
     setSelectedChinaBlockId(null);
     setHoveredChinaBlockId(null);
     setSelectedRomanProvinceId(null);
+  }
+
+  function enterFocusReading(link: ReaderMapLink) {
+    enterFocusMap("china", link.year);
+    focusReadingBlock(link);
+    if (link.openingEventId) {
+      setReadingOrigin({ block: link.featureId, year: link.year, trail: [
+        { kind: "place", id: link.placeId }, { kind: "event", id: link.openingEventId },
+      ] });
+    }
   }
 
   function enterFocusMap(region: FocusRegion, entryYear: number) {
@@ -9646,6 +9669,7 @@ function App() {
   }
 
   function selectPerson(personId: string) {
+    if (page === "china") setMapPlaying(false);
     setSelectedPersonId(personId);
     const indexPerson = personIndexItems.find((person) => person.id === personId);
     if (indexPerson?.source === "age-supplement") {
@@ -10748,6 +10772,7 @@ function App() {
 
         {page === "home" && !allPeriodsOpen ? (
           <ThreeKingdomsHome initialYear={focusEntryYear} locale={locale} geography={focusGeography} anchors={focusMapAnchors}
+            readingLinks={readerMapLinks} onOpenReading={enterFocusReading}
             onOpen={enterFocusMap} onBrowseAll={selectedYear => {
               setFocusEntryYear(selectedYear);
               setOverviewYear(selectedYear);
@@ -14926,15 +14951,16 @@ function App() {
       </section>
 
       {showDetailPanel && (page === "china" && isPublishedMapSelection ? (
-        <aside className="detail-panel map-reading-detail" aria-label="区域与事件详情">
+        <aside className="detail-panel map-reading-detail" aria-label="区域与事件详情" onClickCapture={mapPlaying ? pauseForMapSource : undefined}>
           <MapYearChangeNotice change={selectedYearChange} year={year} />
           {selectedChinaAffiliation && <ProvinceAffiliation affiliation={selectedChinaAffiliation} year={year} showProvince={chinaMapColorMode === "province"} />}
           {publishedContent.release && publishedPlace ? <MapReadingPanel key={publishedContent.release.id + "/" + publishedPlace} release={publishedContent.release} year={year} placeId={publishedPlace}
             trail={mapReadingTrail} onTrailChange={trail => setReadingOrigin({ block: selectedChinaBlockId, year, trail })}
+            onOpenReading={() => setMapPlaying(false)}
             routeNavigation={<ReadingRouteNeighbors routes={readingRoutes} selected={selectedReadingStep} onSelect={visitReadingStep} />} /> : <div role={publishedContent.error ? "alert" : "status"}><h2>{selectedPlaceName ?? selectedChinaBlockId}</h2><p>{publishedContent.error ? "这段记载暂时无法载入，请重试。" : "正在载入记载…"}</p>{publishedContent.error && <button type="button" onClick={publishedContent.retry}>重新载入</button>}</div>}
         </aside>
       ) : (
-      <aside className="detail-panel" aria-label="区域与事件详情">
+      <aside className="detail-panel" aria-label="区域与事件详情" onClickCapture={page === "china" && mapPlaying ? pauseForMapSource : undefined}>
         {showNortheastReading ? <NortheastPeoplesPanel year={year} selectedId={selectedPeopleId}
           onSelect={id => setSelectedChinaBlockId(selectedChinaBlockId, id ?? undefined)} /> : <div className="region-detail">
           <div

@@ -95,6 +95,19 @@ test('map links open each reading only on its published block and years', () => 
   assert.equal(readerLinkForBlock(null, '南郡', 208), null);
 });
 
+test('an opening event belongs to the mapped place and year in its active release', () => {
+  const catalog = loadReaderReleases(releaseDir.pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+  const links = catalog.mapLinks();
+  for (const link of links) {
+    const { data } = catalog.get(link.releaseId);
+    const place = data.places.find(item => item.id === link.placeId);
+    const event = data.events.find(item => place.eventIds.includes(item.id) && item.startYear <= link.year && link.year <= item.endYear);
+    assert.equal(link.openingEventId, event?.id);
+  }
+  assert.equal(readerLinkForBlock(links, '汉中郡', 263).openingEventId, 'yang-an-and-two-cities');
+  assert.equal(readerLinkForBlock(links, '庐江郡', 214).openingEventId, 'sun-quan-marches-on-wan');
+});
+
 test('Wancheng dates the capture, links its participants to passages, and limits control to the city', async t => {
   const catalog = loadReaderReleases(releaseDir.pathname.replace(/^\/([A-Za-z]:)/, '$1'));
   const release = catalog.get('wancheng-214.v1').data;

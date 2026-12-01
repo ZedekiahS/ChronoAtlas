@@ -69,7 +69,7 @@ export function chinaPlaceUrl(state: ChinaPlaceLocation): string {
   return `?${params}`;
 }
 export function changeReading(trail: Panel[], panel: Panel): Panel[] { return [...trail, panel].slice(-12); }
-export type ReaderMapLink = { featureId: string; year: number; releaseId: string; placeId: string };
+export type ReaderMapLink = { featureId: string; year: number; releaseId: string; placeId: string; openingEventId?: string };
 /** The published reading for a map block in a year, from /api/reader/map-links. */
 export function readerLinkForBlock(links: readonly ReaderMapLink[] | null, block: string | null, year: number): ReaderMapLink | null {
   if (!links || !block) return null;

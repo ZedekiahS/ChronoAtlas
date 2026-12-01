@@ -50,8 +50,9 @@ export function usePublishedRelease(releaseId: string | null) {
   }, [releaseId, attempt]);
   return { release: release?.id === releaseId ? release : null, error, retry: () => setAttempt(n => n + 1) };
 }
-export default function MapReadingPanel({ release, year, placeId, trail, onTrailChange, routeNavigation }: {
+export default function MapReadingPanel({ release, year, placeId, trail, onTrailChange, onOpenReading, routeNavigation }: {
   release: ReaderRelease; year: number; placeId: string; trail: Panel[]; onTrailChange: (trail: Panel[]) => void;
+  onOpenReading: () => void;
   routeNavigation?: ReactNode;
 }) {
   const panels = trail.length ? trail : [{ kind: "place" as const, id: placeId }];
@@ -68,7 +69,10 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
     if (scroll) scrollPositions.current.set(key, scroll.scrollTop);
     onTrailChange(next);
   }
-  const open = (kind: Panel["kind"], id: string) => navigate(changeReading(panels, { kind, id }));
+  function open(kind: Panel["kind"], id: string, locator?: string) {
+    if (kind === "event" || kind === "person" || kind === "source") onOpenReading();
+    navigate(changeReading(panels, kind === "source" ? { kind, id, locator } : { kind, id }));
+  }
   const selectPlace = (id: string) => open("place", id);
   useEffect(() => {
     // Keep the playback button ready for a second Enter/Space as the year changes.
@@ -94,7 +98,7 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
   const annualAppointments = release.appointments.filter(item => item.year === year);
   function refs(items: SourceRef[]) {
     return <ul className="reader-sources">{items.map((ref, i) => <li key={`${ref.sourceId}-${i}`}>
-      <button onClick={() => navigate(changeReading(panels, { kind: "source", id: ref.sourceId, locator: ref.locator }))}><BookOpen size={16} /><span>{sourceName(ref.sourceId)}<small>{ref.locator}</small></span><ChevronRight size={16} /></button>
+      <button onClick={() => open("source", ref.sourceId, ref.locator)}><BookOpen size={16} /><span>{sourceName(ref.sourceId)}<small>{ref.locator}</small></span><ChevronRight size={16} /></button>
     </li>)}</ul>;
   }
   function phaseList(phases: ReaderRelease["controls"]) {

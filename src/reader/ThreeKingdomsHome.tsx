@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, Globe2 } from "lucide-react";
+import { ArrowRight, BookOpen, Globe2 } from "lucide-react";
+import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
 import { focusRange, focusYears, focusPeriodForYear, type FocusRegion } from "./threeKingdomsPeriod";
 import "./three-kingdoms-home.css";
 
@@ -8,14 +9,23 @@ type Props = {
   locale: "zh" | "en";
   geography: ReactNode;
   anchors: Record<FocusRegion, { left: string; top: string }>;
+  readingLinks: readonly ReaderMapLink[] | null;
+  onOpenReading: (link: ReaderMapLink) => void;
   onOpen: (region: FocusRegion, year: number) => void;
   onBrowseAll: (year: number) => void;
 };
 
-export default function ThreeKingdomsHome({ initialYear, locale, geography, anchors, onOpen, onBrowseAll }: Props) {
+const featuredReadings = [
+  { year: 214, featureId: "庐江郡", zh: "读皖城", en: "Read the capture of Wancheng" },
+  { year: 263, featureId: "汉中郡", zh: "读魏灭蜀", en: "Read the fall of Shu" },
+];
+
+export default function ThreeKingdomsHome({ initialYear, locale, geography, anchors, readingLinks, onOpenReading, onOpen, onBrowseAll }: Props) {
   const [selectedYear, setYear] = useState(initialYear);
   const year = Math.min(focusRange.end, Math.max(focusRange.start, selectedYear));
   const rangeLabel = `${focusRange.start}–${focusRange.end}`;
+  const reading = featuredReadings.find(item => item.year === year);
+  const link = reading && readerLinkForBlock(readingLinks, reading.featureId, year);
   const zh = locale === "zh";
   const regions = ["china", "rome"] as const;
   const names = zh ? { china: "中国", rome: "罗马" } : { china: "China", rome: "Rome" };
@@ -47,7 +57,12 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, anch
         return <section key={region} className={`period-focus-entry ${region}`}>
           <h3>{names[region]}<span>{title}</span></h3>
           <p>{summary}</p>
-          <button type="button" onClick={() => onOpen(region, year)}>{openLabel(region)}<ArrowRight size={16} /></button>
+          <div className="period-focus-actions">
+            {region === "china" && reading && link && <button type="button" onClick={() => onOpenReading(link)}>
+              <BookOpen size={16} aria-hidden="true" />{reading[locale]}
+            </button>}
+            <button type="button" onClick={() => onOpen(region, year)}>{openLabel(region)}<ArrowRight size={16} /></button>
+          </div>
         </section>;
       })}
       <details className="period-focus-note"><summary>{zh ? "四帝共治在什么时候？" : "When did the Tetrarchy begin?"}</summary>

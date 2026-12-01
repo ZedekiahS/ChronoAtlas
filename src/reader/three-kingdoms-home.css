@@ -49,6 +49,7 @@
 .period-focus-entry h3 { display: grid; gap: 4px; color: var(--region-color); font-size: .875rem; margin: 0; }
 .period-focus-entry h3 span { color: var(--focus-ink); font-size: clamp(1.1rem, 2vw, 1.45rem); }
 .period-focus-entry p, .period-focus-note p { color: var(--focus-muted); margin: 9px 0; line-height: 1.65; }
+.period-focus-actions { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .period-focus-entry button { display: inline-flex; align-items: center; gap: 6px; border: 0; color: var(--region-color); background: transparent; padding: 4px 0; font-weight: 700; }
 .period-focus-note { border-top: 1px solid var(--focus-rule); padding: 12px 0; font-size: .9rem; }
 .period-focus-note summary { cursor: pointer; font-weight: 650; }
