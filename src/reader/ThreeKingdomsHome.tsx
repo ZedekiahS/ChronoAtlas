@@ -13,12 +13,14 @@ type Props = {
 };
 
 export default function ThreeKingdomsHome({ initialYear, locale, geography, anchors, onOpen, onBrowseAll }: Props) {
-  const [year, setYear] = useState(initialYear);
+  const [selectedYear, setYear] = useState(initialYear);
+  const year = Math.min(focusRange.end, Math.max(focusRange.start, selectedYear));
+  const rangeLabel = `${focusRange.start}–${focusRange.end}`;
   const zh = locale === "zh";
   const regions = ["china", "rome"] as const;
   const names = zh ? { china: "中国", rome: "罗马" } : { china: "China", rome: "Rome" };
   const openLabel = (region: FocusRegion) => zh ? `进入${names[region]}地图` : `Open map of ${names[region]}`;
-  return <section className="period-focus" aria-label={zh ? "184–280 年中罗对照" : "China and Rome, 184–280 CE"}>
+  return <section className="period-focus" aria-label={zh ? `${rangeLabel} 年中罗对照` : `China and Rome, ${rangeLabel} CE`}>
     <div className="period-focus-atlas">
       <header className="period-focus-mast">
         <h2>{zh ? `公元 ${year} 年` : `${year} CE`}</h2>
@@ -32,7 +34,7 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, anch
       </div>
       <div className="period-focus-years">
         <label htmlFor="period-focus-year">{zh ? "对照年份" : "Compare year"}</label>
-        <span>184 — 280 {zh ? "年" : "CE"}</span>
+        <span>{rangeLabel} {zh ? "年" : "CE"}</span>
         <input id="period-focus-year" type="range" min={focusRange.start} max={focusRange.end} value={year} onChange={event => setYear(Number(event.currentTarget.value))} />
         <div>{focusYears.map(value => <button type="button" key={value}
           style={{ left: `${100 * (value - focusRange.start) / (focusRange.end - focusRange.start)}%` }}

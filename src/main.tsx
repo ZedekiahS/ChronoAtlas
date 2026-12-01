@@ -6061,7 +6061,7 @@ function App() {
   const yearMax = defaultChinaMap ? 317 : detailPeriodContext.endYear;
   const [overviewYear, setOverviewYear] = useState(190);
   const [allPeriodsOpen, setAllPeriodsOpen] = useState(false);
-  const [focusEntryYear, setFocusEntryYear] = useState(208);
+  const [focusEntryYear, setFocusEntryYear] = useState<number>(focusRange.start);
   const [overviewTimelineId, setOverviewTimelineId] = useState("china");
   const [query, setQuery] = useState("");
   const [chinaMapMode, setChinaMapMode] = useState<ChinaMapMode>(initialMap?.mapMode ?? "political");
@@ -8928,7 +8928,7 @@ function App() {
     setOverviewYear(entryYear);
     setOverviewTimelineId(region);
     setDetailPeriodContext({
-      title: region === "china" ? "汉末三国" : "三国同期的罗马",
+      title: region === "china" ? "汉末三国至西晋初年" : "塞维鲁王朝与三世纪危机",
       summary: "", startYear: focusRange.start, endYear: focusRange.end,
       timelineId: region, regionId: region, regionLabel: region === "china" ? "中国" : "罗马",
       color: region === "china" ? "#b45235" : "#705fa3",
@@ -9834,7 +9834,7 @@ function App() {
     const y = pad + ((bounds[3] - point[1]) / latSpan) * (height - pad * 2);
     return [x, y] as const;
   };
-  const homeTitle = allPeriodsOpen ? t.pageTitle.home : (locale === "zh" ? "汉末三国与同期罗马" : "Three Kingdoms China and Rome");
+  const homeTitle = allPeriodsOpen ? t.pageTitle.home : (locale === "zh" ? "汉末三国至西晋初年与同期罗马" : "China and Rome, from the Late Han to Western Jin");
   const pageHeadingTitle =
     page === "home" ? homeTitle : page === "rome"
       ? `${locale === "zh" ? "罗马省份控制" : "Roman Provincial Control"} ${detailPeriodContext.startYear}-${detailPeriodContext.endYear} CE`
