@@ -37,8 +37,8 @@ import ThreeKingdomsHome from "./reader/ThreeKingdomsHome";
 import { focusRange, type FocusRegion } from "./reader/threeKingdomsPeriod";
 import MapReadingPanel, { usePublishedRelease, useReaderMapLinks } from "./reader/MapReadingPanel";
 import { ReadingRouteNeighbors, ReadingRoutePicker } from "./reader/MapReadingRoutes";
-import { focusedReadingView, publishedReadingRoutes, stepKey, type PublishedStep } from "./reader/readingRoutes";
-import { chinaMapUrl, chinaPlaceUrl, DEFAULT_MAP_VIEW, normalizeMapView, readChinaMapLocation, readChinaPlaceLocation, readerLinkForBlock, readingTrailForBlock } from "./reader/navigation";
+import { focusedReadingView, publishedReadingRoutes, revealMapPoint, stepKey, type PublishedStep } from "./reader/readingRoutes";
+import { chinaMapUrl, chinaPlaceUrl, DEFAULT_MAP_VIEW, findMapPlaceMatches, needsMapHistoryEntry, normalizeMapView, readChinaMapLocation, readChinaPlaceLocation, readerLinkForBlock, readingTrailForBlock } from "./reader/navigation";
 import type { ChinaMapLocation, ChinaMapMode, Panel, ReaderMapLink } from "./reader/navigation";
 import ProvinceAffiliation from "./reader/ProvinceAffiliation";
 import MapControlNotes from "./reader/MapControlNotes";
@@ -6083,6 +6083,7 @@ function App() {
   const [mapPlaceQuery, setMapPlaceQuery] = useState("");
   const lastSelectedMapFeature = useRef<{ id: string; canonicalId: string } | null>(null);
   const pendingReadingFocus = useRef<string | null>(null);
+  const requestedReadingStop = useRef<string | null>(null);
   const mapLocationRef = useRef<ChinaMapLocation | null>(initialMap);
   const placeMapOrigin = useRef<ChinaMapLocation | null>(initialPlace?.fromMap ?? null);
   const mapPeriod = useRef(detailPeriodContext);
@@ -6157,14 +6158,15 @@ function App() {
     const next = { year, block: selectedChinaBlockId, view: chinaMapView, faction: chinaMapFaction, trail: mapReadingTrail, colorMode: chinaMapColorMode, province: chinaMapProvince, mapMode: chinaMapMode, peopleId };
     const previous = mapLocationRef.current;
     const nextUrl = chinaMapUrl(next);
-    const changedReading = previous && ((previous.colorMode ?? "faction") !== next.colorMode || previous.block !== next.block || (previous.year === year && previous.peopleId !== peopleId) || JSON.stringify(previous.trail) !== JSON.stringify(next.trail));
+    const changedReading = needsMapHistoryEntry(previous, next, requestedReadingStop.current === selectedReadingStep);
+    requestedReadingStop.current = null;
     if (window.location.search !== nextUrl) {
       if (readChinaPlaceLocation(window.location.search)) window.history.pushState({ previousPlace: true }, "", nextUrl);
       else window.history[changedReading && !restoringMap.current ? "pushState" : "replaceState"](null, "", nextUrl);
     }
     mapLocationRef.current = next;
     restoringMap.current = false;
-  }, [page, year, selectedChinaBlockId, selectedPeopleId, chinaMapView, chinaMapFaction, mapReadingTrail, chinaMapColorMode, chinaMapProvince, chinaMapMode]);
+  }, [page, year, selectedChinaBlockId, selectedPeopleId, selectedReadingStep, chinaMapView, chinaMapFaction, mapReadingTrail, chinaMapColorMode, chinaMapProvince, chinaMapMode]);
   useEffect(() => {
     if (page !== "place-detail") return;
     const url = chinaPlaceUrl({ year, block: selectedChinaBlockId, fromMap: placeMapOrigin.current });
@@ -6524,12 +6526,8 @@ function App() {
     },
     [chinaBlocks, chinaAffiliations, isChinaPlaceLayerAvailableForPeriod, isChinaPlaceLayerAvailableForYear, year],
   );
-  const mapPlaceMatches = useMemo(() => {
-    const search = mapPlaceQuery.trim();
-    return search ? chinaBlockSnapshots
-      .filter(({ block, displayName }) => displayName.includes(search) || block.name.includes(search))
-      .slice(0, 12) : [];
-  }, [mapPlaceQuery, chinaBlockSnapshots]);
+  const mapPlaceMatches = useMemo(() => findMapPlaceMatches(mapPlaceQuery, year, chinaBlockSnapshots, readerMapLinks),
+    [mapPlaceQuery, year, chinaBlockSnapshots, readerMapLinks]);
   const chinaBlockIndexControllers = useMemo(
     () =>
       [...new Set(
@@ -8765,6 +8763,7 @@ function App() {
   }, [chinaBlocks, chinaBlockById, chinaControlDbStatus, chinaMapMode, page, selectedChinaBlockId, selectedReadingStep, year]);
 
   function visitReadingStep(step: PublishedStep) {
+    if (step.year !== year) requestedReadingStop.current = stepKey(step);
     if (step.year < yearMin || step.year > yearMax) syncDetailPeriodToRegion("china", step.year);
     else setYear(step.year);
     focusReadingBlock(step);
@@ -8778,8 +8777,14 @@ function App() {
     setChinaMapProvince("");
     setHoveredChinaBlockId(null);
     setMapPlaceQuery("");
-    // A jump from the Jin base map loads Han-era geometry before centering this block.
-    pendingReadingFocus.current = stepKey(step);
+    const stepId = stepKey(step);
+    const currentBlock = selectedReadingStep === stepId && chinaMapMode === "political" ? chinaBlockById.get(step.featureId) : null;
+    if (currentBlock) {
+      setChinaMapView(view => focusedReadingView(view, cmdProject(...currentBlock.center)));
+    } else {
+      // A jump from the Jin base map loads Han-era geometry before centering this block.
+      pendingReadingFocus.current = stepId;
+    }
   }
 
   function syncDetailPeriodToRegion(region: Region, entryYear = year) {
@@ -9621,6 +9626,19 @@ function App() {
       setAiAnswerStatus("error");
       setAiAnswerError(error instanceof Error ? error.message : "AI answer failed");
     }
+  }
+
+  function returnToReadingBlock() {
+    if (!selectedChinaBlock) return;
+    if (chinaMapMode !== "political" && chinaMapMode !== "commandery") setChinaMapMode("political");
+    setChinaMapView(view => revealMapPoint(view, cmdProject(...selectedChinaBlock.center)));
+    // Scroll to the polygon after the SVG has applied any change of viewport.
+    requestAnimationFrame(() => {
+      const block = document.querySelector<SVGPathElement>('#china-commandery-map .cmd[aria-pressed="true"]');
+      if (block?.dataset.blockId !== selectedChinaBlock.id) return;
+      block.focus({ preventScroll: true });
+      block.scrollIntoView({ block: "center", inline: "nearest" });
+    });
   }
 
   function changeChinaMapMode(mode: ChinaMapMode) {
@@ -10609,11 +10627,7 @@ function App() {
                   if (targetYear < yearMin || targetYear > yearMax) syncDetailPeriodToRegion("china", targetYear);
                   else setYear(targetYear);
                   setSelectedChinaBlockId(block.id);
-                  const [x, y] = cmdProject(...block.center);
-                  const [left, top, width, height] = chinaMapView.split(" ").map(Number);
-                  if (x < left + width * .08 || x > left + width * .92 || y < top + height * .08 || y > top + height * .92) {
-                    setChinaMapView(normalizeMapView(`${x - width / 2} ${y - height / 2} ${width} ${height}`));
-                  }
+                  setChinaMapView(view => revealMapPoint(view, cmdProject(...block.center)));
                 }}>
                   <option value="" disabled>按部众找地点</option>
                   {yellowTurbanGroups.map(group => <optgroup key={group.id} label={group.label}>
@@ -10630,7 +10644,13 @@ function App() {
             <ReadingRoutePicker routes={readingRoutes} selected={selectedReadingStep} onSelect={visitReadingStep} />
           </div>
           {mapPlaceQuery.trim() && <div className="main-map-matches" aria-label="匹配地块">
-            {mapPlaceMatches.map(({ block, displayName }) => <button key={block.id} type="button" onClick={() => { setSelectedChinaBlockId(block.id); setMapPlaceQuery(""); }}>{displayName}</button>)}
+            {mapPlaceMatches.map(({ blockId, label, link }) => <button key={blockId} type="button" onClick={() => {
+              if (link) focusReadingBlock(link);
+              else {
+                setSelectedChinaBlockId(blockId);
+                setMapPlaceQuery("");
+              }
+            }}>{label}</button>)}
             {!mapPlaceMatches.length && <span>没有匹配的地块</span>}
           </div>}
           </>
@@ -14957,6 +14977,7 @@ function App() {
           {publishedContent.release && publishedPlace ? <MapReadingPanel key={publishedContent.release.id + "/" + publishedPlace} release={publishedContent.release} year={year} placeId={publishedPlace}
             trail={mapReadingTrail} onTrailChange={trail => setReadingOrigin({ block: selectedChinaBlockId, year, trail })}
             onOpenReading={() => setMapPlaying(false)}
+            onReturnToMap={returnToReadingBlock}
             routeNavigation={<ReadingRouteNeighbors routes={readingRoutes} selected={selectedReadingStep} onSelect={visitReadingStep} />} /> : <div role={publishedContent.error ? "alert" : "status"}><h2>{selectedPlaceName ?? selectedChinaBlockId}</h2><p>{publishedContent.error ? "这段记载暂时无法载入，请重试。" : "正在载入记载…"}</p>{publishedContent.error && <button type="button" onClick={publishedContent.retry}>重新载入</button>}</div>}
         </aside>
       ) : (

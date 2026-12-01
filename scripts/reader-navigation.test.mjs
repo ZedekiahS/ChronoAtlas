@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { readChinaMapLocation, chinaMapUrl, readChinaPlaceLocation, chinaPlaceUrl, changeReading, normalizeMapView, DEFAULT_MAP_VIEW, RELEASE_ID, publishedPlaceForBlock } from '../src/reader/navigation.ts';
+import { readChinaMapLocation, chinaMapUrl, readChinaPlaceLocation, chinaPlaceUrl, changeReading, needsMapHistoryEntry, normalizeMapView, DEFAULT_MAP_VIEW, RELEASE_ID, publishedPlaceForBlock } from '../src/reader/navigation.ts';
 import { reviewedFactionTimeline } from '../src/reader/provinces.ts';
 const release=JSON.parse(fs.readFileSync(new URL(`../data/reader-releases/${RELEASE_ID}.json`,import.meta.url),'utf8'));
 
@@ -12,6 +12,13 @@ test('main map restores year, selected block, viewport and faction through readi
  state=readChinaMapLocation(chinaMapUrl(state));
  assert.equal(state.year,209); assert.equal(state.block,'南郡'); assert.equal(state.view,original.view); assert.equal(state.faction,'曹操');
  state.trail=state.trail.slice(0,-3); assert.deepEqual(state,original);
+});
+test('revisiting Yufu from Yongan keeps a history stop even when both readings have an empty trail', () => {
+ const yongan = readChinaMapLocation('?page=china&year=263&block=巴东郡&mapView=17,28,44,35.2');
+ const yufu = { ...yongan, year: 222 };
+ assert.equal(needsMapHistoryEntry(yongan, yufu, true), true);
+ assert.equal(needsMapHistoryEntry(yongan, yufu, false), false);
+ assert.equal(needsMapHistoryEntry(yufu, { ...yufu, view: DEFAULT_MAP_VIEW }, false), false);
 });
 test('other blocks and years remain navigable, not redirected to the content pilot',()=>{
  const state=readChinaMapLocation('?page=china&year=220&block=江夏郡');

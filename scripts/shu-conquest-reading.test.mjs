@@ -68,6 +68,9 @@ test('each 263 map stop opens its own participants, events and cited passages in
   for (const [block, eventId, name] of stops) {
     const link = readerLinkForBlock(links, block, 263);
     const root = render(link.placeId);
+    const mapPlace = release.places.find(place => place.id === link.placeId);
+    const returnLabel = '回到地图 · 263 年 · ' + mapPlace.name;
+    assert.ok(root.includes(returnLabel), block + ' should have a named map return');
     const event = release.events.find(row => row.id === eventId);
     const person = release.people.find(row => row.name === name);
     assert.ok(root.includes('年</small>' + event.title + '</span>'), block + ' should link to ' + event.title);
@@ -83,8 +86,10 @@ test('each 263 map stop opens its own participants, events and cited passages in
       const ref = refs.find(row => row.excerpt);
       assert.ok(ref, name + ' at ' + block + ' needs a readable passage');
       const detail = render(link.placeId, panel);
+      assert.ok(detail.includes(returnLabel), panel.kind + ' should return to ' + block);
       assert.ok(detail.includes(ref.locator), ref.locator);
       const source = render(link.placeId, panel, { kind: 'source', id: ref.sourceId, locator: ref.locator });
+      assert.ok(source.includes(returnLabel), 'the source should return to ' + block);
       assert.ok(source.includes('<blockquote>' + ref.excerpt + '</blockquote>'), ref.locator);
       assert.match(source, /<a class="reader-original" href="https:\/\//);
     }

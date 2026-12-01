@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { loadReaderReleases } from './lib/reader-releases.mjs';
-import { focusedReadingView, publishedReadingRoutes, stepKey } from '../src/reader/readingRoutes.ts';
+import { focusedReadingView, publishedReadingRoutes, revealMapPoint, stepKey } from '../src/reader/readingRoutes.ts';
 
 const catalog = loadReaderReleases(fileURLToPath(new URL('../data/reader-releases/', import.meta.url)));
 const links = catalog.mapLinks();
@@ -30,6 +30,11 @@ test('map reading routes resolve each historical stop to its published place and
 test('selecting a stop centers the destination and preserves a closer zoom', () => {
   assert.equal(focusedReadingView('0 0 100 80', [68, 50]), '46 32.4 44 35.2');
   assert.equal(focusedReadingView('10 10 20 16', [68, 50]), '58 42 20 16');
+});
+
+test('returning to the selected block preserves the viewport or pans to reveal it at the same zoom', () => {
+  assert.equal(revealMapPoint('30 20 20 16', [42, 28]), '30 20 20 16');
+  assert.equal(revealMapPoint('30 20 20 16', [68, 50]), '58 42 20 16');
 });
 
 test('route selector and sidebar offer the next published stop across releases and within a year', async () => {

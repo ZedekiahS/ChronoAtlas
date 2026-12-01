@@ -37,6 +37,13 @@ export function readChinaMapLocation(search: string): ChinaMapLocation | null {
     trail: parseTrail(params.get(legacy ? "trail" : "read")),
   };
 }
+export function needsMapHistoryEntry(previous: ChinaMapLocation | null, next: ChinaMapLocation, visitingReadingStop: boolean): boolean {
+  if (!previous) return false;
+  return previous.block !== next.block
+    || (previous.colorMode ?? "faction") !== (next.colorMode ?? "faction")
+    || (previous.year === next.year ? previous.peopleId !== next.peopleId : visitingReadingStop)
+    || JSON.stringify(previous.trail) !== JSON.stringify(next.trail);
+}
 export function chinaMapUrl(state: ChinaMapLocation): string {
   const params = new URLSearchParams({ page: "china", year: String(state.year) });
   if (state.block) params.set("block", state.block);
@@ -69,11 +76,30 @@ export function chinaPlaceUrl(state: ChinaPlaceLocation): string {
   return `?${params}`;
 }
 export function changeReading(trail: Panel[], panel: Panel): Panel[] { return [...trail, panel].slice(-12); }
-export type ReaderMapLink = { featureId: string; year: number; releaseId: string; placeId: string; openingEventId?: string };
+export type ReaderMapLink = { featureId: string; year: number; releaseId: string; placeId: string; placeName?: string; openingEventId?: string };
 /** The published reading for a map block in a year, from /api/reader/map-links. */
 export function readerLinkForBlock(links: readonly ReaderMapLink[] | null, block: string | null, year: number): ReaderMapLink | null {
   if (!links || !block) return null;
   return links.find(link => link.featureId === block && link.year === year) ?? null;
+}
+export function findMapPlaceMatches(
+  query: string, year: number, blocks: readonly { block: { id: string; name: string }; displayName: string }[],
+  links: readonly ReaderMapLink[] | null,
+) {
+  const search = query.trim();
+  if (!search) return [];
+  const readings = new Map(links?.filter(link => link.year === year).map(link => [link.featureId, link]));
+  const matches = [];
+  for (const { block, displayName } of blocks) {
+    const link = readings.get(block.id);
+    const name = link?.placeName;
+    const matchesPlace = name?.includes(search) ?? false;
+    if (matchesPlace || displayName.includes(search) || block.name.includes(search)) {
+      const label = matchesPlace && name !== displayName ? `${name} · ${displayName}` : displayName;
+      matches.push({ blockId: block.id, label, link, matchesPlace });
+    }
+  }
+  return matches.sort((a, b) => Number(b.matchesPlace) - Number(a.matchesPlace)).slice(0, 12);
 }
 export function readingTrailForBlock(links: readonly ReaderMapLink[] | null, origin: Pick<ChinaMapLocation, "block" | "year" | "trail"> | null, block: string | null, year: number): Panel[] {
   if (!origin?.trail.length || origin.block !== block) return [];

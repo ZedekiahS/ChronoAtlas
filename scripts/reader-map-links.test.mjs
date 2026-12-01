@@ -8,7 +8,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { loadReaderReleases, createReaderReleaseHandler, validateReaderRelease } from './lib/reader-releases.mjs';
-import { readerLinkForBlock, readingTrailForBlock } from '../src/reader/navigation.ts';
+import { findMapPlaceMatches, readerLinkForBlock, readingTrailForBlock } from '../src/reader/navigation.ts';
 import { factionForReaderId } from '../src/reader/factions.ts';
 
 const releaseDir = new URL('../data/reader-releases/', import.meta.url);
@@ -70,6 +70,28 @@ test('the rendered sidebar reads names, navigation, garrisons and citations from
   } finally {
     await server.close();
   }
+});
+
+test('map search opens the published place and block for the map year, including historical names', () => {
+  const links = loadReaderReleases(releaseDir.pathname.replace(/^\/([A-Za-z]:)/, '$1')).mapLinks();
+  const blocks = ['梓潼郡', '蜀郡', '巴东郡', '汉中郡', '南海郡'].map(name => ({ block: { id: name, name }, displayName: name }));
+  for (const [query, year, feature, label, place, release] of [
+    ['剑阁', 263, '梓潼郡', '剑阁 · 梓潼郡', 'jiange', 'fall-of-shu-263.v1'],
+    ['成都', 263, '蜀郡', '成都 · 蜀郡', 'chengdu', 'fall-of-shu-263.v1'],
+    ['永安', 263, '巴东郡', '永安（鱼复） · 巴东郡', 'yongan', 'fall-of-shu-263.v1'],
+    ['鱼复', 222, '巴东郡', '鱼复（永安） · 巴东郡', 'yufu', 'yiling-221-222.v1'],
+    ['永安', 222, '巴东郡', '鱼复（永安） · 巴东郡', 'yufu', 'yiling-221-222.v1'],
+    ['汉中', 263, '汉中郡', '汉中郡', 'hanzhong', 'fall-of-shu-263.v1'],
+    ['梓潼', 263, '梓潼郡', '梓潼郡', 'jiange', 'fall-of-shu-263.v1'],
+  ]) {
+    assert.deepEqual(findMapPlaceMatches(query, year, blocks, links).map(match => [
+      match.blockId, match.label, match.link.placeId, match.link.releaseId,
+    ]), [[feature, label, place, release]]);
+  }
+  for (const query of ['剑阁', '成都', '永安']) assert.deepEqual(findMapPlaceMatches(query, 264, blocks, links), []);
+  const [ordinary] = findMapPlaceMatches('南海', 263, blocks, links);
+  assert.equal(ordinary.blockId, '南海郡');
+  assert.equal(ordinary.link, undefined);
 });
 
 test('map links open each reading only on its published block and years', () => {

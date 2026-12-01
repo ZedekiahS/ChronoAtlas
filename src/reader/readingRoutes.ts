@@ -56,3 +56,10 @@ export function focusedReadingView(view: string, [x, y]: [number, number]): stri
   const w = width * scale, h = height * scale;
   return normalizeMapView(`${x - w / 2} ${y - h / 2} ${w} ${h}`);
 }
+
+/** Keep the existing zoom and pan unless the location is outside the usable view. */
+export function revealMapPoint(view: string, [x, y]: [number, number]): string {
+  const [left, top, width, height] = view.split(" ").map(Number);
+  if (x >= left + width * .08 && x <= left + width * .92 && y >= top + height * .08 && y <= top + height * .92) return view;
+  return normalizeMapView(`${x - width / 2} ${y - height / 2} ${width} ${height}`);
+}

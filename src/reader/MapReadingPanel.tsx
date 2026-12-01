@@ -50,9 +50,10 @@ export function usePublishedRelease(releaseId: string | null) {
   }, [releaseId, attempt]);
   return { release: release?.id === releaseId ? release : null, error, retry: () => setAttempt(n => n + 1) };
 }
-export default function MapReadingPanel({ release, year, placeId, trail, onTrailChange, onOpenReading, routeNavigation }: {
+export default function MapReadingPanel({ release, year, placeId, trail, onTrailChange, onOpenReading, onReturnToMap, routeNavigation }: {
   release: ReaderRelease; year: number; placeId: string; trail: Panel[]; onTrailChange: (trail: Panel[]) => void;
   onOpenReading: () => void;
+  onReturnToMap: () => void;
   routeNavigation?: ReactNode;
 }) {
   const panels = trail.length ? trail : [{ kind: "place" as const, id: placeId }];
@@ -63,7 +64,8 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
   const panelHeading = useRef<HTMLHeadingElement>(null);
   const element = useRef<HTMLDivElement>(null);
   const scrollPositions = useRef(new Map<string, number>());
-  const key = JSON.stringify([release.id, placeId, year, panels]);
+  const returningToMap = useRef(false);
+  const key = JSON.stringify([release.id, placeId, year, trail]);
   function navigate(next: Panel[]) {
     const scroll = element.current?.closest<HTMLElement>(".detail-panel");
     if (scroll) scrollPositions.current.set(key, scroll.scrollTop);
@@ -74,7 +76,19 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
     navigate(changeReading(panels, kind === "source" ? { kind, id, locator } : { kind, id }));
   }
   const selectPlace = (id: string) => open("place", id);
+  function returnToMap() {
+    if (trail.length) {
+      returningToMap.current = true;
+      navigate([]);
+    }
+    onReturnToMap();
+  }
   useEffect(() => {
+    // Clearing the reading trail also renders the root panel. Leave focus on the map.
+    if (returningToMap.current) {
+      returningToMap.current = false;
+      return;
+    }
     // Keep the playback button ready for a second Enter/Space as the year changes.
     if (document.activeElement?.closest(".map-playback")) return;
     const scroll = element.current?.closest<HTMLElement>(".detail-panel");
@@ -189,7 +203,7 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
   return <div className="map-reading-panel" ref={element}>
     <nav className="reader-panel-nav" aria-label="阅读位置">
       <button disabled={panels.length <= 1} onClick={() => navigate(panels.slice(0, -1))}><ArrowLeft size={16} />返回</button>
-      <button onClick={() => { navigate([]); document.querySelector(".commandery-puzzle-svg")?.scrollIntoView({ block: "center" }); }}>{year} 年 · {mapPlace.name}<MapPinned size={15} /></button>
+      <button type="button" onClick={returnToMap}>回到地图 · {year} 年 · {mapPlace.name}<MapPinned size={15} /></button>
     </nav><div className="reader-panel-body">{renderPanel()}{routeNavigation}</div>
   </div>;
 }

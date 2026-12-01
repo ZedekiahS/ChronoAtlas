@@ -138,7 +138,7 @@ export function loadReaderReleases(directory) {
       for (const year of link.years ?? data.scope.years) {
         const opening = data.events.find(event => place.eventIds.includes(event.id) && event.startYear <= year && year <= event.endYear);
         mapLinks.set(link.featureId + "/" + year, {
-          featureId: link.featureId, year, releaseId: data.id, placeId: link.placeId, openingEventId: opening?.id,
+          featureId: link.featureId, year, releaseId: data.id, placeId: link.placeId, placeName: place.name, openingEventId: opening?.id,
         });
       }
     }
