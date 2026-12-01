@@ -75,13 +75,19 @@ test('the rendered sidebar reads names, navigation, garrisons and citations from
 test('map links open each reading only on its published block and years', () => {
   const links = loadReaderReleases(releaseDir.pathname.replace(/^\/([A-Za-z]:)/, '$1')).mapLinks();
   assert.deepEqual(links.map(link => [link.featureId, link.year, link.releaseId, link.placeId]),
-    [['南郡', 208, 'red-cliffs-208-209.v2', 'nanjun'], ['南郡', 209, 'red-cliffs-208-209.v2', 'nanjun'],
+    [['南郡', 208, 'red-cliffs-208-209.v3', 'nanjun'], ['南郡', 209, 'red-cliffs-208-209.v3', 'nanjun'],
      ['下邳郡', 199, 'xiapi-199-200.v1', 'xiapi-commandery'], ['下邳郡', 200, 'xiapi-199-200.v1', 'xiapi-commandery'],
-     ['庐江郡', 214, 'wancheng-214.v1', 'lujiang-commandery']]);
+     ['庐江郡', 214, 'wancheng-214.v1', 'lujiang-commandery'],
+     ['河南尹', 200, 'guandu-200-204.v1', 'henan'], ['汝南郡', 201, 'guandu-200-204.v1', 'runan'],
+     ...[202, 203, 204].map(year => ['魏郡', year, 'guandu-200-204.v1', 'wei']),
+     ['平原郡', 203, 'guandu-200-204.v1', 'pingyuan'],
+     ['襄阳郡', 219, 'fancheng-jiangling-219.v1', 'xiangyang-commandery'], ['南郡', 219, 'fancheng-jiangling-219.v1', 'nanjun'],
+     ...[221, 222].map(year => ['建平郡', year, 'yiling-221-222.v1', 'zigui']),
+     ['宜都郡', 222, 'yiling-221-222.v1', 'yidu'], ['巴东郡', 222, 'yiling-221-222.v1', 'yufu']]);
   for (const year of [198, 201]) assert.equal(readerLinkForBlock(links, '下邳郡', year), null);
   for (const year of [213, 215]) assert.equal(readerLinkForBlock(links, '庐江郡', year), null);
   assert.equal(readerLinkForBlock(links, '庐江郡-补片', 214), null);
-  assert.equal(readerLinkForBlock(links, '南郡', 208)?.releaseId, 'red-cliffs-208-209.v2');
+  assert.equal(readerLinkForBlock(links, '南郡', 208)?.releaseId, 'red-cliffs-208-209.v3');
   assert.equal(readerLinkForBlock(links, '南郡', 210), null);
   assert.equal(readerLinkForBlock(links, '江夏郡', 208), null);
   assert.equal(readerLinkForBlock(null, '南郡', 208), null);

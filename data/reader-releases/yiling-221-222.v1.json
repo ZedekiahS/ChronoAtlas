@@ -1,0 +1,799 @@
+{
+  "format": "chronoatlas-reader-release/1",
+  "id": "yiling-221-222.v1",
+  "title": "夷陵之战：从秭归东进，到鱼复收兵",
+  "releasedOn": "2026-11-30",
+  "scope": {
+    "years": [
+      221,
+      222
+    ],
+    "regionIds": [
+      "china"
+    ],
+    "timePolicy": "annual-events-and-attested-phases",
+    "description": "刘备东征时在秭归驻军，次年兵败又经过这里。沿江点开秭归、宜都与鱼复，看看两次经过之间，江上的水军、岸上的营地和守城的人各自去了哪里。"
+  },
+  "sources": [
+    {
+      "id": "sgz32",
+      "title": "三国志",
+      "locator": "卷三十二·先主传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2583378&title=三國志/卷32",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "按章武元年、二年的月份追踪进退。文中的吴将陆议即陆逊。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz58",
+      "title": "三国志",
+      "locator": "卷五十八·陆逊传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2131313&title=三國志/卷58",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "吴方记下陆逊督军、孙桓在夷道被围，以及战后诸将对追兵去留的意见。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz43",
+      "title": "三国志",
+      "locator": "卷四十三·黄权传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2085132&title=三國志/卷43",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "黄权的行迹补出了江北一路。刘备能够西返，黄权的归路却已隔断。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "song37",
+      "title": "宋书",
+      "locator": "卷三十七·州郡志三·荆州",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2604285&title=宋書/卷37",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "此卷记载建平郡的设置时间，用来对照地图的郡界与战时的县名。",
+      "display": "citation-and-project-summary"
+    }
+  ],
+  "events": [
+    {
+      "id": "march-to-zigui",
+      "regionId": "china",
+      "startYear": 221,
+      "endYear": 221,
+      "title": "吴班、冯习自巫进至秭归",
+      "summary": "关羽败亡后，刘备决定东征。章武元年秋七月，他率军伐吴，拒绝了孙权的求和。吴将李异、刘阿等原在巫、秭归一线驻军，吴班、冯习从巫击破对方，进抵秭归。地图借后来建平郡的轮廓定位秭归县。建平郡要到吴永安三年（260 年）才从宜都郡分置。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武元年秋七月，刘备出兵及孙权请和段"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武元年秋，吴班、冯习自巫进军段",
+          "excerpt": "軍次秭歸"
+        },
+        {
+          "sourceId": "song37",
+          "locator": "《州郡志三》荆州建平太守条，孙休永安三年分宜都立郡、所领秭归等县"
+        }
+      ],
+      "notes": [],
+      "previousId": null,
+      "nextId": "from-zigui-to-xiaoting",
+      "personIds": [
+        "liu-bei",
+        "sun-quan",
+        "wu-ban",
+        "feng-xi"
+      ],
+      "placeIds": [
+        "zigui"
+      ]
+    },
+    {
+      "id": "from-zigui-to-xiaoting",
+      "regionId": "china",
+      "startYear": 222,
+      "endYear": 222,
+      "title": "水军到夷陵两岸，刘备进驻猇亭",
+      "summary": "章武二年正月，刘备军回到秭归，吴班、陈式的水军驻在夷陵的长江两岸。二月，刘备自秭归出发，在夷道县的猇亭驻营。黄权统领江北的另一支军队。陆逊受孙权之命督军迎战。史书分别记下江岸和营地，城内守军须另查。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武二年春正月，吴班、陈式水军驻地",
+          "excerpt": "水軍屯夷陵"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武二年二月，刘备自秭归至夷道猇亭段"
+        },
+        {
+          "sourceId": "sgz43",
+          "locator": "《黄权传》刘备东征，黄权统领江北军段"
+        },
+        {
+          "sourceId": "sgz58",
+          "locator": "《陆逊传》黄武元年，孙权任陆逊大都督段"
+        }
+      ],
+      "notes": [],
+      "previousId": "march-to-zigui",
+      "nextId": "battle-at-xiaoting",
+      "personIds": [
+        "liu-bei",
+        "wu-ban",
+        "chen-shi",
+        "huang-quan",
+        "lu-xun",
+        "sun-quan"
+      ],
+      "placeIds": [
+        "zigui",
+        "yidu",
+        "yiling-banks",
+        "xiaoting"
+      ]
+    },
+    {
+      "id": "battle-at-xiaoting",
+      "regionId": "china",
+      "startYear": 222,
+      "endYear": 222,
+      "title": "猇亭蜀军败退，夷道之围解除",
+      "summary": "孙桓在夷道受围，曾向陆逊求援。夏季，陆逊率吴军反攻，《陆逊传》记载蜀军四十余营失守。《先主传》记下刘备在猇亭战败，冯习、张南战死。孙桓守住了夷道城，蜀军退去后，城中之围也随之解除。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武二年夏，陆议在猇亭击败刘备、冯习等战死段"
+        },
+        {
+          "sourceId": "sgz58",
+          "locator": "《陆逊传》陆逊与刘备相持、吴军反攻诸营段",
+          "excerpt": "破其四十餘營"
+        },
+        {
+          "sourceId": "sgz58",
+          "locator": "《陆逊传》孙桓在夷道被围、向陆逊求救及围解段",
+          "excerpt": "孫桓別討備前鋒於夷道，為備所圍"
+        }
+      ],
+      "notes": [],
+      "previousId": "from-zigui-to-xiaoting",
+      "nextId": "return-to-yufu",
+      "personIds": [
+        "liu-bei",
+        "lu-xun",
+        "sun-huan",
+        "feng-xi"
+      ],
+      "placeIds": [
+        "yidu",
+        "xiaoting",
+        "yidao"
+      ]
+    },
+    {
+      "id": "return-to-yufu",
+      "regionId": "china",
+      "startYear": 222,
+      "endYear": 222,
+      "title": "刘备经秭归西返鱼复，黄权归路隔断",
+      "summary": "刘备从猇亭退回秭归，收拢散兵，随后弃舟步行回到鱼复，将鱼复县改名永安。《陆逊传》记下了他避入的白帝城。黄权此时仍带兵在江北，回蜀的路已断，只得率部降魏。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武二年夏，刘备在秭归收兵、步行至鱼复并改县名段",
+          "excerpt": "改魚复縣曰永安"
+        },
+        {
+          "sourceId": "sgz58",
+          "locator": "《陆逊传》刘备退入白帝、吴将欲续进而陆逊等议还段"
+        },
+        {
+          "sourceId": "sgz43",
+          "locator": "《黄权传》南军败退后，江北归路隔绝、黄权率部降魏段",
+          "excerpt": "權不得還"
+        }
+      ],
+      "notes": [],
+      "previousId": "battle-at-xiaoting",
+      "nextId": "envoys-at-baidi",
+      "personIds": [
+        "liu-bei",
+        "huang-quan"
+      ],
+      "placeIds": [
+        "xiaoting",
+        "zigui",
+        "yufu"
+      ]
+    },
+    {
+      "id": "envoys-at-baidi",
+      "regionId": "china",
+      "startYear": 222,
+      "endYear": 222,
+      "title": "孙权再次求和，刘备在白帝应允",
+      "summary": "刘备驻在白帝时，徐盛等吴将请继续进兵。陆逊、朱然等顾虑魏军动向，主张收兵。到了冬十月，孙权遣使求和，刘备这次答应，并派宗玮回访。两年的请和一前一后，分别发生在刘备东征之初和退驻永安之后。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz58",
+          "locator": "《陆逊传》刘备退入白帝、吴将欲续进而陆逊等议还段"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武二年冬十月，孙权闻刘备在白帝、宗玮报命段"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武元年秋七月，刘备出兵及孙权请和段"
+        }
+      ],
+      "notes": [],
+      "previousId": "return-to-yufu",
+      "nextId": null,
+      "personIds": [
+        "liu-bei",
+        "lu-xun",
+        "sun-quan",
+        "zong-wei"
+      ],
+      "placeIds": [
+        "yufu"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "liu-bei",
+      "name": "刘备",
+      "title": "东征的蜀汉君主，败后驻永安",
+      "milestones": [
+        {
+          "id": "liu-bei-march-to-zigui",
+          "year": 221,
+          "title": "自西向东出兵",
+          "eventId": "march-to-zigui",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武元年秋七月，刘备出兵及孙权请和段"
+            },
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武元年秋，吴班、冯习自巫进军段",
+              "excerpt": "軍次秭歸"
+            }
+          ]
+        },
+        {
+          "id": "liu-bei-from-zigui-to-xiaoting",
+          "year": 222,
+          "title": "自秭归向猇亭进军",
+          "eventId": "from-zigui-to-xiaoting",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武二年二月，刘备自秭归至夷道猇亭段"
+            }
+          ]
+        },
+        {
+          "id": "liu-bei-return-to-yufu",
+          "year": 222,
+          "title": "在秭归收合离散士卒，西返鱼复",
+          "eventId": "return-to-yufu",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武二年夏，刘备在秭归收兵、步行至鱼复并改县名段",
+              "excerpt": "改魚复縣曰永安"
+            }
+          ]
+        },
+        {
+          "id": "liu-bei-envoys-at-baidi",
+          "year": 222,
+          "title": "在白帝应允求和",
+          "eventId": "envoys-at-baidi",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武二年冬十月，孙权闻刘备在白帝、宗玮报命段"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sun-quan",
+      "name": "孙权",
+      "title": "两度向刘备遣使求和",
+      "milestones": [
+        {
+          "id": "sun-quan-march-to-zigui",
+          "year": 221,
+          "title": "来书求和，未获刘备同意",
+          "eventId": "march-to-zigui",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武元年秋七月，刘备出兵及孙权请和段"
+            }
+          ]
+        },
+        {
+          "id": "sun-quan-from-zigui-to-xiaoting",
+          "year": 222,
+          "title": "命陆逊督诸军",
+          "eventId": "from-zigui-to-xiaoting",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz58",
+              "locator": "《陆逊传》黄武元年，孙权任陆逊大都督段"
+            }
+          ]
+        },
+        {
+          "id": "sun-quan-envoys-at-baidi",
+          "year": 222,
+          "title": "遣使至白帝求和",
+          "eventId": "envoys-at-baidi",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武二年冬十月，孙权闻刘备在白帝、宗玮报命段"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wu-ban",
+      "name": "吴班",
+      "title": "先到秭归，次年率水军至夷陵",
+      "milestones": [
+        {
+          "id": "wu-ban-march-to-zigui",
+          "year": 221,
+          "title": "与冯习自巫进至秭归",
+          "eventId": "march-to-zigui",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武元年秋，吴班、冯习自巫进军段",
+              "excerpt": "軍次秭歸"
+            }
+          ]
+        },
+        {
+          "id": "wu-ban-from-zigui-to-xiaoting",
+          "year": 222,
+          "title": "与陈式屯兵夷陵两岸",
+          "eventId": "from-zigui-to-xiaoting",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武二年春正月，吴班、陈式水军驻地",
+              "excerpt": "水軍屯夷陵"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feng-xi",
+      "name": "冯习",
+      "title": "参加东征，自巫前进，猇亭兵败时战死",
+      "milestones": [
+        {
+          "id": "feng-xi-march-to-zigui",
+          "year": 221,
+          "title": "与吴班击破吴军",
+          "eventId": "march-to-zigui",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武元年秋，吴班、冯习自巫进军段",
+              "excerpt": "軍次秭歸"
+            }
+          ]
+        },
+        {
+          "id": "feng-xi-battle-at-xiaoting",
+          "year": 222,
+          "title": "蜀军败时战死",
+          "eventId": "battle-at-xiaoting",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武二年夏，陆议在猇亭击败刘备、冯习等战死段"
+            },
+            {
+              "sourceId": "sgz58",
+              "locator": "《陆逊传》陆逊与刘备相持、吴军反攻诸营段",
+              "excerpt": "破其四十餘營"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chen-shi",
+      "name": "陈式",
+      "title": "与吴班统领驻夷陵的水军",
+      "milestones": [
+        {
+          "id": "chen-shi-from-zigui-to-xiaoting",
+          "year": 222,
+          "title": "水军屯于夷陵两岸",
+          "eventId": "from-zigui-to-xiaoting",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武二年春正月，吴班、陈式水军驻地",
+              "excerpt": "水軍屯夷陵"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lu-xun",
+      "name": "陆逊",
+      "title": "吴军大都督，《先主传》中称陆议",
+      "milestones": [
+        {
+          "id": "lu-xun-from-zigui-to-xiaoting",
+          "year": 222,
+          "title": "受命督军抵御刘备",
+          "eventId": "from-zigui-to-xiaoting",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz58",
+              "locator": "《陆逊传》黄武元年，孙权任陆逊大都督段"
+            }
+          ]
+        },
+        {
+          "id": "lu-xun-battle-at-xiaoting",
+          "year": 222,
+          "title": "击破蜀军营地，夷道围解",
+          "eventId": "battle-at-xiaoting",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz58",
+              "locator": "《陆逊传》陆逊与刘备相持、吴军反攻诸营段",
+              "excerpt": "破其四十餘營"
+            },
+            {
+              "sourceId": "sgz58",
+              "locator": "《陆逊传》孙桓在夷道被围、向陆逊求救及围解段",
+              "excerpt": "孫桓別討備前鋒於夷道，為備所圍"
+            }
+          ]
+        },
+        {
+          "id": "lu-xun-envoys-at-baidi",
+          "year": 222,
+          "title": "与朱然等主张收兵",
+          "eventId": "envoys-at-baidi",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz58",
+              "locator": "《陆逊传》刘备退入白帝、吴将欲续进而陆逊等议还段"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sun-huan",
+      "name": "孙桓",
+      "title": "受围时坚守夷道的吴将",
+      "milestones": [
+        {
+          "id": "sun-huan-battle-at-xiaoting",
+          "year": 222,
+          "title": "守城待至解围",
+          "eventId": "battle-at-xiaoting",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz58",
+              "locator": "《陆逊传》孙桓在夷道被围、向陆逊求救及围解段",
+              "excerpt": "孫桓別討備前鋒於夷道，為備所圍"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "huang-quan",
+      "name": "黄权",
+      "title": "统领江北蜀军，兵败后与刘备归路隔绝",
+      "milestones": [
+        {
+          "id": "huang-quan-from-zigui-to-xiaoting",
+          "year": 222,
+          "title": "奉命统江北军",
+          "eventId": "from-zigui-to-xiaoting",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz43",
+              "locator": "《黄权传》刘备东征，黄权统领江北军段"
+            }
+          ]
+        },
+        {
+          "id": "huang-quan-return-to-yufu",
+          "year": 222,
+          "title": "归路已断，率部降魏",
+          "eventId": "return-to-yufu",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz43",
+              "locator": "《黄权传》南军败退后，江北归路隔绝、黄权率部降魏段",
+              "excerpt": "權不得還"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zong-wei",
+      "name": "宗玮",
+      "title": "刘备派往孙权处的太中大夫",
+      "milestones": [
+        {
+          "id": "zong-wei-envoys-at-baidi",
+          "year": 222,
+          "title": "奉刘备之命回访孙权",
+          "eventId": "envoys-at-baidi",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "《先主传》章武二年冬十月，孙权闻刘备在白帝、宗玮报命段"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "zigui",
+      "name": "秭归",
+      "kind": "city",
+      "parentId": null,
+      "eventIds": [
+        "march-to-zigui",
+        "from-zigui-to-xiaoting",
+        "return-to-yufu"
+      ],
+      "personIds": [
+        "liu-bei",
+        "wu-ban",
+        "feng-xi"
+      ]
+    },
+    {
+      "id": "yidu",
+      "name": "宜都郡",
+      "kind": "commandery",
+      "parentId": null,
+      "eventIds": [
+        "from-zigui-to-xiaoting",
+        "battle-at-xiaoting"
+      ],
+      "personIds": [
+        "liu-bei",
+        "wu-ban",
+        "chen-shi",
+        "lu-xun",
+        "sun-huan",
+        "huang-quan",
+        "feng-xi"
+      ]
+    },
+    {
+      "id": "yiling-banks",
+      "name": "夷陵两岸",
+      "kind": "site",
+      "parentId": "yidu",
+      "eventIds": [
+        "from-zigui-to-xiaoting"
+      ],
+      "personIds": [
+        "wu-ban",
+        "chen-shi"
+      ]
+    },
+    {
+      "id": "xiaoting",
+      "name": "夷道猇亭",
+      "kind": "site",
+      "parentId": "yidu",
+      "eventIds": [
+        "from-zigui-to-xiaoting",
+        "battle-at-xiaoting",
+        "return-to-yufu"
+      ],
+      "personIds": [
+        "liu-bei",
+        "lu-xun",
+        "feng-xi"
+      ]
+    },
+    {
+      "id": "yidao",
+      "name": "夷道城",
+      "kind": "city",
+      "parentId": "yidu",
+      "eventIds": [
+        "battle-at-xiaoting"
+      ],
+      "personIds": [
+        "sun-huan"
+      ]
+    },
+    {
+      "id": "yufu",
+      "name": "鱼复（永安）",
+      "kind": "city",
+      "parentId": null,
+      "eventIds": [
+        "return-to-yufu",
+        "envoys-at-baidi"
+      ],
+      "personIds": [
+        "liu-bei",
+        "sun-quan",
+        "zong-wei"
+      ]
+    }
+  ],
+  "factions": [
+    {
+      "id": "liu-bei-force",
+      "name": "蜀汉"
+    },
+    {
+      "id": "sun-quan-force",
+      "name": "孙权一方"
+    }
+  ],
+  "controls": [
+    {
+      "id": "zigui-wu-before",
+      "placeId": "zigui",
+      "factionId": "sun-quan-force",
+      "year": 221,
+      "kind": "city-garrison",
+      "timeLabel": "蜀军抵达前",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "李异、刘阿等将驻守巫、秭归一线。《先主传》连举两县，各将分别驻在哪里仍待考。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武元年秋，吴班、冯习自巫进军段",
+          "excerpt": "等屯巫、秭歸"
+        }
+      ]
+    },
+    {
+      "id": "zigui-shu-autumn",
+      "placeId": "zigui",
+      "factionId": "liu-bei-force",
+      "year": 221,
+      "kind": "city-garrison",
+      "timeLabel": "秋，吴班、冯习东进后",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "蜀军从巫进至秭归，在此驻军。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武元年秋，吴班、冯习自巫进军段",
+          "excerpt": "軍次秭歸"
+        }
+      ]
+    },
+    {
+      "id": "zigui-first-month",
+      "placeId": "zigui",
+      "factionId": "liu-bei-force",
+      "year": 222,
+      "kind": "city-garrison",
+      "timeLabel": "正月",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "刘备军回到秭归。二月，刘备从这里领兵东进。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武二年春正月，吴班、陈式水军驻地",
+          "excerpt": "先主軍還秭歸"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武二年二月，刘备自秭归至夷道猇亭段"
+        }
+      ]
+    },
+    {
+      "id": "yidao-sun-huan",
+      "placeId": "yidao",
+      "factionId": "sun-quan-force",
+      "year": 222,
+      "kind": "city-garrison",
+      "timeLabel": "两军相持及吴军反攻时",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "孙桓所守的夷道城遭围，他向陆逊求援。吴军反攻后围解，史书能确认这段时间城中仍有吴军。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz58",
+          "locator": "《陆逊传》孙桓在夷道被围、向陆逊求救及围解段",
+          "excerpt": "孫桓別討備前鋒於夷道，為備所圍"
+        }
+      ]
+    },
+    {
+      "id": "yufu-after-return",
+      "placeId": "yufu",
+      "factionId": "liu-bei-force",
+      "year": 222,
+      "kind": "city-garrison",
+      "timeLabel": "猇亭战后至冬季议和",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "刘备退回鱼复，改县名为永安。同年冬，孙权得知他驻在白帝，派来求和使者。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武二年夏，刘备在秭归收兵、步行至鱼复并改县名段",
+          "excerpt": "改魚复縣曰永安"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武二年冬十月，孙权闻刘备在白帝、宗玮报命段"
+        }
+      ]
+    }
+  ],
+  "appointments": [],
+  "map": {
+    "geometry": null,
+    "polygonControls": [],
+    "featureLinks": [
+      {
+        "featureId": "建平郡",
+        "placeId": "zigui",
+        "years": [
+          221,
+          222
+        ]
+      },
+      {
+        "featureId": "宜都郡",
+        "placeId": "yidu",
+        "years": [
+          222
+        ]
+      },
+      {
+        "featureId": "巴东郡",
+        "placeId": "yufu",
+        "years": [
+          222
+        ]
+      }
+    ],
+    "coverageNote": "夷陵两岸有蜀方水军，猇亭有刘备营地，同时吴将孙桓仍守夷道。沿江进退所及的地方各有守方，宜都其余县邑在这一时期的归属仍待逐地核实。",
+    "timeNote": "秭归地块借用后来建平郡的轮廓。点到的驻守记载只对应文字所列时段，222 年刘备曾两次经过秭归。"
+  }
+}

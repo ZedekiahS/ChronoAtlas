@@ -34,6 +34,8 @@ import {
 import { CaoFamilyAtlas } from "./CaoFamilyAtlas";
 import ContentGovernanceWorkbench from "./ContentGovernanceWorkbench";
 import MapReadingPanel, { usePublishedRelease, useReaderMapLinks } from "./reader/MapReadingPanel";
+import { ReadingRouteNeighbors, ReadingRoutePicker } from "./reader/MapReadingRoutes";
+import { focusedReadingView, publishedReadingRoutes, stepKey, type PublishedStep } from "./reader/readingRoutes";
 import { chinaMapUrl, chinaPlaceUrl, DEFAULT_MAP_VIEW, normalizeMapView, readChinaMapLocation, readChinaPlaceLocation, readerLinkForBlock, readingTrailForBlock } from "./reader/navigation";
 import type { ChinaMapLocation, ChinaMapMode, Panel } from "./reader/navigation";
 import ProvinceAffiliation from "./reader/ProvinceAffiliation";
@@ -6061,6 +6063,7 @@ function App() {
   const [readingOrigin, setReadingOrigin] = useState<Pick<ChinaMapLocation, "block" | "year" | "trail"> | null>(initialMap);
   const [mapPlaceQuery, setMapPlaceQuery] = useState("");
   const lastSelectedMapFeature = useRef<{ id: string; canonicalId: string } | null>(null);
+  const pendingReadingFocus = useRef<string | null>(null);
   const mapLocationRef = useRef<ChinaMapLocation | null>(initialMap);
   const placeMapOrigin = useRef<ChinaMapLocation | null>(initialPlace?.fromMap ?? null);
   const mapPeriod = useRef(detailPeriodContext);
@@ -6068,6 +6071,8 @@ function App() {
   const restoringMap = useRef(false);
   // Any block can carry a published reading: the link list says which release covers it this year.
   const readerMapLinks = useReaderMapLinks(page === "china");
+  const readingRoutes = useMemo(() => publishedReadingRoutes(readerMapLinks), [readerMapLinks]);
+  const selectedReadingStep = selectedChinaBlockId ? stepKey({ featureId: selectedChinaBlockId, year }) : "";
   const readingIds = useMemo(() => new Set(readerMapLinks?.filter(link => link.year === year).map(link => link.featureId)), [readerMapLinks, year]);
   const readerLink = readerLinkForBlock(readerMapLinks, selectedChinaBlockId, year);
   const mapReadingTrail = useMemo(() => readingTrailForBlock(readerMapLinks, readingOrigin, selectedChinaBlockId, year),
@@ -6076,12 +6081,14 @@ function App() {
   const publishedPlace = publishedContent.release ? readerLink?.placeId ?? null : null;
   const isPublishedMapSelection = Boolean(readerLink);
   function setSelectedChinaBlockId(id: string | null, peopleId?: string) {
+    pendingReadingFocus.current = null;
     setMapPlaying(false);
     restoreChinaBlockId(id);
     setSelectedPeopleId(peopleId ?? null);
     setReadingOrigin(null);
   }
   function restoreMapLocation(location: ChinaMapLocation) {
+    pendingReadingFocus.current = null;
     setMapPlaying(false);
     setYear(location.year);
     restoreChinaBlockId(location.block);
@@ -8714,6 +8721,10 @@ function App() {
     }
     const block = chinaBlockById.get(selectedChinaBlockId);
     if (block) {
+      if (pendingReadingFocus.current === selectedReadingStep) {
+        setChinaMapView(view => focusedReadingView(view, cmdProject(...block.center)));
+        pendingReadingFocus.current = null;
+      }
       lastSelectedMapFeature.current = { id: block.id, canonicalId: block.canonicalBlockId ?? block.id };
       return;
     }
@@ -8723,7 +8734,21 @@ function App() {
     restoringMap.current = true;
     restoreChinaBlockId(counterpart?.id ?? null);
     setReadingOrigin(null);
-  }, [chinaBlocks, chinaBlockById, chinaControlDbStatus, chinaMapMode, page, selectedChinaBlockId, year]);
+  }, [chinaBlocks, chinaBlockById, chinaControlDbStatus, chinaMapMode, page, selectedChinaBlockId, selectedReadingStep, year]);
+
+  function visitReadingStep(step: PublishedStep) {
+    if (step.year < yearMin || step.year > yearMax) syncDetailPeriodToRegion("china", step.year);
+    else setYear(step.year);
+    setSelectedChinaBlockId(step.featureId);
+    setChinaMapMode("political");
+    setChinaMapColorMode("faction");
+    setChinaMapFaction("");
+    setChinaMapProvince("");
+    setHoveredChinaBlockId(null);
+    setMapPlaceQuery("");
+    // A jump from the Jin base map loads Han-era geometry before centering this block.
+    pendingReadingFocus.current = stepKey(step);
+  }
 
   function syncDetailPeriodToRegion(region: Region, entryYear = year) {
     const timelineId = getOverviewTimelineIdFromDetailRegion(region);
@@ -10530,6 +10555,7 @@ function App() {
                 </select>
               </label>
             )}
+            <ReadingRoutePicker routes={readingRoutes} selected={selectedReadingStep} onSelect={visitReadingStep} />
           </div>
           {mapPlaceQuery.trim() && <div className="main-map-matches" aria-label="匹配地块">
             {mapPlaceMatches.map(({ block, displayName }) => <button key={block.id} type="button" onClick={() => { setSelectedChinaBlockId(block.id); setMapPlaceQuery(""); }}>{displayName}</button>)}
@@ -14845,7 +14871,8 @@ function App() {
           <MapYearChangeNotice change={selectedYearChange} year={year} />
           {selectedChinaAffiliation && <ProvinceAffiliation affiliation={selectedChinaAffiliation} year={year} showProvince={chinaMapColorMode === "province"} />}
           {publishedContent.release && publishedPlace ? <MapReadingPanel key={publishedContent.release.id + "/" + publishedPlace} release={publishedContent.release} year={year} placeId={publishedPlace}
-            trail={mapReadingTrail} onTrailChange={trail => setReadingOrigin({ block: selectedChinaBlockId, year, trail })} /> : <div role={publishedContent.error ? "alert" : "status"}><h2>{selectedPlaceName ?? selectedChinaBlockId}</h2><p>{publishedContent.error ? "这段记载暂时无法载入，请重试。" : "正在载入记载…"}</p>{publishedContent.error && <button type="button" onClick={publishedContent.retry}>重新载入</button>}</div>}
+            trail={mapReadingTrail} onTrailChange={trail => setReadingOrigin({ block: selectedChinaBlockId, year, trail })}
+            routeNavigation={<ReadingRouteNeighbors routes={readingRoutes} selected={selectedReadingStep} onSelect={visitReadingStep} />} /> : <div role={publishedContent.error ? "alert" : "status"}><h2>{selectedPlaceName ?? selectedChinaBlockId}</h2><p>{publishedContent.error ? "这段记载暂时无法载入，请重试。" : "正在载入记载…"}</p>{publishedContent.error && <button type="button" onClick={publishedContent.retry}>重新载入</button>}</div>}
         </aside>
       ) : (
       <aside className="detail-panel" aria-label="区域与事件详情">

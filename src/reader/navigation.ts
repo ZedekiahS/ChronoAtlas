@@ -1,6 +1,6 @@
 import { northeastPeopleId } from "./northeastPeoples.ts";
 
-export const RELEASE_ID = "red-cliffs-208-209.v2";
+export const RELEASE_ID = "red-cliffs-208-209.v3";
 export const DEFAULT_MAP_VIEW = "0 0 100 80";
 export type Panel = { kind: "place" | "event" | "person" | "faction"; id: string } | { kind: "source"; id: string; locator?: string };
 export type ChinaMapMode = "political" | "terrain" | "three-d" | "commandery";
@@ -82,7 +82,7 @@ export function readingTrailForBlock(links: readonly ReaderMapLink[] | null, ori
   const to = readerLinkForBlock(links, block, year);
   return from && to && from.releaseId === to.releaseId && from.placeId === to.placeId ? origin.trail : [];
 }
-export function publishedPlaceForBlock(release: { scope: { years: number[] }; map: { featureLinks: { featureId: string; placeId: string }[] } } | null, block: string | null, year: number): string | null {
+export function publishedPlaceForBlock(release: { scope: { years: number[] }; map: { featureLinks: { featureId: string; placeId: string; years?: number[] }[] } } | null, block: string | null, year: number): string | null {
   if (!release?.scope.years.includes(year)) return null;
-  return release.map.featureLinks.find(link => link.featureId === block)?.placeId ?? null;
+  return release.map.featureLinks.find(link => link.featureId === block && (!link.years || link.years.includes(year)))?.placeId ?? null;
 }

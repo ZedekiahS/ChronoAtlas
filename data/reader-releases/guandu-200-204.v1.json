@@ -1,0 +1,1216 @@
+{
+  "format": "chronoatlas-reader-release/1",
+  "id": "guandu-200-204.v1",
+  "title": "从官渡到邺城",
+  "releasedOn": "2026-11-30",
+  "scope": {
+    "years": [
+      200,
+      201,
+      202,
+      203,
+      204
+    ],
+    "regionIds": [
+      "china"
+    ],
+    "timePolicy": "annual-events-and-attested-phases",
+    "description": "200 年官渡兵败，为什么袁氏还能守住邺城四年？从乌巢的粮运、汝南的客军读到平原的求援使者和邺城的守门人。"
+  },
+  "sources": [
+    {
+      "id": "sgz01",
+      "title": "三国志",
+      "locator": "卷一·武帝纪",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2585429&title=三國志/卷01",
+      "edition": "维基文库固定数字转写本，陈寿正文及裴松之注。",
+      "readingNote": "建安五年至九年按年可查。乌巢这个地名见于裴注引《曹瞒传》，陈寿正文记载淳于琼领运粮兵。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz32",
+      "title": "三国志",
+      "locator": "卷三十二·先主传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2583378&title=三國志/卷32",
+      "edition": "维基文库固定数字转写本，陈寿正文。",
+      "readingNote": "刘备离开袁绍后到汝南与龚都等合兵，此后往荆州投刘表。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "hhs74b",
+      "title": "后汉书",
+      "locator": "卷七十四下·袁绍刘表列传下",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2590152&title=後漢書/卷74下",
+      "edition": "维基文库《后汉书》数字转写本，范晔正文。",
+      "readingNote": "袁谭向袁尚求援时，审配留守邺城。次年袁氏兄弟交恶，袁谭向曹操求援。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "hhs109",
+      "title": "后汉书",
+      "locator": "志第十九·郡国一·司隶",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2626663&title=後漢書/卷109",
+      "edition": "维基文库《后汉书》数字转写本，司马彪《续汉书》志。",
+      "readingNote": "河南尹所领县中列有中牟。与官渡地望对读，可从地图上的河南尹找到这场战役。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "fy47",
+      "title": "读史方舆纪要",
+      "locator": "卷四十七·河南二·开封府·中牟县",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=8749301&title=讀史方輿紀要/卷四十七",
+      "edition": "维基文库顾祖禹《读史方舆纪要》数字转写本。",
+      "readingNote": "中牟县条记官渡，并引《北征记》说明中牟台与汴水的位置。这里用来辨地。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "hhs110",
+      "title": "后汉书",
+      "locator": "志第二十·郡国二·冀州·魏郡",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2605560&title=後漢書/卷110",
+      "edition": "维基文库《后汉书》数字转写本，司马彪《续汉书》志。",
+      "readingNote": "魏郡条下列邺与黎阳。读图时可以在魏郡看到两城的事，再分别查看各城的守方。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "zztj64",
+      "title": "资治通鉴",
+      "locator": "卷六十四·汉纪五十六·建安八年",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2594139&title=資治通鑑/卷064",
+      "edition": "维基文库固定数字转写本，司马光编年记述。",
+      "readingNote": "《通鉴》将袁谭奔平原和据城固守连在一句，可与《武帝纪》所记袁尚解平原之围合读。",
+      "display": "citation-and-project-summary"
+    }
+  ],
+  "events": [
+    {
+      "id": "guandu-standoff",
+      "regionId": "china",
+      "startYear": 200,
+      "endYear": 200,
+      "title": "官渡相持，曹军粮少",
+      "summary": "正月从下邳回师后，曹操在官渡迎战袁绍。两军对峙数月，曹军粮少兵疲，曹操致书荀彧，商量要不要撤回许县。荀彧回信劝他坚持，曹操采纳了他的意见。官渡在中牟一带，汉代中牟属河南尹。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "建安五年春正月，曹操下邳受降后还军段"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "建安五年，秋八月至冬十月，曹操与袁绍相拒于官渡段",
+          "excerpt": "議欲還許"
+        },
+        {
+          "sourceId": "hhs109",
+          "locator": "郡国一，河南尹所属县，中牟条",
+          "excerpt": "中牟"
+        },
+        {
+          "sourceId": "fy47",
+          "locator": "中牟县，官渡城条，引《北征记》",
+          "excerpt": "中牟臺下臨汴水，是為官渡"
+        }
+      ],
+      "notes": [],
+      "previousId": null,
+      "nextId": "wuchao-defeat",
+      "personIds": [
+        "cao-cao",
+        "yuan-shao",
+        "xun-yu"
+      ],
+      "placeIds": [
+        "henan",
+        "guandu"
+      ]
+    },
+    {
+      "id": "wuchao-defeat",
+      "regionId": "china",
+      "startYear": 200,
+      "endYear": 200,
+      "title": "乌巢粮营失守，袁绍渡河北还",
+      "summary": "冬十月，袁绍的谋士许攸投奔曹操，说起淳于琼所领的运粮部队。曹操亲自前往攻破粮营，袁军将领张郃等转而投曹，袁绍与长子袁谭渡河北还。冀州随即有城邑归降。《武帝纪》没有逐一列出城名，下一年袁绍仍能重新征集兵马。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "建安五年冬十月，许攸来奔、淳于琼败、袁绍渡河段",
+          "excerpt": "因說公擊瓊等"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "建安五年冬十月，裴注引《曹瞒传》记袁氏辎重所在",
+          "excerpt": "故市、烏巢"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "建安五年冬十月末，冀州城邑响应段",
+          "excerpt": "多舉城邑降者"
+        }
+      ],
+      "notes": [],
+      "previousId": "guandu-standoff",
+      "nextId": "cangting-runan",
+      "personIds": [
+        "cao-cao",
+        "yuan-shao",
+        "yuan-tan",
+        "xu-you",
+        "chunyu-qiong"
+      ],
+      "placeIds": [
+        "henan",
+        "guandu",
+        "wuchao"
+      ]
+    },
+    {
+      "id": "cangting-runan",
+      "regionId": "china",
+      "startYear": 201,
+      "endYear": 201,
+      "title": "袁绍重收叛郡，曹操南向汝南",
+      "summary": "建安六年四月，曹操在仓亭击败袁绍的一支军队。袁绍回去召集散卒，陆续重取反叛的郡县。同年，曹操回许，又亲自南征。此前奉袁绍之命到汝南的刘备曾与龚都等合兵，听说曹操亲来，便到荆州投奔刘表。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "建安六年夏四月，仓亭战后袁绍收复郡县段",
+          "excerpt": "攻定諸叛郡縣"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "建安六年，九月还许、南征汝南刘备段"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传，刘备复至汝南，至往奔刘表段",
+          "excerpt": "復至汝南"
+        }
+      ],
+      "notes": [],
+      "previousId": "wuchao-defeat",
+      "nextId": "shang-succeeds",
+      "personIds": [
+        "cao-cao",
+        "yuan-shao",
+        "liu-bei"
+      ],
+      "placeIds": [
+        "cangting",
+        "runan"
+      ]
+    },
+    {
+      "id": "shang-succeeds",
+      "regionId": "china",
+      "startYear": 202,
+      "endYear": 202,
+      "title": "袁尚继位，袁谭驻黎阳",
+      "summary": "五月袁绍病死，幼子袁尚继其位。长子袁谭自号车骑将军，军驻黎阳。秋天曹操北征，袁谭向弟弟求援，袁尚把邺城交给审配留守，亲自到黎阳助战。此时兄弟仍能一同御敌，邺城的守将也能指名。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "建安七年夏五月袁绍死，至秋九月曹操北征段",
+          "excerpt": "小子尚代"
+        },
+        {
+          "sourceId": "hhs74b",
+          "locator": "袁谭、袁熙、袁尚传，曹操渡河攻谭段",
+          "excerpt": "尚乃留審配守鄴"
+        },
+        {
+          "sourceId": "hhs110",
+          "locator": "郡国二，冀州魏郡所属县，邺、黎阳条"
+        }
+      ],
+      "notes": [],
+      "previousId": "cangting-runan",
+      "nextId": "approach-ye",
+      "personIds": [
+        "yuan-shao",
+        "yuan-shang",
+        "yuan-tan",
+        "shen-pei",
+        "cao-cao"
+      ],
+      "placeIds": [
+        "wei",
+        "ye",
+        "liyang"
+      ]
+    },
+    {
+      "id": "approach-ye",
+      "regionId": "china",
+      "startYear": 203,
+      "endYear": 203,
+      "title": "曹操进军邺城，五月还许",
+      "summary": "三月曹军击败黎阳城下的袁军，袁谭与袁尚夜间退走。四月曹操推进到邺，五月返回许县，留贾信屯黎阳。《武帝纪》在这一年记的是进军和撤军，直到下一年八月才记曹军入城。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "建安八年春三月至夏五月，曹操进军邺、还许段",
+          "excerpt": "進軍鄴"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "建安九年秋七月袁尚救邺败走，至八月审荣开东门、审配被执段",
+          "excerpt": "鄴定"
+        }
+      ],
+      "notes": [],
+      "previousId": "shang-succeeds",
+      "nextId": "pingyuan-appeal",
+      "personIds": [
+        "cao-cao",
+        "yuan-tan",
+        "yuan-shang"
+      ],
+      "placeIds": [
+        "wei",
+        "liyang",
+        "ye"
+      ]
+    },
+    {
+      "id": "pingyuan-appeal",
+      "regionId": "china",
+      "startYear": 203,
+      "endYear": 203,
+      "title": "平原被围，袁谭遣辛毗求援",
+      "summary": "曹军撤去之后，袁氏兄弟转而相攻。袁谭败走平原，袁尚围攻甚急。袁谭遣辛毗向曹操求救，曹操答应出兵。袁尚听说曹军北上，解了平原之围，回到邺城。下一次曹军围邺时，袁氏兄弟已各自为战。",
+      "sourceRefs": [
+        {
+          "sourceId": "hhs74b",
+          "locator": "袁谭、袁熙、袁尚传，袁谭奔平原、遣辛毗请救段",
+          "excerpt": "遣穎川辛毗詣曹操請救"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "建安八年，袁谭败保平原至冬十月袁尚撤围还邺段"
+        },
+        {
+          "sourceId": "zztj64",
+          "locator": "建安八年，袁尚攻谭、袁谭奔平原段",
+          "excerpt": "譚奔平原，嬰城固守"
+        }
+      ],
+      "notes": [],
+      "previousId": "approach-ye",
+      "nextId": "ye-siege",
+      "personIds": [
+        "yuan-tan",
+        "yuan-shang",
+        "xin-pi",
+        "cao-cao"
+      ],
+      "placeIds": [
+        "pingyuan",
+        "pingyuan-city",
+        "wei",
+        "ye"
+      ]
+    },
+    {
+      "id": "ye-siege",
+      "regionId": "china",
+      "startYear": 204,
+      "endYear": 204,
+      "title": "审配守邺，救兵未能解围",
+      "summary": "二月袁尚再攻袁谭，留下苏由、审配守邺。苏由随后降曹，审配仍在城中。围困延续数月，五月城中发生饥荒，《武帝纪》称饿死者过半。七月袁尚回军救邺，败走中山。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "建安九年二月袁尚攻谭、审配守邺，至五月城中饥馑段",
+          "excerpt": "留蘇由、審配守鄴"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "建安九年秋七月袁尚救邺败走，至八月审荣开东门、审配被执段",
+          "excerpt": "鄴定"
+        }
+      ],
+      "notes": [],
+      "previousId": "pingyuan-appeal",
+      "nextId": "ye-falls",
+      "personIds": [
+        "cao-cao",
+        "yuan-shang",
+        "shen-pei"
+      ],
+      "placeIds": [
+        "wei",
+        "ye"
+      ]
+    },
+    {
+      "id": "ye-falls",
+      "regionId": "china",
+      "startYear": 204,
+      "endYear": 204,
+      "title": "八月邺城开门，九月河北免当年租赋",
+      "summary": "八月，审配的侄子审荣打开自己守的东门，曹军入邺。审配被俘后遭处死。九月，曹操下令免去河北这一年的租赋，汉献帝命他领冀州牧。与此同时，袁谭趁邺城被围时取得甘陵等地，又收纳袁尚部众。邺城的易手有月份可考，河北各地仍须分别看。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "建安九年秋七月袁尚救邺败走，至八月审荣开东门、审配被执段",
+          "excerpt": "鄴定"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "建安九年九月，曹操下令免河北当年租赋、天子命领冀州牧段",
+          "excerpt": "無出今年租賦"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "建安九年，袁谭趁曹操围邺取甘陵等地，收袁尚众段"
+        }
+      ],
+      "notes": [],
+      "previousId": "ye-siege",
+      "nextId": null,
+      "personIds": [
+        "shen-rong",
+        "shen-pei",
+        "cao-cao",
+        "yuan-tan",
+        "yuan-shang"
+      ],
+      "placeIds": [
+        "wei",
+        "ye"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "cao-cao",
+      "name": "曹操",
+      "title": "从官渡率军到邺，建安九年领冀州牧",
+      "milestones": [
+        {
+          "id": "cao-cao-guandu-standoff",
+          "year": 200,
+          "title": "军粮将尽时与荀彧商议守退",
+          "eventId": "guandu-standoff",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安五年，秋八月至冬十月，曹操与袁绍相拒于官渡段",
+              "excerpt": "議欲還許"
+            }
+          ]
+        },
+        {
+          "id": "cao-cao-wuchao-defeat",
+          "year": 200,
+          "title": "率兵击破袁绍的运粮部队",
+          "eventId": "wuchao-defeat",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安五年冬十月，许攸来奔、淳于琼败、袁绍渡河段",
+              "excerpt": "因說公擊瓊等"
+            }
+          ]
+        },
+        {
+          "id": "cao-cao-cangting-runan",
+          "year": 201,
+          "title": "在仓亭击败袁军，此后南征汝南",
+          "eventId": "cangting-runan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安六年夏四月，仓亭战后袁绍收复郡县段",
+              "excerpt": "攻定諸叛郡縣"
+            },
+            {
+              "sourceId": "sgz01",
+              "locator": "建安六年，九月还许、南征汝南刘备段"
+            }
+          ]
+        },
+        {
+          "id": "cao-cao-shang-succeeds",
+          "year": 202,
+          "title": "北征黎阳，遇袁氏兄弟抵抗",
+          "eventId": "shang-succeeds",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安七年夏五月袁绍死，至秋九月曹操北征段",
+              "excerpt": "小子尚代"
+            }
+          ]
+        },
+        {
+          "id": "cao-cao-approach-ye",
+          "year": 203,
+          "title": "进军至邺后回许，留兵屯黎阳",
+          "eventId": "approach-ye",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安八年春三月至夏五月，曹操进军邺、还许段",
+              "excerpt": "進軍鄴"
+            }
+          ]
+        },
+        {
+          "id": "cao-cao-pingyuan-appeal",
+          "year": 203,
+          "title": "应袁谭之请北上",
+          "eventId": "pingyuan-appeal",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安八年，袁谭败保平原至冬十月袁尚撤围还邺段"
+            }
+          ]
+        },
+        {
+          "id": "cao-cao-ye-siege",
+          "year": 204,
+          "title": "围邺，击败袁尚援军",
+          "eventId": "ye-siege",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安九年二月袁尚攻谭、审配守邺，至五月城中饥馑段",
+              "excerpt": "留蘇由、審配守鄴"
+            },
+            {
+              "sourceId": "sgz01",
+              "locator": "建安九年秋七月袁尚救邺败走，至八月审荣开东门、审配被执段",
+              "excerpt": "鄴定"
+            }
+          ]
+        },
+        {
+          "id": "cao-cao-ye-falls",
+          "year": 204,
+          "title": "攻下邺城，下令免河北当年租赋，领冀州牧",
+          "eventId": "ye-falls",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安九年秋七月袁尚救邺败走，至八月审荣开东门、审配被执段",
+              "excerpt": "鄴定"
+            },
+            {
+              "sourceId": "sgz01",
+              "locator": "建安九年九月，曹操下令免河北当年租赋、天子命领冀州牧段",
+              "excerpt": "無出今年租賦"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yuan-shao",
+      "name": "袁绍",
+      "title": "官渡败后继续征集散卒的河北主帅",
+      "milestones": [
+        {
+          "id": "yuan-shao-guandu-standoff",
+          "year": 200,
+          "title": "与曹操相持于官渡",
+          "eventId": "guandu-standoff",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安五年，秋八月至冬十月，曹操与袁绍相拒于官渡段",
+              "excerpt": "議欲還許"
+            }
+          ]
+        },
+        {
+          "id": "yuan-shao-wuchao-defeat",
+          "year": 200,
+          "title": "与长子袁谭渡河北还",
+          "eventId": "wuchao-defeat",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安五年冬十月，许攸来奔、淳于琼败、袁绍渡河段",
+              "excerpt": "因說公擊瓊等"
+            }
+          ]
+        },
+        {
+          "id": "yuan-shao-cangting-runan",
+          "year": 201,
+          "title": "仓亭战后收集散卒，重取反叛郡县",
+          "eventId": "cangting-runan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安六年夏四月，仓亭战后袁绍收复郡县段",
+              "excerpt": "攻定諸叛郡縣"
+            }
+          ]
+        },
+        {
+          "id": "yuan-shao-shang-succeeds",
+          "year": 202,
+          "title": "建安七年五月病卒",
+          "eventId": "shang-succeeds",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安七年夏五月袁绍死，至秋九月曹操北征段",
+              "excerpt": "小子尚代"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xun-yu",
+      "name": "荀彧",
+      "title": "曹操自官渡写信商议军情的谋臣",
+      "milestones": [
+        {
+          "id": "xun-yu-guandu-standoff",
+          "year": 200,
+          "title": "收到曹操来书，劝他坚持相持",
+          "eventId": "guandu-standoff",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安五年，秋八月至冬十月，曹操与袁绍相拒于官渡段",
+              "excerpt": "議欲還許"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xu-you",
+      "name": "许攸",
+      "title": "从袁营投奔曹操的谋士",
+      "milestones": [
+        {
+          "id": "xu-you-wuchao-defeat",
+          "year": 200,
+          "title": "向曹操指出袁军运粮部队所在",
+          "eventId": "wuchao-defeat",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安五年冬十月，许攸来奔、淳于琼败、袁绍渡河段",
+              "excerpt": "因說公擊瓊等"
+            },
+            {
+              "sourceId": "sgz01",
+              "locator": "建安五年冬十月，裴注引《曹瞒传》记袁氏辎重所在",
+              "excerpt": "故市、烏巢"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chunyu-qiong",
+      "name": "淳于琼",
+      "title": "袁绍派出的运粮将领",
+      "milestones": [
+        {
+          "id": "chunyu-qiong-wuchao-defeat",
+          "year": 200,
+          "title": "领兵护送粮运，遭曹操进攻而败",
+          "eventId": "wuchao-defeat",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安五年冬十月，许攸来奔、淳于琼败、袁绍渡河段",
+              "excerpt": "因說公擊瓊等"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liu-bei",
+      "name": "刘备",
+      "title": "从汝南转往荆州的客军首领",
+      "milestones": [
+        {
+          "id": "liu-bei-cangting-runan",
+          "year": 201,
+          "title": "离开汝南，投奔刘表",
+          "eventId": "cangting-runan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz32",
+              "locator": "先主传，刘备复至汝南，至往奔刘表段",
+              "excerpt": "復至汝南"
+            },
+            {
+              "sourceId": "sgz01",
+              "locator": "建安六年，九月还许、南征汝南刘备段"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yuan-tan",
+      "name": "袁谭",
+      "title": "袁绍长子，先守黎阳，后在平原求援",
+      "milestones": [
+        {
+          "id": "yuan-tan-wuchao-defeat",
+          "year": 200,
+          "title": "随父渡河北还",
+          "eventId": "wuchao-defeat",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安五年冬十月，许攸来奔、淳于琼败、袁绍渡河段",
+              "excerpt": "因說公擊瓊等"
+            }
+          ]
+        },
+        {
+          "id": "yuan-tan-shang-succeeds",
+          "year": 202,
+          "title": "自号车骑将军，驻黎阳",
+          "eventId": "shang-succeeds",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安七年夏五月袁绍死，至秋九月曹操北征段",
+              "excerpt": "小子尚代"
+            }
+          ]
+        },
+        {
+          "id": "yuan-tan-approach-ye",
+          "year": 203,
+          "title": "与袁尚从黎阳撤退",
+          "eventId": "approach-ye",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安八年春三月至夏五月，曹操进军邺、还许段",
+              "excerpt": "進軍鄴"
+            }
+          ]
+        },
+        {
+          "id": "yuan-tan-pingyuan-appeal",
+          "year": 203,
+          "title": "退保平原，遣辛毗求救",
+          "eventId": "pingyuan-appeal",
+          "sourceRefs": [
+            {
+              "sourceId": "hhs74b",
+              "locator": "袁谭、袁熙、袁尚传，袁谭奔平原、遣辛毗请救段",
+              "excerpt": "遣穎川辛毗詣曹操請救"
+            }
+          ]
+        },
+        {
+          "id": "yuan-tan-ye-falls",
+          "year": 204,
+          "title": "乘曹操围邺之际攻取甘陵等地，再收袁尚部众",
+          "eventId": "ye-falls",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安九年，袁谭趁曹操围邺取甘陵等地，收袁尚众段"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yuan-shang",
+      "name": "袁尚",
+      "title": "继承袁绍的幼子",
+      "milestones": [
+        {
+          "id": "yuan-shang-shang-succeeds",
+          "year": 202,
+          "title": "接掌父亲部众，命审配守邺，亲援黎阳",
+          "eventId": "shang-succeeds",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安七年夏五月袁绍死，至秋九月曹操北征段",
+              "excerpt": "小子尚代"
+            },
+            {
+              "sourceId": "hhs74b",
+              "locator": "袁谭、袁熙、袁尚传，曹操渡河攻谭段",
+              "excerpt": "尚乃留審配守鄴"
+            }
+          ]
+        },
+        {
+          "id": "yuan-shang-approach-ye",
+          "year": 203,
+          "title": "与兄长从黎阳撤退",
+          "eventId": "approach-ye",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安八年春三月至夏五月，曹操进军邺、还许段",
+              "excerpt": "進軍鄴"
+            }
+          ]
+        },
+        {
+          "id": "yuan-shang-pingyuan-appeal",
+          "year": 203,
+          "title": "围平原，听说曹军北上后撤回邺",
+          "eventId": "pingyuan-appeal",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安八年，袁谭败保平原至冬十月袁尚撤围还邺段"
+            }
+          ]
+        },
+        {
+          "id": "yuan-shang-ye-siege",
+          "year": 204,
+          "title": "回救邺城，败走中山",
+          "eventId": "ye-siege",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安九年秋七月袁尚救邺败走，至八月审荣开东门、审配被执段",
+              "excerpt": "鄴定"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shen-pei",
+      "name": "审配",
+      "title": "袁尚留守邺城的将领",
+      "milestones": [
+        {
+          "id": "shen-pei-shang-succeeds",
+          "year": 202,
+          "title": "袁尚援黎阳时奉命留守邺城",
+          "eventId": "shang-succeeds",
+          "sourceRefs": [
+            {
+              "sourceId": "hhs74b",
+              "locator": "袁谭、袁熙、袁尚传，曹操渡河攻谭段",
+              "excerpt": "尚乃留審配守鄴"
+            }
+          ]
+        },
+        {
+          "id": "shen-pei-ye-siege",
+          "year": 204,
+          "title": "曹军再来围攻时守邺",
+          "eventId": "ye-siege",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安九年二月袁尚攻谭、审配守邺，至五月城中饥馑段",
+              "excerpt": "留蘇由、審配守鄴"
+            }
+          ]
+        },
+        {
+          "id": "shen-pei-ye-falls",
+          "year": 204,
+          "title": "城破时被执，随后遇害",
+          "eventId": "ye-falls",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安九年秋七月袁尚救邺败走，至八月审荣开东门、审配被执段",
+              "excerpt": "鄴定"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xin-pi",
+      "name": "辛毗",
+      "title": "从平原替袁谭求援的使者",
+      "milestones": [
+        {
+          "id": "xin-pi-pingyuan-appeal",
+          "year": 203,
+          "title": "见曹操，传达袁谭的求援请求",
+          "eventId": "pingyuan-appeal",
+          "sourceRefs": [
+            {
+              "sourceId": "hhs74b",
+              "locator": "袁谭、袁熙、袁尚传，袁谭奔平原、遣辛毗请救段",
+              "excerpt": "遣穎川辛毗詣曹操請救"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shen-rong",
+      "name": "审荣",
+      "title": "审配兄长之子，守邺城东门",
+      "milestones": [
+        {
+          "id": "shen-rong-ye-falls",
+          "year": 204,
+          "title": "八月开东门，曹军入城",
+          "eventId": "ye-falls",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz01",
+              "locator": "建安九年秋七月袁尚救邺败走，至八月审荣开东门、审配被执段",
+              "excerpt": "鄴定"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "henan",
+      "name": "河南尹",
+      "kind": "commandery",
+      "parentId": null,
+      "eventIds": [
+        "guandu-standoff",
+        "wuchao-defeat"
+      ],
+      "personIds": [
+        "cao-cao",
+        "yuan-shao",
+        "xun-yu",
+        "xu-you"
+      ]
+    },
+    {
+      "id": "guandu",
+      "name": "官渡",
+      "kind": "site",
+      "parentId": "henan",
+      "eventIds": [
+        "guandu-standoff",
+        "wuchao-defeat"
+      ],
+      "personIds": [
+        "cao-cao",
+        "yuan-shao",
+        "xu-you"
+      ]
+    },
+    {
+      "id": "wuchao",
+      "name": "乌巢",
+      "kind": "site",
+      "parentId": null,
+      "eventIds": [
+        "wuchao-defeat"
+      ],
+      "personIds": [
+        "cao-cao",
+        "chunyu-qiong"
+      ]
+    },
+    {
+      "id": "runan",
+      "name": "汝南郡",
+      "kind": "commandery",
+      "parentId": null,
+      "eventIds": [
+        "cangting-runan"
+      ],
+      "personIds": [
+        "liu-bei",
+        "cao-cao"
+      ]
+    },
+    {
+      "id": "cangting",
+      "name": "仓亭",
+      "kind": "site",
+      "parentId": null,
+      "eventIds": [
+        "cangting-runan"
+      ],
+      "personIds": [
+        "cao-cao",
+        "yuan-shao"
+      ]
+    },
+    {
+      "id": "wei",
+      "name": "魏郡",
+      "kind": "commandery",
+      "parentId": null,
+      "eventIds": [
+        "shang-succeeds",
+        "approach-ye",
+        "pingyuan-appeal",
+        "ye-siege",
+        "ye-falls"
+      ],
+      "personIds": [
+        "yuan-shang",
+        "yuan-tan",
+        "shen-pei",
+        "shen-rong",
+        "cao-cao"
+      ]
+    },
+    {
+      "id": "ye",
+      "name": "邺城",
+      "kind": "city",
+      "parentId": "wei",
+      "eventIds": [
+        "shang-succeeds",
+        "approach-ye",
+        "pingyuan-appeal",
+        "ye-siege",
+        "ye-falls"
+      ],
+      "personIds": [
+        "shen-pei",
+        "shen-rong",
+        "yuan-shang",
+        "cao-cao"
+      ]
+    },
+    {
+      "id": "liyang",
+      "name": "黎阳",
+      "kind": "city",
+      "parentId": "wei",
+      "eventIds": [
+        "shang-succeeds",
+        "approach-ye"
+      ],
+      "personIds": [
+        "yuan-tan",
+        "yuan-shang",
+        "cao-cao"
+      ]
+    },
+    {
+      "id": "pingyuan",
+      "name": "平原郡",
+      "kind": "commandery",
+      "parentId": null,
+      "eventIds": [
+        "pingyuan-appeal"
+      ],
+      "personIds": [
+        "yuan-tan",
+        "yuan-shang",
+        "xin-pi"
+      ]
+    },
+    {
+      "id": "pingyuan-city",
+      "name": "平原城",
+      "kind": "city",
+      "parentId": "pingyuan",
+      "eventIds": [
+        "pingyuan-appeal"
+      ],
+      "personIds": [
+        "yuan-tan",
+        "xin-pi",
+        "yuan-shang"
+      ]
+    }
+  ],
+  "factions": [
+    {
+      "id": "cao-cao-force",
+      "name": "曹操势力"
+    },
+    {
+      "id": "yuan-tan-force",
+      "name": "袁谭势力"
+    },
+    {
+      "id": "yuan-shang-force",
+      "name": "袁尚势力"
+    }
+  ],
+  "controls": [
+    {
+      "id": "liyang-202-yuan-tan",
+      "placeId": "liyang",
+      "factionId": "yuan-tan-force",
+      "year": 202,
+      "kind": "city-garrison",
+      "timeLabel": "袁绍去世后",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "袁谭驻黎阳，自号车骑将军。曹操北渡后，袁尚亲自带兵到黎阳援助兄长。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "建安七年夏五月袁绍死，至秋九月曹操北征段",
+          "excerpt": "小子尚代"
+        },
+        {
+          "sourceId": "hhs74b",
+          "locator": "袁谭、袁熙、袁尚传，曹操渡河攻谭段",
+          "excerpt": "尚乃留審配守鄴"
+        }
+      ]
+    },
+    {
+      "id": "ye-202-shen-pei",
+      "placeId": "ye",
+      "factionId": "yuan-shang-force",
+      "year": 202,
+      "kind": "city-garrison",
+      "timeLabel": "袁尚赴黎阳援兄时",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "袁尚动身前留下审配守邺。",
+      "sourceRefs": [
+        {
+          "sourceId": "hhs74b",
+          "locator": "袁谭、袁熙、袁尚传，曹操渡河攻谭段",
+          "excerpt": "尚乃留審配守鄴"
+        }
+      ]
+    },
+    {
+      "id": "liyang-203-jia-xin",
+      "placeId": "liyang",
+      "factionId": "cao-cao-force",
+      "year": 203,
+      "kind": "city-garrison",
+      "timeLabel": "建安八年五月",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "曹操自邺还许时，留贾信驻屯黎阳。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "建安八年春三月至夏五月，曹操进军邺、还许段",
+          "excerpt": "進軍鄴"
+        }
+      ]
+    },
+    {
+      "id": "pingyuan-203-yuan-tan",
+      "placeId": "pingyuan-city",
+      "factionId": "yuan-tan-force",
+      "year": 203,
+      "kind": "city-garrison",
+      "timeLabel": "袁尚围平原期间",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "袁谭败走平原，受到袁尚围攻，派辛毗求援。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "建安八年，袁谭败保平原至冬十月袁尚撤围还邺段"
+        },
+        {
+          "sourceId": "hhs74b",
+          "locator": "袁谭、袁熙、袁尚传，袁谭奔平原、遣辛毗请救段",
+          "excerpt": "遣穎川辛毗詣曹操請救"
+        },
+        {
+          "sourceId": "zztj64",
+          "locator": "建安八年，袁尚攻谭、袁谭奔平原段",
+          "excerpt": "譚奔平原，嬰城固守"
+        }
+      ]
+    },
+    {
+      "id": "ye-204-shen-pei",
+      "placeId": "ye",
+      "factionId": "yuan-shang-force",
+      "year": 204,
+      "kind": "city-garrison",
+      "timeLabel": "建安九年二月，围城之初",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "袁尚命苏由、审配守邺。苏由降曹后，审配留城守御。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "建安九年二月袁尚攻谭、审配守邺，至五月城中饥馑段",
+          "excerpt": "留蘇由、審配守鄴"
+        }
+      ]
+    },
+    {
+      "id": "ye-204-cao-cao",
+      "placeId": "ye",
+      "factionId": "cao-cao-force",
+      "year": 204,
+      "kind": "city-garrison",
+      "timeLabel": "建安九年八月，东门开启后",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "审荣开东门，曹军入城，审配被俘。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "建安九年秋七月袁尚救邺败走，至八月审荣开东门、审配被执段",
+          "excerpt": "鄴定"
+        }
+      ]
+    }
+  ],
+  "appointments": [],
+  "map": {
+    "geometry": null,
+    "polygonControls": [],
+    "featureLinks": [
+      {
+        "featureId": "河南尹",
+        "placeId": "henan",
+        "years": [
+          200
+        ]
+      },
+      {
+        "featureId": "汝南郡",
+        "placeId": "runan",
+        "years": [
+          201
+        ]
+      },
+      {
+        "featureId": "魏郡",
+        "placeId": "wei",
+        "years": [
+          202,
+          203,
+          204
+        ]
+      },
+      {
+        "featureId": "平原郡",
+        "placeId": "pingyuan",
+        "years": [
+          203
+        ]
+      }
+    ],
+    "coverageNote": "河南尹标出官渡的战场，汝南郡可读刘备的去向。黎阳、平原和邺城的守方按史书记到的城邑列出，周边各县的归属仍须另考。",
+    "timeNote": "两军在官渡决胜于 200 年十月。203 年曹军进抵邺城后撤回，204 年八月才入城。守城、撤军和受任州牧各自系于史书记载的时点。"
+  }
+}

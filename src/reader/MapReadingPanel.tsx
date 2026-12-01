@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, ExternalLink, MapPinned, UserRound } from "lucide-react";
 import type releaseData from "../../data/reader-releases/red-cliffs-208-209.v2.json";
 import { factionForReaderId } from "./factions";
@@ -50,8 +50,9 @@ export function usePublishedRelease(releaseId: string | null) {
   }, [releaseId, attempt]);
   return { release: release?.id === releaseId ? release : null, error, retry: () => setAttempt(n => n + 1) };
 }
-export default function MapReadingPanel({ release, year, placeId, trail, onTrailChange }: {
+export default function MapReadingPanel({ release, year, placeId, trail, onTrailChange, routeNavigation }: {
   release: ReaderRelease; year: number; placeId: string; trail: Panel[]; onTrailChange: (trail: Panel[]) => void;
+  routeNavigation?: ReactNode;
 }) {
   const panels = trail.length ? trail : [{ kind: "place" as const, id: placeId }];
   const current = panels[panels.length - 1];
@@ -89,6 +90,8 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
   }
   const localPhases = phasesForPlace(contextPlace.id);
   const currentPhases = localPhases.filter(phase => phase.year === year);
+  const annualEvents = release.events.filter(event => event.startYear <= year && event.endYear >= year);
+  const annualAppointments = release.appointments.filter(item => item.year === year);
   function refs(items: SourceRef[]) {
     return <ul className="reader-sources">{items.map((ref, i) => <li key={`${ref.sourceId}-${i}`}>
       <button onClick={() => navigate(changeReading(panels, { kind: "source", id: ref.sourceId, locator: ref.locator }))}><BookOpen size={16} /><span>{sourceName(ref.sourceId)}<small>{ref.locator}</small></span><ChevronRight size={16} /></button>
@@ -108,14 +111,19 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
     if (current.kind === "place") {
       const place = release.places.find(p => p.id === current.id);
       const parent = release.places.find(p => p.id === place?.parentId);
-      const children = release.places.filter(p => p.parentId === current.id);
+      const children = release.places.filter(child => child.parentId === current.id && (
+        annualEvents.some(event => child.eventIds.includes(event.id))
+        || currentPhases.some(phase => phase.placeId === child.id)
+        || annualAppointments.some(item => item.placeId === child.id)
+      ));
       if (place) {
-        const events = release.events.filter(e => place.eventIds.includes(e.id) && e.startYear <= year && e.endYear >= year);
+        const events = annualEvents.filter(event => place.eventIds.includes(event.id));
+        const appointments = annualAppointments.filter(item => item.placeId === place.id);
         const eventPeople = new Set(events.flatMap(e => e.personIds));
         const people = peopleById(place.personIds).filter(p => eventPeople.has(p.id)
           || p.milestones.some(m => m.year === year && m.eventId && place.eventIds.includes(m.eventId)));
         const otherPhases = localPhases.filter(phase => phase.year !== year);
-        return <><h2 ref={panelHeading} tabIndex={-1}>{place.name}<span>{place.kind === "city" ? "城邑" : "郡域"}</span></h2>
+        return <><h2 ref={panelHeading} tabIndex={-1}>{place.name}<span>{place.kind === "city" ? "城邑" : place.kind === "site" ? "地点" : "郡域"}</span></h2>
           <p className="reader-intro">{release.scope.description || release.title}</p>
           <div className="reader-place-switch">
             {parent && <button onClick={() => selectPlace(parent.id)}><MapPinned size={16} />回到{parent.name}<ArrowRight size={16} /></button>}
@@ -126,6 +134,10 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
             {otherPhases.length > 0 && <details key={year}><summary>其他年份的驻守记载</summary>{phaseList(otherPhases)}</details>}
             <p className="reader-note">{release.map.timeNote}</p></section>}
           {place.kind === "commandery" && <p className="reader-note">{release.map.coverageNote}</p>}
+          {appointments.length > 0 && <section><h3>这一年的任官记载</h3>{appointments.map(item => <div key={item.id}>
+            <button className="reader-text-link" onClick={() => open("person", item.personId)}>{peopleById([item.personId])[0].name} · {item.title}<ArrowRight size={16} /></button>
+            <p>{item.summary}</p>{refs(item.sourceRefs)}
+          </div>)}</section>}
           {events.length > 0 && <section><h3>这一年的相关事件</h3><ul className="reader-event-list">{events.map(e => <li key={e.id}><button onClick={() => open("event", e.id)}><span><small>{e.startYear === e.endYear ? e.startYear : `${e.startYear}—${e.endYear}`} 年</small>{e.title}</span><ArrowRight size={18} /></button></li>)}</ul></section>}
           {people.length > 0 && <section><h3>{place.name}相关人物</h3>{people.map(person =>
             <button key={person.id} className="reader-person-link" onClick={() => open("person", person.id)}><UserRound size={20} /><span>{person.name}<small>{person.title}</small></span><ArrowRight size={18} /></button>
@@ -152,7 +164,7 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
       if (previous?.kind === "event") references = release.events.find(e => e.id === previous.id)?.sourceRefs ?? [];
       else if (previous?.kind === "person") references = release.people.find(p => p.id === previous.id)?.milestones.flatMap(m => m.sourceRefs) ?? [];
       else if (previous?.kind === "faction") references = currentPhases.filter(c => c.factionId === previous.id).flatMap(c => c.sourceRefs);
-      else references = localPhases.flatMap(c => c.sourceRefs);
+      else references = [...localPhases.flatMap(c => c.sourceRefs), ...annualAppointments.filter(item => item.placeId === contextPlace.id).flatMap(item => item.sourceRefs)];
       const relevant = references.filter(r => r.sourceId === current.id && (!current.locator || r.locator === current.locator));
       if (source) return <><h2 ref={panelHeading} tabIndex={-1}>《{source.title}》</h2><p className="reader-intro">{source.locator}</p><section><h3>本次阅读所据</h3>{relevant.length ? relevant.map((r, i) => <div className="reader-citation" key={i}><p>{r.locator}</p>{r.excerpt && <blockquote>{r.excerpt}</blockquote>}</div>) : <p>{source.locator}</p>}</section>
         <section><h3>版本与阅读提示</h3><p>{source.edition}</p>{source.readingNote && <p className="reader-note">{source.readingNote}</p>}<a className="reader-original" href={source.url} target="_blank" rel="noopener noreferrer">阅读原文<ExternalLink size={16} /><small>新窗口打开</small></a></section></>;
@@ -174,6 +186,6 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
     <nav className="reader-panel-nav" aria-label="阅读位置">
       <button disabled={panels.length <= 1} onClick={() => navigate(panels.slice(0, -1))}><ArrowLeft size={16} />返回</button>
       <button onClick={() => { navigate([]); document.querySelector(".commandery-puzzle-svg")?.scrollIntoView({ block: "center" }); }}>{year} 年 · {mapPlace.name}<MapPinned size={15} /></button>
-    </nav><div className="reader-panel-body">{renderPanel()}</div>
+    </nav><div className="reader-panel-body">{renderPanel()}{routeNavigation}</div>
   </div>;
 }

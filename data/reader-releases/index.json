@@ -24,6 +24,30 @@
       "file": "wancheng-214.v1.json",
       "sha256": "db3675a85bc566a8bfc83b7a19891db1b4cdf519dc132f0c8f9791219d4e01d3",
       "status": "active"
+    },
+    {
+      "id": "red-cliffs-208-209.v3",
+      "file": "red-cliffs-208-209.v3.json",
+      "sha256": "a2b2f2b94c2139f88134abfcdb3cf7446cc7ff06dc6f8c51aa4b5033de258fb4",
+      "status": "active"
+    },
+    {
+      "id": "guandu-200-204.v1",
+      "file": "guandu-200-204.v1.json",
+      "sha256": "0e21066ef1516bf01067a3ceb3822c357857afb39dadb70579be614ee8b44237",
+      "status": "active"
+    },
+    {
+      "id": "fancheng-jiangling-219.v1",
+      "file": "fancheng-jiangling-219.v1.json",
+      "sha256": "049c46a3758e54aa1ea617664d035eefe544c175bf1d844a82d0d06f171baaa0",
+      "status": "active"
+    },
+    {
+      "id": "yiling-221-222.v1",
+      "file": "yiling-221-222.v1.json",
+      "sha256": "1284be7a03a7a1ab05dbe4445e9601ae8547585d1b8f94ebbdcf0433b121cc1a",
+      "status": "active"
     }
   ]
 }

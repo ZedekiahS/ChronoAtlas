@@ -1,0 +1,905 @@
+{
+  "format": "chronoatlas-reader-release/1",
+  "id": "fancheng-jiangling-219.v1",
+  "title": "关羽围樊时，江陵发生了什么？",
+  "releasedOn": "2026-11-30",
+  "scope": {
+    "years": [
+      219
+    ],
+    "regionIds": [
+      "china"
+    ],
+    "timePolicy": "annual-events-and-attested-phases",
+    "description": "建安二十四年，秋天向关羽投降的于禁被送往江陵；入冬，在江陵释放他的却是吕蒙。顺着于禁的去向，对照樊城的围与解、公安和江陵的守将更替。"
+  },
+  "sources": [
+    {
+      "id": "sgz09",
+      "title": "三国志",
+      "locator": "卷九·曹仁传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2274283&title=三國志/卷09#曹仁",
+      "edition": "维基文库固定数字转写本，节引陈寿正文。",
+      "readingNote": "从曹仁还屯樊写到徐晃来援，守军在二者之间始终在城内。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz17",
+      "title": "三国志",
+      "locator": "卷十七·徐晃传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2390639&title=三國志/卷17#徐晃",
+      "edition": "维基文库固定数字转写本，节引陈寿正文。",
+      "readingNote": "本传分别记曹仁守樊、吕常守襄阳，两座城各有守将。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz36",
+      "title": "三国志",
+      "locator": "卷三十六·关羽传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2583383&title=三國志/卷36#關羽",
+      "edition": "维基文库固定数字转写本，节引陈寿正文。",
+      "readingNote": "建安二十四年条记汉水泛溢、于禁投降，并记江陵、公安两城原来的守将。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz47",
+      "title": "三国志",
+      "locator": "卷四十七·吴主传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2602668&title=三國志/卷47#孫權",
+      "edition": "维基文库固定数字转写本，节引陈寿正文。",
+      "readingNote": "建安二十四年条先记被俘兵众送往江陵，后记吕蒙袭公安、入江陵及释放于禁。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz54",
+      "title": "三国志",
+      "locator": "卷五十四·吕蒙传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2387393&title=三國志/卷54#呂蒙",
+      "edition": "维基文库固定数字转写本，节引陈寿正文。",
+      "readingNote": "正文记两名守将归降、吕蒙接管江陵及城内军属与关羽使者的来往。",
+      "display": "citation-and-project-summary"
+    }
+  ],
+  "events": [
+    {
+      "id": "front-and-rear",
+      "regionId": "china",
+      "startYear": 219,
+      "endYear": 219,
+      "title": "关羽北攻，两地守将各在哪里？",
+      "summary": "关羽率军北上，曹仁守樊城，吕常守襄阳城。在关羽身后，南郡太守麋芳驻江陵，将军士仁驻公安。点开襄阳郡和南郡，可以分别找到前线守军和关羽留下的两处守备。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz36",
+          "locator": "关羽传·建安二十四年起兵段",
+          "excerpt": "羽率眾攻曹仁於樊"
+        },
+        {
+          "sourceId": "sgz17",
+          "locator": "徐晃传·樊、襄阳两处守将",
+          "excerpt": "羽圍仁於樊，又圍將軍呂常於襄陽"
+        },
+        {
+          "sourceId": "sgz36",
+          "locator": "关羽传·芳、仁守地段",
+          "excerpt": "南郡太守麋芳在江陵，將軍士仁屯公安"
+        }
+      ],
+      "notes": [],
+      "previousId": null,
+      "nextId": "flood-at-fan",
+      "personIds": [
+        "guan-yu",
+        "cao-ren",
+        "lu-chang",
+        "mi-fang",
+        "shi-ren"
+      ],
+      "placeIds": [
+        "xiangyang-commandery",
+        "fancheng",
+        "xiangyang-city",
+        "nanjun",
+        "jiangling",
+        "gongan"
+      ]
+    },
+    {
+      "id": "flood-at-fan",
+      "regionId": "china",
+      "startYear": 219,
+      "endYear": 219,
+      "title": "秋雨涨汉水，于禁向关羽投降",
+      "summary": "曹操派于禁增援曹仁。连日大雨，汉水漫溢，于禁统率的七军被淹，他向关羽投降。关羽用船把俘虏送往江陵，随后乘船逼近樊城。洪水几乎淹没城墙，曹仁仍带守军留在城内。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz36",
+          "locator": "关羽传·秋雨与七军段",
+          "excerpt": "漢水汎溢，禁所督七軍皆沒。禁降羽"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·建安二十四年汉水暴起段",
+          "excerpt": "送江陵，惟城未拔"
+        },
+        {
+          "sourceId": "sgz09",
+          "locator": "曹仁传·汉水暴溢后城中守备段",
+          "excerpt": "仁人馬數千人守城"
+        }
+      ],
+      "notes": [],
+      "previousId": "front-and-rear",
+      "nextId": "rear-cities-change",
+      "personIds": [
+        "guan-yu",
+        "yu-jin",
+        "cao-ren"
+      ],
+      "placeIds": [
+        "xiangyang-commandery",
+        "fancheng",
+        "nanjun",
+        "jiangling"
+      ]
+    },
+    {
+      "id": "rear-cities-change",
+      "regionId": "china",
+      "startYear": 219,
+      "endYear": 219,
+      "title": "闰月，公安、江陵先后换了守方",
+      "summary": "孙权派吕蒙西进。公安守将士仁归降，随后南郡太守麋芳交出江陵。吕蒙进驻江陵，安抚城中老弱，释放了先前被关羽押到这里的于禁。同一座城，秋天关押曹方的降将，入冬已由孙权的人看守。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·建安二十四年闰月段",
+          "excerpt": "先遣呂蒙襲公安"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·孙权西进、两守将归降段",
+          "excerpt": "士仁、麋芳皆降"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·南郡太守出降段",
+          "excerpt": "蒙據江陵"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·吕蒙入江陵段",
+          "excerpt": "釋於禁之囚"
+        }
+      ],
+      "notes": [],
+      "previousId": "flood-at-fan",
+      "nextId": "siege-lifted",
+      "personIds": [
+        "sun-quan",
+        "lu-meng",
+        "shi-ren",
+        "mi-fang",
+        "yu-jin"
+      ],
+      "placeIds": [
+        "nanjun",
+        "gongan",
+        "jiangling"
+      ]
+    },
+    {
+      "id": "siege-lifted",
+      "regionId": "china",
+      "startYear": 219,
+      "endYear": 219,
+      "title": "徐晃解樊围，关羽退路上的江陵已易手",
+      "summary": "汉水渐落，徐晃从外攻破关羽的围阵，曹仁从城中突围。樊城守住了，曹操后来也称赞徐晃保全了樊、襄阳两城。《关羽传》转向南方叙事时交代，关羽退军之际，孙权已经占据江陵。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz09",
+          "locator": "曹仁传·徐晃来援与关羽退军段",
+          "excerpt": "晃從外擊羽，仁得潰圍出"
+        },
+        {
+          "sourceId": "sgz17",
+          "locator": "徐晃传·战后曹操劳军段",
+          "excerpt": "全樊、襄陽，將軍之功也"
+        },
+        {
+          "sourceId": "sgz36",
+          "locator": "关羽传·徐晃解围与关羽南还段",
+          "excerpt": "權已據江陵"
+        }
+      ],
+      "notes": [],
+      "previousId": "rear-cities-change",
+      "nextId": "jiangling-families",
+      "personIds": [
+        "xu-huang",
+        "cao-ren",
+        "guan-yu",
+        "sun-quan"
+      ],
+      "placeIds": [
+        "xiangyang-commandery",
+        "fancheng",
+        "xiangyang-city",
+        "nanjun",
+        "jiangling"
+      ]
+    },
+    {
+      "id": "jiangling-families",
+      "regionId": "china",
+      "startYear": 219,
+      "endYear": 219,
+      "title": "江陵城内的家书传到退军途中",
+      "summary": "吕蒙占据江陵后下令约束士卒，给城中的病者送药，给饥寒者发放衣粮。关羽在退军途中屡次派人来，使者逐家问候，有的家属亲笔写信报平安。《吕蒙传》把这些往来记在关羽部众失去战意之前。关羽退至麦城，十二月与儿子关平被获。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·关羽使者在城中访视家属段",
+          "excerpt": "家家致問，或手書示信"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·建安二十四年十二月段",
+          "excerpt": "獲羽及其子平"
+        }
+      ],
+      "notes": [],
+      "previousId": "siege-lifted",
+      "nextId": null,
+      "personIds": [
+        "lu-meng",
+        "guan-yu"
+      ],
+      "placeIds": [
+        "nanjun",
+        "jiangling"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "guan-yu",
+      "name": "关羽",
+      "title": "从围樊到南还",
+      "milestones": [
+        {
+          "id": "guan-yu-front-and-rear",
+          "year": 219,
+          "title": "率军围攻曹仁守备的樊城",
+          "eventId": "front-and-rear",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz36",
+              "locator": "关羽传·建安二十四年起兵段",
+              "excerpt": "羽率眾攻曹仁於樊"
+            }
+          ]
+        },
+        {
+          "id": "guan-yu-flood-at-fan",
+          "year": 219,
+          "title": "受于禁之降，将俘虏送往江陵",
+          "eventId": "flood-at-fan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz36",
+              "locator": "关羽传·秋雨与七军段",
+              "excerpt": "漢水汎溢，禁所督七軍皆沒。禁降羽"
+            },
+            {
+              "sourceId": "sgz47",
+              "locator": "吴主传·建安二十四年汉水暴起段",
+              "excerpt": "送江陵，惟城未拔"
+            }
+          ]
+        },
+        {
+          "id": "guan-yu-siege-lifted",
+          "year": 219,
+          "title": "撤离樊城时，江陵已归孙权一方",
+          "eventId": "siege-lifted",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz36",
+              "locator": "关羽传·徐晃解围与关羽南还段",
+              "excerpt": "權已據江陵"
+            }
+          ]
+        },
+        {
+          "id": "guan-yu-jiangling-families",
+          "year": 219,
+          "title": "派人探问江陵城中的将士家属",
+          "eventId": "jiangling-families",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz54",
+              "locator": "吕蒙传·关羽使者在城中访视家属段",
+              "excerpt": "家家致問，或手書示信"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cao-ren",
+      "name": "曹仁",
+      "title": "樊城守将",
+      "milestones": [
+        {
+          "id": "cao-ren-flood-at-fan",
+          "year": 219,
+          "title": "汉水暴涨后留城坚守",
+          "eventId": "flood-at-fan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz09",
+              "locator": "曹仁传·汉水暴溢后城中守备段",
+              "excerpt": "仁人馬數千人守城"
+            }
+          ]
+        },
+        {
+          "id": "cao-ren-siege-lifted",
+          "year": 219,
+          "title": "徐晃从外进击时率军突围",
+          "eventId": "siege-lifted",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz09",
+              "locator": "曹仁传·徐晃来援与关羽退军段",
+              "excerpt": "晃從外擊羽，仁得潰圍出"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lu-chang",
+      "name": "吕常",
+      "title": "襄阳城守将",
+      "milestones": [
+        {
+          "id": "lu-chang-front-and-rear",
+          "year": 219,
+          "title": "驻守襄阳，受关羽包围",
+          "eventId": "front-and-rear",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz17",
+              "locator": "徐晃传·樊、襄阳两处守将",
+              "excerpt": "羽圍仁於樊，又圍將軍呂常於襄陽"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yu-jin",
+      "name": "于禁",
+      "title": "从樊城外的援军到江陵的俘虏",
+      "milestones": [
+        {
+          "id": "yu-jin-flood-at-fan",
+          "year": 219,
+          "title": "七军遇水灾，向关羽投降",
+          "eventId": "flood-at-fan",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz36",
+              "locator": "关羽传·秋雨与七军段",
+              "excerpt": "漢水汎溢，禁所督七軍皆沒。禁降羽"
+            }
+          ]
+        },
+        {
+          "id": "yu-jin-rear-cities-change",
+          "year": 219,
+          "title": "吕蒙入江陵后获释",
+          "eventId": "rear-cities-change",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz47",
+              "locator": "吴主传·吕蒙入江陵段",
+              "excerpt": "釋於禁之囚"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xu-huang",
+      "name": "徐晃",
+      "title": "从外围救援樊城",
+      "milestones": [
+        {
+          "id": "xu-huang-siege-lifted",
+          "year": 219,
+          "title": "进击关羽围军，解樊城之围",
+          "eventId": "siege-lifted",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz09",
+              "locator": "曹仁传·徐晃来援与关羽退军段",
+              "excerpt": "晃從外擊羽，仁得潰圍出"
+            },
+            {
+              "sourceId": "sgz17",
+              "locator": "徐晃传·战后曹操劳军段",
+              "excerpt": "全樊、襄陽，將軍之功也"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sun-quan",
+      "name": "孙权",
+      "title": "遣吕蒙西取关羽后方",
+      "milestones": [
+        {
+          "id": "sun-quan-rear-cities-change",
+          "year": 219,
+          "title": "遣吕蒙袭公安",
+          "eventId": "rear-cities-change",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz47",
+              "locator": "吴主传·建安二十四年闰月段",
+              "excerpt": "先遣呂蒙襲公安"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lu-meng",
+      "name": "吕蒙",
+      "title": "从公安进至江陵",
+      "milestones": [
+        {
+          "id": "lu-meng-rear-cities-change",
+          "year": 219,
+          "title": "受两城守将归降，进驻江陵",
+          "eventId": "rear-cities-change",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz47",
+              "locator": "吴主传·建安二十四年闰月段",
+              "excerpt": "先遣呂蒙襲公安"
+            },
+            {
+              "sourceId": "sgz54",
+              "locator": "吕蒙传·孙权西进、两守将归降段",
+              "excerpt": "士仁、麋芳皆降"
+            },
+            {
+              "sourceId": "sgz47",
+              "locator": "吴主传·南郡太守出降段",
+              "excerpt": "蒙據江陵"
+            }
+          ]
+        },
+        {
+          "id": "lu-meng-jiangling-families",
+          "year": 219,
+          "title": "厚待来使，使其探问将士家属",
+          "eventId": "jiangling-families",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz54",
+              "locator": "吕蒙传·关羽使者在城中访视家属段",
+              "excerpt": "家家致問，或手書示信"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shi-ren",
+      "name": "士仁",
+      "title": "原驻公安的将军",
+      "milestones": [
+        {
+          "id": "shi-ren-front-and-rear",
+          "year": 219,
+          "title": "关羽出军时驻守公安",
+          "eventId": "front-and-rear",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz36",
+              "locator": "关羽传·芳、仁守地段",
+              "excerpt": "南郡太守麋芳在江陵，將軍士仁屯公安"
+            }
+          ]
+        },
+        {
+          "id": "shi-ren-rear-cities-change",
+          "year": 219,
+          "title": "吕蒙西进时归降",
+          "eventId": "rear-cities-change",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz47",
+              "locator": "吴主传·建安二十四年闰月段",
+              "excerpt": "先遣呂蒙襲公安"
+            },
+            {
+              "sourceId": "sgz54",
+              "locator": "吕蒙传·孙权西进、两守将归降段",
+              "excerpt": "士仁、麋芳皆降"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mi-fang",
+      "name": "麋芳",
+      "title": "刘备一方的南郡太守",
+      "milestones": [
+        {
+          "id": "mi-fang-front-and-rear",
+          "year": 219,
+          "title": "关羽出军时驻守江陵",
+          "eventId": "front-and-rear",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz36",
+              "locator": "关羽传·芳、仁守地段",
+              "excerpt": "南郡太守麋芳在江陵，將軍士仁屯公安"
+            }
+          ]
+        },
+        {
+          "id": "mi-fang-rear-cities-change",
+          "year": 219,
+          "title": "向吕蒙交出江陵",
+          "eventId": "rear-cities-change",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz54",
+              "locator": "吕蒙传·孙权西进、两守将归降段",
+              "excerpt": "士仁、麋芳皆降"
+            },
+            {
+              "sourceId": "sgz47",
+              "locator": "吴主传·南郡太守出降段",
+              "excerpt": "蒙據江陵"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "xiangyang-commandery",
+      "name": "襄阳郡",
+      "kind": "commandery",
+      "parentId": null,
+      "eventIds": [
+        "front-and-rear",
+        "flood-at-fan",
+        "siege-lifted"
+      ],
+      "personIds": [
+        "guan-yu",
+        "cao-ren",
+        "lu-chang",
+        "yu-jin",
+        "xu-huang"
+      ]
+    },
+    {
+      "id": "fancheng",
+      "name": "樊城",
+      "kind": "city",
+      "parentId": "xiangyang-commandery",
+      "eventIds": [
+        "front-and-rear",
+        "flood-at-fan",
+        "siege-lifted"
+      ],
+      "personIds": [
+        "guan-yu",
+        "cao-ren",
+        "yu-jin",
+        "xu-huang"
+      ]
+    },
+    {
+      "id": "xiangyang-city",
+      "name": "襄阳城",
+      "kind": "city",
+      "parentId": "xiangyang-commandery",
+      "eventIds": [
+        "front-and-rear",
+        "siege-lifted"
+      ],
+      "personIds": [
+        "lu-chang",
+        "guan-yu",
+        "xu-huang"
+      ]
+    },
+    {
+      "id": "nanjun",
+      "name": "南郡",
+      "kind": "commandery",
+      "parentId": null,
+      "eventIds": [
+        "front-and-rear",
+        "flood-at-fan",
+        "rear-cities-change",
+        "siege-lifted",
+        "jiangling-families"
+      ],
+      "personIds": [
+        "guan-yu",
+        "mi-fang",
+        "shi-ren",
+        "sun-quan",
+        "lu-meng",
+        "yu-jin"
+      ]
+    },
+    {
+      "id": "jiangling",
+      "name": "江陵",
+      "kind": "city",
+      "parentId": "nanjun",
+      "eventIds": [
+        "front-and-rear",
+        "flood-at-fan",
+        "rear-cities-change",
+        "siege-lifted",
+        "jiangling-families"
+      ],
+      "personIds": [
+        "mi-fang",
+        "lu-meng",
+        "guan-yu",
+        "yu-jin",
+        "sun-quan"
+      ]
+    },
+    {
+      "id": "gongan",
+      "name": "公安",
+      "kind": "city",
+      "parentId": "nanjun",
+      "eventIds": [
+        "front-and-rear",
+        "rear-cities-change"
+      ],
+      "personIds": [
+        "shi-ren",
+        "lu-meng",
+        "sun-quan"
+      ]
+    }
+  ],
+  "factions": [
+    {
+      "id": "cao-cao-force",
+      "name": "曹操势力"
+    },
+    {
+      "id": "liu-bei-force",
+      "name": "刘备势力"
+    },
+    {
+      "id": "sun-quan-force",
+      "name": "孙权势力"
+    }
+  ],
+  "controls": [
+    {
+      "id": "fan-besieged",
+      "placeId": "fancheng",
+      "factionId": "cao-cao-force",
+      "year": 219,
+      "kind": "city-garrison",
+      "timeLabel": "秋，汉水暴涨后",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "于禁的援军受淹，曹仁留守城内，城内外交通中断。关羽的围军已能乘船临城。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz09",
+          "locator": "曹仁传·汉水暴溢后城中守备段",
+          "excerpt": "仁人馬數千人守城"
+        },
+        {
+          "sourceId": "sgz36",
+          "locator": "关羽传·秋雨与七军段",
+          "excerpt": "漢水汎溢，禁所督七軍皆沒。禁降羽"
+        }
+      ]
+    },
+    {
+      "id": "fan-relieved",
+      "placeId": "fancheng",
+      "factionId": "cao-cao-force",
+      "year": 219,
+      "kind": "city-garrison",
+      "timeLabel": "水势消退、徐晃来援时",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "徐晃在外围进击，曹仁这才冲出包围。围城、解围两段记载里，城中守方都是曹操部将曹仁。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz09",
+          "locator": "曹仁传·徐晃来援与关羽退军段",
+          "excerpt": "晃從外擊羽，仁得潰圍出"
+        }
+      ]
+    },
+    {
+      "id": "xiangyang-besieged",
+      "placeId": "xiangyang-city",
+      "factionId": "cao-cao-force",
+      "year": 219,
+      "kind": "city-garrison",
+      "timeLabel": "襄樊受围期间",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "关羽围曹仁于樊的同时，又围吕常于襄阳。战后曹操称徐晃保全了这两座城。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz17",
+          "locator": "徐晃传·樊、襄阳两处守将",
+          "excerpt": "羽圍仁於樊，又圍將軍呂常於襄陽"
+        },
+        {
+          "sourceId": "sgz17",
+          "locator": "徐晃传·战后曹操劳军段",
+          "excerpt": "全樊、襄陽，將軍之功也"
+        }
+      ]
+    },
+    {
+      "id": "gongan-before",
+      "placeId": "gongan",
+      "factionId": "liu-bei-force",
+      "year": 219,
+      "kind": "city-garrison",
+      "timeLabel": "关羽北上期间",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "关羽留在公安的将领是士仁。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz36",
+          "locator": "关羽传·芳、仁守地段",
+          "excerpt": "南郡太守麋芳在江陵，將軍士仁屯公安"
+        }
+      ]
+    },
+    {
+      "id": "jiangling-before",
+      "placeId": "jiangling",
+      "factionId": "liu-bei-force",
+      "year": 219,
+      "kind": "city-garrison",
+      "timeLabel": "孙权西进前",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "麋芳以南郡太守身份驻守江陵。关羽俘获的于禁等人被送到这里。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz36",
+          "locator": "关羽传·芳、仁守地段",
+          "excerpt": "南郡太守麋芳在江陵，將軍士仁屯公安"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·建安二十四年汉水暴起段",
+          "excerpt": "送江陵，惟城未拔"
+        }
+      ]
+    },
+    {
+      "id": "gongan-after",
+      "placeId": "gongan",
+      "factionId": "sun-quan-force",
+      "year": 219,
+      "kind": "city-garrison",
+      "timeLabel": "闰月，吕蒙抵达公安",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "孙权派吕蒙先取公安，原守将士仁投降。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·建安二十四年闰月段",
+          "excerpt": "先遣呂蒙襲公安"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·孙权西进、两守将归降段",
+          "excerpt": "士仁、麋芳皆降"
+        }
+      ]
+    },
+    {
+      "id": "jiangling-after",
+      "placeId": "jiangling",
+      "factionId": "sun-quan-force",
+      "year": 219,
+      "kind": "city-garrison",
+      "timeLabel": "吕蒙自公安抵达江陵",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "麋芳交城，吕蒙入据江陵。此前囚在城中的于禁获释。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·孙权西进、两守将归降段",
+          "excerpt": "士仁、麋芳皆降"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·南郡太守出降段",
+          "excerpt": "蒙據江陵"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·吕蒙入江陵段",
+          "excerpt": "釋於禁之囚"
+        }
+      ]
+    }
+  ],
+  "appointments": [
+    {
+      "id": "lu-meng-nanjun-219",
+      "personId": "lu-meng",
+      "placeId": "nanjun",
+      "year": 219,
+      "title": "南郡太守",
+      "summary": "《吕蒙传》将吕蒙受任南郡太守记在关羽败亡之后；吕蒙入据江陵的经过见于传中更早处。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传·战后授官段",
+          "excerpt": "以蒙為南郡太守"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传·南郡太守出降段",
+          "excerpt": "蒙據江陵"
+        }
+      ]
+    }
+  ],
+  "map": {
+    "geometry": null,
+    "polygonControls": [],
+    "featureLinks": [
+      {
+        "featureId": "襄阳郡",
+        "placeId": "xiangyang-commandery"
+      },
+      {
+        "featureId": "南郡",
+        "placeId": "nanjun"
+      }
+    ],
+    "coverageNote": "樊城、襄阳在曹操一方手中解围。南面的公安、江陵则由刘备所部转入孙权一方。各传指明了这几处城邑和守将，郡内其他城邑的交接须另看逐地记载。",
+    "timeNote": "秋雨、闰月据本传系时。徐晃解围见于樊城一线的记载；《关羽传》说明关羽退军时江陵已经易主。两地战事的具体日次未详。"
+  }
+}

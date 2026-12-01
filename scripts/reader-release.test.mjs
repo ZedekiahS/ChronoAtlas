@@ -62,6 +62,64 @@ test("publication rejects missing citations and references to unlisted people or
   }
 });
 
+test("dated feature links reject overlapping or out-of-scope years and keep battle sites distinct from garrisons", () => {
+  const withYears = years => {
+    const data = clone();
+    data.map.featureLinks[0].years = years;
+    return data;
+  };
+  for (const years of [[], [210], ['208'], [208, 208], null]) {
+    assert.throws(() => validateReaderRelease(withYears(years)), /feature year/);
+  }
+  const split = withYears([208]);
+  split.map.featureLinks.push({ ...split.map.featureLinks[0], placeId: 'jiangling', years: [209] });
+  assert.doesNotThrow(() => validateReaderRelease(split));
+  split.map.featureLinks[1].years = [208, 209];
+  assert.throws(() => validateReaderRelease(split), /duplicate feature year/);
+  const withSite = clone();
+  withSite.places.find(place => place.id === 'jiangling').kind = 'site';
+  assert.throws(() => validateReaderRelease(withSite), /not city evidence/);
+});
+
+test("a release map filters places and admissions by the requested year", () => {
+  const id = 'guandu-200-204.v1';
+  const route = '/api/reader/releases/' + id + '/map';
+  const handle = createReaderReleaseHandler(loadReaderReleases(directory));
+  function request(query) {
+    let status, body;
+    const response = { setHeader() {}, writeHead(code) { status = code; }, end(json) { body = JSON.parse(json); } };
+    handle({ method: 'GET' }, response, new URL(route + '?' + query, 'http://localhost'), route);
+    return { status, body };
+  }
+  assert.deepEqual(request('year=200').body.featureLinks.map(link => link.featureId), ['河南尹']);
+  assert.deepEqual(request('year=203').body.featureLinks.map(link => link.featureId), ['魏郡', '平原郡']);
+  assert.equal(request('year=200&featureId=魏郡').status, 404);
+  assert.equal(request('year=204&featureId=魏郡').body.selectedPlaceId, 'wei');
+});
+
+test("the Red Cliffs revision connects Changban and Chaisang with the battle and preserves the attested Jiangling phases", () => {
+  const catalog = loadReaderReleases(directory);
+  const old = catalog.get('red-cliffs-208-209.v2').data;
+  const revised = catalog.get('red-cliffs-208-209.v3').data;
+  const events = revised.events.filter(e => e.regionId === 'china');
+  assert.deepEqual(events.map(e => e.placeIds[0]), ['changban', 'chaisang', 'chibi', 'jiangling']);
+  assert.deepEqual(events[1].placeIds, ['chaisang']);
+  assert.ok(revised.places.find(p => p.id === 'nanjun').eventIds.includes(events[1].id));
+  for (const [i, event] of events.entries()) {
+    assert.equal(event.previousId, events[i - 1]?.id ?? null);
+    assert.equal(event.nextId, events[i + 1]?.id ?? null);
+  }
+  for (const [id, personId, sourceId] of [[0, 'lu-su', 'sgz54-lusu'], [1, 'zhuge-liang', 'sgz35'], [1, 'sun-quan', 'sgz47'], [2, 'huang-gai', 'sgz54']]) {
+    assert.ok(events[id].personIds.includes(personId));
+    assert.ok(events[id].sourceRefs.some(ref => ref.sourceId === sourceId));
+    assert.ok(revised.people.find(p => p.id === personId).milestones.some(m => m.eventId === events[id].id));
+  }
+  assert.deepEqual(revised.controls, old.controls);
+  assert.deepEqual(revised.appointments, old.appointments);
+  assert.deepEqual(revised.map.polygonControls, []);
+  assert.deepEqual(revised.events.filter(e => e.regionId === 'rome'), old.events.filter(e => e.regionId === 'rome'));
+});
+
 test("a fixed version is immutable in memory and changed bytes fail on reload", t => {
   const dir = fixture(t);
   const catalog = loadReaderReleases(dir);

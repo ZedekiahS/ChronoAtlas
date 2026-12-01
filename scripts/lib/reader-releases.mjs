@@ -69,7 +69,7 @@ export function validateReaderRelease(release) {
     }
   }
   for (const place of release.places) {
-    requireValue(text(place.name) && ["city", "commandery"].includes(place.kind), "invalid place");
+    requireValue(text(place.name) && ["city", "commandery", "site"].includes(place.kind), "invalid place");
     links(place.parentId ? [place.parentId] : [], "places");
     links(place.eventIds, "events");
     links(place.personIds, "people");
@@ -94,9 +94,17 @@ export function validateReaderRelease(release) {
     && release.map.polygonControls.length === 0, "polygon publication is not supported by this release format");
   requireValue(text(release.map.coverageNote) && text(release.map.timeNote), "missing map limits");
   requireValue(Array.isArray(release.map.featureLinks), "missing feature links");
+  const linkedYears = new Set();
   release.map.featureLinks.forEach((link) => {
     requireValue(text(link.featureId), "missing feature identity");
     links([link.placeId], "places");
+    const years = link.years === undefined ? release.scope.years : link.years;
+    requireValue(Array.isArray(years) && years.length > 0 && years.every(y => release.scope.years.includes(y)), "invalid feature years");
+    for (const year of years) {
+      const key = link.featureId + "/" + year;
+      requireValue(!linkedYears.has(key), "duplicate feature year: " + key);
+      linkedYears.add(key);
+    }
   });
   return release;
 }
@@ -126,7 +134,7 @@ export function loadReaderReleases(directory) {
   const mapLinks = new Map();
   for (const { data } of loaded.values()) {
     for (const link of data.map.featureLinks) {
-      for (const year of data.scope.years) {
+      for (const year of link.years ?? data.scope.years) {
         mapLinks.set(link.featureId + "/" + year, { featureId: link.featureId, year, releaseId: data.id, placeId: link.placeId });
       }
     }
@@ -192,10 +200,11 @@ export function createReaderReleaseHandler(catalog) {
     if (resource === "map" && objectId === undefined) {
       if (region !== null && region !== "china") return send(404, { error: "No map coverage for this region" });
       const featureId = url.searchParams.get("featureId");
-      const feature = featureId === null ? null : data.map.featureLinks.find((f) => f.featureId === featureId);
+      const featureLinks = data.map.featureLinks.filter(link => year === null || !link.years || link.years.includes(year));
+      const feature = featureId === null ? null : featureLinks.find((f) => f.featureId === featureId);
       if (featureId !== null && !feature) return send(404, { error: "Feature not included in this release" });
       const places = feature ? [feature.placeId, ...data.places.filter((p) => p.parentId === feature.placeId).map((p) => p.id)] : null;
-      return send(200, envelope({ ...data.map, selectedPlaceId: feature?.placeId ?? null,
+      return send(200, envelope({ ...data.map, featureLinks, selectedPlaceId: feature?.placeId ?? null,
         controls: filterControls(data.controls.filter((c) => places === null || places.includes(c.placeId))) }));
     }
     if (["search", "citations"].includes(resource) && objectId === undefined) {

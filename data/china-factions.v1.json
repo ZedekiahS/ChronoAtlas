@@ -73,12 +73,14 @@
     {
       "id": "袁谭",
       "slug": "yuan-tan",
+      "readerFactionId": "yuan-tan-force",
       "kind": "warlord",
       "color": "#b47f4c"
     },
     {
       "id": "袁尚",
       "slug": "yuan-shang",
+      "readerFactionId": "yuan-shang-force",
       "kind": "warlord",
       "color": "#867bad"
     },
