@@ -5400,7 +5400,6 @@ function ChinaCommanderyPuzzleMap({
             <rect width={stripePeriod / 4} height={stripePeriod} fill="#b6bdad" />
           </pattern>
         </defs>
-        <rect x="0" y="0" width="100" height="80" fill="#1a2228" />
 
         {blockEntries.map(({ block }) => {
           const blockPath = pathCache.get(block.id);
