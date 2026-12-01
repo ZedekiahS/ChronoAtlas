@@ -39,7 +39,9 @@ import type { ChinaMapLocation, ChinaMapMode, Panel } from "./reader/navigation"
 import ProvinceAffiliation from "./reader/ProvinceAffiliation";
 import MapControlNotes from "./reader/MapControlNotes";
 import NortheastPeoplesPanel from "./reader/NortheastPeoplesPanel";
-import NortheastMapFill, { NortheastMapNames, northeastLegendFill, northeastPeopleAtPoint } from "./reader/NortheastMapLabels";
+import NortheastMapFill, { NortheastMapNames, northeastLegendFill, northeastNameBounds, northeastPeopleAtPoint } from "./reader/NortheastMapLabels";
+import { selectCommanderyLabels, type LabelRect } from "./reader/commanderyLabels";
+import { commanderyLabelAnchor } from "./reader/commanderyLabelAnchor";
 import FrontierMapFills from "./reader/FrontierMapFills";
 import { frontierAreaAt, frontierAreaFill } from "./reader/frontierAreas";
 import { isNortheastBlock, northeastPeopleId } from "./reader/northeastPeoples";
@@ -5052,53 +5054,6 @@ function mapPlaceName(block: ChinaBlock, annualName?: string) {
   return (annualName ?? block.name).replace(/、+$/, "");
 }
 
-function getCommanderyCentroid(block: ChinaBlock): [number, number] | null {
-  const ring = block.geometry.coordinates[0];
-  if (!ring || ring.length < 4) {
-    return null;
-  }
-
-  const step = Math.max(1, Math.floor(ring.length / 5));
-  let cx = 0;
-  let cy = 0;
-  let count = 0;
-
-  for (let index = 0; index < ring.length; index += step) {
-    const projected = cmdProject(ring[index][0], ring[index][1]);
-    cx += projected[0];
-    cy += projected[1];
-    count += 1;
-  }
-
-  if (count === 0) {
-    return null;
-  }
-
-  return [cx / count, cy / count];
-}
-
-function getCommanderyArea(block: ChinaBlock): number {
-  const ring = block.geometry.coordinates[0];
-  if (!ring || ring.length < 3) {
-    return 0;
-  }
-
-  const projected = ring.map((point) => cmdProject(point[0], point[1]));
-
-  if (projected.length < 3) {
-    return 0;
-  }
-
-  let area = 0;
-  for (let index = 0; index < projected.length; index += 1) {
-    const nextIndex = (index + 1) % projected.length;
-    area += projected[index][0] * projected[nextIndex][1];
-    area -= projected[nextIndex][0] * projected[index][1];
-  }
-
-  return Math.abs(area) / 2;
-}
-
 const PUZZLE_VIEWBOX = "0 0 100 80";
 
 type MapComparisonMode = "off" | "all" | "handovers";
@@ -5124,6 +5079,7 @@ function ChinaMapYearInput({ year, min, max, onSelect, onEdit }: {
 
 function ChinaCommanderyPuzzleMap({
   yearChanges,
+  readingIds,
   comparisonMode,
   onToggleComparison,
   activeBlockId,
@@ -5145,6 +5101,7 @@ function ChinaCommanderyPuzzleMap({
   onSelectProvince,
 }: {
   yearChanges: Map<string, MapYearChange>;
+  readingIds: ReadonlySet<string>;
   comparisonMode: MapComparisonMode;
   onToggleComparison: () => void;
   activeBlockId: string | null;
@@ -5166,6 +5123,16 @@ function ChinaCommanderyPuzzleMap({
   onSelectProvince: (province: string) => void;
 }) {
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const [svgSize, setSvgSize] = useState({ width: 0, height: 0 });
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const observer = new ResizeObserver(([{ contentRect }]) => {
+      setSvgSize({ width: contentRect.width, height: contentRect.height });
+    });
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
   const [tooltip, setTooltip] = useState<{ x: number; y: number; blockId: string } | null>(null);
   const showChanges = comparisonMode !== "off" && colorMode === "faction";
   const activityBlocks = useMemo(() => {
@@ -5177,23 +5144,34 @@ function ChinaCommanderyPuzzleMap({
     }
     return byBlock;
   }, [year]);
-  const viewWidth = Number(puzzleViewBox.split(" ")[2]);
-  const flagScale = viewWidth / 62;
+  const [viewX, viewY, viewWidth, viewHeight] = puzzleViewBox.split(" ").map(Number);
+  // The SVG fits the viewBox with xMidYMid meet; wide and tall screens expose extra map on either side.
+  const unitsPerPixel = svgSize.width && svgSize.height
+    ? Math.max(viewWidth / svgSize.width, viewHeight / svgSize.height) : viewWidth / 640;
+  const labelSize = 12 * unitsPerPixel;
+  const flagScale = Math.min(viewWidth / 62, 7 * unitsPerPixel);
   const stripePeriod = viewWidth / 90;
   const sharedStripePeriod = viewWidth / 56;
-  const labelSize = Math.min(2, viewWidth / 32);
-  const flagLabels = new Map<string, { x: number; y: number; width: number; label: string }>();
-  const orderedActivities = [...activityBlocks].sort(([a], [b]) => Number(b === activeBlockId) - Number(a === activeBlockId));
-  for (const [id, accounts] of orderedActivities) {
-    const block = blockById.get(id);
-    if (!block) continue;
-    const [x, y] = cmdProject(...block.center);
-    const label = accounts[0].group.label.split(" · ").at(-1) ?? accounts[0].group.label;
-    const width = (label.length * 2 + 2) * flagScale;
-    if ([...flagLabels.values()].some(other => Math.abs(other.y - y) < 2.6 * flagScale &&
-      x < other.x + other.width && other.x < x + width)) continue;
-    flagLabels.set(id, { x, y, width, label });
-  }
+  const { flagLabels, flagBounds } = useMemo(() => {
+    const flagLabels = new Map<string, string>();
+    const flagBounds: LabelRect[] = [];
+    const ordered = [...activityBlocks].sort(([a], [b]) => Number(b === activeBlockId) - Number(a === activeBlockId));
+    for (const [id, accounts] of ordered) {
+      const block = blockById.get(id);
+      if (!block) continue;
+      const [x, y] = cmdProject(...block.center);
+      const label = accounts[0].group.label.split(" · ").at(-1) ?? accounts[0].group.label;
+      const colors = new Set(accounts.map(row => row.group.color)).size;
+      const flagRight = x + (1.85 + (colors - 1) * .9) * flagScale;
+      const rect = { left: x - .45 * flagScale, right: flagRight + (label.length * 2 + .3) * flagScale,
+        top: y - 2.6 * flagScale, bottom: y + .45 * flagScale };
+      if (flagBounds.some(other => other.left < rect.right && other.right > rect.left &&
+        other.bottom > rect.top && other.top < rect.bottom)) rect.right = flagRight;
+      else flagLabels.set(id, label);
+      flagBounds.push(rect);
+    }
+    return { flagLabels, flagBounds };
+  }, [activityBlocks, activeBlockId, blockById, flagScale]);
   const mapDrag = useRef<{ x: number; y: number; view: number[]; unit: number } | null>(null);
   const mapMoved = useRef(false);
   const zoomMap = useCallback((scale: number) => {
@@ -5245,32 +5223,28 @@ function ChinaCommanderyPuzzleMap({
   const hasFrontierAreas = blockEntries.some(entry => entry.frontier);
   const borderEdges = useMemo(() => sharedMapEdges(blocks, cmdProject), [blocks]);
 
-  const labelCandidates = useMemo(() =>
-    blockEntries.filter(({ block }) => block.id !== northeastBlock?.id).map(({ block, province, frontier }) => ({
-      id: block.id,
-      name: frontier?.label ?? mapPlaceName(block, province.displayName),
-      isFrontier: Boolean(frontier),
-      laterNameOnly: province.laterNameOnly,
-      area: getCommanderyArea(block),
-      center: getCommanderyCentroid(block),
-    }))
-      .filter(entry => entry.center && entry.area > 0)
-      .sort((left, right) => right.area - left.area), [blockEntries, northeastBlock]);
-
+  const labelAnchors = useMemo(() => new Map(blocks.map(block =>
+    [block.id, cmdProject(...commanderyLabelAnchor(block.center, block.geometry.coordinates))]
+  )), [blocks]);
+  const labelCandidates = useMemo(() => blockEntries.filter(({ block }) => block !== northeastBlock)
+    .map(({ block, province, frontier }) => {
+      const [x, y] = labelAnchors.get(block.id)!;
+      return { id: block.id, canonicalId: block.canonicalBlockId ?? block.id, x, y,
+        name: frontier?.label ?? mapPlaceName(block, province.displayName),
+        isFrontier: Boolean(frontier), laterNameOnly: province.laterNameOnly };
+    }), [blockEntries, labelAnchors, northeastBlock]);
+  const showNortheastNames = Boolean(northeastBlock) && (!selectedController || selectedController === "northeast-peoples");
   const labelEntries = useMemo(() => {
-    const selected = labelCandidates.find(entry => entry.id === activeBlockId);
-    const ordinary = labelCandidates.filter(entry => entry !== selected && !entry.laterNameOnly);
-    const labels: { id: string; name: string; x: number; y: number; halfWidth: number; isFrontier: boolean }[] = [];
-    for (const candidate of selected ? [selected, ...ordinary] : ordinary) {
-      if (!candidate.center) continue;
-      const [x, y] = candidate.center;
-      const halfWidth = Array.from(candidate.name).length * labelSize / 2;
-      if (labels.some(label => Math.abs(label.x - x) < halfWidth + label.halfWidth + labelSize / 4 && Math.abs(label.y - y) < labelSize * 1.25)) continue;
-      labels.push({ id: candidate.id, name: candidate.name, x, y, halfWidth, isFrontier: candidate.isFrontier });
-      if (labels.length === 25) break;
-    }
-    return labels;
-  }, [labelCandidates, activeBlockId, labelSize]);
+    const extraX = Math.max(0, (svgSize.width * unitsPerPixel - viewWidth) / 2);
+    const extraY = Math.max(0, (svgSize.height * unitsPerPixel - viewHeight) / 2);
+    return selectCommanderyLabels(labelCandidates, {
+      bounds: { left: viewX - extraX, right: viewX + viewWidth + extraX,
+        top: viewY - extraY, bottom: viewY + viewHeight + extraY },
+      fontSize: labelSize, zoomedIn: viewWidth <= 60, selectedId: activeBlockId, readingIds,
+      reserved: showNortheastNames ? [...flagBounds, ...northeastNameBounds(year, labelSize)] : flagBounds,
+    });
+  }, [viewX, viewY, viewWidth, viewHeight, svgSize, unitsPerPixel, labelCandidates, labelSize,
+    activeBlockId, readingIds, flagBounds, showNortheastNames, year]);
 
   const yearControllers = useMemo(() => {
     const controllerSet = new Map<string, string>();
@@ -5504,18 +5478,18 @@ function ChinaCommanderyPuzzleMap({
         {borderPath && <path className="cmd-faction-border" d={borderPath} aria-hidden="true" />}
         {handoverSites.map(({ block }) => <path key={block.id} className="cmd-handover-outline" d={pathCache.get(block.id)} aria-hidden="true" />)}
         {activeBlockId && <path className="cmd-selected-outline" d={pathCache.get(activeBlockId)} aria-hidden="true" />}
-        {labelEntries.filter(entry => !activityBlocks.has(entry.id) && (year >= 190 || entry.isFrontier || entry.id === activeBlockId)).map((entry) => (
-          <text
-            className="cmd-label-text"
-            style={{ fontSize: labelSize }}
-            key={`${entry.id}-label`}
-            x={entry.x}
-            y={entry.y + labelSize / 4}
-            textAnchor="middle"
-          >
-            {entry.name}
-          </text>
-        ))}
+        <g aria-hidden="true" pointerEvents="none">
+          {labelEntries.map(({ id, name, x, y, anchorX, anchorY }) => {
+            const dx = anchorX - x, dy = anchorY - y;
+            const distance = Math.max(Math.abs(dx) / (name.length * labelSize / 2), Math.abs(dy) / (labelSize / 2));
+            return <g key={id}>
+              {distance > 1 && <line x1={anchorX} y1={anchorY} x2={x + dx / distance} y2={y + dy / distance}
+                stroke="#e8dcc8" strokeWidth="1" vectorEffect="non-scaling-stroke" />}
+              <text className="cmd-label-text" style={{ fontSize: labelSize }} x={x} y={y}
+                dominantBaseline="central" textAnchor="middle">{name}</text>
+            </g>;
+          })}
+        </g>
         {[...activityBlocks].map(([id, accounts]) => {
           const block = blockById.get(id);
           if (!block) return null;
@@ -5532,13 +5506,12 @@ function ChinaCommanderyPuzzleMap({
                 <path key={color} transform={`translate(${index * .9} 0)`} d="M0-1.8 1.62-1.8 1.22-1.28 1.62-.75 0-.75Z"
                   fill={color} stroke="#282017" strokeWidth=".14" />)}
               {flagLabels.has(id) && <text x={1.85 + (groupColors.length - 1) * .9} y="-.5" className="map-activity-label">
-                {flagLabels.get(id)?.label}
+                {flagLabels.get(id)}
               </text>}
             </g>
           );
         })}
-        {northeastBlock && (!selectedRange || selectedRange === "northeast-peoples") &&
-          <NortheastMapNames year={year} fontSize={labelSize} />}
+        {showNortheastNames && <NortheastMapNames year={year} fontSize={labelSize} />}
       </svg>
 
       {tooltip && tooltipBlock && (
@@ -5603,6 +5576,7 @@ function ChinaCommanderyPuzzleMap({
 
 function ChinaRegionMap({
   yearChanges,
+  readingIds,
   comparisonMode,
   onToggleComparison,
   activeBlockId,
@@ -5628,6 +5602,7 @@ function ChinaRegionMap({
   activeBlockId: string | null;
   blocks: ChinaBlock[];
   cities: ChinaMapLayer["cities"];
+  readingIds: ReadonlySet<string>;
   yearChanges: Map<string, MapYearChange>;
   comparisonMode: MapComparisonMode;
   onToggleComparison: () => void;
@@ -5661,6 +5636,7 @@ function ChinaRegionMap({
   if (mapMode === "commandery") {
     return (
       <ChinaCommanderyPuzzleMap
+        readingIds={readingIds}
         yearChanges={yearChanges}
         comparisonMode={comparisonMode}
         onToggleComparison={onToggleComparison}
@@ -6092,6 +6068,7 @@ function App() {
   const restoringMap = useRef(false);
   // Any block can carry a published reading: the link list says which release covers it this year.
   const readerMapLinks = useReaderMapLinks(page === "china");
+  const readingIds = useMemo(() => new Set(readerMapLinks?.filter(link => link.year === year).map(link => link.featureId)), [readerMapLinks, year]);
   const readerLink = readerLinkForBlock(readerMapLinks, selectedChinaBlockId, year);
   const mapReadingTrail = useMemo(() => readingTrailForBlock(readerMapLinks, readingOrigin, selectedChinaBlockId, year),
     [readerMapLinks, readingOrigin, selectedChinaBlockId, year]);
@@ -14603,6 +14580,7 @@ function App() {
           ) : (
             chinaBlocks.length ? (
               <ChinaRegionMap
+                readingIds={readingIds}
                 yearChanges={chinaYearChanges}
                 comparisonMode={comparisonMode}
                 onToggleComparison={() => {

@@ -30,6 +30,15 @@ export function northeastPeopleAtPoint(x: number, y: number) {
   return areasFrontToBack.find(area => Math.hypot((x - area.x) / area.rx, (y - area.y) / area.ry) <= .78)?.id;
 }
 
+export function northeastNameBounds(year: number, fontSize: number) {
+  return areas.map(area => {
+    const halfWidth = (area.name.length / 2 + .2) * fontSize;
+    const dated = area.events.some(event => event.year === year);
+    return { left: area.x - halfWidth, right: area.x + halfWidth, top: area.y - .65 * fontSize,
+      bottom: area.y + (dated ? 1.5 : .65) * fontSize };
+  });
+}
+
 export function NortheastMapNames({ year, fontSize = 2 }: { year: number; fontSize?: number }) {
   return <g aria-hidden="true" pointerEvents="none">
     {areas.map(area => {
