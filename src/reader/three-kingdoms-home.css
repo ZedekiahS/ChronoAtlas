@@ -1,0 +1,61 @@
+.period-focus {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr);
+  gap: clamp(16px, 3vw, 42px);
+  align-items: start;
+  --focus-ink: #24342f;
+  --focus-muted: #506258;
+  --focus-rule: #b8c4ba;
+  color: var(--focus-ink);
+}
+.period-focus-atlas, .period-focus-reading { min-width: 0; }
+.period-focus-mast, .period-focus-years { padding: 12px 0; }
+.period-focus-mast { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.period-focus-mast h2 { margin: 0; font-size: clamp(24px, 3vw, 40px); font-variant-numeric: tabular-nums; }
+.period-focus-map {
+  position: relative;
+  aspect-ratio: 400 / 175;
+  overflow: hidden;
+  border: 1px solid var(--focus-rule);
+  border-radius: 8px;
+  background: #dce9e6;
+}
+.period-focus-map .overview-base-map .country { fill: #c6c6ac; stroke: none; }
+.period-focus-map .overview-base-map .graticule { stroke: #a2bbb7; stroke-width: .35; }
+.period-focus-map .overview-base-map .sphere { fill: #dce9e6; }
+.period-focus .china { --region-color: #944730; }
+.period-focus .rome { --region-color: #665084; }
+.period-focus-pin {
+  position: absolute;
+  display: flex; align-items: center; gap: 6px;
+  transform: translate(-7px, -50%);
+  background: #fafaf5; color: var(--region-color);
+  border: 1px solid var(--region-color); border-radius: 18px;
+  padding: 4px 9px 4px 4px; font-weight: 700;
+}
+.period-focus-pin::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.period-focus-years { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+.period-focus-years label { font-weight: 700; }
+.period-focus-years span { color: var(--focus-muted); font-size: .85rem; }
+.period-focus-years input, .period-focus-years div { grid-column: 1 / -1; width: 100%; }
+.period-focus-years input { accent-color: #944730; margin: 0; }
+.period-focus-years div { position: relative; min-height: 30px; }
+.period-focus-years button { position: absolute; transform: translateX(-50%); padding: 3px clamp(2px, .5vw, 8px); border: 1px solid transparent; background: transparent; color: inherit; border-radius: 4px; }
+.period-focus-years button:first-child { transform: none; }
+.period-focus-years button:last-child { transform: translateX(-100%); }
+.period-focus-years button[aria-pressed="true"], .period-focus-years button:hover { border-color: var(--focus-rule); font-weight: 700; }
+.period-focus-reading { padding-top: 12px; }
+.period-focus-entry { border-top: 2px solid var(--region-color); padding: 16px 0 20px; }
+.period-focus-entry h3 { display: grid; gap: 4px; color: var(--region-color); font-size: .875rem; margin: 0; }
+.period-focus-entry h3 span { color: var(--focus-ink); font-size: clamp(1.1rem, 2vw, 1.45rem); }
+.period-focus-entry p, .period-focus-note p { color: var(--focus-muted); margin: 9px 0; line-height: 1.65; }
+.period-focus-entry button { display: inline-flex; align-items: center; gap: 6px; border: 0; color: var(--region-color); background: transparent; padding: 4px 0; font-weight: 700; }
+.period-focus-note { border-top: 1px solid var(--focus-rule); padding: 12px 0; font-size: .9rem; }
+.period-focus-note summary { cursor: pointer; font-weight: 650; }
+.period-focus-note a { display: block; width: fit-content; margin: 5px 0; color: inherit; }
+[data-presentation-mode="collector"] .period-focus { --focus-ink: var(--collector-text); --focus-muted: var(--collector-muted); --focus-rule: var(--collector-line); }
+[data-presentation-mode="collector"] .period-focus-entry :is(h3,button) { color: var(--focus-ink); }
+@media (max-width: 780px) {
+  .period-focus { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .period-focus-reading { padding-top: 0; }
+}

@@ -33,6 +33,8 @@ import {
 } from "lucide-react";
 import { CaoFamilyAtlas } from "./CaoFamilyAtlas";
 import ContentGovernanceWorkbench from "./ContentGovernanceWorkbench";
+import ThreeKingdomsHome from "./reader/ThreeKingdomsHome";
+import { focusRange, type FocusRegion } from "./reader/threeKingdomsPeriod";
 import MapReadingPanel, { usePublishedRelease, useReaderMapLinks } from "./reader/MapReadingPanel";
 import { ReadingRouteNeighbors, ReadingRoutePicker } from "./reader/MapReadingRoutes";
 import { focusedReadingView, publishedReadingRoutes, stepKey, type PublishedStep } from "./reader/readingRoutes";
@@ -4655,7 +4657,10 @@ function applyEventImportanceData(data: EventImportanceDataset) {
 function applyPeriodOverviewData(data: FrontendPeriodOverviewDb) {
   overviewYearMin = data.overviewYearMin ?? data.range?.[0] ?? -900;
   overviewYearMax = data.overviewYearMax ?? data.range?.[1] ?? 1912;
-  overviewPeriods = data.periods ?? [];
+  // Older SQLite snapshots predate the corrected title for the 184–280 comparison.
+  overviewPeriods = (data.periods ?? []).map(period =>
+    period.id === "period-190-310" && period.title === "汉末三国与罗马危机前夜"
+      ? { ...period, title: "汉末三国与同期罗马" } : period);
   overviewRegionTimelines = data.regionTimelines ?? [];
   overviewGlobalAnchors = data.globalAnchors ?? [];
   overviewRegionCoordinates = data.regionCoordinates ?? {};
@@ -5839,9 +5844,9 @@ function ChinaRegionMap({
   );
 }
 
-function OverviewWorldMap() {
+function OverviewWorldMap({ viewBox = worldViewBox, decorative = false }: { viewBox?: string; decorative?: boolean } = {}) {
   return (
-    <svg className="overview-base-map" viewBox={worldViewBox} role="img" aria-label="世界粗略底图">
+    <svg className="overview-base-map" viewBox={viewBox} role={decorative ? undefined : "img"} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : "世界粗略底图"}>
       {spherePath && <path className="sphere" d={spherePath} />}
       {graticulePath && <path className="graticule" d={graticulePath} />}
       <g>
@@ -5855,6 +5860,18 @@ function OverviewWorldMap() {
 }
 
 const romanViewBox = "0 0 100 68";
+
+// Use the same projection for the basemap and its two city markers.
+const focusMapFrame = { x: 450, y: 60, width: 400, height: 175 };
+const focusGeography = <OverviewWorldMap viewBox={Object.values(focusMapFrame).join(" ")} decorative />;
+function focusMapAnchor(point: LonLat) {
+  const [x, y] = projection(point)!;
+  return {
+    left: `${100 * (x - focusMapFrame.x) / focusMapFrame.width}%`,
+    top: `${100 * (y - focusMapFrame.y) / focusMapFrame.height}%`,
+  };
+}
+const focusMapAnchors = { china: focusMapAnchor([112.5, 34.7]), rome: focusMapAnchor([12.5, 41.9]) };
 
 function projectRomanPoint([lon, lat]: LonLat) {
   return [((lon + 13) / (49 + 13)) * 100, ((58 - lat) / (58 - 16)) * 68] as [number, number];
@@ -6030,7 +6047,7 @@ function App() {
   const [openTopbarMenu, setOpenTopbarMenu] = useState<TopbarMenu | null>(null);
   const [year, setYear] = useState(initialPlace?.year ?? initialMap?.year ?? 220);
   const [detailPeriodContext, setDetailPeriodContext] = useState<DetailPeriodContext>(() => (initialPlace && window.history.state?.placePeriod) || {
-    title: "汉末三国与罗马危机前夜",
+    title: "汉末三国与同期罗马",
     summary: "当前模板期。中国主叙事从黄巾之乱开始，而不是从 220 年三国政权正式成立才开始。",
     startYear: defaultDetailYearMin,
     endYear: defaultDetailYearMax,
@@ -6043,6 +6060,8 @@ function App() {
   const yearMin = defaultChinaMap ? 184 : detailPeriodContext.startYear;
   const yearMax = defaultChinaMap ? 317 : detailPeriodContext.endYear;
   const [overviewYear, setOverviewYear] = useState(190);
+  const [allPeriodsOpen, setAllPeriodsOpen] = useState(false);
+  const [focusEntryYear, setFocusEntryYear] = useState(208);
   const [overviewTimelineId, setOverviewTimelineId] = useState("china");
   const [query, setQuery] = useState("");
   const [chinaMapMode, setChinaMapMode] = useState<ChinaMapMode>(initialMap?.mapMode ?? "political");
@@ -8894,12 +8913,39 @@ function App() {
   }
 
   function returnToHome() {
+    if (page !== "home" && year >= focusRange.start && year <= focusRange.end) setFocusEntryYear(year);
     setPage("home");
     setSummaryRegion(null);
     setHoveredRegion(null);
     setSelectedChinaBlockId(null);
     setHoveredChinaBlockId(null);
     setSelectedRomanProvinceId(null);
+  }
+
+  function enterFocusMap(region: FocusRegion, entryYear: number) {
+    setFocusEntryYear(entryYear);
+    setYear(entryYear);
+    setOverviewYear(entryYear);
+    setOverviewTimelineId(region);
+    setDetailPeriodContext({
+      title: region === "china" ? "汉末三国" : "三国同期的罗马",
+      summary: "", startYear: focusRange.start, endYear: focusRange.end,
+      timelineId: region, regionId: region, regionLabel: region === "china" ? "中国" : "罗马",
+      color: region === "china" ? "#b45235" : "#705fa3",
+    });
+    setEventCompareStartYear(focusRange.start);
+    setEventCompareEndYear(focusRange.end);
+    setSelectedChinaBlockId(null);
+    if (region === "china") {
+      openChinaMapForPlace();
+    } else {
+      setSelectedRegion("rome");
+      setSummaryRegion(null);
+      setHoveredRegion(null);
+      setHoveredChinaBlockId(null);
+      setSelectedRomanProvinceId(null);
+      setPage("rome");
+    }
   }
 
   function enterOverviewEra(timeline: OverviewRegionTimeline | null, era: OverviewRegionTimelineEra | null, entryYear = overviewYear) {
@@ -9788,8 +9834,9 @@ function App() {
     const y = pad + ((bounds[3] - point[1]) / latSpan) * (height - pad * 2);
     return [x, y] as const;
   };
+  const homeTitle = allPeriodsOpen ? t.pageTitle.home : (locale === "zh" ? "汉末三国与同期罗马" : "Three Kingdoms China and Rome");
   const pageHeadingTitle =
-    page === "rome"
+    page === "home" ? homeTitle : page === "rome"
       ? `${locale === "zh" ? "罗马省份控制" : "Roman Provincial Control"} ${detailPeriodContext.startYear}-${detailPeriodContext.endYear} CE`
       : page === "world"
         ? `${locale === "zh" ? "中国、罗马与萨珊同年对照" : "China, Rome, and Sasanian same-year comparison"}`
@@ -9798,7 +9845,7 @@ function App() {
       ? (locale === "zh" ? "AI 回答记录" : "AI Answer History")
       : (locale === "zh" ? "AI 问答" : "AI Q&A"));
   const previousPageLabel = previousPage
-    ? (previousPage === "rome"
+    ? (previousPage === "home" ? homeTitle : previousPage === "rome"
       ? `${locale === "zh" ? "罗马省份控制" : "Roman Provincial Control"} ${detailPeriodContext.startYear}-${detailPeriodContext.endYear} CE`
       : previousPage === "world"
         ? (locale === "zh" ? "同年对照" : "Same-year comparison")
@@ -10309,7 +10356,8 @@ function App() {
         </button>
         <div className="global-topbar-controls">
           <span className="theme-scope-label">
-            {locale === "zh" ? shellHistoricalTheme.labelZh : shellHistoricalTheme.labelEn}
+            {page === "home" && !allPeriodsOpen ? (locale === "zh" ? "中罗对照" : "China and Rome")
+              : locale === "zh" ? shellHistoricalTheme.labelZh : shellHistoricalTheme.labelEn}
             {presentationMode === "collector" && shellHistoricalTheme.id === "han-cinnabar"
               ? ` · ${chinaArchiveEraLabel}`
               : ""}
@@ -10698,7 +10746,14 @@ function App() {
           </div>
         )}
 
-        {page === "home" ? (
+        {page === "home" && !allPeriodsOpen ? (
+          <ThreeKingdomsHome initialYear={focusEntryYear} locale={locale} geography={focusGeography} anchors={focusMapAnchors}
+            onOpen={enterFocusMap} onBrowseAll={selectedYear => {
+              setFocusEntryYear(selectedYear);
+              setOverviewYear(selectedYear);
+              setAllPeriodsOpen(true);
+            }} />
+        ) : page === "home" ? (
           <section className="overview-stage" aria-label={t.pageTitle.home ?? "World history overview"}>
             <div className="overview-map-panel">
               <div className="overview-map-header">
@@ -10710,6 +10765,10 @@ function App() {
                   <h2>{formatHistoricalYearWithEra(overviewYear)}</h2>
                   <span>{activeOverviewPeriod.title}</span>
                 </div>
+                <button className="back-button" type="button" onClick={() => {
+                  if (overviewYear >= focusRange.start && overviewYear <= focusRange.end) setFocusEntryYear(overviewYear);
+                  setAllPeriodsOpen(false);
+                }}>{locale === "zh" ? "返回三国专题" : "Back to Three Kingdoms"}</button>
                 <button
                   className={`back-button ${activeOverviewTimelineEra?.status === "complete" ? "active" : ""}`}
                   type="button"
