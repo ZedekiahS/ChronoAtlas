@@ -39,6 +39,7 @@ import MapReadingPanel, { usePublishedRelease, useReaderMapLinks } from "./reade
 import { ReadingRouteNeighbors, ReadingRoutePicker } from "./reader/MapReadingRoutes";
 import { focusedReadingView, publishedReadingRoutes, revealMapPoint, stepKey, type PublishedStep } from "./reader/readingRoutes";
 import { chinaMapUrl, chinaPlaceUrl, DEFAULT_MAP_VIEW, findMapPlaceMatches, needsMapHistoryEntry, normalizeMapView, readChinaMapLocation, readChinaPlaceLocation, readerLinkForBlock, readingTrailForBlock } from "./reader/navigation";
+import { attachMapPan } from "./reader/mapPan";
 import type { ChinaMapLocation, ChinaMapMode, Panel, ReaderMapLink } from "./reader/navigation";
 import ProvinceAffiliation from "./reader/ProvinceAffiliation";
 import MapControlNotes from "./reader/MapControlNotes";
@@ -5179,8 +5180,10 @@ function ChinaCommanderyPuzzleMap({
     }
     return { flagLabels, flagBounds };
   }, [activityBlocks, activeBlockId, blockById, flagScale]);
-  const mapDrag = useRef<{ x: number; y: number; view: number[]; unit: number } | null>(null);
-  const mapMoved = useRef(false);
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (svg) return attachMapPan(svg, () => setTooltip(null), setPuzzleViewBox);
+  }, [setPuzzleViewBox]);
   const zoomMap = useCallback((scale: number) => {
     const [x, y, width, height] = puzzleViewBox.split(" ").map(Number);
     const nextWidth = Math.max(8, Math.min(160, width * scale));
@@ -5321,6 +5324,7 @@ function ChinaCommanderyPuzzleMap({
   }, [zoomMap]);
 
   const handleMouseMove = useCallback((event: React.MouseEvent<SVGSVGElement>) => {
+    if (event.buttons) return;
     const element = (event.target as Element).closest("[data-block-id]");
     if (!element) {
       setTooltip(null);
@@ -5376,27 +5380,6 @@ function ChinaCommanderyPuzzleMap({
           const moves: Record<string, number[]> = { ArrowLeft: [-w * .08, 0], ArrowRight: [w * .08, 0], ArrowUp: [0, -h * .08], ArrowDown: [0, h * .08] };
           if (moves[event.key]) { event.preventDefault(); setPuzzleViewBox(normalizeMapView(`${x + moves[event.key][0]} ${y + moves[event.key][1]} ${w} ${h}`)); }
         }}
-        onPointerDown={(event) => {
-          if (event.button !== 0) return;
-          const view = puzzleViewBox.split(" ").map(Number);
-          const rect = event.currentTarget.getBoundingClientRect();
-          mapDrag.current = { x: event.clientX, y: event.clientY, view, unit: Math.max(view[2] / rect.width, view[3] / rect.height) };
-          mapMoved.current = false;
-        }}
-        onPointerMove={(event) => {
-          const drag = mapDrag.current;
-          if (!drag) return;
-          if (!event.buttons) { mapDrag.current = null; mapMoved.current = false; return; }
-          const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-          if (Math.abs(dx) + Math.abs(dy) < 5 && !mapMoved.current) return;
-          mapMoved.current = true; setTooltip(null);
-          event.currentTarget.setPointerCapture(event.pointerId);
-          setPuzzleViewBox(normalizeMapView(`${drag.view[0] - dx * drag.unit} ${drag.view[1] - dy * drag.unit} ${drag.view[2]} ${drag.view[3]}`));
-        }}
-        onPointerUp={() => { mapDrag.current = null; }}
-        onPointerCancel={() => { mapDrag.current = null; mapMoved.current = false; }}
-        onLostPointerCapture={() => { mapDrag.current = null; }}
-        onClickCapture={(event) => { if (mapMoved.current) { event.stopPropagation(); mapMoved.current = false; } }}
         onClick={onClearSummary}
         onWheel={handleWheel}
         onMouseMove={handleMouseMove}

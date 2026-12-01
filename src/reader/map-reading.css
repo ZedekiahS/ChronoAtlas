@@ -113,7 +113,7 @@
   stroke-width: 3px;
   vector-effect: non-scaling-stroke;
 }
-.commandery-puzzle-svg { touch-action:none; }
+.commandery-puzzle-svg { touch-action:none; user-select:none; }
 .main-map-tools { position:absolute; top:12px; right:12px; display:flex; gap:5px; }
 .main-map-tools button { color:#e8dcc8; background:#1a2228; border:1px solid #5a4a34; border-radius:3px; padding:6px 10px; min-height:34px; cursor:pointer; }
 .main-map-location-search { display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin:10px 0; }

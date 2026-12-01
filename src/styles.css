@@ -9025,7 +9025,7 @@ a.source-title-link:hover {
 .app-shell[data-page="china"][data-history-theme="han-cinnabar"] .detail-panel h3,
 .app-shell[data-page="china"][data-history-theme="han-cinnabar"] .detail-panel h4,
 .app-shell[data-page="china"][data-history-theme="han-cinnabar"] .detail-panel strong {
-  color: var(--han-paper);
+  color: var(--han-detail-ink, var(--han-paper));
 }
 
 .app-shell[data-page="china"][data-history-theme="han-cinnabar"] .detail-panel h2 {
@@ -9121,6 +9121,23 @@ a.source-title-link:hover {
 
 .app-shell[data-page="china"][data-history-theme="han-cinnabar"][data-presentation-mode="simple"] .detail-panel {
   gap: 14px;
+}
+
+.app-shell[data-page="china"][data-history-theme="han-cinnabar"] .event-detail > .detail-eyebrow {
+  color: var(--han-gold);
+}
+
+.app-shell[data-page="china"][data-history-theme="han-cinnabar"][data-presentation-mode="simple"] .detail-panel :is(
+  .facts > div, .ai-event-answer-panel, .event-deep-detail, .person-detail-section, .related-list button, .source-item
+) {
+  --han-detail-ink: var(--han-ink);
+  color: var(--han-detail-ink);
+}
+
+.app-shell[data-page="china"][data-history-theme="han-cinnabar"][data-presentation-mode="simple"] .event-detail :is(
+  .facts span, .person-chip small, .evidence-field span
+) {
+  color: #565f66;
 }
 
 .app-shell[data-page="china"][data-history-theme="han-cinnabar"][data-presentation-mode="simple"] .region-detail,
@@ -9595,6 +9612,21 @@ a.source-title-link:hover {
 }
 
 .app-shell[data-page="china"][data-history-theme="han-cinnabar"][data-presentation-mode="collector"] .event-detail .event-detail-result-strip strong {
+  color: var(--han-dossier-text);
+}
+
+.app-shell[data-page="china"][data-history-theme="han-cinnabar"][data-presentation-mode="collector"] .event-detail .person-card :is(
+  .person-card-actions button, .source-mention-head > span, .life-event-year span,
+  .relationship-title > span, .person-event-item > span:first-child
+) {
+  color: var(--han-dossier-gold);
+}
+
+.app-shell[data-page="china"][data-history-theme="han-cinnabar"][data-presentation-mode="collector"] .event-detail .person-card :is(
+  .life-event-year small, .life-event-meta span, .life-event-meta a, .graph-node small,
+  .relationship-counterpart-meta, .relationship-item small, .relationship-sources span,
+  .relationship-sources a, .person-event-item small, .person-event-tags span
+) {
   color: var(--han-dossier-text);
 }
 
