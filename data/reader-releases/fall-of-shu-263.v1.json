@@ -1,0 +1,1032 @@
+{
+  "format": "chronoatlas-reader-release/1",
+  "id": "fall-of-shu-263.v1",
+  "title": "蜀汉灭亡：姜维守住剑阁，成都为何先降？",
+  "releasedOn": "2026-12-01",
+  "scope": {
+    "years": [
+      263
+    ],
+    "regionIds": [
+      "china"
+    ],
+    "timePolicy": "annual-events-and-attested-phases",
+    "description": "姜维守住剑阁，成都为何先降？沿钟会一路从汉中走到关前，再随邓艾从阴平绕向成都。最后去永安，看看降讯传到长江边时，谁还守着城。"
+  },
+  "sources": [
+    {
+      "id": "sgz28",
+      "title": "三国志",
+      "locator": "卷二十八·邓艾传、钟会传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2386518&title=三國志/卷28",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "先看《钟会传》分别列出的汉中围城与取关，再读《邓艾传》十月出阴平一段。传中称江油为“江由”。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz44",
+      "title": "三国志",
+      "locator": "卷四十四·姜维传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=12068919&title=三國志/卷44",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "顺着姜维的行程读。守剑阁、离开剑阁探明成都消息、到涪见钟会，发生在不同地点。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz33",
+      "title": "三国志",
+      "locator": "卷三十三·后主传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2583379&title=三國志/卷33",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "炎兴元年冬的记载保留了刘禅的降书，也交代了使者所到之处及各守军接令的先后。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "jin57",
+      "title": "晋书",
+      "locator": "卷五十七·罗宪传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2413329&title=晉書/卷057",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "传记接连叙述两年的事。先读阎宇西还、罗宪留守，再用吴方纪年核对围城与撤军。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz48",
+      "title": "三国志",
+      "locator": "卷四十八·孙休传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2085142&title=三國志/卷48",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "孙休的年号也叫永安。其七年对应 264 年。吴军二月围攻巴东，七月退兵。",
+      "display": "citation-and-project-summary"
+    },
+    {
+      "id": "sgz32",
+      "title": "三国志",
+      "locator": "卷三十二·先主传",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2583378&title=三國志/卷32",
+      "edition": "维基文库固定数字转写本。",
+      "readingNote": "章武二年条记刘备败退至鱼复、改县名为永安。可与 222 年鱼复地块上的阅读内容对照。",
+      "display": "citation-and-project-summary"
+    }
+  ],
+  "events": [
+    {
+      "id": "yang-an-and-two-cities",
+      "regionId": "china",
+      "startYear": 263,
+      "endYear": 263,
+      "title": "阳安关口失守，汉城与乐城仍被围",
+      "summary": "钟会进入汉中，分兵围住汉城和乐城，又派胡烈等人进攻阳安关口。蜀将蒋舒出降，傅佥战死，关城及其中的粮储落入魏军之手。钟会得知关口已通，绕过仍未拿下的乐城继续向西。汉中地块上，一处已经易手，两座城仍有蜀军据守。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz28",
+          "locator": "《钟会传》景元四年秋，荀恺、李辅分围汉、乐，胡烈取关城及仓谷段",
+          "excerpt": "攻破關城"
+        },
+        {
+          "sourceId": "sgz44",
+          "locator": "《姜维传》景耀六年，蒋舒出降、傅佥战死，钟会攻乐城未克段",
+          "excerpt": "會攻樂城，不能克"
+        }
+      ],
+      "notes": [],
+      "previousId": null,
+      "nextId": "hold-jiange",
+      "personIds": [
+        "zhong-hui",
+        "hu-lie",
+        "fu-qian",
+        "jiang-shu",
+        "jiang-bin",
+        "wang-han"
+      ],
+      "placeIds": [
+        "hanzhong",
+        "yangan",
+        "hancheng",
+        "lecheng"
+      ]
+    },
+    {
+      "id": "hold-jiange",
+      "regionId": "china",
+      "startYear": 263,
+      "endYear": 263,
+      "title": "姜维守住剑阁，钟会停在关前",
+      "summary": "姜维得知阳安关口已失，与张翼、廖化等人会合，退到剑阁列营。钟会致书姜维，姜维没有答复。魏军攻不下险关，粮食又要从远处运来，钟会已经考虑退兵。这时，成都以北还有另一支魏军。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz44",
+          "locator": "《姜维传》诸将合军守剑阁，姜维拒答、钟会考虑退兵段",
+          "excerpt": "列營守險"
+        },
+        {
+          "sourceId": "sgz28",
+          "locator": "《钟会传》姜维得知关城失守，与张翼、廖化会合守剑阁段"
+        }
+      ],
+      "notes": [],
+      "previousId": "yang-an-and-two-cities",
+      "nextId": "yinping-to-jiangyou",
+      "personIds": [
+        "jiang-wei",
+        "zhong-hui",
+        "zhang-yi",
+        "liao-hua"
+      ],
+      "placeIds": [
+        "jiange"
+      ]
+    },
+    {
+      "id": "yinping-to-jiangyou",
+      "regionId": "china",
+      "startYear": 263,
+      "endYear": 263,
+      "title": "邓艾从阴平绕过剑阁，江油守将出降",
+      "summary": "剑阁还在姜维手中，邓艾提出从西侧的阴平绕过去。冬十月，他率兵穿过山谷，险处开道架桥，粮运几乎接不上。抵达江油后，蜀将马邈投降。邓艾由此绕到了剑阁守军的后方，挡在他与成都之间的是诸葛瞻所部。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz28",
+          "locator": "《邓艾传》景元四年冬十月，自阴平越险、到江由受马邈降段",
+          "excerpt": "蜀守將馬邈降"
+        },
+        {
+          "sourceId": "sgz28",
+          "locator": "《邓艾传》诸葛瞻自涪退至绵竹，战死后邓艾进军至雒段"
+        }
+      ],
+      "notes": [],
+      "previousId": "hold-jiange",
+      "nextId": "chengdu-surrenders",
+      "personIds": [
+        "deng-ai",
+        "ma-miao",
+        "zhuge-zhan"
+      ],
+      "placeIds": [
+        "yinping",
+        "jiangyou"
+      ]
+    },
+    {
+      "id": "chengdu-surrenders",
+      "regionId": "china",
+      "startYear": 263,
+      "endYear": 263,
+      "title": "绵竹战败，刘禅在成都降魏",
+      "summary": "诸葛瞻从涪退到绵竹迎战，在这里败死。邓艾进至雒县，刘禅采纳谯周的建议，从成都遣使奉上降书和玺绶。邓艾到达成都城北后，刘禅亲自到魏军营前投降。剑阁的蜀军仍然成建制，先降的是成都的朝廷。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz28",
+          "locator": "《邓艾传》诸葛瞻自涪退至绵竹，战死后邓艾进军至雒段"
+        },
+        {
+          "sourceId": "sgz33",
+          "locator": "《后主传》炎兴元年冬，刘禅用谯周策、遣使奉书，使者在雒县见邓艾段",
+          "excerpt": "降於艾"
+        },
+        {
+          "sourceId": "sgz28",
+          "locator": "《邓艾传》刘禅遣使请降，邓艾至成都受降及约束军士段"
+        }
+      ],
+      "notes": [],
+      "previousId": "yinping-to-jiangyou",
+      "nextId": "order-reaches-jiangwei",
+      "personIds": [
+        "deng-ai",
+        "zhuge-zhan",
+        "liu-shan",
+        "qiao-zhou"
+      ],
+      "placeIds": [
+        "mianzhu",
+        "chengdu"
+      ]
+    },
+    {
+      "id": "order-reaches-jiangwei",
+      "regionId": "china",
+      "startYear": 263,
+      "endYear": 263,
+      "title": "姜维离开剑阁，在涪向钟会投降",
+      "summary": "绵竹失守的消息传来，姜维听到关于刘禅去向的几种不同说法。他撤离剑阁，带兵走广汉郪道查明消息，随后接到刘禅的命令，放下武器，在涪与钟会相见。剑阁防线就此撤去，魏军此前一直没有攻下这道关口。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz44",
+          "locator": "《姜维传》得知绵竹战败后引军探问，奉后主敕令赴涪见钟会段",
+          "excerpt": "詣會於涪軍前"
+        },
+        {
+          "sourceId": "sgz33",
+          "locator": "《后主传》邓艾至城北受降后，诸围守奉刘禅敕令降下段"
+        }
+      ],
+      "notes": [],
+      "previousId": "chengdu-surrenders",
+      "nextId": "luoxian-holds-yongan",
+      "personIds": [
+        "jiang-wei",
+        "liu-shan",
+        "zhong-hui"
+      ],
+      "placeIds": [
+        "jiange",
+        "fu"
+      ]
+    },
+    {
+      "id": "luoxian-holds-yongan",
+      "regionId": "china",
+      "startYear": 263,
+      "endYear": 263,
+      "title": "成都已降，罗宪留守永安",
+      "summary": "沿江向东，就是刘备在 222 年退兵后将鱼复改名的永安。魏军伐蜀时，阎宇奉召西还，罗宪留下守城。成都降讯传来，罗宪安定城中，率部为蜀汉举哀。后来他归魏，抵御吴军。吴军围城与退兵分别见于 264 年二月和七月。这段时间守城的始终是罗宪。",
+      "sourceRefs": [
+        {
+          "sourceId": "jin57",
+          "locator": "《罗宪传》魏伐蜀、召阎宇西还，罗宪留守，成都降后安众举哀段",
+          "excerpt": "憲守永安城"
+        },
+        {
+          "sourceId": "jin57",
+          "locator": "《罗宪传》吴军西上、罗宪归顺并备守，至步协、陆抗攻城段"
+        },
+        {
+          "sourceId": "sgz48",
+          "locator": "《孙休传》永安七年二月，吴军围罗宪，及七月魏军向西陵进兵、陆抗等退兵段"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "《先主传》章武二年，刘备收兵至鱼复，改县名永安段"
+        }
+      ],
+      "notes": [],
+      "previousId": "order-reaches-jiangwei",
+      "nextId": null,
+      "personIds": [
+        "luo-xian",
+        "yan-yu"
+      ],
+      "placeIds": [
+        "yongan"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "zhong-hui",
+      "name": "钟会",
+      "title": "率魏军入汉中，在剑阁受阻，后在涪受姜维降",
+      "milestones": [
+        {
+          "id": "zhong-hui-yang-an-and-two-cities",
+          "year": 263,
+          "title": "分兵围汉城、乐城，遣胡烈攻关",
+          "eventId": "yang-an-and-two-cities",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz28",
+              "locator": "《钟会传》景元四年秋，荀恺、李辅分围汉、乐，胡烈取关城及仓谷段",
+              "excerpt": "攻破關城"
+            }
+          ]
+        },
+        {
+          "id": "zhong-hui-hold-jiange",
+          "year": 263,
+          "title": "与姜维相持于剑阁",
+          "eventId": "hold-jiange",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz44",
+              "locator": "《姜维传》诸将合军守剑阁，姜维拒答、钟会考虑退兵段",
+              "excerpt": "列營守險"
+            }
+          ]
+        },
+        {
+          "id": "zhong-hui-order-reaches-jiangwei",
+          "year": 263,
+          "title": "在涪接受姜维投降",
+          "eventId": "order-reaches-jiangwei",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz44",
+              "locator": "《姜维传》得知绵竹战败后引军探问，奉后主敕令赴涪见钟会段",
+              "excerpt": "詣會於涪軍前"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hu-lie",
+      "name": "胡烈",
+      "title": "受钟会派遣攻取阳安关口的魏将",
+      "milestones": [
+        {
+          "id": "hu-lie-yang-an-and-two-cities",
+          "year": 263,
+          "title": "率前军取得关城与粮储",
+          "eventId": "yang-an-and-two-cities",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz28",
+              "locator": "《钟会传》景元四年秋，荀恺、李辅分围汉、乐，胡烈取关城及仓谷段",
+              "excerpt": "攻破關城"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fu-qian",
+      "name": "傅佥",
+      "title": "蜀汉守将，阳安关口失守时战死",
+      "milestones": [
+        {
+          "id": "fu-qian-yang-an-and-two-cities",
+          "year": 263,
+          "title": "守关作战，关破身死",
+          "eventId": "yang-an-and-two-cities",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz44",
+              "locator": "《姜维传》景耀六年，蒋舒出降、傅佥战死，钟会攻乐城未克段",
+              "excerpt": "會攻樂城，不能克"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jiang-shu",
+      "name": "蒋舒",
+      "title": "与傅佥共同守关的蜀将",
+      "milestones": [
+        {
+          "id": "jiang-shu-yang-an-and-two-cities",
+          "year": 263,
+          "title": "魏军到关口时出降",
+          "eventId": "yang-an-and-two-cities",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz44",
+              "locator": "《姜维传》景耀六年，蒋舒出降、傅佥战死，钟会攻乐城未克段",
+              "excerpt": "會攻樂城，不能克"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jiang-wei",
+      "name": "姜维",
+      "title": "守剑阁的蜀汉大将军，后率军赴涪",
+      "milestones": [
+        {
+          "id": "jiang-wei-hold-jiange",
+          "year": 263,
+          "title": "与张翼等列营，挡住钟会",
+          "eventId": "hold-jiange",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz44",
+              "locator": "《姜维传》诸将合军守剑阁，姜维拒答、钟会考虑退兵段",
+              "excerpt": "列營守險"
+            }
+          ]
+        },
+        {
+          "id": "jiang-wei-order-reaches-jiangwei",
+          "year": 263,
+          "title": "离开剑阁后奉命放下武器",
+          "eventId": "order-reaches-jiangwei",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz44",
+              "locator": "《姜维传》得知绵竹战败后引军探问，奉后主敕令赴涪见钟会段",
+              "excerpt": "詣會於涪軍前"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zhang-yi",
+      "name": "张翼",
+      "title": "与姜维会合的蜀将",
+      "milestones": [
+        {
+          "id": "zhang-yi-hold-jiange",
+          "year": 263,
+          "title": "与诸将同守剑阁",
+          "eventId": "hold-jiange",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz28",
+              "locator": "《钟会传》姜维得知关城失守，与张翼、廖化会合守剑阁段"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liao-hua",
+      "name": "廖化",
+      "title": "退守剑阁的蜀将",
+      "milestones": [
+        {
+          "id": "liao-hua-hold-jiange",
+          "year": 263,
+          "title": "与姜维、张翼合兵拒钟会",
+          "eventId": "hold-jiange",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz28",
+              "locator": "《钟会传》姜维得知关城失守，与张翼、廖化会合守剑阁段"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deng-ai",
+      "name": "邓艾",
+      "title": "率魏军出阴平，在成都接受刘禅投降",
+      "milestones": [
+        {
+          "id": "deng-ai-yinping-to-jiangyou",
+          "year": 263,
+          "title": "穿过阴平险道抵达江油",
+          "eventId": "yinping-to-jiangyou",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz28",
+              "locator": "《邓艾传》景元四年冬十月，自阴平越险、到江由受马邈降段",
+              "excerpt": "蜀守將馬邈降"
+            }
+          ]
+        },
+        {
+          "id": "deng-ai-chengdu-surrenders",
+          "year": 263,
+          "title": "击败诸葛瞻，随后受降",
+          "eventId": "chengdu-surrenders",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz28",
+              "locator": "《邓艾传》诸葛瞻自涪退至绵竹，战死后邓艾进军至雒段"
+            },
+            {
+              "sourceId": "sgz28",
+              "locator": "《邓艾传》刘禅遣使请降，邓艾至成都受降及约束军士段"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ma-miao",
+      "name": "马邈",
+      "title": "江油的蜀汉守将",
+      "milestones": [
+        {
+          "id": "ma-miao-yinping-to-jiangyou",
+          "year": 263,
+          "title": "邓艾军到达时出降",
+          "eventId": "yinping-to-jiangyou",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz28",
+              "locator": "《邓艾传》景元四年冬十月，自阴平越险、到江由受马邈降段",
+              "excerpt": "蜀守將馬邈降"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zhuge-zhan",
+      "name": "诸葛瞻",
+      "title": "在绵竹迎击邓艾的蜀汉卫将军",
+      "milestones": [
+        {
+          "id": "zhuge-zhan-chengdu-surrenders",
+          "year": 263,
+          "title": "率军退到绵竹列阵，战败身死",
+          "eventId": "chengdu-surrenders",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz28",
+              "locator": "《邓艾传》诸葛瞻自涪退至绵竹，战死后邓艾进军至雒段"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liu-shan",
+      "name": "刘禅",
+      "title": "在成都决定降魏的蜀汉皇帝",
+      "milestones": [
+        {
+          "id": "liu-shan-chengdu-surrenders",
+          "year": 263,
+          "title": "派使者奉降书，并到城北军营投降",
+          "eventId": "chengdu-surrenders",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz33",
+              "locator": "《后主传》炎兴元年冬，刘禅用谯周策、遣使奉书，使者在雒县见邓艾段",
+              "excerpt": "降於艾"
+            },
+            {
+              "sourceId": "sgz28",
+              "locator": "《邓艾传》刘禅遣使请降，邓艾至成都受降及约束军士段"
+            }
+          ]
+        },
+        {
+          "id": "liu-shan-order-reaches-jiangwei",
+          "year": 263,
+          "title": "下令姜维等守军投降",
+          "eventId": "order-reaches-jiangwei",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz33",
+              "locator": "《后主传》邓艾至城北受降后，诸围守奉刘禅敕令降下段"
+            },
+            {
+              "sourceId": "sgz44",
+              "locator": "《姜维传》得知绵竹战败后引军探问，奉后主敕令赴涪见钟会段",
+              "excerpt": "詣會於涪軍前"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qiao-zhou",
+      "name": "谯周",
+      "title": "建议刘禅向邓艾投降的蜀臣",
+      "milestones": [
+        {
+          "id": "qiao-zhou-chengdu-surrenders",
+          "year": 263,
+          "title": "成都议降，刘禅采纳其建议",
+          "eventId": "chengdu-surrenders",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz33",
+              "locator": "《后主传》炎兴元年冬，刘禅用谯周策、遣使奉书，使者在雒县见邓艾段",
+              "excerpt": "降於艾"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luo-xian",
+      "name": "罗宪",
+      "title": "守永安的蜀将，成都投降后继续守城",
+      "milestones": [
+        {
+          "id": "luo-xian-luoxian-holds-yongan",
+          "year": 263,
+          "title": "安定城中，率部举哀",
+          "eventId": "luoxian-holds-yongan",
+          "sourceRefs": [
+            {
+              "sourceId": "jin57",
+              "locator": "《罗宪传》魏伐蜀、召阎宇西还，罗宪留守，成都降后安众举哀段",
+              "excerpt": "憲守永安城"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yan-yu",
+      "name": "阎宇",
+      "title": "都督巴东，魏伐蜀时奉召西还",
+      "milestones": [
+        {
+          "id": "yan-yu-luoxian-holds-yongan",
+          "year": 263,
+          "title": "离开永安，由副将罗宪留守",
+          "eventId": "luoxian-holds-yongan",
+          "sourceRefs": [
+            {
+              "sourceId": "jin57",
+              "locator": "《罗宪传》魏伐蜀、召阎宇西还，罗宪留守，成都降后安众举哀段",
+              "excerpt": "憲守永安城"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jiang-bin",
+      "name": "蒋斌",
+      "title": "魏军进汉中时，驻守汉城的蜀将",
+      "milestones": [
+        {
+          "id": "jiang-bin-yang-an-and-two-cities",
+          "year": 263,
+          "title": "守汉城，荀恺率魏军围城",
+          "eventId": "yang-an-and-two-cities",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz28",
+              "locator": "《钟会传》景元四年秋，荀恺、李辅分围汉、乐，胡烈取关城及仓谷段",
+              "excerpt": "攻破關城"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wang-han",
+      "name": "王含",
+      "title": "在乐城抵御魏军的蜀将",
+      "milestones": [
+        {
+          "id": "wang-han-yang-an-and-two-cities",
+          "year": 263,
+          "title": "驻守乐城，被钟会派出的李辅围困",
+          "eventId": "yang-an-and-two-cities",
+          "sourceRefs": [
+            {
+              "sourceId": "sgz28",
+              "locator": "《钟会传》景元四年秋，荀恺、李辅分围汉、乐，胡烈取关城及仓谷段",
+              "excerpt": "攻破關城"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "hanzhong",
+      "name": "汉中郡",
+      "kind": "commandery",
+      "parentId": null,
+      "eventIds": [
+        "yang-an-and-two-cities"
+      ],
+      "personIds": [
+        "zhong-hui",
+        "hu-lie",
+        "jiang-shu",
+        "fu-qian",
+        "jiang-bin",
+        "wang-han"
+      ]
+    },
+    {
+      "id": "yangan",
+      "name": "阳安关城",
+      "kind": "city",
+      "parentId": "hanzhong",
+      "eventIds": [
+        "yang-an-and-two-cities"
+      ],
+      "personIds": [
+        "hu-lie",
+        "jiang-shu",
+        "fu-qian"
+      ]
+    },
+    {
+      "id": "hancheng",
+      "name": "汉城",
+      "kind": "city",
+      "parentId": "hanzhong",
+      "eventIds": [
+        "yang-an-and-two-cities"
+      ],
+      "personIds": [
+        "zhong-hui",
+        "jiang-bin"
+      ]
+    },
+    {
+      "id": "lecheng",
+      "name": "乐城",
+      "kind": "city",
+      "parentId": "hanzhong",
+      "eventIds": [
+        "yang-an-and-two-cities"
+      ],
+      "personIds": [
+        "zhong-hui",
+        "wang-han"
+      ]
+    },
+    {
+      "id": "jiange",
+      "name": "剑阁",
+      "kind": "site",
+      "parentId": null,
+      "eventIds": [
+        "hold-jiange",
+        "order-reaches-jiangwei"
+      ],
+      "personIds": [
+        "jiang-wei",
+        "zhong-hui",
+        "zhang-yi",
+        "liao-hua"
+      ]
+    },
+    {
+      "id": "yinping",
+      "name": "阴平",
+      "kind": "site",
+      "parentId": null,
+      "eventIds": [
+        "yinping-to-jiangyou"
+      ],
+      "personIds": [
+        "deng-ai"
+      ]
+    },
+    {
+      "id": "jiangyou",
+      "name": "江油（江由）",
+      "kind": "city",
+      "parentId": null,
+      "eventIds": [
+        "yinping-to-jiangyou"
+      ],
+      "personIds": [
+        "ma-miao",
+        "deng-ai"
+      ]
+    },
+    {
+      "id": "mianzhu",
+      "name": "绵竹",
+      "kind": "city",
+      "parentId": null,
+      "eventIds": [
+        "chengdu-surrenders"
+      ],
+      "personIds": [
+        "zhuge-zhan",
+        "deng-ai"
+      ]
+    },
+    {
+      "id": "chengdu",
+      "name": "成都",
+      "kind": "city",
+      "parentId": null,
+      "eventIds": [
+        "chengdu-surrenders"
+      ],
+      "personIds": [
+        "liu-shan",
+        "deng-ai",
+        "qiao-zhou"
+      ]
+    },
+    {
+      "id": "fu",
+      "name": "涪",
+      "kind": "city",
+      "parentId": null,
+      "eventIds": [
+        "order-reaches-jiangwei"
+      ],
+      "personIds": [
+        "jiang-wei",
+        "zhong-hui"
+      ]
+    },
+    {
+      "id": "yongan",
+      "name": "永安（鱼复）",
+      "kind": "city",
+      "parentId": null,
+      "eventIds": [
+        "luoxian-holds-yongan"
+      ],
+      "personIds": [
+        "luo-xian",
+        "yan-yu"
+      ]
+    }
+  ],
+  "factions": [
+    {
+      "id": "liu-bei-force",
+      "name": "蜀汉"
+    },
+    {
+      "id": "cao-wei",
+      "name": "曹魏"
+    }
+  ],
+  "controls": [
+    {
+      "id": "yangan-before-assault",
+      "placeId": "yangan",
+      "factionId": "liu-bei-force",
+      "year": 263,
+      "kind": "city-garrison",
+      "timeLabel": "胡烈兵到关前",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "蜀将傅佥、蒋舒原先共守此关。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz28",
+          "locator": "《钟会传》景元四年秋，荀恺、李辅分围汉、乐，胡烈取关城及仓谷段",
+          "excerpt": "攻破關城"
+        },
+        {
+          "sourceId": "sgz44",
+          "locator": "《姜维传》景耀六年，蒋舒出降、傅佥战死，钟会攻乐城未克段",
+          "excerpt": "會攻樂城，不能克"
+        }
+      ]
+    },
+    {
+      "id": "yangan-falls",
+      "placeId": "yangan",
+      "factionId": "cao-wei",
+      "year": 263,
+      "kind": "city-garrison",
+      "timeLabel": "蒋舒出降、傅佥战死后",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "胡烈等人拿下关城，魏军得到了城中存粮。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz28",
+          "locator": "《钟会传》景元四年秋，荀恺、李辅分围汉、乐，胡烈取关城及仓谷段",
+          "excerpt": "攻破關城"
+        },
+        {
+          "sourceId": "sgz44",
+          "locator": "《姜维传》景耀六年，蒋舒出降、傅佥战死，钟会攻乐城未克段",
+          "excerpt": "會攻樂城，不能克"
+        }
+      ]
+    },
+    {
+      "id": "hancheng-besieged",
+      "placeId": "hancheng",
+      "factionId": "liu-bei-force",
+      "year": 263,
+      "kind": "city-garrison",
+      "timeLabel": "魏军围城时",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "荀恺奉钟会之命包围汉城，城内仍由蜀将蒋斌驻守。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz28",
+          "locator": "《钟会传》景元四年秋，荀恺、李辅分围汉、乐，胡烈取关城及仓谷段",
+          "excerpt": "攻破關城"
+        }
+      ]
+    },
+    {
+      "id": "lecheng-besieged",
+      "placeId": "lecheng",
+      "factionId": "liu-bei-force",
+      "year": 263,
+      "kind": "city-garrison",
+      "timeLabel": "阳安关口陷落前后",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "王含驻守乐城。钟会攻城未克，得知阳安关口已下便率军前行。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz28",
+          "locator": "《钟会传》景元四年秋，荀恺、李辅分围汉、乐，胡烈取关城及仓谷段",
+          "excerpt": "攻破關城"
+        },
+        {
+          "sourceId": "sgz44",
+          "locator": "《姜维传》景耀六年，蒋舒出降、傅佥战死，钟会攻乐城未克段",
+          "excerpt": "會攻樂城，不能克"
+        }
+      ]
+    },
+    {
+      "id": "chengdu-before-surrender",
+      "placeId": "chengdu",
+      "factionId": "liu-bei-force",
+      "year": 263,
+      "kind": "city-garrison",
+      "timeLabel": "绵竹战败后、刘禅出降前",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "刘禅仍在成都主持朝议，遣使将降书送到雒县。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz33",
+          "locator": "《后主传》炎兴元年冬，刘禅用谯周策、遣使奉书，使者在雒县见邓艾段",
+          "excerpt": "降於艾"
+        }
+      ]
+    },
+    {
+      "id": "chengdu-wei-arrival",
+      "placeId": "chengdu",
+      "factionId": "cao-wei",
+      "year": 263,
+      "kind": "city-garrison",
+      "timeLabel": "刘禅出城请降后",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "邓艾在城北受降后约束魏军，命刘禅住在原来的宫中。",
+      "sourceRefs": [
+        {
+          "sourceId": "sgz28",
+          "locator": "《邓艾传》刘禅遣使请降，邓艾至成都受降及约束军士段"
+        },
+        {
+          "sourceId": "sgz33",
+          "locator": "《后主传》邓艾至城北受降后，诸围守奉刘禅敕令降下段"
+        }
+      ]
+    },
+    {
+      "id": "yongan-guard",
+      "placeId": "yongan",
+      "factionId": "liu-bei-force",
+      "year": 263,
+      "kind": "city-garrison",
+      "timeLabel": "魏军伐蜀、阎宇西还时",
+      "temporalBasis": "attested-phase",
+      "yearEndEstablished": false,
+      "fullYearEstablished": false,
+      "summary": "罗宪接守永安。获知刘禅投降后，仍由他安定城中并率部举哀。",
+      "sourceRefs": [
+        {
+          "sourceId": "jin57",
+          "locator": "《罗宪传》魏伐蜀、召阎宇西还，罗宪留守，成都降后安众举哀段",
+          "excerpt": "憲守永安城"
+        }
+      ]
+    }
+  ],
+  "appointments": [],
+  "map": {
+    "geometry": null,
+    "polygonControls": [],
+    "featureLinks": [
+      {
+        "featureId": "汉中郡",
+        "placeId": "hanzhong",
+        "years": [
+          263
+        ]
+      },
+      {
+        "featureId": "梓潼郡",
+        "placeId": "jiange",
+        "years": [
+          263
+        ]
+      },
+      {
+        "featureId": "阴平郡",
+        "placeId": "yinping",
+        "years": [
+          263
+        ]
+      },
+      {
+        "featureId": "蜀郡",
+        "placeId": "chengdu",
+        "years": [
+          263
+        ]
+      },
+      {
+        "featureId": "巴东郡",
+        "placeId": "yongan",
+        "years": [
+          263
+        ]
+      }
+    ],
+    "coverageNote": "郡界用来定位城邑与关口。有关一城一关的记载，只能确认该处发生过的事。",
+    "timeNote": "同一年内的驻守变化按先后列出，每条记录对应当时在当地的守军。"
+  }
+}

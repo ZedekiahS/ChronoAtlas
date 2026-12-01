@@ -83,7 +83,9 @@ test('map links open each reading only on its published block and years', () => 
      ['平原郡', 203, 'guandu-200-204.v1', 'pingyuan'],
      ['襄阳郡', 219, 'fancheng-jiangling-219.v1', 'xiangyang-commandery'], ['南郡', 219, 'fancheng-jiangling-219.v1', 'nanjun'],
      ...[221, 222].map(year => ['建平郡', year, 'yiling-221-222.v1', 'zigui']),
-     ['宜都郡', 222, 'yiling-221-222.v1', 'yidu'], ['巴东郡', 222, 'yiling-221-222.v1', 'yufu']]);
+     ['宜都郡', 222, 'yiling-221-222.v1', 'yidu'], ['巴东郡', 222, 'yiling-221-222.v1', 'yufu'],
+     ...[['汉中郡', 'hanzhong'], ['梓潼郡', 'jiange'], ['阴平郡', 'yinping'], ['蜀郡', 'chengdu'], ['巴东郡', 'yongan']]
+       .map(([featureId, placeId]) => [featureId, 263, 'fall-of-shu-263.v1', placeId])]);
   for (const year of [198, 201]) assert.equal(readerLinkForBlock(links, '下邳郡', year), null);
   for (const year of [213, 215]) assert.equal(readerLinkForBlock(links, '庐江郡', year), null);
   assert.equal(readerLinkForBlock(links, '庐江郡-补片', 214), null);

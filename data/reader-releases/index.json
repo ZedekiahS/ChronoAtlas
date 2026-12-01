@@ -48,6 +48,12 @@
       "file": "yiling-221-222.v1.json",
       "sha256": "1284be7a03a7a1ab05dbe4445e9601ae8547585d1b8f94ebbdcf0433b121cc1a",
       "status": "active"
+    },
+    {
+      "id": "fall-of-shu-263.v1",
+      "file": "fall-of-shu-263.v1.json",
+      "sha256": "95dcc367f1e783a390d206eb27d8213b7a2017115b827011074bb31f9a1bff84",
+      "status": "active"
     }
   ]
 }

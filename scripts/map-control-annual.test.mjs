@@ -163,6 +163,20 @@ test('playback marks the two transfers of Xiapi city without filling the surroun
   }
 });
 
+test('fall of Shu playback highlights the captured pass and the capital surrender at their own sites', () => {
+  const changes = mapYearChanges(table, 263);
+  for (const [id, place] of [
+    ['汉中郡', '阳安关口'], ['蜀郡', '成都'], ['梓潼郡', null], ['阴平郡', null], ['巴东郡', null],
+  ]) {
+    assert.deepEqual(mapPeriodAt(id, 262).controllers, ['蜀汉'], id);
+    const change = changes.get(id);
+    assert.equal(change.now.type, 'changing', id);
+    assert.deepEqual(change.now.controllers, [], id);
+    assert.equal(change.kind, place ? 'handover' : 'basis', id);
+    assert.equal(change.now.handoverPlace ?? null, place, id);
+  }
+});
+
 test('the capture of Wan in 214 is local to the southern block; both whole areas remain unassigned afterward', () => {
   const south = '庐江郡', north = '庐江郡-补片';
   const change = mapYearChanges(table, 214).get(south);

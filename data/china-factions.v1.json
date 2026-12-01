@@ -302,6 +302,7 @@
     {
       "id": "曹魏",
       "slug": "cao-wei",
+      "readerFactionId": "cao-wei",
       "kind": "polity",
       "color": "#b0653a",
       "templateTenure": [

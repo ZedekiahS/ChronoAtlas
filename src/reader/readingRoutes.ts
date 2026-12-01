@@ -24,6 +24,13 @@ const routes: ReadingRoute[] = [
     { year: 222, featureId: "建平郡", title: "刘备退经秭归" },
     { year: 222, featureId: "巴东郡", title: "退至鱼复，白帝议和" },
   ] },
+  { title: "蜀汉灭亡 · 从汉中到永安", steps: [
+    { year: 263, featureId: "汉中郡", title: "阳安关口失守，汉、乐二城被围" },
+    { year: 263, featureId: "梓潼郡", title: "姜维守剑阁，钟会受阻" },
+    { year: 263, featureId: "阴平郡", title: "邓艾从阴平绕向江油" },
+    { year: 263, featureId: "蜀郡", title: "绵竹战败，刘禅在成都降魏" },
+    { year: 263, featureId: "巴东郡", title: "成都已降，罗宪仍守永安" },
+  ] },
 ];
 
 export type PublishedStep = RouteStep & ReaderMapLink;
