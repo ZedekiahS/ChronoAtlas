@@ -7,7 +7,7 @@ import { frontierAreaAt, frontierAreaFill } from '../src/reader/frontierAreas.ts
 import { changesForMapYear, mapFactionLabel, mapPeriodAt } from '../src/reader/publishedMapControl.ts';
 import { chinaMapControlDatasets } from './lib/china-map-control-inputs.mjs';
 
-const areaIds = ['鲜卑', '乌孙', '羌胡', '羌、马儿敢、邓麻、象', '濊貊'];
+const areaIds = ['鲜卑', '乌孙', '羌胡', '羌、马儿敢、邓麻、象', '濊貊', '马韩', '辰韩', '弁辰', '州胡', '对马、一支', '倭（九州）', '倭（本州西部、四国）'];
 
 test('each frontier polygon has its own activity color on every map from 184 through the Jin map of 280', () => {
   const years = [];

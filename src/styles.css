@@ -5152,6 +5152,14 @@ h1 {
   transition: fill 0.35s;
 }
 
+.map-mode-commandery .cmd-land-outline {
+  fill: #34403d;
+  pointer-events: none;
+  stroke: rgba(150, 160, 150, 0.45);
+  stroke-linejoin: round;
+  stroke-width: 0.12;
+}
+
 .map-mode-commandery .cmd-gap-fill {
   pointer-events: none;
   stroke: rgba(42, 30, 20, 0.42);
