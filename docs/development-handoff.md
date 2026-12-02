@@ -34,7 +34,7 @@ npm.cmd run db:build
 
 地图和史料阅读无需 AI 密钥。开发 AI 问答时再按 `.env.example` 配置自己的服务凭据。如果用本地 `.env` 保存配置，第一个终端改用 `node --env-file=.env --no-warnings scripts/history-api-server.mjs`。
 
-**4. 确认新机读到了地图数据。** 在第三个 PowerShell 终端运行下列两行。第一行应返回 `True`，第二行在此基线应返回 `157`。
+**4. 确认新机读到了地图数据。** 在第三个 PowerShell 终端运行下列两行。第一行应返回 `True`。第二行在用当前公开种子新建的库上应返回 `164`，其中包括三韩、州胡和倭的七个新地块。2026-11-28 的原始换机快照返回 `157`。
 
 ```powershell
 (Invoke-RestMethod 'http://127.0.0.1:5173/api/health').ok
