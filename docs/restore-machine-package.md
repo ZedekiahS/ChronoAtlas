@@ -1,46 +1,30 @@
 # 新电脑接入旧机工作包
 
-旧机完整工作包是私有仓库 `ZedekiahS/ChronoAtlas-transfer` 中标签 `transfer-20261128` 下的 **ChronoAtlas-transfer-20261128.zip**。文件约 188 MiB，解压约 1.12 GiB。新电脑需要 Windows PowerShell、Git、Node.js 24 和 GitHub CLI。登录有该私库读取权限的 GitHub 账号即可下载。[私有 Release 附件页](https://github.com/ZedekiahS/ChronoAtlas-transfer/releases/tag/transfer-20261128) · [GitHub CLI 安装](https://cli.github.com/)
+旧机的两个 ZIP 保存在备份电脑的 `S:\Project\ChronoAtlasBackup`。换机时通过私人存储把两个文件一起复制到新电脑，并将下面的 `$backupDir` 改为实际目录。主包约 188 MiB，解压约 1.12 GiB，包含旧机数据库和草稿。补充包另存了地图数据和静态 API 导出脚本。新电脑需要 Windows PowerShell、Git 和 Node.js 24。
 
-**给新电脑 Codex 的第一句话**可以写成：“请克隆 `https://github.com/ZedekiahS/ChronoAtlas.git` 的 `codex/map-review-184-317` 分支，按 AGENTS.md 下载并恢复旧机工作，启动原地图，验证旧库、导入草稿和人物索引。”
+## 1. 核对两个 ZIP，准备恢复目录
 
-## 1. 准备仓库和 ZIP
-
-在同一个 PowerShell 窗口顺序执行下面的命令。`$repo` 指向项目目录；已有其他开发工作时，可以换一个新目录克隆。ZIP 和解压目录放在仓库之外。
+在同一个 PowerShell 窗口执行下面的命令。ZIP 和解压目录应放在项目目录之外。要复原 2026-11-28 的工作现场，在专用目录创建干净克隆，并检出包内记录的 Git 基线。已有日常开发目录可继续独立使用。
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$repo = Join-Path $HOME 'ChronoAtlas'
+$backupDir = 'S:\Project\ChronoAtlasBackup'
+$zip = Join-Path $backupDir 'ChronoAtlas-transfer-20261128.zip'
+$supplement = Join-Path $backupDir 'ChronoAtlas-supplement-20261128.zip'
+if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne '1FCB9A3CB029AE010E2857A439234AE79789AAD377CFB667C5A0FC8D1D70CF8C') { throw 'Main ZIP checksum mismatch' }
+if ((Get-FileHash -LiteralPath $supplement -Algorithm SHA256).Hash -ne 'C562A10AC8D9FEA944A8D7596E10CB4B9463A5E8486A139E1E8BFB99CBB5FD38') { throw 'Supplement ZIP checksum mismatch' }
+
+$repo = Join-Path $HOME 'ChronoAtlas-recovery-20261128'
 if (-not (Test-Path -LiteralPath $repo)) {
-    git clone --branch codex/map-review-184-317 https://github.com/ZedekiahS/ChronoAtlas.git $repo
+    git clone --no-checkout https://github.com/ZedekiahS/ChronoAtlas.git $repo
     if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
+    git -C $repo switch -c recovery-20261128 5f4561f5ba6237177b5de8f9984d750a28d2596f
+    if ($LASTEXITCODE -ne 0) { throw 'Recovery baseline checkout failed' }
 }
 git -C $repo status --short --branch
 if ($LASTEXITCODE -ne 0) { throw 'Check the repository path' }
-$name = 'ChronoAtlas-transfer-20261128.zip'
-$downloads = Join-Path $HOME 'Downloads'
-$null = [IO.Directory]::CreateDirectory($downloads)
-$zip = Join-Path $downloads $name
+
 $unpacked = Join-Path $HOME 'ChronoAtlas-transfer-20261128'
-```
-
-下载命令固定了仓库、标签和附件名。首次登录按 GitHub 弹出的页面授权。下载遇到 404 时，确认当前账号可以打开上方私有 Release 页面。已有同名 ZIP 时直接比对整包 SHA-256；如摘要不符，先把原文件移到其他位置，再执行下载。
-
-```powershell
-$expected = '1FCB9A3CB029AE010E2857A439234AE79789AAD377CFB667C5A0FC8D1D70CF8C'
-$candidate = $zip
-if (-not (Test-Path -LiteralPath $zip)) {
-    gh auth status --hostname github.com
-    if ($LASTEXITCODE -ne 0) {
-        gh auth login --hostname github.com --git-protocol https --web
-        if ($LASTEXITCODE -ne 0) { throw 'GitHub login failed' }
-    }
-    $candidate = Join-Path $downloads ([guid]::NewGuid().ToString() + '.part')
-    gh release download transfer-20261128 --repo ZedekiahS/ChronoAtlas-transfer --pattern $name --output $candidate
-    if ($LASTEXITCODE -ne 0) { throw 'Private release download failed' }
-}
-if ((Get-FileHash -LiteralPath $candidate -Algorithm SHA256).Hash -ne $expected) { throw 'ZIP checksum mismatch' }
-if ($candidate -ne $zip) { [IO.File]::Move($candidate, $zip) }
 if (-not (Test-Path -LiteralPath $unpacked)) {
     $staging = $unpacked + '-' + [guid]::NewGuid().ToString()
     Expand-Archive -LiteralPath $zip -DestinationPath $staging
@@ -50,7 +34,7 @@ if (-not (Test-Path -LiteralPath $unpacked)) {
 
 ## 2. 先预检，再恢复
 
-先核对恢复脚本与清单，随后由预检校验目录内的每个文件和目标仓库中的待写路径。重复接入时可复用同一解压目录。若原目录的脚本或清单校验失败，请给 `$unpacked` 指定一个新路径，从上面的解压步骤重试。包的 Git 基线为 `5f4561f`，包含本说明的后续提交可用。执行策略参数只对本次启动的 PowerShell 进程生效。
+先核对恢复脚本与清单，随后由预检校验目录内的每个文件和目标仓库中的待写路径。重复接入时可复用同一解压目录。若原目录的脚本或清单校验失败，请给 `$unpacked` 指定一个新路径，从上面的解压步骤重试。包的 Git 基线为 `5f4561f`。如果预检报告种子文件与新提交冲突，请在新的专用目录按第 1 步检出该基线。执行策略参数只对本次启动的 PowerShell 进程生效。
 
 ```powershell
 $restore = Join-Path $unpacked 'restore.ps1'
@@ -66,6 +50,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Restore stopped; resolve the reported conflict
 全新克隆会接入 **77 个文件**，包括 SQLite、40 个导入草稿、两份地图数据备份、人物索引与主题、产品规划、设计和核查文档、未推送的代码和种子差异。恢复后 Git 显示本地修改是预期结果。两张仅存在于审核分支的辽东截图也会保留。
 
 **记下脚本打印的 `Database for this transfer`。** 新克隆会使用 `db/chronoatlas.sqlite`。如已建了不同的同名库，旧机快照会保存到另一个按摘要命名的文件，脚本会打印准确的 `$env:HISTORY_DB_PATH` 命令。请在运行 API 的终端中使用该命令。已有改动与包内代码冲突时，先保留现场，另选干净克隆。相同文件在重试时会跳过。
+
+主包恢复成功后，将 `ChronoAtlas-supplement-20261128.zip` 解压到单独目录。把其中的 `data/regions-180-280-v2.json` 和 `scripts/export-static-api-snapshot.mjs` 按原相对路径复制到克隆目录。如果目标文件已经存在，只在 SHA-256 相同时跳过；内容有差异时保留两份，先比较改动。
 
 ## 3. 启动和验收
 
