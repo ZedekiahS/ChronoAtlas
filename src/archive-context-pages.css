@@ -1661,8 +1661,13 @@ body .app-shell.archive-context-shell[data-presentation-mode="collector"][data-h
   color: var(--collector-text);
 }
 
-.app-shell.archive-context-shell[data-presentation-mode="collector"][data-page="place-detail"] .timeline-dock :is(.year-readout small, .range-labels) {
+.app-shell.archive-context-shell[data-presentation-mode="collector"][data-page="place-detail"] .timeline-dock :is(.year-readout small, .range-labels, .timeline-period-switch, .timeline-key-years) {
   color: var(--collector-muted);
+}
+
+.app-shell.archive-context-shell[data-presentation-mode="collector"][data-page="place-detail"] .timeline-dock {
+  --timeline-period-accent: var(--collector-foil);
+  --timeline-period-active: var(--collector-foil-bright);
 }
 
 .app-shell.archive-context-shell[data-presentation-mode="collector"][data-page="place-detail"] .timeline-dock input[type="range"] {
