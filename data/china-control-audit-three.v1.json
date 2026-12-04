@@ -117,6 +117,57 @@
   ],
   "factions": [
     {
+      "featureIds": ["抚夷护军"],
+      "startYear": 221,
+      "endYear": 264,
+      "controller": "曹魏",
+      "status": "nominal-control",
+      "note": "云阳旧县地属曹魏。司马懿经营关中时，魏在此置抚夷护军。《元和郡县图志》没有给出改制的确年或军府界线。",
+      "citations": [
+        {"sourceId": "yuanhe-yunyang", "locator": "京兆府云阳县条载司马宣王抚慰关中，罢县置抚夷护军。"},
+        {"sourceId": "wl-sgz-wudi", "locator": "建安十六年渭南、安定之役，曹氏此前已经营三辅。"},
+        {"sourceId": "a3-w2", "locator": "延康元年曹丕继魏王，冬十月受禅。"}
+      ]
+    },
+    {
+      "featureIds": ["抚夷护军"],
+      "startYear": 266,
+      "endYear": 279,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "晋承魏在云阳旧县地的行政管辖。《元和郡县图志》将罢护军系于后来赵王伦镇长安之时；护军辖境的边界未详。",
+      "citations": [
+        {"sourceId": "yuanhe-yunyang", "locator": "云阳县条叙魏置护军及晋赵王伦镇长安时罢护军。"},
+        {"sourceId": "ja-wu", "locator": "泰始元年冬十二月司马炎受禅。"}
+      ]
+    },
+    {
+      "featureIds": ["蕲春郡"],
+      "startYear": 224,
+      "endYear": 279,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "223 年六月贺齐袭取蕲春城。吴在此设郡，直到 280 年晋平吴才撤郡。本图按蕲春郡的行政归属着色。地块西北包含汉西陵县旧址，魏时县治是否内迁仍有异说，西北边界待考。",
+      "citations": [
+        {
+          "sourceId": "m208-w47",
+          "locator": "黄武二年六月，贺齐等袭蕲春，擒魏任命的蕲春太守晋宗。"
+        },
+        {
+          "sourceId": "m208-s37",
+          "locator": "西阳郡蕲阳令条追记吴立蕲春郡，晋武帝太康元年省郡。"
+        },
+        {
+          "sourceId": "j230-wangrong",
+          "locator": "晋伐吴时，吴牙门将孟泰以蕲春、邾二县降。"
+        },
+        {
+          "sourceId": "rc219-xiling",
+          "locator": "西陵县条列汉县旧治，并说明魏弋阳郡西陵县是否迁往内地有不同考证。"
+        }
+      ]
+    },
+    {
       "featureIds": [
         "庐江郡-补片"
       ],
@@ -295,6 +346,40 @@
     }
   ],
   "changes": [
+    {
+      "featureId": "抚夷护军",
+      "year": 220,
+      "place": "左冯翊云阳旧地",
+      "phases": [
+        {
+          "when": "正月曹丕继魏王",
+          "summary": "云阳旧县地随三辅处于曹氏势力范围。曹操去世后，曹丕在汉朝名义下继魏王。",
+          "sourceIds": ["han-audit-g1", "wl-sgz-wudi", "a3-w2"]
+        },
+        {
+          "when": "冬十月曹魏代汉",
+          "summary": "曹丕受禅。据前后行政沿革，云阳旧地随曹氏辖区归魏。抚夷护军是司马懿经营关中时才设的军府。",
+          "sourceIds": ["a3-w2", "yuanhe-yunyang"]
+        }
+      ]
+    },
+    {
+      "featureId": "抚夷护军",
+      "year": 265,
+      "place": "云阳抚夷护军",
+      "phases": [
+        {
+          "when": "魏咸熙二年",
+          "summary": "云阳旧县地由曹魏所置的抚夷护军管辖。",
+          "sourceIds": ["yuanhe-yunyang"]
+        },
+        {
+          "when": "旧历十二月晋代魏",
+          "summary": "司马炎受禅，军府所在地随之归晋。当地交接的日期未载。",
+          "sourceIds": ["ja-wu", "yuanhe-yunyang"]
+        }
+      ]
+    },
     {
       "featureId": "庐江郡-补片",
       "year": 220,

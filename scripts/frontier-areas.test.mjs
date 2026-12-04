@@ -7,7 +7,7 @@ import { frontierAreaAt, frontierAreaFill } from '../src/reader/frontierAreas.ts
 import { changesForMapYear, mapFactionLabel, mapPeriodAt } from '../src/reader/publishedMapControl.ts';
 import { chinaMapControlDatasets } from './lib/china-map-control-inputs.mjs';
 
-const areaIds = ['鲜卑', '乌孙', '羌胡', '羌、马儿敢、邓麻、象', '濊貊', '马韩', '辰韩', '弁辰', '州胡', '对马、一支', '倭（九州）', '倭（本州西部、四国）'];
+const areaIds = ['西域长史府', '夷洲', '鲜卑', '乌孙', '羌胡', '羌、马儿敢、邓麻、象', '濊貊', '马韩', '辰韩', '弁辰', '州胡', '对马、一支', '倭（九州）', '倭（本州西部、四国）'];
 
 test('each frontier polygon has its own activity color on every map from 184 through the Jin map of 280', () => {
   const years = [];
@@ -36,6 +36,16 @@ test('each frontier polygon has its own activity color on every map from 184 thr
     }
   }
   assert.deepEqual(years, Array.from({ length: 97 }, (_, index) => 184 + index));
+});
+
+test('Wei envoys and the Wu voyage add dated readings without political control of the whole region', () => {
+  for (const [id, year, event] of [['西域长史府', 222, /龟兹/], ['夷洲', 230, /卫温/]]) {
+    const period = mapPeriodAt(id, year);
+    const area = frontierAreaAt(id, year, period);
+    assert.deepEqual(period.controllers, []);
+    assert.match(area.periods.find(row => row.startYear === year && row.endYear === year).note, event);
+    assert.notEqual(changesForMapYear(year).get(id)?.kind, 'handover');
+  }
 });
 
 test('an activity tint yields to recorded control, shared control, base-map estimates and in-year changes', () => {

@@ -85,6 +85,12 @@
       "summary": "程普领江夏太守，治沙羡。周瑜死后接任南郡太守，孙权分地给刘备以后复领江夏。"
     },
     {
+      "id": "jing-sunjiao-xiakou",
+      "title": "《三国志·孙皎传》",
+      "url": "https://zh.wikisource.org/zh-hans/三國志/卷51#孫皎",
+      "summary": "孙皎接替程普督夏口，受沙羡等四县为奉邑，自置长吏。建安二十四年卒。"
+    },
+    {
       "id": "rc219-jing-tongjian66",
       "title": "《资治通鉴》卷六十六·汉纪五十八",
       "url": "https://zh.wikisource.org/zh-hans/資治通鑑/卷066",
@@ -601,6 +607,20 @@
           "sourceId": "rc219-tongjian68",
           "locator": "建安二十四年襄樊战事，南乡太守傅方降关羽。"
         }
+      ]
+    },
+    {
+      "featureIds": ["江夏郡"],
+      "startYear": 215,
+      "endYear": 219,
+      "controller": "孙吴",
+      "note": "赤壁战后，孙权的江夏太守程普治沙羡，孙皎接替程普督夏口，也领沙羡为奉邑，可自置长吏。215 年孙、刘议和，又将江夏列在孙权一侧。据此推定南面地块的沙羡沿江一带属孙权。曹操另有江夏太守文聘，北面的安陆、石阳须分别考察。",
+      "citations": [
+        { "sourceId": "rc219-jing-chengpu", "locator": "赤壁战后领江夏太守，治沙羡；周瑜死后曾领南郡，后复领江夏。" },
+        { "sourceId": "jing-sunjiao-xiakou", "locator": "代程普督夏口，获沙羡等四县为奉邑并自置长吏；本传未注明交任年月。" },
+        { "sourceId": "slider-shu-xianzhu", "locator": "建安二十年孙、刘连和，分荆州，江夏列入孙权一方。" },
+        { "sourceId": "rc219-jing-shaxian", "locator": "沙羡县治的沔口拟址位于南面地块。" },
+        { "sourceId": "rc219-jing-wenpin", "locator": "刘琮降后文聘领江夏太守，典北兵，委以边事。" }
       ]
     },
     {
@@ -1338,11 +1358,11 @@
     },
     {
       "featureIds": [
-        "江夏郡"
+        "江夏郡-补片"
       ],
       "startYear": 215,
       "endYear": 219,
-      "note": "215 年孙、刘议和，将双方所争的江夏部分划给孙权。曹操仍有文聘镇江夏。石阳旧址有几种说法，安陆的归属与郡界也有异说，双方所领各县的实际分界尚难划定。",
+      "note": "215 年孙、刘议和，江夏划给孙权；同时曹操仍有文聘镇守江夏北境。北面这块包括安陆和石阳的一处拟址。石阳故治位置及安陆的归属有异说，两方所领各县的实际分界尚难划定。",
       "sourceIds": [
         "slider-shu-xianzhu",
         "rc219-hy-six",

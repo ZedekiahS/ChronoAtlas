@@ -16,6 +16,26 @@ import jinMap from '../data/china-admin-blocks-280-317.json' with { type: 'json'
 import jinControl from '../data/china-block-control-timeline-280-317.json' with { type: 'json' };
 import fragments from '../data/china-commandery-supplemental-blocks.json' with { type: 'json' };
 
+test('Wu administers Xuwen on the peninsula while the expedition to Hainan has its own local account', () => {
+  assert.ok(factionHoldForFeature('朱崖郡', 210));
+  for (const [start, end] of [[211, 219], [242, 279]]) {
+    for (let year = start; year <= end; year++) {
+      const evidence = factionEvidenceForFeature('朱崖郡', year);
+      assert.equal(evidence?.controller, '孙吴', String(year));
+      assert.equal(evidence?.status, 'nominal-control', String(year));
+    }
+  }
+  const xuwenSources = factionEvidenceForFeature('朱崖郡', 274).sources.map(source => source.id);
+  assert.ok(xuwenSources.includes('m208-j15') && xuwenSources.includes('ls-song38'));
+  const islandAccount = localAccounts.find(row => row.featureId === '朱崖洲' && row.year === 242);
+  assert.ok(islandAccount?.phases.some(phase => phase.sourceIds.includes('m208-w47')));
+  assert.equal(controlChangeForFeature('朱崖洲', 242), undefined);
+  for (let year = 242; year <= 279; year++) {
+    assert.equal(factionEvidenceForFeature('朱崖洲', year), undefined);
+    assert.ok(factionHoldForFeature('朱崖洲', year)?.sources.length, String(year));
+  }
+});
+
 test('the founding and fall of a dynasty do not decide every local garrison', () => {
   assert.equal(factionEvidenceForFeature('河南尹', 184).status, 'nominal-control');
   assert.equal(factionEvidenceForFeature('魏郡', 200).controller, '袁绍');
@@ -28,6 +48,35 @@ test('the founding and fall of a dynasty do not decide every local garrison', ()
   assert.match(chinaYearContext(317), /称晋王/);
   const islands = reviewedMapFactionTimeline(jinControl.records, jinMap.blocks).filter(r => r.blockId === 'jin-280-317:夷洲');
   assert.deepEqual(islands, []);
+});
+
+test('Yunyang is colored by the attested administration before and after the Wei military office', () => {
+  const id = '抚夷护军';
+  const records = reviewedMapFactionTimeline(factionTimeline.records, baseMap.blocks);
+  const at = year => records.find(row => row.blockId === id && row.startYear <= year && year <= row.endYear);
+  for (const [start, end, ruler, status] of [
+    [184, 189, '东汉', 'nominal-control'],
+    [212, 219, '曹操', 'regional-influence'],
+    [221, 264, '曹魏', 'nominal-control'],
+    [266, 279, '西晋', 'nominal-control'],
+  ]) {
+    for (let year = start; year <= end; year++) {
+      assert.equal(at(year)?.controller, ruler, String(year));
+      assert.equal(at(year).status, status);
+    }
+  }
+  for (let year = 190; year <= 211; year++) assert.equal(at(year), undefined);
+  assert.match(provinceForFeature(id, 184).displayName, /云阳旧县地/);
+  assert.match(provinceForFeature(id, 221).nameNote, /未列具体年份/);
+  for (const year of [220, 265]) {
+    assert.equal(at(year), undefined);
+    const account = controlChangeForFeature(id, year);
+    assert.equal(account.phases.length, 2);
+    assert.equal(account.handoverPlace, undefined);
+  }
+  const jinId = 'jin-280-317:' + id;
+  assert.equal(factionEvidenceForFeature(jinId, 280)?.controller, '西晋');
+  assert.equal(controlChangeForFeature(jinId, 280), undefined);
 });
 
 test('simultaneous posts, an uncertain date, and the later surrender have different readings', () => {
@@ -376,10 +425,10 @@ test('color mode toggles and refresh retain year, position, selection and readin
 
 test('post–Red Cliffs campaigns distinguish a captured city, a divided frontier and a durable transfer', () => {
   const blocks = [...baseMap.blocks, ...fragments.blocks];
-  const rows = reviewedFactionTimeline(factionTimeline.records, blocks.map(b => b.controlBlockId ?? b.id));
+  const rows = reviewedMapFactionTimeline(factionTimeline.records, blocks);
   const read = (id, year) => {
-    const key = blocks.find(b => b.id === id)?.controlBlockId ?? id;
-    const row = rows.find(r => r.blockId === key && r.startYear <= year && year <= r.endYear);
+    const key = factionEvidenceIdForMapBlock(blocks.find(b => b.id === id), year);
+    const row = rows.find(r => r.blockId === id && r.startYear <= year && year <= r.endYear);
     return {
       ruler: row ? mapControllerName(row.controller, year) : undefined,
       phases: mapChanges.records.find(r => r.featureId === key && r.year === year)?.phases,
@@ -403,9 +452,15 @@ test('post–Red Cliffs campaigns distinguish a captured city, a divided frontie
   assert.equal(read('永昌郡', 215).ruler, '刘备');
   assert.equal(read('武陵郡', 218).ruler, '刘备');
   assert.match(chronology('宜都郡', 219), /陆逊/);
-  assert.deepEqual(read('江夏郡-补片', 218), read('江夏郡', 218));
-  assert.equal(read('江夏郡-补片', 218).ruler, undefined);
-  assert.ok(read('江夏郡-补片', 218).hold?.sources.length);
+  assert.equal(read('江夏郡', 214).ruler, undefined);
+  for (let year = 215; year <= 219; year++) {
+    assert.equal(read('江夏郡', year).ruler, '孙权');
+    assert.match(factionEvidenceForFeature('江夏郡', year).note, /沙羡/);
+    const north = read('江夏郡-补片', year);
+    assert.equal(north.ruler, undefined);
+    assert.match(north.hold.note, /安陆.*石阳/);
+  }
+  assert.equal(read('江夏郡', 220).ruler, '孙权');
 });
 
 test('the annual faction layer has one or zero controllers per polygon throughout both map periods', () => {
@@ -574,7 +629,7 @@ test('the eight interruptions in 230 reconnect to the later records on the origi
   }
   assert.equal(provinceForFeature('建平郡', 259).laterNameOnly, true);
   assert.equal(provinceForFeature('建平郡', 260).laterNameOnly, false);
-  for (const id of ['夷洲', '朱崖洲', '蕲春郡', '昌黎郡', '江夏郡-补片']) {
+  for (const id of ['夷洲', '朱崖洲', '昌黎郡', '江夏郡-补片']) {
     assert.equal(ruler(id, 230), undefined);
     assert.ok(factionHoldForFeature(id, 230)?.note, id);
   }
@@ -613,7 +668,18 @@ test('the Nan campaign and the two northern commanderies resolve at their own da
   assert.ok(change('建平郡', 221) && change('建平郡', 222));
   assert.equal(at('建平郡', 223).controller, '孙吴');
   assert.equal(at('蕲春郡', 222)?.controller, '曹魏');
+  assert.equal(at('蕲春郡', 223), undefined);
+  assert.equal(change('蕲春郡', 223).handoverPlace, '蕲春郡治');
   assert.match(change('蕲春郡', 223).phases[1].summary, /贺齐.*晋宗/);
-  assert.equal(at('蕲春郡', 224), undefined);
-  assert.match(factionHoldForFeature('蕲春郡', 229).note, /蕲春城.*西陵/);
+  for (let year = 224; year <= 279; year++) {
+    const evidence = factionEvidenceForFeature('蕲春郡', year);
+    assert.equal(at('蕲春郡', year)?.controller, '孙吴', String(year));
+    assert.equal(evidence.status, 'nominal-control');
+    assert.match(evidence.note, /西北边界待考/);
+    assert.ok(evidence.sources.some(source => source.id === 'm208-s37'));
+    assert.equal(change('蕲春郡', year), undefined);
+  }
+  const surrender = change('jin-280-317:蕲春郡', 280);
+  assert.equal(surrender.handoverPlace, '蕲春、邾二县');
+  assert.match(surrender.phases[1].summary, /孟泰.*降晋.*撤蕲春郡/);
 });

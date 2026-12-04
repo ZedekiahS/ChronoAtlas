@@ -237,6 +237,18 @@
   ],
   "factions": [
     {
+      "featureIds": ["抚夷护军"],
+      "startYear": 184,
+      "endYear": 189,
+      "controller": "东汉",
+      "status": "nominal-control",
+      "note": "今陕西淳化一带是汉云阳县地，县属左冯翊。据县籍标为东汉名义管辖。此时尚无抚夷护军，县界依后世地形概示。",
+      "citations": [
+        {"sourceId": "han-audit-g1", "locator": "司隶左冯翊属县列云阳。"},
+        {"sourceId": "yuanhe-yunyang", "locator": "京兆府云阳县条追记汉县和曹魏抚夷护军的先后。"}
+      ]
+    },
+    {
       "featureIds": [
         "河南尹"
       ],

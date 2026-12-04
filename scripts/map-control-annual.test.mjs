@@ -67,6 +67,20 @@ test('every block has exactly one state for every year of its map period', () =>
   }
 });
 
+test('Pingyuan marks Liu Bei’s administration under Gongsun Zan only between the appointment and departure', () => {
+  for (const year of [192, 193]) {
+    const period = mapPeriodAt('平原郡', year);
+    assert.equal(period.type, 'evidence');
+    assert.equal(period.status, 'nominal-control');
+    assert.deepEqual(period.controllers, ['公孙瓒']);
+    assert.match(factionEvidenceForFeature('平原郡', year).note, /刘备.*平原相/);
+    assert.equal(mapPeriodAt('乐陵国', year).type, 'unresolved');
+  }
+  for (const year of [190, 191, 194, 195]) {
+    assert.equal(mapPeriodAt('平原郡', year).type, 'unresolved');
+  }
+});
+
 test('annual counts match the published 184–317 audit', () => {
   const count = year => {
     const counts = { evidence: 0, shared: 0, changing: 0, template: 0, unresolved: 0 };
@@ -77,12 +91,12 @@ test('annual counts match the published 184–317 audit', () => {
     return counts;
   };
   // The seven Samhan, Jeju and Wa blocks carry no control records, so each year has 7 more 待考 blocks.
-  assert.deepEqual(count(184), { evidence: 125, shared: 0, changing: 5, template: 0, unresolved: 34 });
+  assert.deepEqual(count(184), { evidence: 126, shared: 0, changing: 5, template: 0, unresolved: 33 });
   // 190 rose from 39 to 64 with the third warlord batch, which also marks 青州, 并州, 东莱 and 上庸/魏兴/新城 as 待考.
   assert.deepEqual(count(190), { evidence: 64, shared: 0, changing: 2, template: 41, unresolved: 57 });
   // 208 rose from 12 to 91 evidence blocks with the 190–219 warlord batches (data/china-control-warlords-190-219.v1.json).
   assert.deepEqual(count(208), { evidence: 91, shared: 0, changing: 10, template: 5, unresolved: 58 });
-  assert.deepEqual(count(250), { evidence: 66, shared: 0, changing: 0, template: 80, unresolved: 18 });
+  assert.deepEqual(count(250), { evidence: 69, shared: 0, changing: 0, template: 79, unresolved: 16 });
 });
 
 test('every confirmed handover has an explicitly sourced account for the mapped place', () => {
@@ -149,6 +163,18 @@ test('the table keeps the record confidence used by the detail page', () => {
     }
   }
   assert.ok(datasetsById.size === 2);
+});
+
+test('the capture of Pengcheng in 198 highlights the city without assigning the entire commandery', () => {
+  const change = mapYearChanges(table, 198).get('彭城国');
+  assert.equal(change.kind, 'handover');
+  assert.equal(change.now.handoverPlace, '彭城');
+  assert.equal(change.now.type, 'changing');
+  assert.deepEqual(change.now.controllers, []);
+  const capture = controlChangeForFeature('彭城国', 198).phases.at(-1);
+  assert.equal(capture.when, '冬十月');
+  assert.match(capture.summary, /俘获国相侯谐/);
+  assert.ok(capture.sourceIds.includes('wl-sgz-wudi'));
 });
 
 test('playback marks the two transfers of Xiapi city without filling the surrounding commandery', () => {

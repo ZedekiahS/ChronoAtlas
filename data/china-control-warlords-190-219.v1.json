@@ -142,6 +142,32 @@
   ],
   "factions": [
     {
+      "featureIds": ["抚夷护军"],
+      "startYear": 212,
+      "endYear": 219,
+      "controller": "曹操",
+      "status": "regional-influence",
+      "note": "云阳旧县属左冯翊。211 年曹操破马超、韩遂，自长安向北进军，安定的杨秋投降。此后据三辅形势推定云阳一带在曹操势力范围，县内驻兵未详。",
+      "citations": [
+        {"sourceId": "han-audit-g1", "locator": "左冯翊列云阳县。"},
+        {"sourceId": "wl-sgz-wudi", "locator": "建安十六年九月渭南破马超、韩遂，冬十月自长安北征，杨秋降。"}
+      ]
+    },
+    {
+      "featureIds": ["平原郡"],
+      "startYear": 192,
+      "endYear": 193,
+      "controller": "公孙瓒",
+      "status": "nominal-control",
+      "note": "公孙瓒派刘备随青州刺史田楷抵御袁绍。刘备先守平原县，后领平原相，能从当地发兵救援孔融。此色表示平原郡府的归属。袁谭也从平原一带经营青州，各县分界难定。",
+      "citations": [
+        {"sourceId": "wl-sgz-xianzhu3", "locator": "先主依公孙瓒，与田楷拒袁绍，试守平原令，后领平原相；救陶谦后去楷归谦。"},
+        {"sourceId": "han-audit-h6", "locator": "初平二年叙公孙瓒署田楷为青州刺史，并以刘备为平原相。"},
+        {"sourceId": "han-audit-h61", "locator": "兴平元年，平原相刘备救陶谦，后离田楷，驻小沛。"},
+        {"sourceId": "wl-sgz-yuanshao", "locator": "裴注引《九州春秋》记袁谭初至青州时地止平原，此后北排田楷。"}
+      ]
+    },
+    {
       "featureIds": [
         "东郡"
       ],
@@ -3521,6 +3547,19 @@
       ]
     },
     {
+      "featureIds": ["朱崖郡"],
+      "startYear": 211,
+      "endYear": 219,
+      "controller": "孙吴",
+      "status": "nominal-control",
+      "note": "这里是雷州半岛的徐闻县，当时隶属合浦。合浦太守士壹随兄士燮接受孙权所派交州刺史步骘的节度，故将徐闻列入孙权的名义管辖。此时徐闻尚未分置为吴朱崖郡。",
+      "citations": [
+        {"sourceId": "m208-h113", "locator": "交州合浦郡属县列徐闻。"},
+        {"sourceId": "wl-sgz-shixie", "locator": "士壹领合浦太守。建安十五年孙权遣步骘为交州刺史，骘到后士燮率兄弟奉承节度。"},
+        {"sourceId": "se-xuwen", "locator": "徐闻县故治位于海峡北岸。"}
+      ]
+    },
+    {
       "featureIds": [
         "日南郡"
       ],
@@ -3613,6 +3652,13 @@
   ],
   "factionHolds": [
     {
+      "featureIds": ["朱崖郡"],
+      "startYear": 210,
+      "endYear": 210,
+      "note": "徐闻当时属合浦，太守为士壹。建安十五年孙权任命步骘为交州刺史，士氏兄弟在步骘到任后接受节度。史书没有记下徐闻县何时开始接受孙权的号令。",
+      "sourceIds": ["m208-h113", "wl-sgz-shixie"]
+    },
+    {
       "featureIds": [
         "齐国"
       ],
@@ -3653,10 +3699,17 @@
         "平原郡"
       ],
       "startYear": 190,
+      "endYear": 191,
+      "note": "《通鉴》在初平二年叙刘备受公孙瓒任为平原相。受任前郡府归属和接任月份待考。",
+      "sourceIds": ["wl-sgz-xianzhu3", "han-audit-h6"]
+    },
+    {
+      "featureIds": ["平原郡"],
+      "startYear": 194,
       "endYear": 195,
-      "note": "初平至兴平年间，公孙瓒所置青州刺史田楷、平原相刘备与袁绍之子袁谭在青州相攻连年，各郡归属逐年不明，暂作待考。",
+      "note": "兴平元年刘备援徐州后离田楷归陶谦。田楷、袁谭仍在青州相争，平原郡治此后由谁接掌、何时交接待考。",
       "sourceIds": [
-        "wl-sgz-ergongsun",
+        "han-audit-h61",
         "wl-sgz-yuanshao"
       ]
     },
@@ -3907,6 +3960,24 @@
     }
   ],
   "changes": [
+    {
+      "featureId": "彭城国",
+      "year": 198,
+      "place": "彭城",
+      "handoverPlace": "彭城",
+      "phases": [
+        {
+          "when": "建安三年九月",
+          "summary": "曹操出兵东征吕布。侯谐当时任彭城相。",
+          "sourceIds": ["wl-sgz-wudi"]
+        },
+        {
+          "when": "冬十月",
+          "summary": "曹操攻取彭城，俘获国相侯谐。《武帝纪》记作“屠彭城”。国中其余各县的交接时间未载。",
+          "sourceIds": ["wl-sgz-wudi"]
+        }
+      ]
+    },
     {
       "featureId": "下邳郡",
       "year": 199,

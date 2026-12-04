@@ -4,6 +4,12 @@
   "scope": "只表达所列年份的行政州属，不发布逐年精确郡界或势力控制",
   "sources": [
     {
+      "id": "yuanhe-yunyang",
+      "title": "《元和郡县图志》卷一·京兆府云阳县",
+      "url": "https://zh.wikisource.org/wiki/元和郡縣志_(四庫全書本)/卷01",
+      "summary": "记汉云阳县属左冯翊，魏司马懿抚慰关中时罢县置抚夷护军，晋赵王伦镇长安时又罢护军。"
+    },
+    {
       "id": "jin14-yong",
       "title": "《晋书》卷十四·雍州始平郡、扶风郡",
       "url": "https://zh.wikisource.org/w/index.php?title=晉書/卷014&oldid=2646777",
@@ -976,6 +982,24 @@
     }
   ],
   "names": [
+    {
+      "featureIds": ["抚夷护军"],
+      "startYear": 184,
+      "endYear": 220,
+      "name": "云阳旧县地",
+      "sourceIds": ["yuanhe-yunyang"],
+      "reviewStatus": "verified",
+      "note": "此处用汉云阳县定位。图上的抚夷护军由曹魏在司马懿经营关中时设置。"
+    },
+    {
+      "featureIds": ["抚夷护军"],
+      "startYear": 221,
+      "endYear": 264,
+      "name": "云阳（魏置抚夷护军）",
+      "sourceIds": ["yuanhe-yunyang"],
+      "reviewStatus": "verified",
+      "note": "曹魏在云阳旧县设抚夷护军。《元和郡县图志》只记在司马懿抚慰关中时改设，未列具体年份。"
+    },
     {
       "featureIds": ["jin-280-317:扶风郡"],
       "startYear": 316,

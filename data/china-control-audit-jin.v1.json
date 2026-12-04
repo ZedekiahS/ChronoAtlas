@@ -201,6 +201,18 @@
   ],
   "factions": [
     {
+      "featureIds": ["jin-280-317:抚夷护军"],
+      "startYear": 280,
+      "endYear": 280,
+      "controller": "西晋",
+      "status": "nominal-control",
+      "note": "云阳护军所在的关中地区此前已归晋。太康元年仍按晋的行政管辖着色，护军辖境的边界未详。",
+      "citations": [
+        {"sourceId": "yuanhe-yunyang", "locator": "云阳县条叙魏置护军及晋赵王伦镇长安时罢护军。"},
+        {"sourceId": "ja-wu", "locator": "泰始元年晋代魏，至太康元年伐吴。"}
+      ]
+    },
+    {
       "featureIds": ["jin-280-317:陈留国", "jin-280-317:东郡", "jin-280-317:济阴郡", "jin-280-317:山阳郡", "jin-280-317:任城郡", "jin-280-317:泰山郡", "jin-280-317:济北国", "jin-280-317:东平国", "jin-280-317:颍川郡", "jin-280-317:汝南郡", "jin-280-317:陈郡", "jin-280-317:梁国", "jin-280-317:沛国", "jin-280-317:谯郡", "jin-280-317:鲁郡"],
       "startYear": 281,
       "endYear": 302,
@@ -1713,18 +1725,18 @@
       "sourceIds": ["ja-wai", "ja-gu"]
     },
     {
-      "featureIds": ["jin-280-317:西域长史府", "jin-280-317:抚夷护军"],
+      "featureIds": ["jin-280-317:西域长史府"],
       "startYear": 280,
       "endYear": 317,
       "note": "这里沿用了较早的军府或区域轮廓。晋代郡县和军府辖地须另逐县定位，现有地望尚不足以确定整个地块的占有范围。",
       "sourceIds": ["ja-gu", "ja-gd"]
     },
     {
-      "featureIds": ["jin-280-317:蕲春郡"],
-      "startYear": 280,
-      "endYear": 280,
-      "note": "蕲春旧治迁移及此图所取轮廓有出入；晋志所列后续郡县不足以判定整个旧地块的全年归属。",
-      "sourceIds": ["ja-gd"]
+      "featureIds": ["jin-280-317:抚夷护军"],
+      "startYear": 281,
+      "endYear": 317,
+      "note": "这里沿用了较早的军府或区域轮廓。晋代郡县和军府辖地须另逐县定位，现有地望尚不足以确定整个地块的占有范围。",
+      "sourceIds": ["ja-gu", "ja-gd"]
     },
     {
       "featureIds": ["jin-280-317:建宁郡", "jin-280-317:朱提郡"],
@@ -1812,6 +1824,24 @@
     }
   ],
   "changes": [
+    {
+      "featureId": "jin-280-317:蕲春郡",
+      "year": 280,
+      "place": "蕲春、邾",
+      "handoverPlace": "蕲春、邾二县",
+      "phases": [
+        {
+          "when": "晋军进攻武昌时",
+          "summary": "蕲春郡仍属吴。王戎派前锋攻武昌，吴将在沿江各处陆续归降。",
+          "sourceIds": ["j230-wangrong", "m208-s37"]
+        },
+        {
+          "when": "王戎大军抵江后",
+          "summary": "吴将孟泰以蕲春、邾二县降晋，降日未载。同年晋撤蕲春郡，蕲春县改属弋阳郡。",
+          "sourceIds": ["j230-wangrong", "m208-s37"]
+        }
+      ]
+    },
     {
       "featureId": "jin-280-317:丹阳郡",
       "year": 280,
