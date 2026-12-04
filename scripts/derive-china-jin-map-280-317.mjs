@@ -289,8 +289,12 @@ const controlPeriods = [
   [317, 317],
 ];
 
+// Peoples outside Jin administration (三韩, 州胡, 倭) get no derived Jin control rows.
+const outsideJinBlocks = new Set(["马韩", "辰韩", "弁辰", "州胡", "对马、一支", "倭（九州）", "倭（本州西部、四国）"]);
+
 const records = [];
 for (const block of blocks) {
+  if (outsideJinBlocks.has(block.canonicalBlockId)) continue;
   for (const [startYear, endYear] of controlPeriods) {
     const controller = controllerFor(block.name, startYear);
     records.push({

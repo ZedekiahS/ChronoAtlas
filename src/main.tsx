@@ -48,6 +48,7 @@ import NortheastMapFill, { NortheastMapNames, northeastLegendFill, northeastName
 import { selectCommanderyLabels, type LabelRect } from "./reader/commanderyLabels";
 import { commanderyLabelAnchor } from "./reader/commanderyLabelAnchor";
 import FrontierMapFills from "./reader/FrontierMapFills";
+import { eastSeaLandPath } from "./reader/eastSeaLand";
 import { frontierAreaAt, frontierAreaFill } from "./reader/frontierAreas";
 import { isNortheastBlock, northeastPeopleId } from "./reader/northeastPeoples";
 import { annualBorderPath, sharedMapEdges } from "./reader/factionBorders";
@@ -5232,6 +5233,7 @@ function ChinaCommanderyPuzzleMap({
     period?.type === "unresolved" && isNortheastBlock(block.id, year))?.block : undefined;
   const hasFrontierAreas = blockEntries.some(entry => entry.frontier);
   const borderEdges = useMemo(() => sharedMapEdges(blocks, cmdProject), [blocks]);
+  const eastSeaLand = useMemo(() => eastSeaLandPath(cmdProject), []);
 
   const labelAnchors = useMemo(() => new Map(blocks.map(block =>
     [block.id, cmdProject(...commanderyLabelAnchor(block.center, block.geometry.coordinates))]
@@ -5400,6 +5402,8 @@ function ChinaCommanderyPuzzleMap({
             <rect width={stripePeriod / 4} height={stripePeriod} fill="#b6bdad" />
           </pattern>
         </defs>
+
+        <path className="cmd-land-outline" d={eastSeaLand} aria-hidden="true" />
 
         {blockEntries.map(({ block }) => {
           const blockPath = pathCache.get(block.id);

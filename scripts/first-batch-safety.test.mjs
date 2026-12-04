@@ -7,6 +7,7 @@ import { mkdtemp, readFile, writeFile, rm, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { chinaMapControlDatasets } from "./lib/china-map-control-inputs.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const tempRoot = path.join(root, "tmp");
@@ -107,11 +108,26 @@ test("independent restore, read-only validation, and malformed-URL API recovery"
     assert.equal((await fetch(url + "/api/health")).status, 200);
   }
   assert.equal((await fetch(url + "/api/not-a-real-route")).status, 404);
-  for (const year of [220, 300]) {
-    const response = await fetch(`${url}/api/frontend-china-control?year=${year}`);
-    assert.equal(response.status, 200);
-    const data = await response.json();
-    assert.ok(data.adminBlocks.blocks.length > 0);
+  for (const dataset of chinaMapControlDatasets()) {
+    await t.test(`fresh public seeds serve the published ${dataset.id} map geometry and sources`, async () => {
+      const response = await fetch(`${url}/api/frontend-china-control?year=${dataset.startYear}`);
+      assert.equal(response.status, 200);
+      const { adminBlocks } = await response.json();
+      assert.equal(adminBlocks.datasetId, "china-admin-block-map-" + dataset.id);
+      const byId = new Map(adminBlocks.blocks.map(block => [block.id, block]));
+      for (const expected of dataset.blocks) {
+        const block = byId.get(expected.id);
+        assert.ok(block, `Missing published block in fresh seed database: ${expected.id}`);
+        assert.equal(block.canonicalBlockId, expected.canonicalBlockId ?? expected.id, expected.id);
+        assert.equal(block.name, expected.name, expected.id);
+        assert.equal(block.confidence, expected.confidence, expected.id);
+        assert.equal(block.approximate, Boolean(expected.approximate), expected.id);
+        assert.deepEqual(block.center, expected.center, expected.id);
+        assert.deepEqual(block.geometry, expected.geometry, expected.id);
+        assert.deepEqual(block.sources, expected.sources, expected.id);
+      }
+      assert.equal(adminBlocks.blocks.length, dataset.blocks.length);
+    });
   }
   assert.equal(server.exitCode, null);
 });

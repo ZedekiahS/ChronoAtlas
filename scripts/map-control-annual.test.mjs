@@ -47,7 +47,8 @@ test('the map reader preserves annual labels, controllers and original control s
       }
     }
   }
-  assert.equal(checked, 21038);
+  // 157 blocks before the seven Samhan, Jeju and Wa blocks were added (2026-12-02); 164 × 134 years now.
+  assert.equal(checked, 21976);
 });
 
 test('the checked-in annual control table matches the current rules and data', () => {
@@ -75,12 +76,13 @@ test('annual counts match the published 184–317 audit', () => {
     }
     return counts;
   };
-  assert.deepEqual(count(184), { evidence: 125, shared: 0, changing: 5, template: 0, unresolved: 27 });
+  // The seven Samhan, Jeju and Wa blocks carry no control records, so each year has 7 more 待考 blocks.
+  assert.deepEqual(count(184), { evidence: 125, shared: 0, changing: 5, template: 0, unresolved: 34 });
   // 190 rose from 39 to 64 with the third warlord batch, which also marks 青州, 并州, 东莱 and 上庸/魏兴/新城 as 待考.
-  assert.deepEqual(count(190), { evidence: 64, shared: 0, changing: 2, template: 41, unresolved: 50 });
+  assert.deepEqual(count(190), { evidence: 64, shared: 0, changing: 2, template: 41, unresolved: 57 });
   // 208 rose from 12 to 91 evidence blocks with the 190–219 warlord batches (data/china-control-warlords-190-219.v1.json).
-  assert.deepEqual(count(208), { evidence: 91, shared: 0, changing: 10, template: 5, unresolved: 51 });
-  assert.deepEqual(count(250), { evidence: 66, shared: 0, changing: 0, template: 80, unresolved: 11 });
+  assert.deepEqual(count(208), { evidence: 91, shared: 0, changing: 10, template: 5, unresolved: 58 });
+  assert.deepEqual(count(250), { evidence: 66, shared: 0, changing: 0, template: 80, unresolved: 18 });
 });
 
 test('every confirmed handover has an explicitly sourced account for the mapped place', () => {
