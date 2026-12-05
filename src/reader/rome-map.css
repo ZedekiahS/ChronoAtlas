@@ -241,3 +241,4 @@
 @media (prefers-reduced-motion: reduce) {
   .rome-atlas-province { transition: none; }
 }
+.rome-atlas-places .map-place { cursor: pointer; }

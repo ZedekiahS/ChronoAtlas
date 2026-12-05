@@ -43,6 +43,19 @@ function ringsPath(rings: LonLat[][]) {
   return rings.map(ring => "M" + ring.map(point => projection(point)!.map(value => value.toFixed(1)).join(",")).join("L") + "Z").join("");
 }
 const provincePaths = new Map(romeProvinces.map(province => [province.id, ringsPath(province.rings)]));
+// Which province holds a point (even-odd over all rings, in lon/lat), so a click on a city marker selects the province under it.
+function provinceAt([lon, lat]: LonLat) {
+  return romeProvinces.find(province => {
+    let inside = false;
+    for (const ring of province.rings) {
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i], [xj, yj] = ring[j];
+        if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+    }
+    return inside;
+  })?.id ?? null;
+}
 const provinceLabels = new Map(romeProvinces.map(province => [province.id, projection(province.label)!]));
 // Small provinces get a label only when hovered or selected, so the map stays readable.
 function projectedArea(ring: LonLat[]) {
@@ -208,7 +221,8 @@ export default function RomeProvinceMap({ year, onYearChange, selectedId, onSele
         {places.map(place => {
           const [x, y] = place.point;
           const size = place.icon === "imperial" ? 5 : place.icon === "seat" ? 4 : 2.2;
-          return <g key={place.id} className={`map-place ${place.icon}`} transform={`translate(${x} ${y})`}>
+          return <g key={place.id} className={`map-place ${place.icon}`} transform={`translate(${x} ${y})`}
+            onClick={event => { event.stopPropagation(); onSelect(provinceAt([place.lon, place.lat])); }}>
             <title>{(zh ? place.zh : place.en) + (place.role ? ` · ${zh ? place.role.zh : place.role.en}（${place.role.from}–${place.role.to}） · ${place.role.source}` : "")}</title>
             {place.icon === "imperial" ? <><rect x={-size} y={-size} width={size * 2} height={size * 2} /><rect className="inner" x={-size * .45} y={-size * .45} width={size * .9} height={size * .9} /></>
               : place.icon === "seat" ? <rect x={-size} y={-size} width={size * 2} height={size * 2} />
