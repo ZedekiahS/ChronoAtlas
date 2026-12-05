@@ -1,0 +1,236 @@
+.rome-atlas {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 8px 12px;
+  padding: 12px;
+  background: #141a1f;
+  color: #d8ccb8;
+}
+
+.rome-atlas-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.rome-atlas-bar strong {
+  color: #e3cf96;
+  font-size: 20px;
+}
+
+.rome-atlas-bar span {
+  color: #b7a88f;
+  font-weight: 700;
+}
+
+.rome-atlas-bar button,
+.rome-atlas-history button,
+.rome-atlas-changes button {
+  padding: 4px 10px;
+  border: 1px solid #5a4a32;
+  border-radius: 4px;
+  background: #221d16;
+  color: #e3cf96;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rome-atlas-bar button[aria-pressed="true"] {
+  background: #4a3b22;
+}
+
+.rome-atlas-range-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #c9a96a;
+  font-size: 13px;
+}
+
+.rome-atlas-stage {
+  display: grid;
+  gap: 8px;
+}
+
+.rome-atlas-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.rome-atlas-sea {
+  fill: #1b2a33;
+}
+
+.rome-atlas-land {
+  fill: #2c2b25;
+  stroke: #45433a;
+  stroke-width: 0.6;
+}
+
+.rome-atlas-province {
+  cursor: pointer;
+  outline: none;
+  stroke: #15110c;
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+  transition: fill 300ms ease, opacity 300ms ease;
+}
+
+.rome-atlas-province.baseline {
+  opacity: 0.62;
+}
+
+.rome-atlas-province.low-confidence {
+  stroke-dasharray: 3 2;
+}
+
+.rome-atlas-province:hover,
+.rome-atlas-province:focus-visible,
+.rome-atlas-province.active {
+  opacity: 1;
+  stroke: #f0dca0;
+  stroke-width: 1.6;
+}
+
+.rome-atlas-province.changed {
+  stroke: #ffe37a;
+  stroke-width: 2.2;
+}
+
+.rome-atlas-hatch {
+  pointer-events: none;
+}
+
+.rome-atlas-label {
+  fill: #f2e8d4;
+  font-size: 10px;
+  font-weight: 700;
+  paint-order: stroke;
+  pointer-events: none;
+  stroke: rgba(10, 8, 6, 0.85);
+  stroke-width: 2.6px;
+  text-anchor: middle;
+}
+
+.rome-atlas-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rome-atlas-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rome-atlas-legend i,
+.rome-atlas-controller i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #15110c;
+  border-radius: 2px;
+}
+
+.rome-atlas-legend i.hatch {
+  background: repeating-linear-gradient(45deg, #a3352b 0 3px, #3a1410 3px 6px);
+}
+
+.rome-atlas-legend i.faint {
+  background: #a3352b;
+  opacity: 0.62;
+}
+
+.rome-atlas-card {
+  display: grid;
+  max-height: 640px;
+  overflow-y: auto;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid #4a3d2a;
+  border-radius: 6px;
+  background: #1a1612;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rome-atlas-card h3 {
+  display: grid;
+  margin: 0;
+  color: #e3cf96;
+  font-size: 18px;
+}
+
+.rome-atlas-card h3 small {
+  color: #a39478;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rome-atlas-card p {
+  margin: 0;
+}
+
+.rome-atlas-controller {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+}
+
+.rome-atlas-meta,
+.rome-atlas-hint {
+  color: #a39478;
+  font-size: 12px;
+}
+
+.rome-atlas-sources,
+.rome-atlas-history ol,
+.rome-atlas-changes ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+
+.rome-atlas-changes h4 {
+  margin: 0 0 4px;
+  color: #ffe37a;
+  font-size: 13px;
+}
+
+.rome-atlas-changes button,
+.rome-atlas-history button {
+  margin-right: 6px;
+  padding: 0 6px;
+  font-size: 12px;
+}
+
+.rome-atlas-history li.current {
+  color: #ffe37a;
+}
+
+.rome-atlas-about {
+  color: #a39478;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .rome-atlas {
+    grid-template-columns: 1fr;
+  }
+
+  .rome-atlas-card {
+    max-height: none;
+  }
+}
