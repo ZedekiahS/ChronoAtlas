@@ -5285,6 +5285,8 @@ function ChinaCommanderyPuzzleMap({
   useEffect(() => {
     const previous = previousFill.current;
     previousFill.current = { year, mode: colorMode, keys: fillKeys };
+    // Leaving faction colouring ends any flash at once: its expiry timer is cancelled by this rerun.
+    if (previous && previous.mode !== colorMode) setFlash(null);
     if (!previous || previous.year === year || previous.mode !== colorMode || colorMode !== "faction") return;
     const ids = changedFillKeys(previous.keys, fillKeys);
     setFlash(ids.length ? { year, ids } : null);
@@ -5534,7 +5536,7 @@ function ChinaCommanderyPuzzleMap({
             <path key={river.id} className={`map-river tier-${river.tier}`} d={river.d} />)}
         </g>}
         {borderPath && <path className="cmd-faction-border" d={borderPath} aria-hidden="true" />}
-        {flash?.ids.map(id => pathCache.has(id) &&
+        {colorMode === "faction" && flash?.ids.map(id => pathCache.has(id) &&
           <path key={`${flash.year}-${id}`} className="cmd-year-flash" d={pathCache.get(id)} aria-hidden="true" />)}
         {handoverSites.map(({ block }) => <path key={block.id} className="cmd-handover-outline" d={pathCache.get(block.id)} aria-hidden="true" />)}
         {activeBlockId && <path className="cmd-selected-outline" d={pathCache.get(activeBlockId)} aria-hidden="true" />}
