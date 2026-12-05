@@ -3377,6 +3377,28 @@ function getSourceMentionYearLabel(mention: SourceMention) {
   return mention.year === null ? "年代不详" : `${mention.year}`;
 }
 
+type DataLoadStatus = "loading" | "ready" | "error";
+
+function combineDataStatus(...statuses: DataLoadStatus[]): DataLoadStatus {
+  if (statuses.includes("error")) return "error";
+  if (statuses.includes("loading")) return "loading";
+  return "ready";
+}
+
+/** Shown in place of an empty state until the data behind it has arrived, so "0 results" never stands in for "still loading". */
+function DataLoadState({ status, label, locale }: { status: DataLoadStatus; label: string; locale: Locale }) {
+  if (status === "ready") return null;
+  if (status === "loading") {
+    return <div className="empty-state data-load-state" role="status">{locale === "zh" ? `正在读取${label}……` : `Loading ${label}…`}</div>;
+  }
+  return (
+    <div className="empty-state data-load-state is-error" role="alert">
+      <span>{locale === "zh" ? `${label}读取失败。` : `Could not load ${label}.`}</span>
+      <button type="button" onClick={() => window.location.reload()}>{locale === "zh" ? "重新载入" : "Reload"}</button>
+    </div>
+  );
+}
+
 function EvidenceField({ label, value }: { label: string; value?: ReactNode }) {
   if (
     value === null ||
@@ -6185,6 +6207,7 @@ function App() {
   const loadedChinaDataset = chinaDatasets[chinaDatasetYear];
   const runtimeChinaControlDb = loadedChinaDataset ?? emptyChinaControlDb;
   const chinaControlDbStatus = loadedChinaDataset ? "ready" : failedChinaDataset === chinaDatasetYear ? "error" : "loading";
+  const placeDataStatus = combineDataStatus(chinaMapStatus, chinaControlDbStatus);
   const playbackStart = Math.max(yearMin, mapPlaybackRange[0]);
   const playbackEnd = Math.min(yearMax, mapPlaybackRange[1]);
   const canPlayMap = page === "china" && (chinaMapMode === "commandery" || chinaMapMode === "political") &&
@@ -10155,7 +10178,7 @@ function App() {
   }
 
   const timelineDock = (
-    <section className={`timeline-dock ${page === "age" ? "age-timeline-dock" : ""}`} aria-label="时间轴">
+    <section className={`timeline-dock ${page === "age" ? "age-timeline-dock" : ""} ${page === "china" || page === "rome" ? "map-timeline-dock" : ""}`} aria-label="时间轴">
       <button
         className="icon-button"
         type="button"
@@ -10561,33 +10584,43 @@ function App() {
             }} />
             {canPlayMap && <button type="button" className="map-playback" disabled={!mapPlaying && chinaControlDbStatus !== "ready"}
               onClick={toggleMapPlayback}>{mapPlaying ? "暂停播放" : year === playbackEnd ? `从 ${playbackStart} 年重播` : "逐年播放"}</button>}
-            {(chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220 && (
-              <label className="map-activity-picker">黄巾部众
-                <select aria-label="按黄巾部众前往记载地点" value={selectedActivity?.key ?? ""} disabled={!chinaBlocks.length} onInput={event => {
-                  const key = event.currentTarget.value;
-                  const account = yellowTurbanAccounts.find(row => row.key === key)
-                    ?? yellowTurbanUndatedAccounts.find(row => row.key === key);
-                  const block = account && chinaBlockById.get(account.featureId);
-                  if (!account || !block) return;
-                  const targetYear = "year" in account ? account.year : Math.min(account.endYear, Math.max(account.startYear, year));
-                  if (targetYear < yearMin || targetYear > yearMax) syncDetailPeriodToRegion("china", targetYear);
-                  else setYear(targetYear);
-                  setSelectedChinaBlockId(block.id);
-                  setChinaMapView(view => revealMapPoint(view, cmdProject(...block.center)));
-                }}>
-                  <option value="" disabled>按部众找地点</option>
-                  {yellowTurbanGroups.map(group => <optgroup key={group.id} label={group.label}>
-                    {yellowTurbanAccounts.filter(row => row.groupId === group.id).map(row =>
-                      <option key={row.key} value={row.key}>{row.year} 年 · {row.place} · {row.kind}</option>
-                    )}
-                    {yellowTurbanUndatedAccounts.filter(row => row.groupId === group.id).map(row =>
-                      <option key={row.key} value={row.key}>确年待考 · {row.place} · {row.kind}</option>
-                    )}
-                  </optgroup>)}
-                </select>
-              </label>
+            {(readingRoutes.length > 0 || ((chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220)) && (
+              <details className="map-more-filters">
+                <summary>
+                  {readingRoutes.length > 0 ? "阅读路线" : "黄巾部众"}{readingRoutes.length > 0 && (chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220 ? " · 部众" : ""}
+                  {readingRoutes.some(route => route.steps.some(step => stepKey(step) === selectedReadingStep)) && <span className="map-more-badge" aria-label="已选站点" />}
+                </summary>
+                <div className="map-more-filters-panel">
+                {(chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220 && (
+                  <label className="map-activity-picker">黄巾部众
+                    <select aria-label="按黄巾部众前往记载地点" value={selectedActivity?.key ?? ""} disabled={!chinaBlocks.length} onInput={event => {
+                      const key = event.currentTarget.value;
+                      const account = yellowTurbanAccounts.find(row => row.key === key)
+                        ?? yellowTurbanUndatedAccounts.find(row => row.key === key);
+                      const block = account && chinaBlockById.get(account.featureId);
+                      if (!account || !block) return;
+                      const targetYear = "year" in account ? account.year : Math.min(account.endYear, Math.max(account.startYear, year));
+                      if (targetYear < yearMin || targetYear > yearMax) syncDetailPeriodToRegion("china", targetYear);
+                      else setYear(targetYear);
+                      setSelectedChinaBlockId(block.id);
+                      setChinaMapView(view => revealMapPoint(view, cmdProject(...block.center)));
+                    }}>
+                      <option value="" disabled>按部众找地点</option>
+                      {yellowTurbanGroups.map(group => <optgroup key={group.id} label={group.label}>
+                        {yellowTurbanAccounts.filter(row => row.groupId === group.id).map(row =>
+                          <option key={row.key} value={row.key}>{row.year} 年 · {row.place} · {row.kind}</option>
+                        )}
+                        {yellowTurbanUndatedAccounts.filter(row => row.groupId === group.id).map(row =>
+                          <option key={row.key} value={row.key}>确年待考 · {row.place} · {row.kind}</option>
+                        )}
+                      </optgroup>)}
+                    </select>
+                  </label>
+                )}
+                <ReadingRoutePicker routes={readingRoutes} selected={selectedReadingStep} onSelect={visitReadingStep} />
+                </div>
+              </details>
             )}
-            <ReadingRoutePicker routes={readingRoutes} selected={selectedReadingStep} onSelect={visitReadingStep} />
           </div>
           {mapPlaceQuery.trim() && <div className="main-map-matches" aria-label="匹配地块">
             {mapPlaceMatches.map(({ blockId, label, link }) => <button key={blockId} type="button" onClick={() => {
@@ -10728,6 +10761,7 @@ function App() {
           </div>
         )}
 
+        {(page === "china" || page === "rome") && timelineDock}
         {page === "home" && !allPeriodsOpen ? (
           <ThreeKingdomsHome initialYear={focusEntryYear} locale={locale} geography={focusGeography} anchors={focusMapAnchors}
             readingLinks={readerMapLinks} onOpenReading={enterFocusReading}
@@ -11049,8 +11083,8 @@ function App() {
               <div className="learning-hero-metrics">
                 <EvidenceField label={locale === "zh" ? "时间跨度" : "span"} value="120" />
                 <EvidenceField label={locale === "zh" ? "主线" : "threads"} value={learningEventGroups.length} />
-                <EvidenceField label={locale === "zh" ? "必看事件" : "core events"} value={learningRequiredEvents.length} />
-                <EvidenceField label={locale === "zh" ? "关键人物" : "people"} value={learningPeople.length} />
+                <EvidenceField label={locale === "zh" ? "必看事件" : "core events"} value={eventsStatus === "ready" ? learningRequiredEvents.length : "…"} />
+                <EvidenceField label={locale === "zh" ? "关键人物" : "people"} value={combineDataStatus(eventsStatus, peopleDataStatus) === "ready" ? learningPeople.length : "…"} />
               </div>
             </div>
 
@@ -12735,7 +12769,10 @@ function App() {
 
                 <div className="place-current-status-card">
                   <span>{isChinaPlaceLayerAvailableForPeriod ? (locale === "zh" ? `${year} 年状态` : `${year} Status`) : `${formatHistoricalYear(yearMin)}-${formatHistoricalYear(yearMax)}`}</span>
-                  <strong>{isChinaPlaceLayerAvailableForPeriod ? selectedPlaceControlLabel : (locale === "zh" ? "暂无本时期的地图" : "No map for this period")}</strong>
+                  <strong>{!isChinaPlaceLayerAvailableForPeriod ? (locale === "zh" ? "暂无本时期的地图" : "No map for this period")
+                    : placeDataStatus === "loading" ? (locale === "zh" ? "正在读取……" : "Loading…")
+                    : placeDataStatus === "error" ? (locale === "zh" ? "地图数据读取失败" : "Map data failed to load")
+                    : selectedPlaceControlLabel}</strong>
                   {selectedPlaceControl && <small>{selectedPlaceControlStatusLabel} · {selectedPlaceControlRangeLabel}</small>}
                   <p>
                     {!isChinaPlaceLayerAvailableForPeriod
@@ -13024,6 +13061,8 @@ function App() {
                   </section>
                 </aside>
               </div>
+            ) : isChinaPlaceLayerAvailableForPeriod && placeDataStatus !== "ready" ? (
+              <DataLoadState status={placeDataStatus} label={locale === "zh" ? "地块" : "places"} locale={locale} />
             ) : (
               <div className="empty-state">
                 {isChinaPlaceLayerAvailableForPeriod
@@ -13050,15 +13089,15 @@ function App() {
               <div className="event-index-metrics">
                 <div>
                   <span>{locale === "zh" ? "事件" : "Events"}</span>
-                  <strong>{eventIndexEvents.length}</strong>
+                  <strong>{eventsStatus === "ready" ? eventIndexEvents.length : "…"}</strong>
                 </div>
                 <div>
                   <span>{locale === "zh" ? "有事件年份" : "Years"}</span>
-                  <strong>{eventIndexYearGroups.length}</strong>
+                  <strong>{eventsStatus === "ready" ? eventIndexYearGroups.length : "…"}</strong>
                 </div>
                 <div>
                   <span>{locale === "zh" ? "涉及人物" : "People"}</span>
-                  <strong>{eventIndexPeopleCount}</strong>
+                  <strong>{eventsStatus === "ready" ? eventIndexPeopleCount : "…"}</strong>
                 </div>
               </div>
             </div>
@@ -13119,6 +13158,8 @@ function App() {
                   </section>
                 ))}
               </div>
+            ) : eventsStatus !== "ready" ? (
+              <DataLoadState status={eventsStatus} label={locale === "zh" ? "事件" : "events"} locale={locale} />
             ) : (
               <div className="empty-state">
                 {locale === "zh" ? "当前时期没有匹配事件。可清除搜索词或返回时期总览。" : "No matching events in this period. Clear the search or return to the period overview."}
@@ -14257,7 +14298,7 @@ function App() {
               <div className="age-index-metrics">
                 <div>
                   <span>{t.agePage.currentResults}</span>
-                  <strong>{livingAgeComparisonItems.length}</strong>
+                  <strong>{peopleDataStatus === "ready" ? livingAgeComparisonItems.length : "…"}</strong>
                 </div>
                 <div>
                   <span>{t.agePage.selectedPeople}</span>
@@ -14265,7 +14306,7 @@ function App() {
                 </div>
                 <div>
                   <span>{t.agePage.currentYearEvents}</span>
-                  <strong>{currentYearEvents.length}</strong>
+                  <strong>{eventsStatus === "ready" ? currentYearEvents.length : "…"}</strong>
                 </div>
               </div>
             </div>
@@ -14428,7 +14469,7 @@ function App() {
                 <header>
                   <div>
                     <span>{t.agePage.livingPool}</span>
-                    <strong>{candidateAgeComparisonItems.length}</strong>
+                    <strong>{peopleDataStatus === "ready" ? candidateAgeComparisonItems.length : "…"}</strong>
                   </div>
                   <p>{t.agePage.poolHint}</p>
                 </header>
@@ -14446,6 +14487,8 @@ function App() {
                         </button>
                       </article>
                     ))
+                  ) : peopleDataStatus !== "ready" ? (
+                    <DataLoadState status={peopleDataStatus} label={locale === "zh" ? "人物" : "people"} locale={locale} />
                   ) : (
                     <div className="empty-state">{t.agePage.empty}</div>
                   )}
@@ -14885,7 +14928,7 @@ function App() {
           </section>
         )}
 
-        {showTimelineDock && page !== "age" && timelineDock}
+        {showTimelineDock && page !== "age" && page !== "china" && page !== "rome" && timelineDock}
       </section>
 
       {showDetailPanel && (page === "china" && isPublishedMapSelection ? (

@@ -11363,3 +11363,251 @@ a.source-title-link:hover {
     font-size: 11px;
   }
 }
+
+/* Map pages: the year bar sits above the map and stays in view while scrolling. */
+.app-shell .timeline-dock.map-timeline-dock {
+  position: sticky;
+  top: 42px;
+  z-index: 30;
+  order: 0;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 18px rgba(30, 34, 38, 0.12);
+}
+
+.app-shell[data-page="china"][data-history-theme="han-cinnabar"] .timeline-dock.map-timeline-dock {
+  padding: 8px 12px;
+  background: rgba(17, 16, 14, 0.96);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.map-timeline-dock .year-control {
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.map-timeline-dock .year-control:not(:has(.timeline-period-switch)) {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.map-timeline-dock .year-readout {
+  min-width: 96px;
+}
+
+.map-timeline-dock .year-readout span,
+.app-shell[data-page="china"][data-history-theme="han-cinnabar"] .map-timeline-dock .year-readout span {
+  font-size: 28px;
+}
+
+.map-timeline-dock .timeline-track {
+  padding-top: 4px;
+}
+
+.map-timeline-dock .timeline-key-years {
+  height: 28px;
+}
+
+.map-timeline-dock .icon-button {
+  width: 36px;
+  height: 36px;
+}
+
+.app-shell .timeline-dock.map-timeline-dock {
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+}
+
+/* Reading routes and Yellow Turban filters fold behind one summary. */
+.map-more-filters {
+  position: relative;
+}
+
+.map-more-filters > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+
+.map-more-filters > summary::-webkit-details-marker {
+  display: none;
+}
+
+.map-more-filters > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 3px 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.75;
+}
+
+.map-more-filters[open] > summary::after {
+  margin-bottom: -3px;
+  transform: rotate(-135deg);
+}
+
+.map-more-filters .map-more-badge {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--han-cinnabar, #b94f32);
+}
+
+.map-more-filters-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 70;
+  display: grid;
+  gap: 10px;
+  min-width: 320px;
+  padding: 12px;
+  border: 1px solid rgba(30, 34, 38, 0.14);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(30, 34, 38, 0.18);
+}
+
+.app-shell[data-history-theme="han-cinnabar"] .map-more-filters-panel {
+  border-color: var(--han-line);
+  background: var(--han-panel, #1a1815);
+}
+
+.map-more-filters-panel .map-activity-picker {
+  display: grid;
+  gap: 4px;
+}
+
+.map-more-filters-panel select {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .map-timeline-dock .year-control {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .map-timeline-dock .timeline-track {
+    grid-column: 1 / -1;
+  }
+
+  .map-timeline-dock .year-readout {
+    min-width: 0;
+    justify-content: flex-start;
+  }
+
+  .map-timeline-dock .year-readout span,
+  .app-shell[data-page="china"][data-history-theme="han-cinnabar"] .map-timeline-dock .year-readout span {
+    font-size: 22px;
+  }
+
+  .map-timeline-dock .timeline-period-switch {
+    justify-content: flex-end;
+  }
+
+  .map-more-filters-panel {
+    position: fixed;
+    top: auto;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    min-width: 0;
+  }
+}
+
+/* Phones: three menus per row, and the map tools never sit on top of each other. */
+@media (max-width: 560px) {
+  .topbar-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .main-map-location-search {
+    flex-wrap: wrap;
+  }
+
+  .main-map-location-search input[type="search"] {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .main-map-color-switch {
+    top: 8px;
+    left: 8px;
+  }
+
+  .main-map-tools {
+    top: 56px;
+    right: auto;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    overflow-x: auto;
+  }
+
+  .main-map-tools button {
+    flex-shrink: 0;
+  }
+
+  /* The legend scrolls sideways; a fade on the right says there is more. */
+  .map-range-keys {
+    padding-right: 28px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+
+  /* Key years: only the ends and the current year keep their number and note; the rest become dots. */
+  .timeline-key-years span,
+  .timeline-period-switch button small {
+    display: none;
+  }
+
+  .timeline-key-years button.active span {
+    display: block;
+  }
+
+  .timeline-key-years button:not(.is-start):not(.is-end):not(.active) strong {
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin-top: 4px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: currentColor;
+    color: transparent;
+    opacity: 0.7;
+  }
+
+  .timeline-key-years button:not(.is-start):not(.is-end):not(.active) {
+    min-width: 24px;
+    min-height: 24px;
+  }
+}
+
+.data-load-state.is-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.data-load-state.is-error button {
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
