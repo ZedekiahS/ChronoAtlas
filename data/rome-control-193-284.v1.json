@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "id": "rome-control-193-284",
+  "title": "罗马行省逐年控制 193–284",
+  "range": [193, 284],
+  "baseline": {
+    "controller": "rome",
+    "status": "effective-control",
+    "confidence": "medium",
+    "sources": ["barrington", "potter"],
+    "note": "这一年没有专门记载此省易手或战乱，按常态行省统治处理。"
+  },
+  "statuses": {
+    "effective-control": "实际控制",
+    "contested": "战事或争夺中",
+    "nominal-rome": "名义上仍属罗马，实由地方政权掌握",
+    "occupied": "被敌方攻占",
+    "client": "附庸王国",
+    "abandoned": "罗马已撤出"
+  },
+  "controllers": {
+    "rome": { "zh": "罗马中央", "en": "Roman central government", "color": "#a3352b" },
+    "niger": { "zh": "尼格尔", "en": "Pescennius Niger", "color": "#7d5ba6" },
+    "albinus": { "zh": "阿尔比努斯", "en": "Clodius Albinus", "color": "#3e7f8f" },
+    "gallic": { "zh": "高卢帝国", "en": "Gallic Empire", "color": "#3c7d43" },
+    "macriani": { "zh": "马克里亚努斯父子", "en": "The Macriani", "color": "#a86a2c" },
+    "palmyra": { "zh": "帕尔米拉", "en": "Palmyra", "color": "#cf9d2f" },
+    "persia": { "zh": "萨珊波斯", "en": "Sasanian Persia", "color": "#45609a" },
+    "client": { "zh": "附庸王国", "en": "Client kingdoms", "color": "#8d8170" },
+    "abandoned": { "zh": "罗马撤出", "en": "Abandoned by Rome", "color": "#a59f94" }
+  },
+  "sources": {
+    "dio": { "zh": "卡西乌斯·狄奥《罗马史》", "en": "Cassius Dio, Roman History", "kind": "ancient" },
+    "herodian": { "zh": "希罗狄安《马可·奥勒留以后的帝国史》", "en": "Herodian, History of the Empire after Marcus", "kind": "ancient" },
+    "eutropius": { "zh": "欧特罗皮乌斯《罗马史纲要》", "en": "Eutropius, Breviarium", "kind": "ancient" },
+    "victor": { "zh": "奥勒留·维克托《诸帝传》", "en": "Aurelius Victor, De Caesaribus", "kind": "ancient" },
+    "zosimus": { "zh": "佐西莫斯《新史》", "en": "Zosimus, New History", "kind": "ancient" },
+    "zonaras": { "zh": "佐纳拉斯《历史摘要》", "en": "Zonaras, Epitome of Histories", "kind": "ancient" },
+    "jordanes": { "zh": "约达尼斯《哥特史》", "en": "Jordanes, Getica", "kind": "ancient" },
+    "dexippus": { "zh": "德克西波斯《斯基泰史》残篇", "en": "Dexippus, Scythica (fragments)", "kind": "ancient" },
+    "ha": { "zh": "《罗马帝王纪》（可靠性低，仅作旁证）", "en": "Historia Augusta (low reliability)", "kind": "ancient" },
+    "skz": { "zh": "沙普尔一世卡巴-扎尔杜什特铭文（ŠKZ）", "en": "Shapur I, inscription at Naqsh-e Rostam (ŠKZ)", "kind": "inscription" },
+    "augsburg": { "zh": "奥格斯堡胜利祭坛铭文（260 年）", "en": "Augsburg victory altar (AD 260)", "kind": "inscription" },
+    "grenoble": { "zh": "格勒诺布尔普拉西狄亚努斯铭文（CIL XII 2228）", "en": "Placidianus dedication at Grenoble (CIL XII 2228)", "kind": "inscription" },
+    "papyri": { "zh": "埃及纸草纪年格式（Rathbone 1986 汇总）", "en": "Egyptian papyri dating formulas (Rathbone 1986)", "kind": "documentary" },
+    "barrington": { "zh": "Talbert 主编《巴林顿希腊罗马世界地图集》", "en": "Talbert (ed.), Barrington Atlas of the Greek and Roman World", "kind": "modern" },
+    "potter": { "zh": "Potter《困境中的罗马帝国 180–395》", "en": "Potter, The Roman Empire at Bay, AD 180–395", "kind": "modern" },
+    "drinkwater": { "zh": "Drinkwater《高卢帝国》", "en": "Drinkwater, The Gallic Empire", "kind": "modern" },
+    "hartmann": { "zh": "Hartmann《帕尔米拉分治帝国》", "en": "Hartmann, Das palmyrenische Teilreich", "kind": "modern" }
+  },
+  "records": [
+    {
+      "provinces": ["syria-coele", "syria-phoenice", "syria-palaestina", "arabia", "aegyptus", "cilicia", "cappadocia", "galatia", "lycia-pamphylia"],
+      "startYear": 193, "endYear": 193, "controller": "niger", "status": "effective-control", "confidence": "high",
+      "sources": ["dio · 卷 75（74）.6–8", "herodian · 2.7–2.8，3.1–3.2", "papyri · 埃及以尼格尔纪年"],
+      "note": "193 年春，叙利亚总督尼格尔在安条克称帝，东方各省和埃及承认他。叙利亚到 194 年才分为科埃莱与腓尼基两省，图上沿用 200 年前后的边界。"
+    },
+    {
+      "provinces": ["asia", "bithynia"],
+      "startYear": 193, "endYear": 193, "controller": "niger", "status": "contested", "confidence": "medium",
+      "sources": ["dio · 卷 75（74）.6", "herodian · 3.2"],
+      "note": "尼格尔的军队据有拜占庭并进入小亚细亚西部，193 年底在库济库斯和尼西亚一带与塞维鲁的军队交战。"
+    },
+    {
+      "provinces": ["syria-coele", "cilicia"],
+      "startYear": 194, "endYear": 194, "controller": "rome", "status": "contested", "confidence": "high",
+      "sources": ["dio · 卷 75（74）.7–8", "herodian · 3.4"],
+      "note": "194 年塞维鲁在伊苏斯击败尼格尔，尼格尔在安条克附近被杀，东方重归塞维鲁。"
+    },
+    {
+      "provinces": ["thracia"],
+      "startYear": 194, "endYear": 195, "controller": "rome", "status": "contested", "confidence": "high",
+      "sources": ["dio · 卷 75（74）.10–14"],
+      "note": "尼格尔死后拜占庭仍坚守，被围到 195 年底或 196 年初才投降。"
+    },
+    {
+      "provinces": ["osrhoene", "mesopotamia"],
+      "startYear": 193, "endYear": 194, "controller": "client", "status": "client", "confidence": "medium",
+      "sources": ["dio · 卷 76（75）.1–3", "herodian · 3.9"],
+      "note": "此时幼发拉底河以东主要是奥斯若恩王国（埃德萨）等附庸王国，介于罗马与帕提亚之间，尚未设行省。"
+    },
+    {
+      "provinces": ["osrhoene"],
+      "startYear": 195, "endYear": 195, "controller": "rome", "status": "effective-control", "confidence": "medium",
+      "sources": ["dio · 卷 76（75）.1–3"],
+      "note": "195 年塞维鲁东征，惩处支持尼格尔的附庸，奥斯若恩开始设为行省，埃德萨的阿布加尔王室仍保留部分地位。"
+    },
+    {
+      "provinces": ["mesopotamia"],
+      "startYear": 195, "endYear": 198, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["dio · 卷 76（75）.1–3，9", "herodian · 3.9"],
+      "note": "195 年起以尼西比斯为中心设美索不达米亚行省。197 年帕提亚围攻尼西比斯，塞维鲁随后南下攻破泰西封，约 198 年行省稳定下来。"
+    },
+    {
+      "provinces": ["britannia-superior", "britannia-inferior"],
+      "startYear": 196, "endYear": 196, "controller": "albinus", "status": "effective-control", "confidence": "high",
+      "sources": ["dio · 卷 76（75）.4–6", "herodian · 3.5–3.7"],
+      "note": "不列颠总督阿尔比努斯原被塞维鲁封为凯撒，195 年底两人决裂，他自称奥古斯都并率不列颠军团渡海。不列颠此时尚未分为上下两省，图上沿用 200 年前后的边界。"
+    },
+    {
+      "provinces": ["lugdunensis"],
+      "startYear": 196, "endYear": 196, "controller": "albinus", "status": "effective-control", "confidence": "high",
+      "sources": ["dio · 卷 76（75）.6", "herodian · 3.7"],
+      "note": "阿尔比努斯以卢格杜努姆（今里昂）为据点。"
+    },
+    {
+      "provinces": ["aquitania", "belgica", "tarraconensis"],
+      "startYear": 196, "endYear": 196, "controller": "albinus", "status": "effective-control", "confidence": "low",
+      "sources": ["dio · 卷 76（75）.6", "potter"],
+      "note": "高卢其余各省和西班牙塔拉科嫩西斯（总督诺维乌斯·鲁弗斯）多被认为支持阿尔比努斯，但逐省的立场没有明确记载。"
+    },
+    {
+      "provinces": ["germania-inferior"],
+      "startYear": 196, "endYear": 196, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["dio · 卷 76（75）.6"],
+      "note": "下日耳曼总督维里乌斯·卢普斯站在塞维鲁一边，被阿尔比努斯击败。"
+    },
+    {
+      "provinces": ["lugdunensis"],
+      "startYear": 197, "endYear": 197, "controller": "rome", "status": "contested", "confidence": "high",
+      "sources": ["dio · 卷 76（75）.6–7", "herodian · 3.7"],
+      "note": "197 年 2 月卢格杜努姆之战，阿尔比努斯战败自杀，城市遭劫掠，西部重归塞维鲁。"
+    },
+    {
+      "provinces": ["mesopotamia"],
+      "startYear": 230, "endYear": 232, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["herodian · 6.2–6.6", "dio · 卷 80.3–4"],
+      "note": "萨珊王朝的阿尔达希尔一世进攻美索不达米亚、围攻尼西比斯。亚历山大·塞维鲁 232 年东征，战果有限但守住了行省。"
+    },
+    {
+      "provinces": ["africa", "italia"],
+      "startYear": 238, "endYear": 238, "controller": "rome", "status": "contested", "confidence": "high",
+      "sources": ["herodian · 7.4–8.6"],
+      "note": "238 年“六帝之年”：戈尔迪安父子在阿非利加起兵，被努米底亚总督卡佩利亚努斯镇压；马克西米努斯进军意大利，围攻阿奎莱亚时被部下所杀。"
+    },
+    {
+      "provinces": ["mesopotamia"],
+      "startYear": 238, "endYear": 242, "controller": "persia", "status": "occupied", "confidence": "low",
+      "sources": ["zonaras · 12.18", "ha · 戈尔迪安传 26–27", "potter"],
+      "note": "马克西米努斯在位时（235–238）萨珊攻取尼西比斯和卡莱，确切年份有 235–238 年几种说法，这里从 238 年起算。"
+    },
+    {
+      "provinces": ["osrhoene"],
+      "startYear": 238, "endYear": 242, "controller": "rome", "status": "contested", "confidence": "low",
+      "sources": ["zonaras · 12.18", "potter"],
+      "note": "卡莱（今哈兰）在奥斯若恩境内，被萨珊攻取；埃德萨仍在罗马手中。"
+    },
+    {
+      "provinces": ["mesopotamia"],
+      "startYear": 243, "endYear": 243, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["ha · 戈尔迪安传 26–27", "eutropius · 9.2", "potter"],
+      "note": "戈尔迪安三世东征，在雷塞纳击败萨珊，收复卡莱和尼西比斯。次年他在米希凯战后死去，菲利普与沙普尔议和。"
+    },
+    {
+      "provinces": ["moesia-superior"],
+      "startYear": 248, "endYear": 248, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["zosimus · 1.20–21", "zonaras · 12.19"],
+      "note": "帕卡提亚努斯在默西亚和潘诺尼亚军中称帝，不久被杀。"
+    },
+    {
+      "provinces": ["italia"],
+      "startYear": 249, "endYear": 249, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["zosimus · 1.22", "victor · 28–29"],
+      "note": "多瑙河军团拥立德基乌斯，他率军进入意大利，在维罗纳附近击败并杀死菲利普。"
+    },
+    {
+      "provinces": ["moesia-inferior", "thracia"],
+      "startYear": 250, "endYear": 251, "controller": "rome", "status": "contested", "confidence": "high",
+      "sources": ["jordanes · 101–103", "zosimus · 1.23–24", "dexippus"],
+      "note": "哥特王克尼瓦渡过多瑙河，250 年攻陷色雷斯的菲利普波利斯；251 年德基乌斯父子在阿布里图斯战死，这是第一位死于外敌之手的罗马皇帝。"
+    },
+    {
+      "provinces": ["syria-coele"],
+      "startYear": 253, "endYear": 253, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["skz · 第二次战役", "zosimus · 1.27", "potter"],
+      "note": "沙普尔一世在巴尔巴利索斯击溃罗马军，攻入叙利亚并洗劫安条克（252 或 253 年）。"
+    },
+    {
+      "provinces": ["italia", "moesia-inferior"],
+      "startYear": 253, "endYear": 253, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["zosimus · 1.28–29", "victor · 31"],
+      "note": "默西亚总督埃米利安称帝并进军意大利，加卢斯被杀；数月后瓦勒良又推翻了埃米利安。"
+    },
+    {
+      "provinces": ["mesopotamia"],
+      "startYear": 252, "endYear": 261, "controller": "persia", "status": "occupied", "confidence": "low",
+      "sources": ["skz · 第二、三次战役", "zonaras · 12.23", "potter"],
+      "note": "沙普尔一世的铭文列出他在美索不达米亚攻取的城市。罗马何时失去、各城何时易手都不确定，大致到 262 年前后才由奥登纳图斯收复。"
+    },
+    {
+      "provinces": ["syria-coele"],
+      "startYear": 256, "endYear": 256, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["skz · 第二次战役", "potter"],
+      "note": "幼发拉底河畔的杜拉-欧罗普斯约在 256 年被萨珊攻陷后废弃。"
+    },
+    {
+      "provinces": ["dacia"],
+      "startYear": 257, "endYear": 270, "controller": "rome", "status": "contested", "confidence": "low",
+      "sources": ["eutropius · 9.8", "potter"],
+      "note": "250 年代后期达契亚的铭文和铸币大为减少。欧特罗皮乌斯说达契亚在加里恩努斯时“丧失”，但罗马驻军何时退出各地并不清楚。"
+    },
+    {
+      "provinces": ["osrhoene"],
+      "startYear": 260, "endYear": 260, "controller": "rome", "status": "contested", "confidence": "high",
+      "sources": ["skz · 第三次战役", "zonaras · 12.23", "eutropius · 9.7"],
+      "note": "260 年瓦勒良在埃德萨附近被沙普尔一世俘虏。"
+    },
+    {
+      "provinces": ["cilicia", "cappadocia"],
+      "startYear": 260, "endYear": 260, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["skz · 第三次战役", "zonaras · 12.23"],
+      "note": "俘获瓦勒良后，萨珊军队劫掠奇里乞亚和卡帕多奇亚，铭文列有塔尔苏斯和卡帕多奇亚的凯撒利亚，但没有长期占领。"
+    },
+    {
+      "provinces": ["syria-coele"],
+      "startYear": 260, "endYear": 260, "controller": "macriani", "status": "contested", "confidence": "medium",
+      "sources": ["skz · 第三次战役", "zonaras · 12.24", "ha · 三十僭主传 12–14"],
+      "note": "萨珊军队再次攻入安条克。退兵后，财务官马克里亚努斯与将领卡利斯图斯于秋季拥立马克里亚努斯的两个儿子为帝。"
+    },
+    {
+      "provinces": ["syria-phoenice", "syria-palaestina", "arabia", "aegyptus"],
+      "startYear": 260, "endYear": 261, "controller": "macriani", "status": "effective-control", "confidence": "medium",
+      "sources": ["papyri · 埃及以马克里亚努斯与奎埃图斯纪年", "zonaras · 12.24", "ha · 三十僭主传 12–14"],
+      "note": "埃及纸草从 260 年秋到 261 年秋以马克里亚努斯和奎埃图斯纪年，叙利亚和阿拉伯也承认他们。"
+    },
+    {
+      "provinces": ["syria-coele", "cilicia"],
+      "startYear": 261, "endYear": 261, "controller": "macriani", "status": "effective-control", "confidence": "medium",
+      "sources": ["zonaras · 12.24", "ha · 三十僭主传 14–15"],
+      "note": "261 年马克里亚努斯父子西征，在巴尔干被击败身亡；留守的奎埃图斯在埃梅萨被奥登纳图斯所杀。"
+    },
+    {
+      "provinces": ["raetia"],
+      "startYear": 260, "endYear": 260, "controller": "gallic", "status": "effective-control", "confidence": "medium",
+      "sources": ["augsburg · AE 1993, 1231"],
+      "note": "奥格斯堡祭坛记 260 年 4 月在雷蒂亚击败从意大利返回的尤通吉人，9 月立坛时以波斯图穆斯的执政官年纪年。此后雷蒂亚的归属没有记载，推定回到中央。"
+    },
+    {
+      "provinces": ["italia"],
+      "startYear": 260, "endYear": 260, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["augsburg · AE 1993, 1231", "zosimus · 1.37"],
+      "note": "阿勒曼尼人和尤通吉人越过阿尔卑斯山侵入意大利北部，加里恩努斯在米兰附近将其击退。"
+    },
+    {
+      "provinces": ["pannonia-superior", "pannonia-inferior", "moesia-superior"],
+      "startYear": 260, "endYear": 260, "controller": "rome", "status": "contested", "confidence": "low",
+      "sources": ["victor · 33.1–2", "ha · 三十僭主传 9–10"],
+      "note": "多瑙河地区先后有英格努乌斯和雷加利亚努斯称帝，都很快失败，具体年份在 258–260 年之间有争议。"
+    },
+    {
+      "provinces": ["britannia-superior", "britannia-inferior", "germania-inferior", "lugdunensis", "aquitania", "belgica", "narbonensis"],
+      "startYear": 260, "endYear": 268, "controller": "gallic", "status": "effective-control", "confidence": "high",
+      "sources": ["eutropius · 9.9", "victor · 33.8", "drinkwater"],
+      "note": "260 年莱茵河军队在科隆拥立波斯图穆斯，高卢、不列颠的各省都归附他，史称“高卢帝国”。它保留罗马的官制和年号，只是不承认加里恩努斯。"
+    },
+    {
+      "provinces": ["germania-superior"],
+      "startYear": 260, "endYear": 268, "controller": "gallic", "status": "effective-control", "confidence": "high",
+      "sources": ["eutropius · 9.9", "drinkwater"],
+      "note": "莱茵河与多瑙河上游之间的“什一税田”（今德国西南）约在 260 年前后放弃，图上未单独画出。"
+    },
+    {
+      "provinces": ["tarraconensis", "lusitania", "baetica"],
+      "startYear": 261, "endYear": 268, "controller": "gallic", "status": "effective-control", "confidence": "medium",
+      "sources": ["drinkwater", "potter"],
+      "note": "西班牙各省的铭文和里程碑显示这几年承认波斯图穆斯；260 年当年是否已归附不确定，这里从 261 年算起。"
+    },
+    {
+      "provinces": ["syria-coele", "syria-phoenice", "osrhoene"],
+      "startYear": 262, "endYear": 269, "controller": "palmyra", "status": "nominal-rome", "confidence": "medium",
+      "sources": ["eutropius · 9.10", "zosimus · 1.39", "hartmann"],
+      "note": "帕尔米拉的奥登纳图斯击杀奎埃图斯、反攻萨珊，加里恩努斯授予他统辖东方的头衔。各省名义上仍属罗马，但军政实际由他掌握。267 年他遇刺后，遗孀芝诺比娅以幼子瓦巴拉图斯的名义继续掌权。"
+    },
+    {
+      "provinces": ["mesopotamia"],
+      "startYear": 262, "endYear": 269, "controller": "palmyra", "status": "nominal-rome", "confidence": "low",
+      "sources": ["eutropius · 9.10", "zosimus · 1.39", "hartmann"],
+      "note": "奥登纳图斯约在 262 年收复尼西比斯和卡莱，并两次兵临泰西封。收复的确切年份不确定。"
+    },
+    {
+      "provinces": ["aegyptus"],
+      "startYear": 262, "endYear": 262, "controller": "rome", "status": "contested", "confidence": "low",
+      "sources": ["ha · 三十僭主传 22", "papyri"],
+      "note": "马克里亚努斯父子败亡后，埃及总督埃米利亚努斯短暂自立，随后被加里恩努斯的将领平定。"
+    },
+    {
+      "provinces": ["achaia"],
+      "startYear": 267, "endYear": 267, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["dexippus", "zosimus · 1.39", "potter"],
+      "note": "赫鲁利人从海上南下，攻掠爱琴海沿岸，洗劫雅典；德克西波斯率雅典人抵抗。年份有 267 和 268 两说。"
+    },
+    {
+      "provinces": ["thracia", "macedonia"],
+      "startYear": 268, "endYear": 268, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["zosimus · 1.42–43", "dexippus"],
+      "note": "哥特人与赫鲁利人大举入侵巴尔干，围攻帖撒罗尼迦。"
+    },
+    {
+      "provinces": ["moesia-superior"],
+      "startYear": 269, "endYear": 269, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["zosimus · 1.43–45", "victor · 34"],
+      "note": "克劳狄二世在纳伊苏斯大破哥特人，得名“哥特征服者”。战役年份有 268 和 269 两说。"
+    },
+    {
+      "provinces": ["italia"],
+      "startYear": 268, "endYear": 268, "controller": "rome", "status": "contested", "confidence": "high",
+      "sources": ["victor · 33.17–21", "zosimus · 1.40–41"],
+      "note": "骑兵统帅奥勒奥卢斯在米兰叛乱。加里恩努斯围攻米兰时被部下所杀，克劳狄二世继位。"
+    },
+    {
+      "provinces": ["tarraconensis", "lusitania", "baetica"],
+      "startYear": 269, "endYear": 269, "controller": "rome", "status": "effective-control", "confidence": "medium",
+      "sources": ["drinkwater"],
+      "note": "波斯图穆斯 269 年被部下所杀，西班牙随即改奉克劳狄二世，脱离高卢帝国。"
+    },
+    {
+      "provinces": ["britannia-superior", "britannia-inferior", "germania-inferior", "lugdunensis", "aquitania", "belgica"],
+      "startYear": 269, "endYear": 273, "controller": "gallic", "status": "effective-control", "confidence": "high",
+      "sources": ["eutropius · 9.9–10，9.13", "victor · 33.12–14，35.3–5", "drinkwater"],
+      "note": "高卢帝国先后由马里乌斯、维克托里努斯、泰特里库斯统治。欧坦（卢格杜嫩西斯）269 年倒向克劳狄二世，被维克托里努斯围攻七个月后攻破。"
+    },
+    {
+      "provinces": ["germania-superior"],
+      "startYear": 269, "endYear": 269, "controller": "gallic", "status": "contested", "confidence": "medium",
+      "sources": ["eutropius · 9.9", "victor · 33.8"],
+      "note": "莱利亚努斯在美因茨称帝，被波斯图穆斯镇压；波斯图穆斯随后因不许士兵劫掠美因茨而被杀。"
+    },
+    {
+      "provinces": ["germania-superior"],
+      "startYear": 270, "endYear": 273, "controller": "gallic", "status": "effective-control", "confidence": "high",
+      "sources": ["eutropius · 9.9–10", "drinkwater"],
+      "note": "高卢帝国的维克托里努斯与泰特里库斯时期。"
+    },
+    {
+      "provinces": ["narbonensis"],
+      "startYear": 269, "endYear": 273, "controller": "rome", "status": "contested", "confidence": "low",
+      "sources": ["grenoble · CIL XII 2228", "drinkwater"],
+      "note": "克劳狄二世的将领普拉西狄亚努斯 269 年驻军库拉罗（今格勒诺布尔），纳博讷高卢东部回到中央，其余地区的归属不明。"
+    },
+    {
+      "provinces": ["syria-coele", "syria-phoenice", "osrhoene", "mesopotamia"],
+      "startYear": 270, "endYear": 271, "controller": "palmyra", "status": "nominal-rome", "confidence": "medium",
+      "sources": ["zosimus · 1.44，1.50", "hartmann"],
+      "note": "芝诺比娅主政时期。帕尔米拉的钱币同时铸有奥勒良和瓦巴拉图斯的头像，表示名义上仍承认罗马皇帝。"
+    },
+    {
+      "provinces": ["arabia", "syria-palaestina"],
+      "startYear": 270, "endYear": 271, "controller": "palmyra", "status": "nominal-rome", "confidence": "medium",
+      "sources": ["zosimus · 1.44", "hartmann"],
+      "note": "270 年帕尔米拉军攻入阿拉伯行省，攻打博斯特拉，随后取道巴勒斯坦南下埃及。"
+    },
+    {
+      "provinces": ["aegyptus"],
+      "startYear": 270, "endYear": 271, "controller": "palmyra", "status": "nominal-rome", "confidence": "high",
+      "sources": ["zosimus · 1.44", "papyri · 埃及以瓦巴拉图斯纪年", "hartmann"],
+      "note": "270 年秋帕尔米拉军占领埃及，纸草开始以瓦巴拉图斯与奥勒良并列纪年。"
+    },
+    {
+      "provinces": ["galatia", "cilicia"],
+      "startYear": 271, "endYear": 271, "controller": "palmyra", "status": "contested", "confidence": "medium",
+      "sources": ["zosimus · 1.50", "hartmann"],
+      "note": "帕尔米拉势力向北推进到加拉太的安卡拉（今安卡拉），并试图攻取卡尔西登。"
+    },
+    {
+      "provinces": ["cappadocia"],
+      "startYear": 271, "endYear": 271, "controller": "palmyra", "status": "contested", "confidence": "low",
+      "sources": ["zosimus · 1.50", "ha · 奥勒良传 22–24"],
+      "note": "272 年奥勒良东进时卡帕多奇亚的提亚纳曾闭城抵抗，说明此前已归帕尔米拉一方，具体范围不清。"
+    },
+    {
+      "provinces": ["syria-coele", "syria-phoenice"],
+      "startYear": 272, "endYear": 272, "controller": "rome", "status": "contested", "confidence": "high",
+      "sources": ["zosimus · 1.50–56", "eutropius · 9.13", "hartmann"],
+      "note": "272 年初瓦巴拉图斯和芝诺比娅改称奥古斯都，公开独立。奥勒良在伊梅和埃梅萨两战获胜，围攻帕尔米拉并俘获芝诺比娅。"
+    },
+    {
+      "provinces": ["galatia", "cappadocia", "cilicia", "arabia", "syria-palaestina", "osrhoene", "mesopotamia"],
+      "startYear": 272, "endYear": 272, "controller": "rome", "status": "effective-control", "confidence": "medium",
+      "sources": ["zosimus · 1.50–61", "hartmann"],
+      "note": "奥勒良东征沿途收复小亚细亚和叙利亚各省。幼发拉底河以东的美索不达米亚何时重归罗马管辖记载不详。"
+    },
+    {
+      "provinces": ["aegyptus"],
+      "startYear": 272, "endYear": 272, "controller": "rome", "status": "contested", "confidence": "high",
+      "sources": ["zosimus · 1.44，1.61", "papyri"],
+      "note": "272 年埃及重归奥勒良，纸草不再以瓦巴拉图斯纪年。"
+    },
+    {
+      "provinces": ["syria-phoenice"],
+      "startYear": 273, "endYear": 273, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["zosimus · 1.60–61"],
+      "note": "273 年帕尔米拉再次起事，奥勒良回师攻破并毁掉了这座城市。"
+    },
+    {
+      "provinces": ["aegyptus"],
+      "startYear": 273, "endYear": 273, "controller": "rome", "status": "contested", "confidence": "low",
+      "sources": ["ha · 四僭主传 3–6", "zosimus · 1.61"],
+      "note": "亚历山大里亚同年发生骚乱，《罗马帝王纪》称有名叫菲尔穆斯的人起事，细节可疑。"
+    },
+    {
+      "provinces": ["italia"],
+      "startYear": 271, "endYear": 271, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["victor · 35.2", "zosimus · 1.49", "dexippus"],
+      "note": "尤通吉人入侵意大利，奥勒良先在普拉森提亚失利，后在法努姆和提基努姆获胜，随后开始修建罗马城的奥勒良城墙。"
+    },
+    {
+      "provinces": ["dacia"],
+      "startYear": 271, "endYear": 284, "controller": "abandoned", "status": "abandoned", "confidence": "medium",
+      "sources": ["eutropius · 9.15", "ha · 奥勒良传 39.7", "potter"],
+      "note": "奥勒良放弃多瑙河以北的达契亚，把军民迁到河南岸，另设“奥勒良达契亚”（在今保加利亚、塞尔维亚一带，图上属上下默西亚）。撤离年份在 271–275 年之间，这里从 271 年算起。"
+    },
+    {
+      "provinces": ["belgica"],
+      "startYear": 274, "endYear": 274, "controller": "rome", "status": "contested", "confidence": "high",
+      "sources": ["eutropius · 9.13", "victor · 35.3–5", "drinkwater"],
+      "note": "274 年奥勒良在卡塔劳尼平原（沙隆附近）击败高卢军，泰特里库斯投降，帝国重归统一。"
+    },
+    {
+      "provinces": ["britannia-superior", "britannia-inferior", "germania-inferior", "germania-superior", "lugdunensis", "aquitania", "narbonensis"],
+      "startYear": 274, "endYear": 274, "controller": "rome", "status": "effective-control", "confidence": "high",
+      "sources": ["eutropius · 9.13", "drinkwater"],
+      "note": "高卢帝国结束，西部各省回到中央。"
+    },
+    {
+      "provinces": ["germania-superior", "belgica"],
+      "startYear": 275, "endYear": 276, "controller": "rome", "status": "contested", "confidence": "low",
+      "sources": ["zosimus · 1.67–68", "ha · 普罗布斯传 13–14"],
+      "note": "奥勒良死后法兰克人和阿勒曼尼人大举入侵高卢，普罗布斯 277 年前后收复莱茵河沿线城市。具体受害范围难以逐省确定。"
+    },
+    {
+      "provinces": ["lycia-pamphylia"],
+      "startYear": 278, "endYear": 278, "controller": "rome", "status": "contested", "confidence": "low",
+      "sources": ["zosimus · 1.69–70"],
+      "note": "伊苏里亚的匪首吕底乌斯占据吕基亚的克雷姆纳，被围困后身亡。"
+    },
+    {
+      "provinces": ["aegyptus"],
+      "startYear": 279, "endYear": 279, "controller": "rome", "status": "contested", "confidence": "low",
+      "sources": ["zosimus · 1.71", "ha · 普罗布斯传 17"],
+      "note": "布伦米人占据上埃及的科普托斯和托勒迈斯，被普罗布斯的部将击退。"
+    },
+    {
+      "provinces": ["syria-coele"],
+      "startYear": 280, "endYear": 280, "controller": "rome", "status": "contested", "confidence": "low",
+      "sources": ["zosimus · 1.66", "ha · 四僭主传 7–11"],
+      "note": "萨图尔尼努斯在叙利亚称帝，很快被部下所杀，年份有 280 和 281 两说。"
+    },
+    {
+      "provinces": ["germania-inferior", "lugdunensis"],
+      "startYear": 280, "endYear": 280, "controller": "rome", "status": "contested", "confidence": "low",
+      "sources": ["ha · 四僭主传 12–15", "victor · 37"],
+      "note": "普罗库卢斯在卢格杜努姆、博诺苏斯在科隆先后称帝，都被普罗布斯平定。主要见于《罗马帝王纪》，细节可疑。"
+    },
+    {
+      "provinces": ["mesopotamia"],
+      "startYear": 283, "endYear": 283, "controller": "rome", "status": "contested", "confidence": "medium",
+      "sources": ["eutropius · 9.18", "victor · 38"],
+      "note": "卡鲁斯东征萨珊，攻下泰西封，不久死于营中。"
+    }
+  ]
+}

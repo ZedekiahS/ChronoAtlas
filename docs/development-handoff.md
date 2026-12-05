@@ -81,10 +81,10 @@ npm.cmd run api
 - 读者先选年份，再点原地图上的任意地块。势力和州是两种独立着色模式。人物、事件前后及出处从地块侧栏进入，返回时保留年份、视野、选区和筛选。后续补地区内容，请复用这条路径。
 - 郡界轮廓参考约 262 年。地点、势力和当年行政隶属各取相应依据。同期有据或推定分据用双色，年内先后易手用中性斜纹并列出经过，证据不足保持灰色。相邻地块之间的虚线表示归属示意。正式页面只显示读者需要的信息。
 - 地图交互与详情入口在 `src/main.tsx`。按年份取势力、州属和依据看 `src/reader/provinces.ts`，侧栏看 `MapControlNotes.tsx` 与 `MapReadingPanel.tsx`，刷新与返回看 `navigation.ts`。这些模块均位于 `src/reader/`。地区资料在 `data/china-control-*.v1.json`，赤壁固定阅读版本在 `data/reader-releases/`。
-- 改完可跑以下回归。第一条覆盖地图、州属、黄巾、边界与导航；第二条覆盖固定发布版本。运行中的原地图另可用 `node --no-warnings scripts/audit-map-years.mjs --api` 逐年复核。[184—317 年核查说明](./map-control-audit-184-317.md) · [317 年逐块依据](./map-gray-317-review.csv)
+- 改完可跑以下回归。第一条覆盖地图、州属、黄巾、边界与导航；第二条覆盖固定发布版本。运行中的原地图另可用 `node --no-warnings scripts/audit-map-years.mjs --api` 逐年复核。[184—317 年核查说明](./map-control-audit-184-317.md) · [317 年逐块依据](./map-gray-317-review.csv) · [地形、河流与城市图层](./map-terrain-layers.md)
 
 ```powershell
-node --no-warnings --test-isolation=none --test scripts/faction-borders.test.mjs scripts/province-affiliations.test.mjs scripts/yellow-turbans.test.mjs scripts/reader-navigation.test.mjs scripts/lib/map-validation.test.mjs
+node --no-warnings --test-isolation=none --test scripts/faction-borders.test.mjs scripts/province-affiliations.test.mjs scripts/yellow-turbans.test.mjs scripts/reader-navigation.test.mjs scripts/lib/map-validation.test.mjs scripts/map-layers.test.mjs
 node --no-warnings --test-isolation=none --test scripts/reader-release.test.mjs
 npm.cmd run build
 ```
