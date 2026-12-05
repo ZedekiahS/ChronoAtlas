@@ -11,12 +11,13 @@ mix-blend-mode: soft-light, so flat land and sea leave the block colours as they
 
 Usage:
   python3 scripts/terrain/build-hillshade.py china
-  python3 scripts/terrain/build-hillshade.py rome
+  python3 scripts/terrain/build-hillshade.py rome   (also needs node: reprojects to the Rome map)
 Needs numpy and Pillow. Tiles are cached in tmp/terrain-tiles/.
 """
 import io
 import json
 import math
+import subprocess
 import sys
 import urllib.request
 from pathlib import Path
@@ -34,7 +35,8 @@ REGIONS = {
     # margin covers panning past the default frame.
     "china": dict(bbox=(80.0, 8.0, 146.0, 60.0), zoom=6, ppd=24, out="src/assets/terrain/china-hillshade.webp"),
     # Lon/lat source for the Rome province map; it is reprojected to that
-    # map's conic projection by scripts/terrain/project-rome-hillshade.mjs.
+    # map's conic projection by scripts/terrain/project-rome-hillshade.mjs,
+    # giving src/assets/terrain/rome-hillshade.webp.
     "rome": dict(bbox=(-14.0, 18.0, 56.0, 60.0), zoom=6, ppd=24, out="tmp/terrain/rome-hillshade-lonlat.png"),
 }
 
@@ -51,8 +53,15 @@ def fetch_tile(z, x, y):
     path = CACHE / str(z) / str(x) / f"{y}.png"
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        with urllib.request.urlopen(TILE_URL.format(z=z, x=x, y=y), timeout=60) as response:
-            path.write_bytes(response.read())
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(TILE_URL.format(z=z, x=x, y=y), timeout=60) as response:
+                    data = response.read()
+                break
+            except OSError:
+                if attempt == 3:
+                    raise
+        path.write_bytes(data)
     rgb = np.asarray(Image.open(path).convert("RGB"), dtype=np.float64)
     return rgb[:, :, 0] * 256 + rgb[:, :, 1] + rgb[:, :, 2] / 256 - 32768
 
@@ -120,6 +129,14 @@ def main(name):
             "source": "AWS Terrain Tiles (Terrarium), zoom %d; ETOPO1 / GMTED2010" % region["zoom"]}
     out.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")
     print(out, image.size)
+    if name == "rome":
+        # The Rome map is a conic projection: reproject with the map's own d3 projection.
+        out.with_suffix(".raw").write_bytes(image.tobytes())
+        size = json.loads(subprocess.check_output(["node", "--no-warnings", str(ROOT / "scripts/terrain/project-rome-hillshade.mjs")], cwd=ROOT))
+        projected = Image.frombytes("L", (size["width"], size["height"]), (ROOT / "tmp/terrain/rome-hillshade-projected.raw").read_bytes())
+        final = ROOT / "src/assets/terrain/rome-hillshade.webp"
+        projected.save(final, "WEBP", quality=72, method=6)
+        print(final, projected.size)
 
 
 if __name__ == "__main__":

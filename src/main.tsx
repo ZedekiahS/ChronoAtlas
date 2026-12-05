@@ -34,6 +34,7 @@ import {
 import { CaoFamilyAtlas } from "./CaoFamilyAtlas";
 import ContentGovernanceWorkbench from "./ContentGovernanceWorkbench";
 import ThreeKingdomsHome from "./reader/ThreeKingdomsHome";
+import RomeProvinceMap, { romeMapRange, romeProvinces, type RomeProvince } from "./reader/RomeProvinceMap";
 import { focusRange, type FocusRegion } from "./reader/threeKingdomsPeriod";
 import MapReadingPanel, { usePublishedRelease, useReaderMapLinks } from "./reader/MapReadingPanel";
 import { ReadingRouteNeighbors, ReadingRoutePicker } from "./reader/MapReadingRoutes";
@@ -840,32 +841,6 @@ type ChinaPolity = BoundaryGroup & {
   summary: string;
 };
 
-type RomanProvince = {
-  id: number;
-  n: string;
-  x: number;
-  y: number;
-  g: LonLat[][];
-  family: string;
-};
-
-type RomanControlRecord = {
-  pid: number;
-  start: number;
-  end: number;
-  ctrl: string;
-  color: string;
-};
-
-type FrontendRomanControlDb = {
-  physical?: {
-    coast?: LonLat[][];
-    rivers?: LonLat[][];
-  };
-  provinces: RomanProvince[];
-  timeline: RomanControlRecord[];
-};
-
 type ChinaMapLayer = {
   id: string;
   label: string;
@@ -1191,7 +1166,6 @@ const emptyNaturalEarthChinaPhysical: NaturalEarthPhysical = {
   lakes: emptyFeatureCollection,
   geographyRegions: emptyFeatureCollection,
 };
-const emptyRomanControlDb: FrontendRomanControlDb = { provinces: [], timeline: [] };
 const emptyPeopleIndexDb: FrontendPeopleIndexDb = {
   persons: [],
   personLifeEvents: [],
@@ -2981,12 +2955,15 @@ function textMatchesAnyTerm(text: string, terms: string[]) {
   return terms.some((term) => term && normalized.includes(term.toLowerCase()));
 }
 
-function eventMatchesRomanProvince(event: HistoricalEvent, province: RomanProvince) {
-  if (event.mapFeatureIds?.includes(`roman-province:${province.id}`)) {
-    return true;
-  }
-
-  const provinceTerms = [province.n, province.family, ...province.n.split(/\s+/)].filter((term): term is string => Boolean(term));
+function eventMatchesRomanProvince(event: HistoricalEvent, province: RomeProvince) {
+  // Regional names such as "Britannia" or 不列颠 match every province of that region on purpose:
+  // events are often filed under the region rather than the divided province.
+  const regionAliases: Record<string, string> = {
+    Britannia: "不列颠", Gallia: "高卢", Germania: "日耳曼", Hispania: "西班牙", Syria: "叙利亚",
+    Mauretania: "毛里塔尼亚", Pannonia: "潘诺尼亚", Moesia: "默西亚", Alpes: "阿尔卑斯",
+  };
+  const words = province.name.split(/\s+/).filter((word) => !["et", "Superior", "Inferior"].includes(word));
+  const provinceTerms = [province.name, province.zh, ...words, ...words.map((word) => regionAliases[word] ?? "")].filter(Boolean);
   const eventTerms = [
     event.locationName ?? "",
     event.summary,
@@ -5937,8 +5914,6 @@ function OverviewWorldMap({ viewBox = worldViewBox, decorative = false }: { view
   );
 }
 
-const romanViewBox = "0 0 100 68";
-
 // Use the same projection for the basemap and its two city markers.
 const focusMapFrame = { x: 450, y: 60, width: 400, height: 175 };
 const focusGeography = <OverviewWorldMap viewBox={Object.values(focusMapFrame).join(" ")} decorative />;
@@ -5950,150 +5925,6 @@ function focusMapAnchor(point: LonLat) {
   };
 }
 const focusMapAnchors = { china: focusMapAnchor([112.5, 34.7]), rome: focusMapAnchor([12.5, 41.9]) };
-
-function projectRomanPoint([lon, lat]: LonLat) {
-  return [((lon + 13) / (49 + 13)) * 100, ((58 - lat) / (58 - 16)) * 68] as [number, number];
-}
-
-function getRomanPath(rings: LonLat[][]) {
-  return rings
-    .map((ring) => {
-      if (ring.length < 3) {
-        return "";
-      }
-
-      return `M${ring
-        .map((point) => {
-          const projected = projectRomanPoint(point);
-          return `${projected[0].toFixed(2)},${projected[1].toFixed(2)}`;
-        })
-        .join("L")}Z`;
-    })
-    .join("");
-}
-
-function getRomanLinePath(linePoints: LonLat[]) {
-  if (linePoints.length < 2) {
-    return "";
-  }
-
-  return `M${linePoints
-    .map((point) => {
-      const projected = projectRomanPoint(point);
-      return `${projected[0].toFixed(2)},${projected[1].toFixed(2)}`;
-    })
-    .join("L")}`;
-}
-
-function getRomanControl(recordSet: RomanControlRecord[], provinceId: number, year: number) {
-  return recordSet.find((record) => record.pid === provinceId && record.start <= year && record.end >= year) ?? null;
-}
-
-function RomanRegionMap({
-  activeProvinceId,
-  data,
-  onClearSummary,
-  onSelectProvince,
-  year,
-}: {
-  activeProvinceId: number | null;
-  data: FrontendRomanControlDb;
-  onClearSummary: () => void;
-  onSelectProvince: (provinceId: number | null) => void;
-  year: number;
-}) {
-  const [hoveredProvinceId, setHoveredProvinceId] = useState<number | null>(null);
-  const displayProvinceId = hoveredProvinceId ?? activeProvinceId;
-  const activeProvince = displayProvinceId === null ? null : data.provinces.find((province) => province.id === displayProvinceId) ?? null;
-  const activeControl = activeProvince ? getRomanControl(data.timeline, activeProvince.id, year) : null;
-  const legendItems = Array.from(
-    data.timeline
-      .filter((record) => record.start <= year && record.end >= year)
-      .reduce((items, record) => items.set(record.ctrl, record.color), new Map<string, string>()),
-  );
-
-  return (
-    <div className="roman-map-frame">
-      <svg className="roman-map" viewBox={romanViewBox} role="img" aria-label="Roman provincial control map" onClick={onClearSummary}>
-        <rect className="roman-map-background" x="0" y="0" width="100" height="68" />
-        {data.physical?.coast?.map((segment, index) => (
-          <path className="roman-coastline" d={getRomanLinePath(segment)} key={`coast-${index}`} />
-        ))}
-        {data.physical?.rivers?.map((segment, index) => (
-          <path className="roman-river" d={getRomanLinePath(segment)} key={`river-${index}`} />
-        ))}
-        <path
-          className="roman-frontier"
-          d={getRomanLinePath([
-            [6, 47.5],
-            [8, 48.2],
-            [12, 48.6],
-            [14, 48.0],
-            [17, 47.5],
-            [20, 46.8],
-            [22, 46.0],
-            [24, 45.5],
-            [27, 45.0],
-            [29, 45.5],
-          ])}
-        />
-        {data.provinces.map((province) => {
-          const control = getRomanControl(data.timeline, province.id, year);
-          const isActive = displayProvinceId === province.id;
-
-          return (
-            <path
-              className={`roman-province ${isActive ? "active" : ""}`}
-              d={getRomanPath(province.g)}
-              fill={control?.color ?? "#333333"}
-              key={province.id}
-              onMouseEnter={() => setHoveredProvinceId(province.id)}
-              onMouseLeave={() => setHoveredProvinceId(null)}
-              onFocus={() => setHoveredProvinceId(province.id)}
-              onBlur={() => setHoveredProvinceId(null)}
-              onClick={(event) => {
-                event.stopPropagation();
-                onSelectProvince(province.id);
-              }}
-              tabIndex={0}
-              role="button"
-              aria-label={`${province.n}, ${control?.ctrl ?? "Unknown"}`}
-            />
-          );
-        })}
-        {data.provinces
-          .filter((province) => {
-            const ring = province.g[0];
-            return ring && ring.length >= 4 && Math.abs(ring.reduce((area, point, index) => {
-              const next = ring[(index + 1) % ring.length];
-              return area + point[0] * next[1] - next[0] * point[1];
-            }, 0)) > 0.4;
-          })
-          .slice(0, 34)
-          .map((province) => {
-            const [x, y] = projectRomanPoint([province.x, province.y]);
-            return (
-              <text className="roman-province-label" key={`${province.id}-label`} x={x} y={y}>
-                {province.n}
-              </text>
-            );
-          })}
-      </svg>
-      <div className="roman-era-chip">
-        <strong>{year} CE</strong>
-        <span>{activeProvince ? `${activeProvince.n}: ${activeControl?.ctrl ?? "Unknown"}` : "Roman provincial control"}</span>
-      </div>
-      <div className="roman-legend">
-        {legendItems.map(([label, color]) => (
-          <span key={label}>
-            <i style={{ background: color }} />
-            {label}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function App() {
   const initialUrlParams = new URLSearchParams(window.location.search);
@@ -6388,9 +6219,7 @@ function App() {
       setMapPlaying(false);
     }
   }
-  const [runtimeRomanControlDb, setRuntimeRomanControlDb] = useState<FrontendRomanControlDb>(emptyRomanControlDb);
-  const [romanControlDbStatus, setRomanControlDbStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [selectedRomanProvinceId, setSelectedRomanProvinceId] = useState<number | null>(null);
+  const [selectedRomanProvinceId, setSelectedRomanProvinceId] = useState<string | null>(null);
   const [coveragePeriodId, setCoveragePeriodId] = useState<CoveragePeriodId>("190-310");
   const [coverageData, setCoverageData] = useState<FrontendCoverageDb | null>(null);
   const [coverageDataStatus, setCoverageDataStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -6475,7 +6304,7 @@ function App() {
       .sort((left, right) => Math.abs(left - overviewYear) - Math.abs(right - overviewYear))[0] ?? overviewYear;
   const selectedRomanProvince = selectedRomanProvinceId === null
     ? null
-    : runtimeRomanControlDb.provinces.find((province) => province.id === selectedRomanProvinceId) ?? null;
+    : romeProvinces.find((province) => province.id === selectedRomanProvinceId) ?? null;
 
   const matchingEvents = useMemo(() => {
     return events.filter((event) => eventMatchesQuery(event, normalizedQuery));
@@ -8533,40 +8362,6 @@ function App() {
 
     return () => request.abort();
   }, [chinaDatasetYear, loadedChinaDataset]);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    setRomanControlDbStatus("loading");
-    fetch("/api/frontend-roman-control")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Roman control API failed: ${response.status}`);
-        }
-
-        return response.json() as Promise<FrontendRomanControlDb>;
-      })
-      .then((data) => {
-        if (cancelled) {
-          return;
-        }
-
-        setRuntimeRomanControlDb(data);
-        setRomanControlDbStatus("ready");
-      })
-      .catch(() => {
-        if (cancelled) {
-          return;
-        }
-
-        setRuntimeRomanControlDb(emptyRomanControlDb);
-        setRomanControlDbStatus("error");
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   useEffect(() => {
     if (page !== "evidence") {
@@ -10853,17 +10648,9 @@ function App() {
               {t.common.worldOverview}
             </button>
             <span>
-              {runtimeRomanControlDb.provinces.length
-                ? locale === "zh"
-                  ? `${runtimeRomanControlDb.provinces.length} 处行省片段`
-                  : `${runtimeRomanControlDb.provinces.length} province fragments`
-                : romanControlDbStatus === "loading"
-                  ? locale === "zh"
-                    ? "正在载入罗马行省图"
-                    : "Loading Roman province map"
-                  : locale === "zh"
-                    ? "罗马行省资料暂不可用"
-                    : "Roman archive offline"}
+              {locale === "zh"
+                ? `${romeProvinces.length} 个行省 · ${romeMapRange[0]}–${romeMapRange[1]} 年逐年归属`
+                : `${romeProvinces.length} provinces · control by year, ${romeMapRange[0]}–${romeMapRange[1]}`}
             </span>
           </div>
         )}
@@ -14755,36 +14542,16 @@ function App() {
               year={year}
             />
           ) : page === "rome" ? (
-            runtimeRomanControlDb.provinces.length ? (
-              <RomanRegionMap
-                activeProvinceId={selectedRomanProvinceId}
-                data={runtimeRomanControlDb}
-                onClearSummary={() => {
-                  setHoveredRegion(null);
-                  setSelectedRomanProvinceId(null);
-                }}
-                onSelectProvince={setSelectedRomanProvinceId}
-                year={year}
-              />
-            ) : (
-              <div className="empty-state roman-archive-empty" role="status">
-                <span>{locale === "zh" ? "罗马行省档案" : "Roman Provincial Archive"}</span>
-                <strong>
-                  {romanControlDbStatus === "loading"
-                    ? locale === "zh"
-                      ? "正在整理行省资料"
-                      : "Preparing provincial records"
-                    : locale === "zh"
-                      ? "行省资料暂不可用"
-                      : "Provincial records are temporarily unavailable"}
-                </strong>
-                <small>
-                  {locale === "zh"
-                    ? "年代、事件与人物档案仍可继续浏览"
-                    : "The timeline, events, and people records remain available"}
-                </small>
-              </div>
-            )
+            <RomeProvinceMap
+              year={year}
+              onYearChange={setYear}
+              selectedId={selectedRomanProvinceId}
+              onSelect={(provinceId) => {
+                setHoveredRegion(null);
+                setSelectedRomanProvinceId(provinceId);
+              }}
+              locale={locale}
+            />
           ) : (
             chinaBlocks.length ? (
               <ChinaRegionMap
@@ -15480,7 +15247,7 @@ function App() {
           {detailRegionId === "rome" && selectedRomanProvince && (
             <div className="event-filter-note">
               <span>{t.roman.provinceFilter}</span>
-              <strong>{selectedRomanProvince.n}</strong>
+              <strong>{locale === "zh" ? selectedRomanProvince.zh : selectedRomanProvince.name}</strong>
               <button type="button" onClick={() => setSelectedRomanProvinceId(null)}>
                 {t.roman.showAllEvents}
               </button>
