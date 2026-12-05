@@ -61,6 +61,7 @@ import { changesForMapYear, mapPeriodAt, mapPlaybackRange, mapFactionLabel, mapS
 import type { MapYearChange } from "./reader/mapControlAnnual";
 import { chinaYearContext, mapControllerName, provinceCatalog, provinceForFeature, reviewedFactionPalette, unsupportedTemplateReason } from "./reader/provinces";
 import type { MapColorMode } from "./reader/provinces";
+import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timelineRange, timelineTickOffset } from "./reader/timelinePeriods";
 import "./styles.css";
 import "./archive-context-pages.css";
 
@@ -5968,6 +5969,16 @@ function App() {
   const defaultChinaMap = (page === "china" || page === "place-detail") && detailPeriodContext.startYear === defaultDetailYearMin && detailPeriodContext.endYear === defaultDetailYearMax;
   const yearMin = defaultChinaMap ? 184 : detailPeriodContext.startYear;
   const yearMax = defaultChinaMap ? 317 : detailPeriodContext.endYear;
+  const [chinaSliderPeriodId, setChinaSliderPeriodId] = useState<string | null>(null);
+  const chinaSliderPeriod = defaultChinaMap ? timelinePeriodForYear(chinaMapTimelinePeriods, year, chinaSliderPeriodId) : null;
+  const chinaSliderLastYears = useRef<Record<string, number>>({});
+  useEffect(() => {
+    if (!chinaSliderPeriod) return;
+    if (chinaSliderPeriod.id !== chinaSliderPeriodId) setChinaSliderPeriodId(chinaSliderPeriod.id);
+    chinaSliderLastYears.current[chinaSliderPeriod.id] = year;
+  }, [chinaSliderPeriod, chinaSliderPeriodId, year]);
+  const sliderYearMin = chinaSliderPeriod?.startYear ?? yearMin;
+  const sliderYearMax = chinaSliderPeriod?.endYear ?? yearMax;
   const [overviewYear, setOverviewYear] = useState(190);
   const [allPeriodsOpen, setAllPeriodsOpen] = useState(false);
   const [focusEntryYear, setFocusEntryYear] = useState<number>(focusRange.start);
@@ -10129,15 +10140,33 @@ function App() {
     setHoveredRegion(null);
   }
 
+  const [chinaTimelineMin, chinaTimelineMax] = timelineRange(chinaMapTimelinePeriods);
+  function selectChinaSliderPeriod(periodId: string) {
+    const period = chinaMapTimelinePeriods.find(candidate => candidate.id === periodId);
+    if (!period) return;
+    setMapPlaying(false);
+    if (period.id === chinaSliderPeriod?.id) return;
+    setChinaSliderPeriodId(period.id);
+    setYear(chinaSliderLastYears.current[period.id] ?? period.startYear);
+  }
+  function stepChinaSliderYear(direction: -1 | 1) {
+    setMapPlaying(false);
+    setYear(current => stepTimelineYear(chinaMapTimelinePeriods, current, direction));
+  }
+
   const timelineDock = (
     <section className={`timeline-dock ${page === "age" ? "age-timeline-dock" : ""}`} aria-label="时间轴">
       <button
         className="icon-button"
         type="button"
-        aria-label={page === "age" ? "上一年" : "上一个时间段"}
-        disabled={page !== "age" && !previousDetailEra}
-        title={page === "age" ? "上一年" : previousDetailEra ? `上一个时间段：${previousDetailEra.title}` : "没有上一个时间段"}
+        aria-label={page === "age" || chinaSliderPeriod ? "上一年" : "上一个时间段"}
+        disabled={chinaSliderPeriod ? year <= chinaTimelineMin : page !== "age" && !previousDetailEra}
+        title={page === "age" || chinaSliderPeriod ? "上一年" : previousDetailEra ? `上一个时间段：${previousDetailEra.title}` : "没有上一个时间段"}
         onClick={() => {
+          if (chinaSliderPeriod) {
+            stepChinaSliderYear(-1);
+            return;
+          }
           if (page === "age") {
             setYear((current) => Math.max(yearMin, current - 1));
             return;
@@ -10154,6 +10183,22 @@ function App() {
           <span>{year}</span>
           <small>CE</small>
         </div>
+        {chinaSliderPeriod && (
+          <div className="timeline-period-switch" role="group" aria-label="时期">
+            {chinaMapTimelinePeriods.map(period => (
+              <button
+                key={period.id}
+                type="button"
+                className={period.id === chinaSliderPeriod.id ? "active" : ""}
+                aria-pressed={period.id === chinaSliderPeriod.id}
+                onClick={() => selectChinaSliderPeriod(period.id)}
+              >
+                {period.label}
+                <small>{period.startYear}–{period.endYear}</small>
+              </button>
+            ))}
+          </div>
+        )}
         <div className="timeline-track">
           {page === "world" && (
             <div className="timeline-marker-layer" aria-hidden="true">
@@ -10185,18 +10230,42 @@ function App() {
             type="range"
             onFocus={() => setMapPlaying(false)}
             onPointerDown={() => setMapPlaying(false)}
-            min={yearMin}
-            max={yearMax}
+            min={sliderYearMin}
+            max={sliderYearMax}
             step={1}
             value={year}
             onInput={(event) => setYear(Number(event.currentTarget.value))}
             onChange={(event) => setYear(Number(event.target.value))}
           />
-          <div className="range-labels">
-            {detailRangeLabels.map((labelYear) => (
-              <span key={labelYear}>{labelYear}</span>
-            ))}
-          </div>
+          {chinaSliderPeriod ? (
+            <div className="timeline-key-years" aria-label="关键年份">
+              {chinaSliderPeriod.ticks.map(tick => {
+                const offset = timelineTickOffset(chinaSliderPeriod, tick.year);
+                return (
+                  <button
+                    key={tick.year}
+                    type="button"
+                    className={`${offset <= 0 ? "is-start" : offset >= 100 ? "is-end" : ""} ${tick.year === year ? "active" : ""}`}
+                    style={{ left: `${offset}%` }}
+                    title={`${tick.year} 年 · ${tick.label}`}
+                    onClick={() => {
+                      setMapPlaying(false);
+                      setYear(tick.year);
+                    }}
+                  >
+                    <strong>{tick.year}</strong>
+                    <span>{tick.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="range-labels">
+              {detailRangeLabels.map((labelYear) => (
+                <span key={labelYear}>{labelYear}</span>
+              ))}
+            </div>
+          )}
           {page === "world" && (
             <div className="timeline-region-legend" aria-label="区域颜色">
               {worldComparisonItems.map((item) => (
@@ -10212,10 +10281,14 @@ function App() {
       <button
         className="icon-button"
         type="button"
-        aria-label={page === "age" ? "下一年" : "下一个时间段"}
-        disabled={page !== "age" && !nextDetailEra}
-        title={page === "age" ? "下一年" : nextDetailEra ? `下一个时间段：${nextDetailEra.title}` : "没有下一个时间段"}
+        aria-label={page === "age" || chinaSliderPeriod ? "下一年" : "下一个时间段"}
+        disabled={chinaSliderPeriod ? year >= chinaTimelineMax : page !== "age" && !nextDetailEra}
+        title={page === "age" || chinaSliderPeriod ? "下一年" : nextDetailEra ? `下一个时间段：${nextDetailEra.title}` : "没有下一个时间段"}
         onClick={() => {
+          if (chinaSliderPeriod) {
+            stepChinaSliderYear(1);
+            return;
+          }
           if (page === "age") {
             setYear((current) => Math.min(yearMax, current + 1));
             return;

@@ -5447,6 +5447,104 @@ input[type="range"] {
   font-weight: 700;
 }
 
+.timeline-period-switch {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  color: #6d747b;
+}
+
+.timeline-period-switch button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.timeline-period-switch button small {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.timeline-period-switch button:hover {
+  border-color: currentColor;
+}
+
+.timeline-period-switch button.active {
+  border-color: var(--timeline-period-accent, #b94f32);
+  background: color-mix(in srgb, var(--timeline-period-accent, #b94f32) 16%, transparent);
+  color: var(--timeline-period-active, #8f3a24);
+}
+
+.timeline-key-years {
+  position: relative;
+  height: 34px;
+  margin: 2px 7px 0;
+  color: #6d747b;
+}
+
+.timeline-key-years button {
+  position: absolute;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 0 2px;
+  transform: translateX(-50%);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.timeline-key-years button.is-start {
+  justify-items: start;
+  transform: translateX(-7px);
+}
+
+.timeline-key-years button.is-end {
+  justify-items: end;
+  transform: translateX(calc(-100% + 7px));
+}
+
+.timeline-key-years strong {
+  font-weight: 800;
+}
+
+.timeline-key-years span {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.timeline-key-years button:hover,
+.timeline-key-years button.active {
+  color: var(--timeline-period-active, #8f3a24);
+}
+
+@media (max-width: 560px) {
+  .timeline-key-years span,
+  .timeline-period-switch button small {
+    display: none;
+  }
+
+  .timeline-key-years {
+    height: 18px;
+  }
+}
+
 .timeline-region-legend {
   display: flex;
   flex-wrap: wrap;
@@ -9014,8 +9112,15 @@ a.source-title-link:hover {
 
 .app-shell[data-page="china"][data-history-theme="han-cinnabar"] .year-readout small,
 .app-shell[data-page="china"][data-history-theme="han-cinnabar"] .range-labels,
+.app-shell[data-page="china"][data-history-theme="han-cinnabar"] .timeline-period-switch,
+.app-shell[data-page="china"][data-history-theme="han-cinnabar"] .timeline-key-years,
 .app-shell[data-page="china"][data-history-theme="han-cinnabar"] .timeline-region-legend {
   color: var(--han-gold-muted);
+}
+
+.app-shell[data-page="china"][data-history-theme="han-cinnabar"] .timeline-dock {
+  --timeline-period-accent: var(--han-cinnabar);
+  --timeline-period-active: var(--han-gold);
 }
 
 .app-shell[data-page="china"][data-history-theme="han-cinnabar"] .detail-panel {
