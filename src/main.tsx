@@ -2954,8 +2954,14 @@ function textMatchesAnyTerm(text: string, terms: string[]) {
 }
 
 function eventMatchesRomanProvince(event: HistoricalEvent, province: RomeProvince) {
-  const genericWords = new Set(["Gallia", "Germania", "Britannia", "Hispania", "Syria", "Mauretania", "Pannonia", "Moesia", "Alpes", "et", "Superior", "Inferior"]);
-  const provinceTerms = [province.name, province.zh, ...province.name.split(/\s+/).filter((word) => !genericWords.has(word))];
+  // Regional names such as "Britannia" or 不列颠 match every province of that region on purpose:
+  // events are often filed under the region rather than the divided province.
+  const regionAliases: Record<string, string> = {
+    Britannia: "不列颠", Gallia: "高卢", Germania: "日耳曼", Hispania: "西班牙", Syria: "叙利亚",
+    Mauretania: "毛里塔尼亚", Pannonia: "潘诺尼亚", Moesia: "默西亚", Alpes: "阿尔卑斯",
+  };
+  const words = province.name.split(/\s+/).filter((word) => !["et", "Superior", "Inferior"].includes(word));
+  const provinceTerms = [province.name, province.zh, ...words, ...words.map((word) => regionAliases[word] ?? "")].filter(Boolean);
   const eventTerms = [
     event.locationName ?? "",
     event.summary,
