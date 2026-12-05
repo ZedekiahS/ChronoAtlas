@@ -174,3 +174,37 @@
 @media (max-width: 320px) {
   body:has(.app-shell[data-page="china"]) { min-width: 0; }
 }
+
+/* Terrain, rivers and towns sit over the block fills but stay faint, so the holder colours read first. */
+.map-hillshade { mix-blend-mode:soft-light; opacity:.95; }
+.map-river { fill:none; stroke:#8cc4e4; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.map-river.tier-1 { stroke-width:1.9px; stroke-opacity:.78; }
+.map-river.tier-2 { stroke-width:1.25px; stroke-opacity:.66; }
+.map-river.tier-3 { stroke-width:.9px; stroke-opacity:.55; }
+.map-river-label { fill:#b4dcf2; font-style:italic; letter-spacing:.12em; paint-order:stroke; stroke:#24323a; stroke-width:2px; stroke-opacity:.8; vector-effect:non-scaling-stroke; }
+.map-place rect, .map-place circle, .map-place path { stroke:#241b12; stroke-width:1.2px; vector-effect:non-scaling-stroke; }
+.map-place.imperial rect { fill:#ffe3a4; }
+.map-place.imperial rect.inner { fill:#8a2b1d; stroke:none; }
+.map-place.seat rect { fill:#2a2119; stroke:#ffe3a4; stroke-width:1.5px; }
+.map-place.city circle { fill:#f1e6d2; }
+.map-place.pass path { fill:none; stroke:#f1e6d2; stroke-width:1.6px; stroke-linecap:round; stroke-linejoin:round; paint-order:stroke; }
+.map-place text { fill:#fff3d8; font-weight:600; paint-order:stroke; stroke:#241b12; stroke-width:2.4px; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.map-place.imperial text { fill:#ffe3a4; font-weight:700; }
+.map-place.city text, .map-place.pass text { font-weight:500; fill:#efe4cf; }
+.cmd-tip .cmd-tip-place { color:#e8dcc8; }
+.main-map-tools button[aria-pressed="true"] { border-color:#cfb87c; background:#3b3021; }
+.main-map-tools button[aria-pressed="false"] { color:#9d9384; }
+
+/* A block whose holder changed flashes when the year changes: a bright edge that pulses twice and fades. */
+.map-mode-commandery .commandery-puzzle-svg .cmd { transition:fill .9s ease; }
+.cmd-year-flash { fill:#fff2c4; fill-opacity:0; stroke:#fff2c4; stroke-width:3px; stroke-linejoin:round; vector-effect:non-scaling-stroke; pointer-events:none; opacity:0; animation:cmd-year-flash 2.2s ease-out; }
+@keyframes cmd-year-flash {
+  0% { opacity:1; fill-opacity:.45; }
+  22% { opacity:.35; fill-opacity:.05; }
+  42% { opacity:1; fill-opacity:.3; }
+  100% { opacity:0; fill-opacity:0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-mode-commandery .commandery-puzzle-svg .cmd { transition:none; }
+  .cmd-year-flash { animation:none; opacity:.8; }
+}

@@ -1,0 +1,124 @@
+{
+  "note": "Capitals, seats of power, key cities and passes drawn on the 184–317 block map. Coordinates are the site or its modern town, rounded to about 0.05°; good enough for a map at this scale, not for locating ruins. 'imperial' = seat of a court whose ruler claimed the title of emperor (or the Han court itself); 'seat' = seat of a regional power or a vassal king. Year ranges are inclusive and follow the cited passage; a move in the middle of a year counts from that year.",
+  "places": [
+    { "id": "luoyang", "name": "洛阳", "lon": 112.62, "lat": 34.72, "kind": "city",
+      "roles": [
+        { "from": 184, "to": 190, "role": "imperial", "polity": "东汉", "source": "《后汉书·献帝纪》初平元年二月，迁都长安" },
+        { "from": 220, "to": 265, "role": "imperial", "polity": "曹魏", "source": "《三国志·魏书·文帝纪》黄初元年十二月，初营洛阳宫，幸洛阳" },
+        { "from": 266, "to": 311, "role": "imperial", "polity": "西晋", "source": "《晋书·武帝纪》泰始元年受禅；《晋书·怀帝纪》永嘉五年洛阳陷" }
+      ] },
+    { "id": "changan", "name": "长安", "lon": 108.88, "lat": 34.3, "kind": "city",
+      "roles": [
+        { "from": 190, "to": 195, "role": "imperial", "polity": "东汉", "source": "《后汉书·献帝纪》初平元年迁都长安；兴平二年七月车驾东归" },
+        { "from": 313, "to": 316, "role": "imperial", "polity": "西晋", "source": "《晋书·愍帝纪》建兴元年即位于长安；建兴四年十一月出降" }
+      ] },
+    { "id": "xu", "name": "许", "lon": 113.88, "lat": 34.06, "kind": "city",
+      "names": [{ "from": 221, "to": 317, "name": "许昌" }],
+      "roles": [
+        { "from": 196, "to": 220, "role": "imperial", "polity": "东汉", "source": "《后汉书·献帝纪》建安元年八月，迁都许；延康元年（220）禅位" }
+      ] },
+    { "id": "ye", "name": "邺", "lon": 114.35, "lat": 36.33, "kind": "city",
+      "roles": [
+        { "from": 191, "to": 204, "role": "seat", "polity": "袁绍、袁尚", "source": "《三国志·魏书·袁绍传》初平二年得冀州；建安九年曹操拔邺" },
+        { "from": 213, "to": 220, "role": "seat", "polity": "魏国（曹操、曹丕）", "source": "《三国志·魏书·武帝纪》建安十八年策命魏公，都邺；黄初元年迁洛阳" }
+      ] },
+    { "id": "chengdu", "name": "成都", "lon": 104.06, "lat": 30.66, "kind": "city",
+      "roles": [
+        { "from": 194, "to": 214, "role": "seat", "polity": "刘焉、刘璋", "source": "《三国志·蜀书·刘焉传》兴平元年徙治成都；建安十九年刘璋出降" },
+        { "from": 214, "to": 220, "role": "seat", "polity": "刘备", "source": "《三国志·蜀书·先主传》建安十九年围成都，璋出降" },
+        { "from": 221, "to": 263, "role": "imperial", "polity": "蜀汉", "source": "《三国志·蜀书·先主传》章武元年即皇帝位于成都；《后主传》景耀六年出降" },
+        { "from": 306, "to": 317, "role": "imperial", "polity": "成汉", "source": "《晋书·李雄载记》永兴元年称成都王，光熙元年即帝位" }
+      ] },
+    { "id": "jianye", "name": "建业", "lon": 118.78, "lat": 32.05, "kind": "city",
+      "names": [{ "from": 184, "to": 211, "name": "秣陵" }, { "from": 281, "to": 312, "name": "建邺" }, { "from": 313, "to": 317, "name": "建康" }],
+      "roles": [
+        { "from": 211, "to": 220, "role": "seat", "polity": "孙权", "source": "《三国志·吴书·吴主传》建安十六年徙治秣陵，明年城石头，改秣陵为建业" },
+        { "from": 229, "to": 264, "role": "imperial", "polity": "孙吴", "source": "《三国志·吴书·吴主传》黄龙元年秋九月迁都建业" },
+        { "from": 267, "to": 280, "role": "imperial", "polity": "孙吴", "source": "《三国志·吴书·孙皓传》宝鼎元年十二月还都建业；天纪四年出降" },
+        { "from": 307, "to": 317, "role": "seat", "polity": "司马睿", "source": "《晋书·元帝纪》永嘉元年镇建邺；建武元年（317）即晋王位" }
+      ] },
+    { "id": "wuchang", "name": "武昌", "lon": 114.88, "lat": 30.38, "kind": "city",
+      "names": [{ "from": 184, "to": 220, "name": "鄂" }],
+      "roles": [
+        { "from": 221, "to": 228, "role": "seat", "polity": "孙权（吴王）", "source": "《三国志·吴书·吴主传》黄初二年自公安都鄂，改名武昌" },
+        { "from": 229, "to": 229, "role": "imperial", "polity": "孙吴", "source": "《三国志·吴书·吴主传》黄龙元年夏四月即皇帝位于武昌，九月迁建业" },
+        { "from": 265, "to": 266, "role": "imperial", "polity": "孙吴", "source": "《三国志·吴书·孙皓传》甘露元年九月徙都武昌；宝鼎元年十二月还都建业（已入 267 年）" }
+      ] },
+    { "id": "wu", "name": "吴", "lon": 120.62, "lat": 31.3, "kind": "city",
+      "roles": [
+        { "from": 196, "to": 208, "role": "seat", "polity": "孙策、孙权", "source": "《三国志·吴书·孙讨逆传》建安元年定吴、会稽；《吴主传》建安十三年后移京口（年份为示意）" }
+      ] },
+    { "id": "jingkou", "name": "京口", "lon": 119.45, "lat": 32.2, "kind": "city",
+      "roles": [
+        { "from": 209, "to": 210, "role": "seat", "polity": "孙权", "source": "《三国志·吴书·吴主传》注引《献帝春秋》权居京城；建安十六年徙秣陵" }
+      ] },
+    { "id": "gongan", "name": "公安", "lon": 112.23, "lat": 30.06, "kind": "city",
+      "roles": [
+        { "from": 209, "to": 211, "role": "seat", "polity": "刘备", "source": "《三国志·蜀书·先主传》注引《江表传》立营油江口，改名公安" },
+        { "from": 219, "to": 220, "role": "seat", "polity": "孙权", "source": "《三国志·吴书·吴主传》建安二十四年权自公安；黄初二年都鄂" }
+      ] },
+    { "id": "xiangyang", "name": "襄阳", "lon": 112.14, "lat": 32.01, "kind": "city",
+      "roles": [
+        { "from": 190, "to": 208, "role": "seat", "polity": "刘表、刘琮", "source": "《后汉书·刘表传》初平元年为荆州刺史，徙治襄阳；建安十三年刘琮降" }
+      ] },
+    { "id": "shouchun", "name": "寿春", "lon": 116.78, "lat": 32.57, "kind": "city",
+      "roles": [
+        { "from": 193, "to": 199, "role": "seat", "polity": "袁术", "source": "《三国志·魏书·袁术传》初平四年据寿春；建安二年僭号；建安四年死" }
+      ] },
+    { "id": "nanzheng", "name": "南郑", "lon": 107.02, "lat": 33.07, "kind": "city",
+      "roles": [
+        { "from": 191, "to": 215, "role": "seat", "polity": "张鲁", "source": "《三国志·魏书·张鲁传》据汉中；建安二十年降曹操（始年为示意）" }
+      ] },
+    { "id": "xiangping", "name": "襄平", "lon": 123.17, "lat": 41.27, "kind": "city",
+      "roles": [
+        { "from": 189, "to": 238, "role": "seat", "polity": "公孙氏", "source": "《三国志·魏书·公孙度传》中平六年为辽东太守；景初二年司马懿拔襄平" }
+      ] },
+    { "id": "pingyang", "name": "平阳", "lon": 111.52, "lat": 36.08, "kind": "city",
+      "roles": [
+        { "from": 309, "to": 317, "role": "imperial", "polity": "汉（刘渊、刘聪）", "source": "《晋书·刘元海载记》永嘉三年迁都平阳" }
+      ] },
+    { "id": "liting", "name": "左国城", "lon": 111.13, "lat": 37.52, "kind": "city",
+      "roles": [
+        { "from": 304, "to": 307, "role": "seat", "polity": "刘渊（汉王）", "source": "《晋书·刘元海载记》永兴元年即汉王位于左国城" }
+      ] },
+    { "id": "xiangguo", "name": "襄国", "lon": 114.5, "lat": 37.06, "kind": "city",
+      "roles": [
+        { "from": 312, "to": 317, "role": "seat", "polity": "石勒", "source": "《晋书·石勒载记》永嘉六年据襄国" }
+      ] },
+    { "id": "guzang", "name": "姑臧", "lon": 102.64, "lat": 37.93, "kind": "city",
+      "roles": [
+        { "from": 301, "to": 317, "role": "seat", "polity": "张轨（凉州）", "source": "《晋书·张轨传》永宁初出为凉州刺史" }
+      ] },
+    { "id": "jinyang", "name": "晋阳", "lon": 112.48, "lat": 37.72, "kind": "city",
+      "roles": [
+        { "from": 307, "to": 316, "role": "seat", "polity": "刘琨（并州）", "source": "《晋书·刘琨传》永嘉元年为并州刺史，入晋阳；建兴四年失并州" }
+      ] },
+    { "id": "ji", "name": "蓟", "lon": 116.35, "lat": 39.88, "kind": "city" },
+    { "id": "wan", "name": "宛", "lon": 112.53, "lat": 33.0, "kind": "city" },
+    { "id": "jiangling", "name": "江陵", "lon": 112.19, "lat": 30.35, "kind": "city" },
+    { "id": "xiakou", "name": "夏口", "lon": 114.28, "lat": 30.55, "kind": "city" },
+    { "id": "hefei", "name": "合肥", "lon": 117.27, "lat": 31.86, "kind": "city" },
+    { "id": "xiapi", "name": "下邳", "lon": 117.95, "lat": 34.32, "kind": "city" },
+    { "id": "pengcheng", "name": "彭城", "lon": 117.18, "lat": 34.27, "kind": "city" },
+    { "id": "linzi", "name": "临淄", "lon": 118.35, "lat": 36.85, "kind": "city" },
+    { "id": "chenliu", "name": "陈留", "lon": 114.55, "lat": 34.7, "kind": "city" },
+    { "id": "baidi", "name": "永安", "lon": 109.57, "lat": 31.04, "kind": "city", "names": [{ "from": 184, "to": 221, "name": "鱼复" }] },
+    { "id": "changsha", "name": "临湘", "lon": 112.98, "lat": 28.2, "kind": "city" },
+    { "id": "nanchang", "name": "南昌", "lon": 115.89, "lat": 28.68, "kind": "city" },
+    { "id": "shanyin", "name": "山阴", "lon": 120.58, "lat": 30.0, "kind": "city" },
+    { "id": "panyu", "name": "番禺", "lon": 113.27, "lat": 23.13, "kind": "city" },
+    { "id": "longbian", "name": "龙编", "lon": 105.95, "lat": 21.05, "kind": "city" },
+    { "id": "dunhuang", "name": "敦煌", "lon": 94.66, "lat": 40.14, "kind": "city" },
+    { "id": "chaoxian", "name": "朝鲜", "lon": 125.75, "lat": 38.98, "kind": "city" },
+    { "id": "hangu", "name": "函谷关", "lon": 112.13, "lat": 34.73, "kind": "pass" },
+    { "id": "tongguan", "name": "潼关", "lon": 110.25, "lat": 34.57, "kind": "pass", "from": 196 },
+    { "id": "wuguan", "name": "武关", "lon": 110.71, "lat": 33.6, "kind": "pass" },
+    { "id": "sanguan", "name": "散关", "lon": 106.98, "lat": 34.25, "kind": "pass" },
+    { "id": "yangpingguan", "name": "阳平关", "lon": 106.62, "lat": 33.17, "kind": "pass" },
+    { "id": "jiange", "name": "剑阁", "lon": 105.52, "lat": 32.12, "kind": "pass" },
+    { "id": "hulao", "name": "成皋", "lon": 113.24, "lat": 34.84, "kind": "pass" },
+    { "id": "juyong", "name": "居庸关", "lon": 116.07, "lat": 40.29, "kind": "pass" },
+    { "id": "yumen", "name": "玉门关", "lon": 93.87, "lat": 40.35, "kind": "pass" },
+    { "id": "ruxu", "name": "濡须口", "lon": 117.85, "lat": 31.42, "kind": "pass", "from": 212 }
+  ]
+}

@@ -34,6 +34,7 @@ import {
 import { CaoFamilyAtlas } from "./CaoFamilyAtlas";
 import ContentGovernanceWorkbench from "./ContentGovernanceWorkbench";
 import ThreeKingdomsHome from "./reader/ThreeKingdomsHome";
+import RomeProvinceMap, { romeMapRange, romeProvinces, type RomeProvince } from "./reader/RomeProvinceMap";
 import { focusRange, type FocusRegion } from "./reader/threeKingdomsPeriod";
 import MapReadingPanel, { usePublishedRelease, useReaderMapLinks } from "./reader/MapReadingPanel";
 import { ReadingRouteNeighbors, ReadingRoutePicker } from "./reader/MapReadingRoutes";
@@ -49,6 +50,8 @@ import { selectCommanderyLabels, type LabelRect } from "./reader/commanderyLabel
 import { commanderyLabelAnchor } from "./reader/commanderyLabelAnchor";
 import FrontierMapFills from "./reader/FrontierMapFills";
 import { eastSeaLandPath } from "./reader/eastSeaLand";
+import chinaHillshadeUrl from "./assets/terrain/china-hillshade.webp";
+import { changedFillKeys, hillshadeImage, placeBlockIndex, placeRoleLabel, placesAt, riverPaths } from "./reader/mapLayers";
 import { frontierAreaAt, frontierAreaFill } from "./reader/frontierAreas";
 import { isNortheastBlock, northeastPeopleId } from "./reader/northeastPeoples";
 import { annualBorderPath, sharedMapEdges } from "./reader/factionBorders";
@@ -58,6 +61,7 @@ import { changesForMapYear, mapPeriodAt, mapPlaybackRange, mapFactionLabel, mapS
 import type { MapYearChange } from "./reader/mapControlAnnual";
 import { chinaYearContext, mapControllerName, provinceCatalog, provinceForFeature, reviewedFactionPalette, unsupportedTemplateReason } from "./reader/provinces";
 import type { MapColorMode } from "./reader/provinces";
+import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timelineRange, timelineTickOffset } from "./reader/timelinePeriods";
 import "./styles.css";
 import "./archive-context-pages.css";
 
@@ -838,32 +842,6 @@ type ChinaPolity = BoundaryGroup & {
   summary: string;
 };
 
-type RomanProvince = {
-  id: number;
-  n: string;
-  x: number;
-  y: number;
-  g: LonLat[][];
-  family: string;
-};
-
-type RomanControlRecord = {
-  pid: number;
-  start: number;
-  end: number;
-  ctrl: string;
-  color: string;
-};
-
-type FrontendRomanControlDb = {
-  physical?: {
-    coast?: LonLat[][];
-    rivers?: LonLat[][];
-  };
-  provinces: RomanProvince[];
-  timeline: RomanControlRecord[];
-};
-
 type ChinaMapLayer = {
   id: string;
   label: string;
@@ -1189,7 +1167,6 @@ const emptyNaturalEarthChinaPhysical: NaturalEarthPhysical = {
   lakes: emptyFeatureCollection,
   geographyRegions: emptyFeatureCollection,
 };
-const emptyRomanControlDb: FrontendRomanControlDb = { provinces: [], timeline: [] };
 const emptyPeopleIndexDb: FrontendPeopleIndexDb = {
   persons: [],
   personLifeEvents: [],
@@ -2979,12 +2956,15 @@ function textMatchesAnyTerm(text: string, terms: string[]) {
   return terms.some((term) => term && normalized.includes(term.toLowerCase()));
 }
 
-function eventMatchesRomanProvince(event: HistoricalEvent, province: RomanProvince) {
-  if (event.mapFeatureIds?.includes(`roman-province:${province.id}`)) {
-    return true;
-  }
-
-  const provinceTerms = [province.n, province.family, ...province.n.split(/\s+/)].filter((term): term is string => Boolean(term));
+function eventMatchesRomanProvince(event: HistoricalEvent, province: RomeProvince) {
+  // Regional names such as "Britannia" or 不列颠 match every province of that region on purpose:
+  // events are often filed under the region rather than the divided province.
+  const regionAliases: Record<string, string> = {
+    Britannia: "不列颠", Gallia: "高卢", Germania: "日耳曼", Hispania: "西班牙", Syria: "叙利亚",
+    Mauretania: "毛里塔尼亚", Pannonia: "潘诺尼亚", Moesia: "默西亚", Alpes: "阿尔卑斯",
+  };
+  const words = province.name.split(/\s+/).filter((word) => !["et", "Superior", "Inferior"].includes(word));
+  const provinceTerms = [province.name, province.zh, ...words, ...words.map((word) => regionAliases[word] ?? "")].filter(Boolean);
   const eventTerms = [
     event.locationName ?? "",
     event.summary,
@@ -3395,6 +3375,28 @@ function getSourceMentionRef(mention: SourceMention): SourceRef {
 
 function getSourceMentionYearLabel(mention: SourceMention) {
   return mention.year === null ? "年代不详" : `${mention.year}`;
+}
+
+type DataLoadStatus = "loading" | "ready" | "error";
+
+function combineDataStatus(...statuses: DataLoadStatus[]): DataLoadStatus {
+  if (statuses.includes("error")) return "error";
+  if (statuses.includes("loading")) return "loading";
+  return "ready";
+}
+
+/** Shown in place of an empty state until the data behind it has arrived, so "0 results" never stands in for "still loading". */
+function DataLoadState({ status, label, locale }: { status: DataLoadStatus; label: string; locale: Locale }) {
+  if (status === "ready") return null;
+  if (status === "loading") {
+    return <div className="empty-state data-load-state" role="status">{locale === "zh" ? `正在读取${label}……` : `Loading ${label}…`}</div>;
+  }
+  return (
+    <div className="empty-state data-load-state is-error" role="alert">
+      <span>{locale === "zh" ? `${label}读取失败。` : `Could not load ${label}.`}</span>
+      <button type="button" onClick={() => window.location.reload()}>{locale === "zh" ? "重新载入" : "Reload"}</button>
+    </div>
+  );
 }
 
 function EvidenceField({ label, value }: { label: string; value?: ReactNode }) {
@@ -5086,6 +5088,19 @@ function ChinaMapYearInput({ year, min, max, onSelect, onEdit }: {
   );
 }
 
+type MapLayerToggles = { terrain: boolean; places: boolean };
+const MAP_LAYER_STORAGE_KEY = "chronoatlas.mapLayers";
+function readMapLayers(): MapLayerToggles {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(MAP_LAYER_STORAGE_KEY) ?? "{}");
+    return { terrain: stored.terrain !== false, places: stored.places !== false };
+  } catch {
+    return { terrain: true, places: true };
+  }
+}
+const chinaHillshade = hillshadeImage(cmdProject, chinaHillshadeUrl);
+const chinaRivers = riverPaths(cmdProject);
+
 function ChinaCommanderyPuzzleMap({
   yearChanges,
   readingIds,
@@ -5143,6 +5158,12 @@ function ChinaCommanderyPuzzleMap({
     return () => observer.disconnect();
   }, []);
   const [tooltip, setTooltip] = useState<{ x: number; y: number; blockId: string } | null>(null);
+  const [layers, setLayers] = useState(readMapLayers);
+  const toggleLayer = (layer: keyof MapLayerToggles) => setLayers(current => {
+    const next = { ...current, [layer]: !current[layer] };
+    try { window.localStorage.setItem(MAP_LAYER_STORAGE_KEY, JSON.stringify(next)); } catch { /* private mode */ }
+    return next;
+  });
   const showChanges = comparisonMode !== "off" && colorMode === "faction";
   const activityBlocks = useMemo(() => {
     const byBlock = new Map<string, typeof yellowTurbanAccounts>();
@@ -5233,6 +5254,46 @@ function ChinaCommanderyPuzzleMap({
     period?.type === "unresolved" && isNortheastBlock(block.id, year))?.block : undefined;
   const hasFrontierAreas = blockEntries.some(entry => entry.frontier);
   const borderEdges = useMemo(() => sharedMapEdges(blocks, cmdProject), [blocks]);
+  const placeBlocks = useMemo(() => placeBlockIndex(blocks), [blocks]);
+  const yearPlaces = useMemo(() => placesAt(year).map(place => ({ ...place, point: cmdProject(...place.lonLat) })), [year]);
+  const zoomedIn = viewWidth <= 55;
+  const shownPlaces = useMemo(() => layers.places ? yearPlaces.filter(place => place.role || zoomedIn) : [],
+    [layers.places, yearPlaces, zoomedIn]);
+  const placeSize = 3.4 * unitsPerPixel;
+  const placeLabelSize = 11 * unitsPerPixel;
+  // Place labels claim their space first, so commandery names move aside rather than overprint them.
+  // Capitals win over seats, seats over towns and passes; a label that would overlap one already placed is dropped.
+  const { placeBounds, labelledPlaces } = useMemo(() => {
+    const rank = { imperial: 0, seat: 1, city: 2, pass: 3 };
+    const placeBounds: LabelRect[] = [];
+    const labelledPlaces = new Set<string>();
+    for (const { id, name, icon, point: [x, y] } of [...shownPlaces].sort((a, b) => rank[a.icon] - rank[b.icon])) {
+      const rect = { left: x - placeSize * 1.2, right: x + placeSize * 1.8 + name.length * placeLabelSize,
+        top: y - placeLabelSize * .7, bottom: y + placeLabelSize * .7 };
+      if (icon !== "imperial" && placeBounds.some(other => other.left < rect.right && other.right > rect.left &&
+        other.bottom > rect.top && other.top < rect.bottom)) continue;
+      placeBounds.push(rect);
+      labelledPlaces.add(id);
+    }
+    return { placeBounds, labelledPlaces };
+  }, [shownPlaces, placeSize, placeLabelSize]);
+  // Remember each block's fill key; when the year changes, blocks whose holder changed flash once.
+  const fillKeys = useMemo(() => new Map(blockEntries.map(({ block, control, changing, shared }) =>
+    [block.id, shared ? "shared:" + shared.controllers.join("/") : changing ? "changing" : control?.controller ?? ""])), [blockEntries]);
+  const previousFill = useRef<{ year: number; mode: MapColorMode; keys: Map<string, string> } | null>(null);
+  const [flash, setFlash] = useState<{ year: number; ids: string[] } | null>(null);
+  useEffect(() => {
+    const previous = previousFill.current;
+    previousFill.current = { year, mode: colorMode, keys: fillKeys };
+    // Leaving faction colouring ends any flash at once: its expiry timer is cancelled by this rerun.
+    if (previous && previous.mode !== colorMode) setFlash(null);
+    if (!previous || previous.year === year || previous.mode !== colorMode || colorMode !== "faction") return;
+    const ids = changedFillKeys(previous.keys, fillKeys);
+    setFlash(ids.length ? { year, ids } : null);
+    if (!ids.length) return;
+    const timer = window.setTimeout(() => setFlash(current => current?.year === year ? null : current), 2400);
+    return () => window.clearTimeout(timer);
+  }, [year, colorMode, fillKeys]);
   const eastSeaLand = useMemo(() => eastSeaLandPath(cmdProject), []);
 
   const labelAnchors = useMemo(() => new Map(blocks.map(block =>
@@ -5253,10 +5314,10 @@ function ChinaCommanderyPuzzleMap({
       bounds: { left: viewX - extraX, right: viewX + viewWidth + extraX,
         top: viewY - extraY, bottom: viewY + viewHeight + extraY },
       fontSize: labelSize, zoomedIn: viewWidth <= 60, selectedId: activeBlockId, readingIds,
-      reserved: showNortheastNames ? [...flagBounds, ...northeastNameBounds(year, labelSize)] : flagBounds,
+      reserved: [...flagBounds, ...placeBounds, ...(showNortheastNames ? northeastNameBounds(year, labelSize) : [])],
     });
   }, [viewX, viewY, viewWidth, viewHeight, svgSize, unitsPerPixel, labelCandidates, labelSize,
-    activeBlockId, readingIds, flagBounds, showNortheastNames, year]);
+    activeBlockId, readingIds, flagBounds, placeBounds, showNortheastNames, year]);
 
   const yearControllers = useMemo(() => {
     const controllerSet = new Map<string, string>();
@@ -5468,7 +5529,15 @@ function ChinaCommanderyPuzzleMap({
           );
         })}
 
+        {layers.terrain && <g className="map-terrain" aria-hidden="true" pointerEvents="none">
+          <image className="map-hillshade" href={chinaHillshade.href} x={chinaHillshade.x} y={chinaHillshade.y}
+            width={chinaHillshade.width} height={chinaHillshade.height} preserveAspectRatio="none" />
+          {chinaRivers.map(river => (river.tier < 3 || zoomedIn) &&
+            <path key={river.id} className={`map-river tier-${river.tier}`} d={river.d} />)}
+        </g>}
         {borderPath && <path className="cmd-faction-border" d={borderPath} aria-hidden="true" />}
+        {colorMode === "faction" && flash?.ids.map(id => pathCache.has(id) &&
+          <path key={`${flash.year}-${id}`} className="cmd-year-flash" d={pathCache.get(id)} aria-hidden="true" />)}
         {handoverSites.map(({ block }) => <path key={block.id} className="cmd-handover-outline" d={pathCache.get(block.id)} aria-hidden="true" />)}
         {activeBlockId && <path className="cmd-selected-outline" d={pathCache.get(activeBlockId)} aria-hidden="true" />}
         <g aria-hidden="true" pointerEvents="none">
@@ -5483,6 +5552,25 @@ function ChinaCommanderyPuzzleMap({
             </g>;
           })}
         </g>
+        {layers.terrain && <g aria-hidden="true" pointerEvents="none">
+          {chinaRivers.map(river => river.label && (river.tier === 1 || zoomedIn) && !placeBounds.some(rect =>
+            Math.abs(river.label![0] - (rect.left + rect.right) / 2) < (rect.right - rect.left) / 2 + river.name.length * labelSize * .45 &&
+            Math.abs(river.label![1] - (rect.top + rect.bottom) / 2) < (rect.bottom - rect.top) / 2 + labelSize * .5) &&
+            <text key={river.id} className="map-river-label" x={river.label[0]} y={river.label[1]}
+              style={{ fontSize: labelSize * .85 }} textAnchor="middle">{river.name}</text>)}
+        </g>}
+        {shownPlaces.length > 0 && <g className="map-places" aria-hidden="true" pointerEvents="none">
+          {shownPlaces.map(({ id, name, icon, point: [x, y] }) => <g key={id} className={`map-place ${icon}`} transform={`translate(${x} ${y})`}>
+            {icon === "imperial" ? <>
+              <rect x={-placeSize * 1.3} y={-placeSize * 1.3} width={placeSize * 2.6} height={placeSize * 2.6} />
+              <rect className="inner" x={-placeSize * .6} y={-placeSize * .6} width={placeSize * 1.2} height={placeSize * 1.2} />
+            </> : icon === "seat" ? <rect x={-placeSize * .8} y={-placeSize * .8} width={placeSize * 1.6} height={placeSize * 1.6} />
+              : icon === "pass" ? <path d={`M${-placeSize * .9} ${placeSize * .6}L0 ${-placeSize * .8}L${placeSize * .9} ${placeSize * .6}`} />
+              : <circle r={placeSize * .55} />}
+            {labelledPlaces.has(id) &&
+              <text x={placeSize * (icon === "imperial" ? 1.9 : 1.5)} y="0" dominantBaseline="central" style={{ fontSize: icon === "imperial" ? placeLabelSize * 1.08 : placeLabelSize }}>{name}</text>}
+          </g>)}
+        </g>}
         {[...activityBlocks].map(([id, accounts]) => {
           const block = blockById.get(id);
           if (!block) return null;
@@ -5513,6 +5601,8 @@ function ChinaCommanderyPuzzleMap({
           <br />
           <span>{colorMode === "province" ? tooltipProvince?.mapLabel : mapFactionLabel(tooltipPeriod, year, tooltipBlock.id)} · {year} 年</span>
           {tooltipChange && mapChangeLabels(tooltipChange, year).map(label => <div key={label}>{label}</div>)}
+          {yearPlaces.filter(place => placeBlocks.get(place.id) === tooltipBlock.id).map(place =>
+            <div key={place.id} className="cmd-tip-place">{place.name} · {placeRoleLabel(place)}</div>)}
           {activityBlocks.get(tooltipBlock.id)?.map(row => <div key={row.key}>{row.group.label} · {row.kind}</div>)}
         </div>
       )}
@@ -5526,6 +5616,8 @@ function ChinaCommanderyPuzzleMap({
         <button type="button" aria-label="放大地图" onClick={() => zoomMap(.8)}>放大</button>
         <button type="button" aria-label="缩小地图" onClick={() => zoomMap(1.25)}>缩小</button>
         <button type="button" aria-label="恢复地图视野" onClick={() => setPuzzleViewBox(PUZZLE_VIEWBOX)}>全图</button>
+        <button type="button" aria-pressed={layers.terrain} title="山地起伏与主要河流" onClick={() => toggleLayer("terrain")}>地形</button>
+        <button type="button" aria-pressed={layers.places} title="都城、治所；放大后显示城邑与关隘" onClick={() => toggleLayer("places")}>城市</button>
       </div>
       <div className="cmd-legend" role="group" aria-label={colorMode === "province" ? "州属分布" : "势力范围"}>
         {showChanges && <div className="map-year-change-key" aria-label="年度变化图例">
@@ -5845,8 +5937,6 @@ function OverviewWorldMap({ viewBox = worldViewBox, decorative = false }: { view
   );
 }
 
-const romanViewBox = "0 0 100 68";
-
 // Use the same projection for the basemap and its two city markers.
 const focusMapFrame = { x: 450, y: 60, width: 400, height: 175 };
 const focusGeography = <OverviewWorldMap viewBox={Object.values(focusMapFrame).join(" ")} decorative />;
@@ -5858,150 +5948,6 @@ function focusMapAnchor(point: LonLat) {
   };
 }
 const focusMapAnchors = { china: focusMapAnchor([112.5, 34.7]), rome: focusMapAnchor([12.5, 41.9]) };
-
-function projectRomanPoint([lon, lat]: LonLat) {
-  return [((lon + 13) / (49 + 13)) * 100, ((58 - lat) / (58 - 16)) * 68] as [number, number];
-}
-
-function getRomanPath(rings: LonLat[][]) {
-  return rings
-    .map((ring) => {
-      if (ring.length < 3) {
-        return "";
-      }
-
-      return `M${ring
-        .map((point) => {
-          const projected = projectRomanPoint(point);
-          return `${projected[0].toFixed(2)},${projected[1].toFixed(2)}`;
-        })
-        .join("L")}Z`;
-    })
-    .join("");
-}
-
-function getRomanLinePath(linePoints: LonLat[]) {
-  if (linePoints.length < 2) {
-    return "";
-  }
-
-  return `M${linePoints
-    .map((point) => {
-      const projected = projectRomanPoint(point);
-      return `${projected[0].toFixed(2)},${projected[1].toFixed(2)}`;
-    })
-    .join("L")}`;
-}
-
-function getRomanControl(recordSet: RomanControlRecord[], provinceId: number, year: number) {
-  return recordSet.find((record) => record.pid === provinceId && record.start <= year && record.end >= year) ?? null;
-}
-
-function RomanRegionMap({
-  activeProvinceId,
-  data,
-  onClearSummary,
-  onSelectProvince,
-  year,
-}: {
-  activeProvinceId: number | null;
-  data: FrontendRomanControlDb;
-  onClearSummary: () => void;
-  onSelectProvince: (provinceId: number | null) => void;
-  year: number;
-}) {
-  const [hoveredProvinceId, setHoveredProvinceId] = useState<number | null>(null);
-  const displayProvinceId = hoveredProvinceId ?? activeProvinceId;
-  const activeProvince = displayProvinceId === null ? null : data.provinces.find((province) => province.id === displayProvinceId) ?? null;
-  const activeControl = activeProvince ? getRomanControl(data.timeline, activeProvince.id, year) : null;
-  const legendItems = Array.from(
-    data.timeline
-      .filter((record) => record.start <= year && record.end >= year)
-      .reduce((items, record) => items.set(record.ctrl, record.color), new Map<string, string>()),
-  );
-
-  return (
-    <div className="roman-map-frame">
-      <svg className="roman-map" viewBox={romanViewBox} role="img" aria-label="Roman provincial control map" onClick={onClearSummary}>
-        <rect className="roman-map-background" x="0" y="0" width="100" height="68" />
-        {data.physical?.coast?.map((segment, index) => (
-          <path className="roman-coastline" d={getRomanLinePath(segment)} key={`coast-${index}`} />
-        ))}
-        {data.physical?.rivers?.map((segment, index) => (
-          <path className="roman-river" d={getRomanLinePath(segment)} key={`river-${index}`} />
-        ))}
-        <path
-          className="roman-frontier"
-          d={getRomanLinePath([
-            [6, 47.5],
-            [8, 48.2],
-            [12, 48.6],
-            [14, 48.0],
-            [17, 47.5],
-            [20, 46.8],
-            [22, 46.0],
-            [24, 45.5],
-            [27, 45.0],
-            [29, 45.5],
-          ])}
-        />
-        {data.provinces.map((province) => {
-          const control = getRomanControl(data.timeline, province.id, year);
-          const isActive = displayProvinceId === province.id;
-
-          return (
-            <path
-              className={`roman-province ${isActive ? "active" : ""}`}
-              d={getRomanPath(province.g)}
-              fill={control?.color ?? "#333333"}
-              key={province.id}
-              onMouseEnter={() => setHoveredProvinceId(province.id)}
-              onMouseLeave={() => setHoveredProvinceId(null)}
-              onFocus={() => setHoveredProvinceId(province.id)}
-              onBlur={() => setHoveredProvinceId(null)}
-              onClick={(event) => {
-                event.stopPropagation();
-                onSelectProvince(province.id);
-              }}
-              tabIndex={0}
-              role="button"
-              aria-label={`${province.n}, ${control?.ctrl ?? "Unknown"}`}
-            />
-          );
-        })}
-        {data.provinces
-          .filter((province) => {
-            const ring = province.g[0];
-            return ring && ring.length >= 4 && Math.abs(ring.reduce((area, point, index) => {
-              const next = ring[(index + 1) % ring.length];
-              return area + point[0] * next[1] - next[0] * point[1];
-            }, 0)) > 0.4;
-          })
-          .slice(0, 34)
-          .map((province) => {
-            const [x, y] = projectRomanPoint([province.x, province.y]);
-            return (
-              <text className="roman-province-label" key={`${province.id}-label`} x={x} y={y}>
-                {province.n}
-              </text>
-            );
-          })}
-      </svg>
-      <div className="roman-era-chip">
-        <strong>{year} CE</strong>
-        <span>{activeProvince ? `${activeProvince.n}: ${activeControl?.ctrl ?? "Unknown"}` : "Roman provincial control"}</span>
-      </div>
-      <div className="roman-legend">
-        {legendItems.map(([label, color]) => (
-          <span key={label}>
-            <i style={{ background: color }} />
-            {label}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function App() {
   const initialUrlParams = new URLSearchParams(window.location.search);
@@ -6045,6 +5991,16 @@ function App() {
   const defaultChinaMap = (page === "china" || page === "place-detail") && detailPeriodContext.startYear === defaultDetailYearMin && detailPeriodContext.endYear === defaultDetailYearMax;
   const yearMin = defaultChinaMap ? 184 : detailPeriodContext.startYear;
   const yearMax = defaultChinaMap ? 317 : detailPeriodContext.endYear;
+  const [chinaSliderPeriodId, setChinaSliderPeriodId] = useState<string | null>(null);
+  const chinaSliderPeriod = defaultChinaMap ? timelinePeriodForYear(chinaMapTimelinePeriods, year, chinaSliderPeriodId) : null;
+  const chinaSliderLastYears = useRef<Record<string, number>>({});
+  useEffect(() => {
+    if (!chinaSliderPeriod) return;
+    if (chinaSliderPeriod.id !== chinaSliderPeriodId) setChinaSliderPeriodId(chinaSliderPeriod.id);
+    chinaSliderLastYears.current[chinaSliderPeriod.id] = year;
+  }, [chinaSliderPeriod, chinaSliderPeriodId, year]);
+  const sliderYearMin = chinaSliderPeriod?.startYear ?? yearMin;
+  const sliderYearMax = chinaSliderPeriod?.endYear ?? yearMax;
   const [overviewYear, setOverviewYear] = useState(190);
   const [allPeriodsOpen, setAllPeriodsOpen] = useState(false);
   const [focusEntryYear, setFocusEntryYear] = useState<number>(focusRange.start);
@@ -6251,6 +6207,7 @@ function App() {
   const loadedChinaDataset = chinaDatasets[chinaDatasetYear];
   const runtimeChinaControlDb = loadedChinaDataset ?? emptyChinaControlDb;
   const chinaControlDbStatus = loadedChinaDataset ? "ready" : failedChinaDataset === chinaDatasetYear ? "error" : "loading";
+  const placeDataStatus = combineDataStatus(chinaMapStatus, chinaControlDbStatus);
   const playbackStart = Math.max(yearMin, mapPlaybackRange[0]);
   const playbackEnd = Math.min(yearMax, mapPlaybackRange[1]);
   const canPlayMap = page === "china" && (chinaMapMode === "commandery" || chinaMapMode === "political") &&
@@ -6296,9 +6253,7 @@ function App() {
       setMapPlaying(false);
     }
   }
-  const [runtimeRomanControlDb, setRuntimeRomanControlDb] = useState<FrontendRomanControlDb>(emptyRomanControlDb);
-  const [romanControlDbStatus, setRomanControlDbStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [selectedRomanProvinceId, setSelectedRomanProvinceId] = useState<number | null>(null);
+  const [selectedRomanProvinceId, setSelectedRomanProvinceId] = useState<string | null>(null);
   const [coveragePeriodId, setCoveragePeriodId] = useState<CoveragePeriodId>("190-310");
   const [coverageData, setCoverageData] = useState<FrontendCoverageDb | null>(null);
   const [coverageDataStatus, setCoverageDataStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -6383,7 +6338,7 @@ function App() {
       .sort((left, right) => Math.abs(left - overviewYear) - Math.abs(right - overviewYear))[0] ?? overviewYear;
   const selectedRomanProvince = selectedRomanProvinceId === null
     ? null
-    : runtimeRomanControlDb.provinces.find((province) => province.id === selectedRomanProvinceId) ?? null;
+    : romeProvinces.find((province) => province.id === selectedRomanProvinceId) ?? null;
 
   const matchingEvents = useMemo(() => {
     return events.filter((event) => eventMatchesQuery(event, normalizedQuery));
@@ -8443,40 +8398,6 @@ function App() {
   }, [chinaDatasetYear, loadedChinaDataset]);
 
   useEffect(() => {
-    let cancelled = false;
-
-    setRomanControlDbStatus("loading");
-    fetch("/api/frontend-roman-control")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Roman control API failed: ${response.status}`);
-        }
-
-        return response.json() as Promise<FrontendRomanControlDb>;
-      })
-      .then((data) => {
-        if (cancelled) {
-          return;
-        }
-
-        setRuntimeRomanControlDb(data);
-        setRomanControlDbStatus("ready");
-      })
-      .catch(() => {
-        if (cancelled) {
-          return;
-        }
-
-        setRuntimeRomanControlDb(emptyRomanControlDb);
-        setRomanControlDbStatus("error");
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
     if (page !== "evidence") {
       return;
     }
@@ -10242,15 +10163,33 @@ function App() {
     setHoveredRegion(null);
   }
 
+  const [chinaTimelineMin, chinaTimelineMax] = timelineRange(chinaMapTimelinePeriods);
+  function selectChinaSliderPeriod(periodId: string) {
+    const period = chinaMapTimelinePeriods.find(candidate => candidate.id === periodId);
+    if (!period) return;
+    setMapPlaying(false);
+    if (period.id === chinaSliderPeriod?.id) return;
+    setChinaSliderPeriodId(period.id);
+    setYear(chinaSliderLastYears.current[period.id] ?? period.startYear);
+  }
+  function stepChinaSliderYear(direction: -1 | 1) {
+    setMapPlaying(false);
+    setYear(current => stepTimelineYear(chinaMapTimelinePeriods, current, direction));
+  }
+
   const timelineDock = (
-    <section className={`timeline-dock ${page === "age" ? "age-timeline-dock" : ""}`} aria-label="时间轴">
+    <section className={`timeline-dock ${page === "age" ? "age-timeline-dock" : ""} ${page === "china" || page === "rome" ? "map-timeline-dock" : ""}`} aria-label="时间轴">
       <button
         className="icon-button"
         type="button"
-        aria-label={page === "age" ? "上一年" : "上一个时间段"}
-        disabled={page !== "age" && !previousDetailEra}
-        title={page === "age" ? "上一年" : previousDetailEra ? `上一个时间段：${previousDetailEra.title}` : "没有上一个时间段"}
+        aria-label={page === "age" || chinaSliderPeriod ? "上一年" : "上一个时间段"}
+        disabled={chinaSliderPeriod ? year <= chinaTimelineMin : page !== "age" && !previousDetailEra}
+        title={page === "age" || chinaSliderPeriod ? "上一年" : previousDetailEra ? `上一个时间段：${previousDetailEra.title}` : "没有上一个时间段"}
         onClick={() => {
+          if (chinaSliderPeriod) {
+            stepChinaSliderYear(-1);
+            return;
+          }
           if (page === "age") {
             setYear((current) => Math.max(yearMin, current - 1));
             return;
@@ -10267,6 +10206,22 @@ function App() {
           <span>{year}</span>
           <small>CE</small>
         </div>
+        {chinaSliderPeriod && (
+          <div className="timeline-period-switch" role="group" aria-label="时期">
+            {chinaMapTimelinePeriods.map(period => (
+              <button
+                key={period.id}
+                type="button"
+                className={period.id === chinaSliderPeriod.id ? "active" : ""}
+                aria-pressed={period.id === chinaSliderPeriod.id}
+                onClick={() => selectChinaSliderPeriod(period.id)}
+              >
+                {period.label}
+                <small>{period.startYear}–{period.endYear}</small>
+              </button>
+            ))}
+          </div>
+        )}
         <div className="timeline-track">
           {page === "world" && (
             <div className="timeline-marker-layer" aria-hidden="true">
@@ -10298,18 +10253,42 @@ function App() {
             type="range"
             onFocus={() => setMapPlaying(false)}
             onPointerDown={() => setMapPlaying(false)}
-            min={yearMin}
-            max={yearMax}
+            min={sliderYearMin}
+            max={sliderYearMax}
             step={1}
             value={year}
             onInput={(event) => setYear(Number(event.currentTarget.value))}
             onChange={(event) => setYear(Number(event.target.value))}
           />
-          <div className="range-labels">
-            {detailRangeLabels.map((labelYear) => (
-              <span key={labelYear}>{labelYear}</span>
-            ))}
-          </div>
+          {chinaSliderPeriod ? (
+            <div className="timeline-key-years" aria-label="关键年份">
+              {chinaSliderPeriod.ticks.map(tick => {
+                const offset = timelineTickOffset(chinaSliderPeriod, tick.year);
+                return (
+                  <button
+                    key={tick.year}
+                    type="button"
+                    className={`${offset <= 0 ? "is-start" : offset >= 100 ? "is-end" : ""} ${tick.year === year ? "active" : ""}`}
+                    style={{ left: `${offset}%` }}
+                    title={`${tick.year} 年 · ${tick.label}`}
+                    onClick={() => {
+                      setMapPlaying(false);
+                      setYear(tick.year);
+                    }}
+                  >
+                    <strong>{tick.year}</strong>
+                    <span>{tick.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="range-labels">
+              {detailRangeLabels.map((labelYear) => (
+                <span key={labelYear}>{labelYear}</span>
+              ))}
+            </div>
+          )}
           {page === "world" && (
             <div className="timeline-region-legend" aria-label="区域颜色">
               {worldComparisonItems.map((item) => (
@@ -10325,10 +10304,14 @@ function App() {
       <button
         className="icon-button"
         type="button"
-        aria-label={page === "age" ? "下一年" : "下一个时间段"}
-        disabled={page !== "age" && !nextDetailEra}
-        title={page === "age" ? "下一年" : nextDetailEra ? `下一个时间段：${nextDetailEra.title}` : "没有下一个时间段"}
+        aria-label={page === "age" || chinaSliderPeriod ? "下一年" : "下一个时间段"}
+        disabled={chinaSliderPeriod ? year >= chinaTimelineMax : page !== "age" && !nextDetailEra}
+        title={page === "age" || chinaSliderPeriod ? "下一年" : nextDetailEra ? `下一个时间段：${nextDetailEra.title}` : "没有下一个时间段"}
         onClick={() => {
+          if (chinaSliderPeriod) {
+            stepChinaSliderYear(1);
+            return;
+          }
           if (page === "age") {
             setYear((current) => Math.min(yearMax, current + 1));
             return;
@@ -10601,33 +10584,43 @@ function App() {
             }} />
             {canPlayMap && <button type="button" className="map-playback" disabled={!mapPlaying && chinaControlDbStatus !== "ready"}
               onClick={toggleMapPlayback}>{mapPlaying ? "暂停播放" : year === playbackEnd ? `从 ${playbackStart} 年重播` : "逐年播放"}</button>}
-            {(chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220 && (
-              <label className="map-activity-picker">黄巾部众
-                <select aria-label="按黄巾部众前往记载地点" value={selectedActivity?.key ?? ""} disabled={!chinaBlocks.length} onInput={event => {
-                  const key = event.currentTarget.value;
-                  const account = yellowTurbanAccounts.find(row => row.key === key)
-                    ?? yellowTurbanUndatedAccounts.find(row => row.key === key);
-                  const block = account && chinaBlockById.get(account.featureId);
-                  if (!account || !block) return;
-                  const targetYear = "year" in account ? account.year : Math.min(account.endYear, Math.max(account.startYear, year));
-                  if (targetYear < yearMin || targetYear > yearMax) syncDetailPeriodToRegion("china", targetYear);
-                  else setYear(targetYear);
-                  setSelectedChinaBlockId(block.id);
-                  setChinaMapView(view => revealMapPoint(view, cmdProject(...block.center)));
-                }}>
-                  <option value="" disabled>按部众找地点</option>
-                  {yellowTurbanGroups.map(group => <optgroup key={group.id} label={group.label}>
-                    {yellowTurbanAccounts.filter(row => row.groupId === group.id).map(row =>
-                      <option key={row.key} value={row.key}>{row.year} 年 · {row.place} · {row.kind}</option>
-                    )}
-                    {yellowTurbanUndatedAccounts.filter(row => row.groupId === group.id).map(row =>
-                      <option key={row.key} value={row.key}>确年待考 · {row.place} · {row.kind}</option>
-                    )}
-                  </optgroup>)}
-                </select>
-              </label>
+            {(readingRoutes.length > 0 || ((chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220)) && (
+              <details className="map-more-filters">
+                <summary>
+                  {readingRoutes.length > 0 ? "阅读路线" : "黄巾部众"}{readingRoutes.length > 0 && (chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220 ? " · 部众" : ""}
+                  {readingRoutes.some(route => route.steps.some(step => stepKey(step) === selectedReadingStep)) && <span className="map-more-badge" aria-label="已选站点" />}
+                </summary>
+                <div className="map-more-filters-panel">
+                {(chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220 && (
+                  <label className="map-activity-picker">黄巾部众
+                    <select aria-label="按黄巾部众前往记载地点" value={selectedActivity?.key ?? ""} disabled={!chinaBlocks.length} onInput={event => {
+                      const key = event.currentTarget.value;
+                      const account = yellowTurbanAccounts.find(row => row.key === key)
+                        ?? yellowTurbanUndatedAccounts.find(row => row.key === key);
+                      const block = account && chinaBlockById.get(account.featureId);
+                      if (!account || !block) return;
+                      const targetYear = "year" in account ? account.year : Math.min(account.endYear, Math.max(account.startYear, year));
+                      if (targetYear < yearMin || targetYear > yearMax) syncDetailPeriodToRegion("china", targetYear);
+                      else setYear(targetYear);
+                      setSelectedChinaBlockId(block.id);
+                      setChinaMapView(view => revealMapPoint(view, cmdProject(...block.center)));
+                    }}>
+                      <option value="" disabled>按部众找地点</option>
+                      {yellowTurbanGroups.map(group => <optgroup key={group.id} label={group.label}>
+                        {yellowTurbanAccounts.filter(row => row.groupId === group.id).map(row =>
+                          <option key={row.key} value={row.key}>{row.year} 年 · {row.place} · {row.kind}</option>
+                        )}
+                        {yellowTurbanUndatedAccounts.filter(row => row.groupId === group.id).map(row =>
+                          <option key={row.key} value={row.key}>确年待考 · {row.place} · {row.kind}</option>
+                        )}
+                      </optgroup>)}
+                    </select>
+                  </label>
+                )}
+                <ReadingRoutePicker routes={readingRoutes} selected={selectedReadingStep} onSelect={visitReadingStep} />
+                </div>
+              </details>
             )}
-            <ReadingRoutePicker routes={readingRoutes} selected={selectedReadingStep} onSelect={visitReadingStep} />
           </div>
           {mapPlaceQuery.trim() && <div className="main-map-matches" aria-label="匹配地块">
             {mapPlaceMatches.map(({ blockId, label, link }) => <button key={blockId} type="button" onClick={() => {
@@ -10761,21 +10754,14 @@ function App() {
               {t.common.worldOverview}
             </button>
             <span>
-              {runtimeRomanControlDb.provinces.length
-                ? locale === "zh"
-                  ? `${runtimeRomanControlDb.provinces.length} 处行省片段`
-                  : `${runtimeRomanControlDb.provinces.length} province fragments`
-                : romanControlDbStatus === "loading"
-                  ? locale === "zh"
-                    ? "正在载入罗马行省图"
-                    : "Loading Roman province map"
-                  : locale === "zh"
-                    ? "罗马行省资料暂不可用"
-                    : "Roman archive offline"}
+              {locale === "zh"
+                ? `${romeProvinces.length} 个行省 · ${romeMapRange[0]}–${romeMapRange[1]} 年逐年归属`
+                : `${romeProvinces.length} provinces · control by year, ${romeMapRange[0]}–${romeMapRange[1]}`}
             </span>
           </div>
         )}
 
+        {(page === "china" || page === "rome") && timelineDock}
         {page === "home" && !allPeriodsOpen ? (
           <ThreeKingdomsHome initialYear={focusEntryYear} locale={locale} geography={focusGeography} anchors={focusMapAnchors}
             readingLinks={readerMapLinks} onOpenReading={enterFocusReading}
@@ -11097,8 +11083,8 @@ function App() {
               <div className="learning-hero-metrics">
                 <EvidenceField label={locale === "zh" ? "时间跨度" : "span"} value="120" />
                 <EvidenceField label={locale === "zh" ? "主线" : "threads"} value={learningEventGroups.length} />
-                <EvidenceField label={locale === "zh" ? "必看事件" : "core events"} value={learningRequiredEvents.length} />
-                <EvidenceField label={locale === "zh" ? "关键人物" : "people"} value={learningPeople.length} />
+                <EvidenceField label={locale === "zh" ? "必看事件" : "core events"} value={eventsStatus === "ready" ? learningRequiredEvents.length : "…"} />
+                <EvidenceField label={locale === "zh" ? "关键人物" : "people"} value={combineDataStatus(eventsStatus, peopleDataStatus) === "ready" ? learningPeople.length : "…"} />
               </div>
             </div>
 
@@ -12783,7 +12769,10 @@ function App() {
 
                 <div className="place-current-status-card">
                   <span>{isChinaPlaceLayerAvailableForPeriod ? (locale === "zh" ? `${year} 年状态` : `${year} Status`) : `${formatHistoricalYear(yearMin)}-${formatHistoricalYear(yearMax)}`}</span>
-                  <strong>{isChinaPlaceLayerAvailableForPeriod ? selectedPlaceControlLabel : (locale === "zh" ? "暂无本时期的地图" : "No map for this period")}</strong>
+                  <strong>{!isChinaPlaceLayerAvailableForPeriod ? (locale === "zh" ? "暂无本时期的地图" : "No map for this period")
+                    : placeDataStatus === "loading" ? (locale === "zh" ? "正在读取……" : "Loading…")
+                    : placeDataStatus === "error" ? (locale === "zh" ? "地图数据读取失败" : "Map data failed to load")
+                    : selectedPlaceControlLabel}</strong>
                   {selectedPlaceControl && <small>{selectedPlaceControlStatusLabel} · {selectedPlaceControlRangeLabel}</small>}
                   <p>
                     {!isChinaPlaceLayerAvailableForPeriod
@@ -13072,6 +13061,8 @@ function App() {
                   </section>
                 </aside>
               </div>
+            ) : isChinaPlaceLayerAvailableForPeriod && placeDataStatus !== "ready" ? (
+              <DataLoadState status={placeDataStatus} label={locale === "zh" ? "地块" : "places"} locale={locale} />
             ) : (
               <div className="empty-state">
                 {isChinaPlaceLayerAvailableForPeriod
@@ -13098,15 +13089,15 @@ function App() {
               <div className="event-index-metrics">
                 <div>
                   <span>{locale === "zh" ? "事件" : "Events"}</span>
-                  <strong>{eventIndexEvents.length}</strong>
+                  <strong>{eventsStatus === "ready" ? eventIndexEvents.length : "…"}</strong>
                 </div>
                 <div>
                   <span>{locale === "zh" ? "有事件年份" : "Years"}</span>
-                  <strong>{eventIndexYearGroups.length}</strong>
+                  <strong>{eventsStatus === "ready" ? eventIndexYearGroups.length : "…"}</strong>
                 </div>
                 <div>
                   <span>{locale === "zh" ? "涉及人物" : "People"}</span>
-                  <strong>{eventIndexPeopleCount}</strong>
+                  <strong>{eventsStatus === "ready" ? eventIndexPeopleCount : "…"}</strong>
                 </div>
               </div>
             </div>
@@ -13167,6 +13158,8 @@ function App() {
                   </section>
                 ))}
               </div>
+            ) : eventsStatus !== "ready" ? (
+              <DataLoadState status={eventsStatus} label={locale === "zh" ? "事件" : "events"} locale={locale} />
             ) : (
               <div className="empty-state">
                 {locale === "zh" ? "当前时期没有匹配事件。可清除搜索词或返回时期总览。" : "No matching events in this period. Clear the search or return to the period overview."}
@@ -14305,7 +14298,7 @@ function App() {
               <div className="age-index-metrics">
                 <div>
                   <span>{t.agePage.currentResults}</span>
-                  <strong>{livingAgeComparisonItems.length}</strong>
+                  <strong>{peopleDataStatus === "ready" ? livingAgeComparisonItems.length : "…"}</strong>
                 </div>
                 <div>
                   <span>{t.agePage.selectedPeople}</span>
@@ -14313,7 +14306,7 @@ function App() {
                 </div>
                 <div>
                   <span>{t.agePage.currentYearEvents}</span>
-                  <strong>{currentYearEvents.length}</strong>
+                  <strong>{eventsStatus === "ready" ? currentYearEvents.length : "…"}</strong>
                 </div>
               </div>
             </div>
@@ -14476,7 +14469,7 @@ function App() {
                 <header>
                   <div>
                     <span>{t.agePage.livingPool}</span>
-                    <strong>{candidateAgeComparisonItems.length}</strong>
+                    <strong>{peopleDataStatus === "ready" ? candidateAgeComparisonItems.length : "…"}</strong>
                   </div>
                   <p>{t.agePage.poolHint}</p>
                 </header>
@@ -14494,6 +14487,8 @@ function App() {
                         </button>
                       </article>
                     ))
+                  ) : peopleDataStatus !== "ready" ? (
+                    <DataLoadState status={peopleDataStatus} label={locale === "zh" ? "人物" : "people"} locale={locale} />
                   ) : (
                     <div className="empty-state">{t.agePage.empty}</div>
                   )}
@@ -14663,36 +14658,16 @@ function App() {
               year={year}
             />
           ) : page === "rome" ? (
-            runtimeRomanControlDb.provinces.length ? (
-              <RomanRegionMap
-                activeProvinceId={selectedRomanProvinceId}
-                data={runtimeRomanControlDb}
-                onClearSummary={() => {
-                  setHoveredRegion(null);
-                  setSelectedRomanProvinceId(null);
-                }}
-                onSelectProvince={setSelectedRomanProvinceId}
-                year={year}
-              />
-            ) : (
-              <div className="empty-state roman-archive-empty" role="status">
-                <span>{locale === "zh" ? "罗马行省档案" : "Roman Provincial Archive"}</span>
-                <strong>
-                  {romanControlDbStatus === "loading"
-                    ? locale === "zh"
-                      ? "正在整理行省资料"
-                      : "Preparing provincial records"
-                    : locale === "zh"
-                      ? "行省资料暂不可用"
-                      : "Provincial records are temporarily unavailable"}
-                </strong>
-                <small>
-                  {locale === "zh"
-                    ? "年代、事件与人物档案仍可继续浏览"
-                    : "The timeline, events, and people records remain available"}
-                </small>
-              </div>
-            )
+            <RomeProvinceMap
+              year={year}
+              onYearChange={setYear}
+              selectedId={selectedRomanProvinceId}
+              onSelect={(provinceId) => {
+                setHoveredRegion(null);
+                setSelectedRomanProvinceId(provinceId);
+              }}
+              locale={locale}
+            />
           ) : (
             chinaBlocks.length ? (
               <ChinaRegionMap
@@ -14953,7 +14928,7 @@ function App() {
           </section>
         )}
 
-        {showTimelineDock && page !== "age" && timelineDock}
+        {showTimelineDock && page !== "age" && page !== "china" && page !== "rome" && timelineDock}
       </section>
 
       {showDetailPanel && (page === "china" && isPublishedMapSelection ? (
@@ -15388,7 +15363,7 @@ function App() {
           {detailRegionId === "rome" && selectedRomanProvince && (
             <div className="event-filter-note">
               <span>{t.roman.provinceFilter}</span>
-              <strong>{selectedRomanProvince.n}</strong>
+              <strong>{locale === "zh" ? selectedRomanProvince.zh : selectedRomanProvince.name}</strong>
               <button type="button" onClick={() => setSelectedRomanProvinceId(null)}>
                 {t.roman.showAllEvents}
               </button>
