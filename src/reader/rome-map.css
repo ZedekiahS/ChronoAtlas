@@ -79,7 +79,7 @@
   stroke: #15110c;
   stroke-width: 0.7;
   stroke-linejoin: round;
-  transition: fill 300ms ease, opacity 300ms ease;
+  transition: fill 900ms ease, opacity 300ms ease;
 }
 
 .rome-atlas-province.baseline {
@@ -233,4 +233,11 @@
   .rome-atlas-card {
     max-height: none;
   }
+}
+
+/* Terrain, rivers and towns (shared styles in map-reading.css); river lines are scaled with the map here. */
+.rome-atlas-places text { pointer-events: none; }
+.rome-atlas-places .map-place:not(.imperial):not(.seat) text { fill: #e6dccb; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) {
+  .rome-atlas-province { transition: none; }
 }

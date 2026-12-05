@@ -30,3 +30,11 @@
 ## 测试
 
 `node --no-warnings --experimental-test-isolation=none --test scripts/map-layers.test.mjs`（Node 24 可写 `--test-isolation=none`）检查：都城起止年与出处、关键年份的都城（188、192、200、225、230、265、290、314）、每处地点都落在某个地块内、河流坐标、闪烁只针对换手地块。
+
+## 罗马行省图（193–284）
+
+- 同样的三层：`src/assets/terrain/rome-hillshade.webp`（约 30 KB）由 `python3 scripts/terrain/build-hillshade.py rome` 生成，先做经纬度山影，再用地图自身的 d3 圆锥投影（`src/reader/romeProjection.ts`）重投影，所以和行省边界对齐。
+- 河流 `data/map-layers/rome-rivers.v1.json`：莱茵、多瑙、尼罗、幼发拉底、底格里斯为一级；罗讷、波河为二级；其余为三级。奥龙特斯河 Natural Earth 缺，手描补上。
+- 城市 `data/map-layers/rome-places.v1.json`，31 处。罗马为帝国都城，泰西封为帕提亚（至 225）和萨珊（226 起）王都；对立政权的驻地按年份出现：安条克（尼格尔，193–194）、卢格杜努姆（阿尔比努斯，196–197）、科隆与特里尔（高卢帝国，260–270 / 271–274，驻地有争议，已注明）、帕尔米拉（260–272）。只给都城和驻地写名称，其他城市只画点，鼠标停留可见名称。
+- 年份变化时，归属或状态改变的行省同样闪两下亮边。
+- 测试：`scripts/rome-map-layers.test.mjs`。
