@@ -1,0 +1,80 @@
+import placeData from "../../data/map-layers/china-places.v1.json" with { type: "json" };
+import riverData from "../../data/map-layers/china-rivers.v1.json" with { type: "json" };
+import hillshadeMeta from "../assets/terrain/china-hillshade.json" with { type: "json" };
+
+type LonLat = [number, number];
+type Project = (lon: number, lat: number) => [number, number];
+
+export type PlaceRole = { from: number; to: number; role: "imperial" | "seat"; polity: string; source: string };
+export type MapPlace = {
+  id: string; name: string; lon: number; lat: number; kind: "city" | "pass";
+  from?: number; names?: { from: number; to: number; name: string }[]; roles?: PlaceRole[];
+};
+export type PlaceAtYear = { id: string; name: string; lonLat: LonLat; icon: "imperial" | "seat" | "city" | "pass"; role?: PlaceRole };
+export type MapRiver = { id: string; name: string; tier: 1 | 2 | 3; lines: LonLat[][] };
+
+export const mapPlaces = placeData.places as MapPlace[];
+export const mapRivers = riverData.rivers as MapRiver[];
+
+/** Places standing in `year`, with the name and icon that year: a capital icon only while it is one. */
+export function placesAt(year: number): PlaceAtYear[] {
+  return mapPlaces.filter(place => !place.from || year >= place.from).map(place => {
+    const role = place.roles?.find(row => year >= row.from && year <= row.to);
+    const name = place.names?.find(row => year >= row.from && year <= row.to)?.name ?? place.name;
+    return { id: place.id, name, lonLat: [place.lon, place.lat], icon: role?.role ?? place.kind, role };
+  });
+}
+
+export function placeRoleLabel(place: PlaceAtYear) {
+  if (!place.role) return place.icon === "pass" ? "关隘" : "城邑";
+  return `${place.role.polity}${place.role.role === "imperial" ? "都城" : "治所"}（${place.role.from}–${place.role.to}）`;
+}
+
+/** Hand-placed river labels, on a stretch that the reader of this period cares about. */
+const riverLabelAt: Record<string, LonLat> = {
+  huang: [112.2, 35.0], jiang: [116.6, 29.95], han: [110.3, 32.75], huai: [115.0, 32.55],
+  wei: [107.9, 34.48], xiang: [112.6, 27.4], gan: [115.6, 27.4], liao: [122.7, 42.0], xi: [109.0, 23.7],
+};
+
+export function riverPaths(project: Project) {
+  return mapRivers.map(river => ({
+    id: river.id, name: river.name, tier: river.tier,
+    d: river.lines.map(line => "M" + line.map(([lon, lat]) => project(lon, lat).map(value => value.toFixed(2)).join(",")).join("L")).join(""),
+    label: riverLabelAt[river.id] ? project(...riverLabelAt[river.id]) : undefined,
+  }));
+}
+
+export function hillshadeImage(project: Project, href: string) {
+  const [west, south, east, north] = hillshadeMeta.bbox;
+  const [x0, y0] = project(west, north);
+  const [x1, y1] = project(east, south);
+  return { href, x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
+}
+
+function inRing(point: LonLat, ring: number[][]) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > point[1]) !== (yj > point[1]) && point[0] < (xj - xi) * (point[1] - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+/** Which block each place falls in, so the block tooltip can name its towns. */
+export function placeBlockIndex(blocks: { id: string; geometry: { coordinates: number[][][] } }[]) {
+  const index = new Map<string, string>();
+  for (const place of mapPlaces) {
+    const block = blocks.find(row => row.geometry.coordinates.some(ring => inRing([place.lon, place.lat], ring)));
+    if (block) index.set(place.id, block.id);
+  }
+  return index;
+}
+
+/**
+ * Blocks whose fill differs from the previous year shown: these flash once when
+ * the year changes, so a handover is noticed without opening the comparison.
+ */
+export function changedFillKeys(previous: Map<string, string> | null, next: Map<string, string>) {
+  if (!previous) return [];
+  return [...next].filter(([id, key]) => previous.has(id) && previous.get(id) !== key).map(([id]) => id);
+}

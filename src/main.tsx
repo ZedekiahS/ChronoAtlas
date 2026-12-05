@@ -49,6 +49,8 @@ import { selectCommanderyLabels, type LabelRect } from "./reader/commanderyLabel
 import { commanderyLabelAnchor } from "./reader/commanderyLabelAnchor";
 import FrontierMapFills from "./reader/FrontierMapFills";
 import { eastSeaLandPath } from "./reader/eastSeaLand";
+import chinaHillshadeUrl from "./assets/terrain/china-hillshade.webp";
+import { changedFillKeys, hillshadeImage, placeBlockIndex, placeRoleLabel, placesAt, riverPaths } from "./reader/mapLayers";
 import { frontierAreaAt, frontierAreaFill } from "./reader/frontierAreas";
 import { isNortheastBlock, northeastPeopleId } from "./reader/northeastPeoples";
 import { annualBorderPath, sharedMapEdges } from "./reader/factionBorders";
@@ -5086,6 +5088,19 @@ function ChinaMapYearInput({ year, min, max, onSelect, onEdit }: {
   );
 }
 
+type MapLayerToggles = { terrain: boolean; places: boolean };
+const MAP_LAYER_STORAGE_KEY = "chronoatlas.mapLayers";
+function readMapLayers(): MapLayerToggles {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(MAP_LAYER_STORAGE_KEY) ?? "{}");
+    return { terrain: stored.terrain !== false, places: stored.places !== false };
+  } catch {
+    return { terrain: true, places: true };
+  }
+}
+const chinaHillshade = hillshadeImage(cmdProject, chinaHillshadeUrl);
+const chinaRivers = riverPaths(cmdProject);
+
 function ChinaCommanderyPuzzleMap({
   yearChanges,
   readingIds,
@@ -5143,6 +5158,12 @@ function ChinaCommanderyPuzzleMap({
     return () => observer.disconnect();
   }, []);
   const [tooltip, setTooltip] = useState<{ x: number; y: number; blockId: string } | null>(null);
+  const [layers, setLayers] = useState(readMapLayers);
+  const toggleLayer = (layer: keyof MapLayerToggles) => setLayers(current => {
+    const next = { ...current, [layer]: !current[layer] };
+    try { window.localStorage.setItem(MAP_LAYER_STORAGE_KEY, JSON.stringify(next)); } catch { /* private mode */ }
+    return next;
+  });
   const showChanges = comparisonMode !== "off" && colorMode === "faction";
   const activityBlocks = useMemo(() => {
     const byBlock = new Map<string, typeof yellowTurbanAccounts>();
@@ -5233,6 +5254,44 @@ function ChinaCommanderyPuzzleMap({
     period?.type === "unresolved" && isNortheastBlock(block.id, year))?.block : undefined;
   const hasFrontierAreas = blockEntries.some(entry => entry.frontier);
   const borderEdges = useMemo(() => sharedMapEdges(blocks, cmdProject), [blocks]);
+  const placeBlocks = useMemo(() => placeBlockIndex(blocks), [blocks]);
+  const yearPlaces = useMemo(() => placesAt(year).map(place => ({ ...place, point: cmdProject(...place.lonLat) })), [year]);
+  const zoomedIn = viewWidth <= 55;
+  const shownPlaces = useMemo(() => layers.places ? yearPlaces.filter(place => place.role || zoomedIn) : [],
+    [layers.places, yearPlaces, zoomedIn]);
+  const placeSize = 3.4 * unitsPerPixel;
+  const placeLabelSize = 11 * unitsPerPixel;
+  // Place labels claim their space first, so commandery names move aside rather than overprint them.
+  // Capitals win over seats, seats over towns and passes; a label that would overlap one already placed is dropped.
+  const { placeBounds, labelledPlaces } = useMemo(() => {
+    const rank = { imperial: 0, seat: 1, city: 2, pass: 3 };
+    const placeBounds: LabelRect[] = [];
+    const labelledPlaces = new Set<string>();
+    for (const { id, name, icon, point: [x, y] } of [...shownPlaces].sort((a, b) => rank[a.icon] - rank[b.icon])) {
+      const rect = { left: x - placeSize * 1.2, right: x + placeSize * 1.8 + name.length * placeLabelSize,
+        top: y - placeLabelSize * .7, bottom: y + placeLabelSize * .7 };
+      if (icon !== "imperial" && placeBounds.some(other => other.left < rect.right && other.right > rect.left &&
+        other.bottom > rect.top && other.top < rect.bottom)) continue;
+      placeBounds.push(rect);
+      labelledPlaces.add(id);
+    }
+    return { placeBounds, labelledPlaces };
+  }, [shownPlaces, placeSize, placeLabelSize]);
+  // Remember each block's fill key; when the year changes, blocks whose holder changed flash once.
+  const fillKeys = useMemo(() => new Map(blockEntries.map(({ block, control, changing, shared }) =>
+    [block.id, shared ? "shared:" + shared.controllers.join("/") : changing ? "changing" : control?.controller ?? ""])), [blockEntries]);
+  const previousFill = useRef<{ year: number; mode: MapColorMode; keys: Map<string, string> } | null>(null);
+  const [flash, setFlash] = useState<{ year: number; ids: string[] } | null>(null);
+  useEffect(() => {
+    const previous = previousFill.current;
+    previousFill.current = { year, mode: colorMode, keys: fillKeys };
+    if (!previous || previous.year === year || previous.mode !== colorMode || colorMode !== "faction") return;
+    const ids = changedFillKeys(previous.keys, fillKeys);
+    setFlash(ids.length ? { year, ids } : null);
+    if (!ids.length) return;
+    const timer = window.setTimeout(() => setFlash(current => current?.year === year ? null : current), 2400);
+    return () => window.clearTimeout(timer);
+  }, [year, colorMode, fillKeys]);
   const eastSeaLand = useMemo(() => eastSeaLandPath(cmdProject), []);
 
   const labelAnchors = useMemo(() => new Map(blocks.map(block =>
@@ -5253,10 +5312,10 @@ function ChinaCommanderyPuzzleMap({
       bounds: { left: viewX - extraX, right: viewX + viewWidth + extraX,
         top: viewY - extraY, bottom: viewY + viewHeight + extraY },
       fontSize: labelSize, zoomedIn: viewWidth <= 60, selectedId: activeBlockId, readingIds,
-      reserved: showNortheastNames ? [...flagBounds, ...northeastNameBounds(year, labelSize)] : flagBounds,
+      reserved: [...flagBounds, ...placeBounds, ...(showNortheastNames ? northeastNameBounds(year, labelSize) : [])],
     });
   }, [viewX, viewY, viewWidth, viewHeight, svgSize, unitsPerPixel, labelCandidates, labelSize,
-    activeBlockId, readingIds, flagBounds, showNortheastNames, year]);
+    activeBlockId, readingIds, flagBounds, placeBounds, showNortheastNames, year]);
 
   const yearControllers = useMemo(() => {
     const controllerSet = new Map<string, string>();
@@ -5468,7 +5527,15 @@ function ChinaCommanderyPuzzleMap({
           );
         })}
 
+        {layers.terrain && <g className="map-terrain" aria-hidden="true" pointerEvents="none">
+          <image className="map-hillshade" href={chinaHillshade.href} x={chinaHillshade.x} y={chinaHillshade.y}
+            width={chinaHillshade.width} height={chinaHillshade.height} preserveAspectRatio="none" />
+          {chinaRivers.map(river => (river.tier < 3 || zoomedIn) &&
+            <path key={river.id} className={`map-river tier-${river.tier}`} d={river.d} />)}
+        </g>}
         {borderPath && <path className="cmd-faction-border" d={borderPath} aria-hidden="true" />}
+        {flash?.ids.map(id => pathCache.has(id) &&
+          <path key={`${flash.year}-${id}`} className="cmd-year-flash" d={pathCache.get(id)} aria-hidden="true" />)}
         {handoverSites.map(({ block }) => <path key={block.id} className="cmd-handover-outline" d={pathCache.get(block.id)} aria-hidden="true" />)}
         {activeBlockId && <path className="cmd-selected-outline" d={pathCache.get(activeBlockId)} aria-hidden="true" />}
         <g aria-hidden="true" pointerEvents="none">
@@ -5483,6 +5550,25 @@ function ChinaCommanderyPuzzleMap({
             </g>;
           })}
         </g>
+        {layers.terrain && <g aria-hidden="true" pointerEvents="none">
+          {chinaRivers.map(river => river.label && (river.tier === 1 || zoomedIn) && !placeBounds.some(rect =>
+            Math.abs(river.label![0] - (rect.left + rect.right) / 2) < (rect.right - rect.left) / 2 + river.name.length * labelSize * .45 &&
+            Math.abs(river.label![1] - (rect.top + rect.bottom) / 2) < (rect.bottom - rect.top) / 2 + labelSize * .5) &&
+            <text key={river.id} className="map-river-label" x={river.label[0]} y={river.label[1]}
+              style={{ fontSize: labelSize * .85 }} textAnchor="middle">{river.name}</text>)}
+        </g>}
+        {shownPlaces.length > 0 && <g className="map-places" aria-hidden="true" pointerEvents="none">
+          {shownPlaces.map(({ id, name, icon, point: [x, y] }) => <g key={id} className={`map-place ${icon}`} transform={`translate(${x} ${y})`}>
+            {icon === "imperial" ? <>
+              <rect x={-placeSize * 1.3} y={-placeSize * 1.3} width={placeSize * 2.6} height={placeSize * 2.6} />
+              <rect className="inner" x={-placeSize * .6} y={-placeSize * .6} width={placeSize * 1.2} height={placeSize * 1.2} />
+            </> : icon === "seat" ? <rect x={-placeSize * .8} y={-placeSize * .8} width={placeSize * 1.6} height={placeSize * 1.6} />
+              : icon === "pass" ? <path d={`M${-placeSize * .9} ${placeSize * .6}L0 ${-placeSize * .8}L${placeSize * .9} ${placeSize * .6}`} />
+              : <circle r={placeSize * .55} />}
+            {labelledPlaces.has(id) &&
+              <text x={placeSize * (icon === "imperial" ? 1.9 : 1.5)} y="0" dominantBaseline="central" style={{ fontSize: icon === "imperial" ? placeLabelSize * 1.08 : placeLabelSize }}>{name}</text>}
+          </g>)}
+        </g>}
         {[...activityBlocks].map(([id, accounts]) => {
           const block = blockById.get(id);
           if (!block) return null;
@@ -5513,6 +5599,8 @@ function ChinaCommanderyPuzzleMap({
           <br />
           <span>{colorMode === "province" ? tooltipProvince?.mapLabel : mapFactionLabel(tooltipPeriod, year, tooltipBlock.id)} · {year} 年</span>
           {tooltipChange && mapChangeLabels(tooltipChange, year).map(label => <div key={label}>{label}</div>)}
+          {yearPlaces.filter(place => placeBlocks.get(place.id) === tooltipBlock.id).map(place =>
+            <div key={place.id} className="cmd-tip-place">{place.name} · {placeRoleLabel(place)}</div>)}
           {activityBlocks.get(tooltipBlock.id)?.map(row => <div key={row.key}>{row.group.label} · {row.kind}</div>)}
         </div>
       )}
@@ -5526,6 +5614,8 @@ function ChinaCommanderyPuzzleMap({
         <button type="button" aria-label="放大地图" onClick={() => zoomMap(.8)}>放大</button>
         <button type="button" aria-label="缩小地图" onClick={() => zoomMap(1.25)}>缩小</button>
         <button type="button" aria-label="恢复地图视野" onClick={() => setPuzzleViewBox(PUZZLE_VIEWBOX)}>全图</button>
+        <button type="button" aria-pressed={layers.terrain} title="山地起伏与主要河流" onClick={() => toggleLayer("terrain")}>地形</button>
+        <button type="button" aria-pressed={layers.places} title="都城、治所；放大后显示城邑与关隘" onClick={() => toggleLayer("places")}>城市</button>
       </div>
       <div className="cmd-legend" role="group" aria-label={colorMode === "province" ? "州属分布" : "势力范围"}>
         {showChanges && <div className="map-year-change-key" aria-label="年度变化图例">
