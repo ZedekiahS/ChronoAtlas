@@ -1,0 +1,216 @@
+import { useEffect, useMemo, useState } from "react";
+import { geoConicConformal, geoPath } from "d3-geo";
+import { feature } from "topojson-client";
+import type { GeometryCollection, Topology } from "topojson-specification";
+import land110 from "world-atlas/land-110m.json";
+import provinceData from "../../data/rome-provinces-200.v1.json" with { type: "json" };
+import controlData from "../../data/rome-control-193-284.v1.json" with { type: "json" };
+import compiled from "../../data/generated/rome-map-control-annual.v1.json" with { type: "json" };
+import { compiledControlAt, mapYearChanges, type CompiledMapControl } from "./mapControlAnnual.ts";
+import type { CompiledRomeControl, RomeControlData, RomePeriod } from "./romeMapControl.ts";
+import { focusPeriodForYear } from "./threeKingdomsPeriod.ts";
+import "./rome-map.css";
+
+type LonLat = [number, number];
+export type RomeProvince = { id: string; name: string; zh: string; label: LonLat; rings: LonLat[][] };
+
+export const romeProvinces = provinceData.provinces as unknown as RomeProvince[];
+const data = controlData as unknown as RomeControlData;
+const table = compiled as unknown as CompiledRomeControl;
+export const romeMapRange = table.years;
+
+const width = 1000;
+const height = 620;
+const projection = geoConicConformal().parallels([30, 50]).rotate([-17, 0]).fitExtent([[18, 18], [width - 18, height - 18]], {
+  type: "MultiPoint",
+  coordinates: romeProvinces.flatMap(province => province.rings.flat()),
+});
+const toPath = geoPath(projection);
+const landTopology = land110 as unknown as Topology<{ land: GeometryCollection }>;
+const landPath = toPath(feature(landTopology, landTopology.objects.land)) ?? "";
+
+function ringsPath(rings: LonLat[][]) {
+  return rings.map(ring => "M" + ring.map(point => projection(point)!.map(value => value.toFixed(1)).join(",")).join("L") + "Z").join("");
+}
+const provincePaths = new Map(romeProvinces.map(province => [province.id, ringsPath(province.rings)]));
+const provinceLabels = new Map(romeProvinces.map(province => [province.id, projection(province.label)!]));
+// Small provinces get a label only when hovered or selected, so the map stays readable.
+function projectedArea(ring: LonLat[]) {
+  const points = ring.map(point => projection(point)!);
+  let sum = 0;
+  for (let i = 0; i < points.length; i++) {
+    const [x1, y1] = points[i];
+    const [x2, y2] = points[(i + 1) % points.length];
+    sum += x1 * y2 - x2 * y1;
+  }
+  return Math.abs(sum / 2);
+}
+const smallProvinces = new Set(romeProvinces.filter(province => projectedArea(province.rings[0]) < 700).map(province => province.id));
+
+const confidenceLabels = { high: "高", medium: "中", low: "低" } as Record<string, string>;
+const typeLabels = { evidence: "有专门记载", template: "常态统治（无逐年记载）" } as Record<string, string>;
+
+export function romePeriodAt(provinceId: string, year: number) {
+  return compiledControlAt(table as unknown as CompiledMapControl, provinceId, year) as RomePeriod | undefined;
+}
+export function romeControllerLabel(id: string, year: number, locale: "zh" | "en" = "zh") {
+  if (id === "persia" && year < 224) return locale === "zh" ? "帕提亚" : "Parthia";
+  return data.controllers[id]?.[locale] ?? id;
+}
+export function romeStatusLabel(status: string) {
+  return data.statuses[status] ?? status;
+}
+function sourceLabel(ref: string, locale: "zh" | "en") {
+  const [id, locator] = ref.split(" · ");
+  const source = data.sources[id];
+  return source ? (locator ? `${source[locale]} · ${locator}` : source[locale]) : ref;
+}
+function periodFill(period: RomePeriod | undefined) {
+  if (!period) return "#2b2a26";
+  return data.controllers[period.controllers[0]]?.color ?? "#6b665c";
+}
+
+/** Merged spans of the same controller and status, for a province's history list. */
+export function romeProvinceHistory(provinceId: string) {
+  const spans: { startYear: number; endYear: number; controller: string; status: string; confidence: string }[] = [];
+  for (const period of table.blocks[provinceId]?.periods ?? []) {
+    const last = spans.at(-1);
+    if (last && last.controller === period.controllers[0] && last.status === period.status && last.endYear === period.startYear - 1) last.endYear = period.endYear;
+    else spans.push({ startYear: period.startYear, endYear: period.endYear, controller: period.controllers[0], status: period.status, confidence: period.confidence });
+  }
+  return spans;
+}
+
+type Props = {
+  year: number;
+  onYearChange: (year: number) => void;
+  selectedId: string | null;
+  onSelect: (provinceId: string | null) => void;
+  locale: "zh" | "en";
+};
+
+export default function RomeProvinceMap({ year, onYearChange, selectedId, onSelect, locale }: Props) {
+  const [first, last] = romeMapRange;
+  const inRange = year >= first && year <= last;
+  const shownYear = Math.min(last, Math.max(first, year));
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [compare, setCompare] = useState(true);
+  const zh = locale === "zh";
+
+  useEffect(() => {
+    if (!playing) return;
+    if (shownYear >= last) { setPlaying(false); return; }
+    const timer = window.setTimeout(() => onYearChange(shownYear + 1), 850);
+    return () => window.clearTimeout(timer);
+  }, [playing, shownYear, last, onYearChange]);
+
+  const changes = useMemo(() => inRange && shownYear > first
+    ? mapYearChanges(table as unknown as CompiledMapControl, shownYear) : new Map(), [inRange, shownYear, first]);
+  // Only a change of controller or status counts; a new source note alone is not shown.
+  const controllerChanges = [...changes.entries()].filter(([, change]) => !!change.before &&
+    (change.before.controllers[0] !== change.now.controllers[0] || change.before.status !== change.now.status));
+  const changedIds = new Set(controllerChanges.map(([id]) => id));
+  const periods = useMemo(() => new Map(romeProvinces.map(province => [province.id, romePeriodAt(province.id, shownYear)])), [shownYear]);
+  const legend = [...new Set([...periods.values()].map(period => period?.controllers[0]).filter((id): id is string => !!id))];
+  const activeId = hoveredId ?? selectedId;
+  const active = romeProvinces.find(province => province.id === activeId);
+  const activePeriod = active ? periods.get(active.id) : undefined;
+  const phase = focusPeriodForYear("rome", shownYear);
+
+  function togglePlay() {
+    if (playing) { setPlaying(false); return; }
+    if (!inRange || shownYear >= last) onYearChange(first);
+    setPlaying(true);
+  }
+
+  return <div className="rome-atlas">
+    <div className="rome-atlas-bar">
+      <strong>{zh ? `公元 ${shownYear} 年` : `${shownYear} CE`}</strong>
+      {phase && <span>{phase[locale][0]}</span>}
+      <button type="button" onClick={togglePlay}>{playing ? (zh ? "暂停" : "Pause") : shownYear >= last ? (zh ? `从 ${first} 年重播` : `Replay from ${first}`) : (zh ? "逐年播放" : "Play")}</button>
+      <button type="button" aria-pressed={compare} onClick={() => setCompare(value => !value)}>{zh ? "标出与上年不同" : "Mark changes"}</button>
+    </div>
+    {!inRange && <p className="rome-atlas-range-note">{zh ? `罗马行省图只覆盖 ${first}–${last} 年，这里显示 ${shownYear} 年。` : `The Roman province map covers ${first}–${last}; showing ${shownYear}.`}</p>}
+    <div className="rome-atlas-stage">
+    <svg className="rome-atlas-map" viewBox={`0 0 ${width} ${height}`} role="img"
+      aria-label={zh ? `${shownYear} 年罗马行省控制图` : `Roman provincial control, ${shownYear}`} onClick={() => onSelect(null)}>
+      <defs>
+        <pattern id="rome-contested" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="3" height="7" fill="rgba(12,10,8,0.55)" />
+        </pattern>
+        <pattern id="rome-lost" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <rect width="1.4" height="5" fill="rgba(12,10,8,0.45)" />
+        </pattern>
+      </defs>
+      <rect className="rome-atlas-sea" width={width} height={height} />
+      <path className="rome-atlas-land" d={landPath} />
+      {romeProvinces.map(province => {
+        const period = periods.get(province.id);
+        const d = provincePaths.get(province.id)!;
+        const changed = compare && changedIds.has(province.id);
+        const classes = ["rome-atlas-province", period?.type === "template" ? "baseline" : "recorded",
+          period?.lowConfidence ? "low-confidence" : "", province.id === activeId ? "active" : "", changed ? "changed" : ""].join(" ");
+        return <g key={province.id}>
+          <path className={classes} d={d} fill={periodFill(period)} fillRule="evenodd" tabIndex={0}
+            aria-label={`${province.zh}：${period ? romeControllerLabel(period.controllers[0], shownYear) : ""}`}
+            onMouseEnter={() => setHoveredId(province.id)} onMouseLeave={() => setHoveredId(null)}
+            onFocus={() => setHoveredId(province.id)} onBlur={() => setHoveredId(null)}
+            onClick={event => { event.stopPropagation(); onSelect(province.id); }} />
+          {(period?.status === "contested" || period?.status === "occupied") && <path className="rome-atlas-hatch" d={d} fill="url(#rome-contested)" fillRule="evenodd" />}
+          {period?.status === "abandoned" && <path className="rome-atlas-hatch" d={d} fill="url(#rome-lost)" fillRule="evenodd" />}
+        </g>;
+      })}
+      {romeProvinces.map(province => {
+        if (smallProvinces.has(province.id) && province.id !== activeId) return null;
+        const [x, y] = provinceLabels.get(province.id)!;
+        return <text key={province.id} className="rome-atlas-label" x={x} y={y}>{zh ? province.zh : province.name}</text>;
+      })}
+    </svg>
+    <div className="rome-atlas-legend">
+      {legend.map(id => <span key={id}><i style={{ background: data.controllers[id]?.color }} />{romeControllerLabel(id, shownYear, locale)}</span>)}
+      <span><i className="hatch" />{zh ? "战事、争夺或被占" : "War, contested or occupied"}</span>
+      <span><i className="faint" />{zh ? "常态统治（无逐年记载）" : "Ordinary rule (no specific record)"}</span>
+    </div>
+    </div>
+    <aside className="rome-atlas-card" aria-live="polite">
+      {active && activePeriod ? <>
+        <h3>{active.zh}<small>{active.name}</small></h3>
+        <p className="rome-atlas-controller"><i style={{ background: periodFill(activePeriod) }} />
+          {romeControllerLabel(activePeriod.controllers[0], shownYear, locale)} · {romeStatusLabel(activePeriod.status)}</p>
+        <p className="rome-atlas-meta">{typeLabels[activePeriod.type] ?? activePeriod.type} · {zh ? "可信度" : "Confidence"} {confidenceLabels[activePeriod.confidence] ?? activePeriod.confidence}
+          {activePeriod.controlRange && ` · ${activePeriod.controlRange[0]}–${activePeriod.controlRange[1]}`}</p>
+        <p>{table.notes[activePeriod.note]}</p>
+        <ul className="rome-atlas-sources">{table.sourceSets[activePeriod.sourceSet].map(ref => <li key={ref}>{sourceLabel(ref, locale)}</li>)}</ul>
+        {selectedId === active.id && <details className="rome-atlas-history">
+          <summary>{zh ? `${first}–${last} 年归属变化` : "Control history"}</summary>
+          <ol>{romeProvinceHistory(active.id).map(span => <li key={span.startYear} className={span.startYear <= shownYear && shownYear <= span.endYear ? "current" : ""}>
+            <button type="button" onClick={() => onYearChange(span.startYear)}>{span.startYear === span.endYear ? span.startYear : `${span.startYear}–${span.endYear}`}</button>
+            {romeControllerLabel(span.controller, span.startYear, locale)} · {romeStatusLabel(span.status)}
+          </li>)}</ol>
+        </details>}
+      </> : <>
+        <h3>{phase ? phase[locale][0] : (zh ? "罗马行省" : "Roman provinces")}</h3>
+        {phase && <p>{phase[locale][1]}</p>}
+        {compare && controllerChanges.length > 0 && <section className="rome-atlas-changes">
+          <h4>{zh ? `与 ${shownYear - 1} 年相比` : `Since ${shownYear - 1}`}</h4>
+          <ul>{controllerChanges.map(([id, change]) => {
+            const province = romeProvinces.find(item => item.id === id)!;
+            const before = change.before!;
+            const sameController = before.controllers[0] === change.now.controllers[0];
+            const from = sameController ? romeStatusLabel(before.status) : romeControllerLabel(before.controllers[0], shownYear - 1, locale);
+            const to = sameController ? romeStatusLabel(change.now.status) : romeControllerLabel(change.now.controllers[0], shownYear, locale);
+            return <li key={id}><button type="button" onClick={() => onSelect(id)}>{zh ? province.zh : province.name}</button>{`${from} → ${to}`}</li>;
+          })}</ul>
+        </section>}
+        <p className="rome-atlas-hint">{zh ? "点选行省查看当年归属、依据和可信度。" : "Select a province for its control, sources and confidence."}</p>
+      </>}
+      <details className="rome-atlas-about">
+        <summary>{zh ? "地图说明" : "About this map"}</summary>
+        <p>{zh
+          ? "行省边界据古代世界地图中心（AWMC）公元 200 年数据绘制（ODbL 许可，源自《巴林顿地图集》），补画了少数缺失的边界。193–284 年各年沿用同一套边界，行省拆分和改名在说明中交代。斜线表示当年有战事、争夺或被敌方攻占；颜色较浅的省份表示当年没有专门记载，按常态统治处理。"
+          : "Borders follow the Ancient World Mapping Center's AD 200 data (ODbL, from the Barrington Atlas) with a few missing lines added. The same borders are used for every year 193–284. Hatching marks war, contested control or enemy occupation; lighter provinces have no specific record for the year."}</p>
+      </details>
+    </aside>
+  </div>;
+}
