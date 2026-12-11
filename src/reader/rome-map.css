@@ -118,6 +118,11 @@
   text-anchor: middle;
 }
 
+.rome-atlas-label.is-active {
+  fill: #ffe3a4;
+  font-weight: 800;
+}
+
 .rome-atlas-legend {
   display: flex;
   flex-wrap: wrap;

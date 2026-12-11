@@ -68,7 +68,41 @@ function projectedArea(ring: LonLat[]) {
   }
   return Math.abs(sum / 2);
 }
+const provinceAreas = new Map(romeProvinces.map(province => [province.id, province.rings.reduce((sum, ring) => sum + projectedArea(ring), 0)]));
 const smallProvinces = new Set(romeProvinces.filter(province => projectedArea(province.rings[0]) < 700).map(province => province.id));
+// Largest first, so when two names would collide the bigger province keeps its label.
+const provincesByArea = [...romeProvinces].sort((a, b) => provinceAreas.get(b.id)! - provinceAreas.get(a.id)!);
+
+/** Map labels are set in CSS pixels, so they stay readable however wide the map is drawn. */
+export const ROME_LABEL_PX = 12;
+export const ROME_PLACE_LABEL_PX = 11.5;
+type Box = [number, number, number, number];
+const overlaps = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+function textWidth(text: string, size: number) {
+  let width = 0;
+  for (const char of text) width += /[\u2e80-\uffff]/.test(char) ? size : size * 0.58;
+  return width;
+}
+/**
+ * Which province names to draw: the active province always, then the others from largest to
+ * smallest, skipping any whose name would touch one already placed or a town label.
+ */
+export function placeRomeLabels(names: Map<string, string>, size: number, activeId: string | null, reserved: Box[] = []) {
+  const placed: Box[] = [...reserved];
+  const shown: string[] = [];
+  const pad = size * 0.25;
+  const order = activeId ? [romeProvinces.find(p => p.id === activeId)!, ...provincesByArea.filter(p => p.id !== activeId)] : provincesByArea;
+  for (const province of order) {
+    if (!province || (smallProvinces.has(province.id) && province.id !== activeId)) continue;
+    const [x, y] = provinceLabels.get(province.id)!;
+    const half = textWidth(names.get(province.id) ?? "", size) / 2 + pad;
+    const box: Box = [x - half, y - size * 0.8 - pad, x + half, y + size * 0.35 + pad];
+    if (province.id !== activeId && placed.some(other => overlaps(box, other))) continue;
+    placed.push(box);
+    shown.push(province.id);
+  }
+  return new Set(shown);
+}
 
 const confidenceLabels = { high: "高", medium: "中", low: "低" } as Record<string, string>;
 const typeLabels = { evidence: "有专门记载", template: "常态统治（无逐年记载）" } as Record<string, string>;
@@ -121,6 +155,19 @@ export default function RomeProvinceMap({ year, onYearChange, selectedId, onSele
   const [compare, setCompare] = useState(true);
   const zh = locale === "zh";
   const [layers, setLayers] = useState(readLayers);
+  // CSS pixels per map unit; the SVG scales with its column, so text sizes are divided by this.
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [scale, setScale] = useState(0.62);
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      const drawn = entry.contentRect.width;
+      if (drawn > 0) setScale(drawn / width);
+    });
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
   const toggleLayer = (layer: "terrain" | "places") => setLayers(current => {
     const next = { ...current, [layer]: !current[layer] };
     try { window.localStorage.setItem(LAYER_KEY, JSON.stringify(next)); } catch { /* private mode */ }
@@ -161,6 +208,18 @@ export default function RomeProvinceMap({ year, onYearChange, selectedId, onSele
   const active = romeProvinces.find(province => province.id === activeId);
   const activePeriod = active ? periods.get(active.id) : undefined;
   const phase = focusPeriodForYear("rome", shownYear);
+  const labelSize = ROME_LABEL_PX / scale;
+  const placeLabelSize = ROME_PLACE_LABEL_PX / scale;
+  const shownLabels = useMemo(() => {
+    const names = new Map(romeProvinces.map(province => [province.id, zh ? province.zh : province.name]));
+    const towns: Box[] = layers.places ? places.filter(place => place.role).map(place => {
+      const [x, y] = place.point;
+      const size = place.icon === "imperial" ? 5 : place.icon === "seat" ? 4 : 2.2;
+      const start = x - size;
+      return [start, y - placeLabelSize * 0.7, x + size + 3 + textWidth(zh ? place.zh : place.en, placeLabelSize), y + placeLabelSize * 0.7];
+    }) : [];
+    return placeRomeLabels(names, labelSize, activeId, towns);
+  }, [zh, labelSize, placeLabelSize, activeId, places, layers.places]);
 
   function togglePlay() {
     if (playing) { setPlaying(false); return; }
@@ -179,7 +238,7 @@ export default function RomeProvinceMap({ year, onYearChange, selectedId, onSele
     </div>
     {!inRange && <p className="rome-atlas-range-note">{zh ? `罗马行省图只覆盖 ${first}–${last} 年，这里显示 ${shownYear} 年。` : `The Roman province map covers ${first}–${last}; showing ${shownYear}.`}</p>}
     <div className="rome-atlas-stage">
-    <svg className="rome-atlas-map" viewBox={`0 0 ${width} ${height}`} role="img"
+    <svg ref={svgRef} className="rome-atlas-map" viewBox={`0 0 ${width} ${height}`} role="img"
       aria-label={zh ? `${shownYear} 年罗马行省控制图` : `Roman provincial control, ${shownYear}`} onClick={() => onSelect(null)}>
       <defs>
         <pattern id="rome-contested" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -213,9 +272,10 @@ export default function RomeProvinceMap({ year, onYearChange, selectedId, onSele
       </g>}
       {flash?.ids.map(id => <path key={`${flash.year}-${id}`} className="cmd-year-flash" d={provincePaths.get(id)} fillRule="evenodd" aria-hidden="true" />)}
       {romeProvinces.map(province => {
-        if (smallProvinces.has(province.id) && province.id !== activeId) return null;
+        if (!shownLabels.has(province.id)) return null;
         const [x, y] = provinceLabels.get(province.id)!;
-        return <text key={province.id} className="rome-atlas-label" x={x} y={y}>{zh ? province.zh : province.name}</text>;
+        return <text key={province.id} className={"rome-atlas-label" + (province.id === activeId ? " is-active" : "")} x={x} y={y}
+          style={{ fontSize: labelSize, strokeWidth: labelSize * 0.26 }}>{zh ? province.zh : province.name}</text>;
       })}
       {layers.places && <g className="map-places rome-atlas-places" aria-hidden="true">
         {places.map(place => {
@@ -228,7 +288,7 @@ export default function RomeProvinceMap({ year, onYearChange, selectedId, onSele
               : place.icon === "seat" ? <rect x={-size} y={-size} width={size * 2} height={size * 2} />
               : place.icon === "pass" ? <path d="M-3 2L0-2.6L3 2" /> : <circle r={size} />}
             {place.role && <text x={size + 3} y="0" dominantBaseline="central"
-              style={{ fontSize: 12.5 }}>{zh ? place.zh : place.en}</text>}
+              style={{ fontSize: placeLabelSize }}>{zh ? place.zh : place.en}</text>}
           </g>;
         })}
       </g>}

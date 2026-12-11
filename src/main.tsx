@@ -1271,7 +1271,7 @@ const chinaMapModes: Array<{
   Icon: typeof Layers;
 }> = [
   { id: "political", label: "郡界", Icon: Grid3x3 },
-  { id: "terrain", label: "地形", Icon: Mountain },
+  { id: "terrain", label: "自然地理", Icon: Mountain },
   { id: "three-d", label: "3D", Icon: Box },
 ];
 
@@ -14933,12 +14933,12 @@ function App() {
 
       {showDetailPanel && (page === "china" && isPublishedMapSelection ? (
         <aside className="detail-panel map-reading-detail" aria-label="区域与事件详情" onClickCapture={mapPlaying ? pauseForMapSource : undefined}>
-          <MapYearChangeNotice change={selectedYearChange} year={year} />
           {selectedChinaAffiliation && <ProvinceAffiliation affiliation={selectedChinaAffiliation} year={year} showProvince={chinaMapColorMode === "province"} />}
           {publishedContent.release && publishedPlace ? <MapReadingPanel key={publishedContent.release.id + "/" + publishedPlace} release={publishedContent.release} year={year} placeId={publishedPlace}
             trail={mapReadingTrail} onTrailChange={trail => setReadingOrigin({ block: selectedChinaBlockId, year, trail })}
             onOpenReading={() => setMapPlaying(false)}
             onReturnToMap={returnToReadingBlock}
+            yearChange={<MapYearChangeNotice change={selectedYearChange} year={year} />}
             routeNavigation={<ReadingRouteNeighbors routes={readingRoutes} selected={selectedReadingStep} onSelect={visitReadingStep} />} /> : <div role={publishedContent.error ? "alert" : "status"}><h2>{selectedPlaceName ?? selectedChinaBlockId}</h2><p>{publishedContent.error ? "这段记载暂时无法载入，请重试。" : "正在载入记载…"}</p>{publishedContent.error && <button type="button" onClick={publishedContent.retry}>重新载入</button>}</div>}
         </aside>
       ) : (

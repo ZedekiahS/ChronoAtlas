@@ -14,6 +14,7 @@
     "check:map-control": "node --no-warnings scripts/build-china-map-control.mjs --check",
     "build:rome-map-control": "node --no-warnings scripts/build-rome-map-control.mjs",
     "check:rome-map-control": "node --no-warnings scripts/build-rome-map-control.mjs --check",
+    "check:rome-event-titles-zh": "node --no-warnings scripts/apply-rome-event-titles-zh.mjs --check",
     "build:rome-provinces": "python3 scripts/rome/build-rome-provinces.py",
     "test:first-batch": "node --no-warnings --test scripts/lib/seed-bundle.test.mjs scripts/lib/map-validation.test.mjs scripts/lib/http-request-boundary.test.mjs scripts/first-batch-safety.test.mjs",
     "audit:identity-links": "node --no-warnings scripts/verify-stable-identity-links.mjs --check",
