@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { geoConicConformal, geoPath } from "d3-geo";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import land110 from "world-atlas/land-110m.json";
@@ -9,6 +9,9 @@ import compiled from "../../data/generated/rome-map-control-annual.v1.json" with
 import { compiledControlAt, mapYearChanges, type CompiledMapControl } from "./mapControlAnnual.ts";
 import type { CompiledRomeControl, RomeControlData, RomePeriod } from "./romeMapControl.ts";
 import { focusPeriodForYear } from "./threeKingdomsPeriod.ts";
+import { romeMapHeight, romeMapWidth, romeProjection } from "./romeProjection.ts";
+import { romePlacesAt, romeRiverFeatures } from "./romeMapLayers.ts";
+import romeHillshadeUrl from "../assets/terrain/rome-hillshade.webp";
 import "./rome-map.css";
 
 type LonLat = [number, number];
@@ -19,15 +22,22 @@ const data = controlData as unknown as RomeControlData;
 const table = compiled as unknown as CompiledRomeControl;
 export const romeMapRange = table.years;
 
-const width = 1000;
-const height = 620;
-const projection = geoConicConformal().parallels([30, 50]).rotate([-17, 0]).fitExtent([[18, 18], [width - 18, height - 18]], {
-  type: "MultiPoint",
-  coordinates: romeProvinces.flatMap(province => province.rings.flat()),
-});
+const width = romeMapWidth;
+const height = romeMapHeight;
+const projection = romeProjection;
 const toPath = geoPath(projection);
 const landTopology = land110 as unknown as Topology<{ land: GeometryCollection }>;
 const landPath = toPath(feature(landTopology, landTopology.objects.land)) ?? "";
+const riverPaths = romeRiverFeatures().map(river => ({ ...river, d: toPath(river.geometry) ?? "" }));
+const LAYER_KEY = "chronoatlas.romeMapLayers";
+function readLayers() {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(LAYER_KEY) ?? "{}");
+    return { terrain: stored.terrain !== false, places: stored.places !== false };
+  } catch {
+    return { terrain: true, places: true };
+  }
+}
 
 function ringsPath(rings: LonLat[][]) {
   return rings.map(ring => "M" + ring.map(point => projection(point)!.map(value => value.toFixed(1)).join(",")).join("L") + "Z").join("");
@@ -97,6 +107,12 @@ export default function RomeProvinceMap({ year, onYearChange, selectedId, onSele
   const [playing, setPlaying] = useState(false);
   const [compare, setCompare] = useState(true);
   const zh = locale === "zh";
+  const [layers, setLayers] = useState(readLayers);
+  const toggleLayer = (layer: "terrain" | "places") => setLayers(current => {
+    const next = { ...current, [layer]: !current[layer] };
+    try { window.localStorage.setItem(LAYER_KEY, JSON.stringify(next)); } catch { /* private mode */ }
+    return next;
+  });
 
   useEffect(() => {
     if (!playing) return;
@@ -112,6 +128,21 @@ export default function RomeProvinceMap({ year, onYearChange, selectedId, onSele
     (change.before.controllers[0] !== change.now.controllers[0] || change.before.status !== change.now.status));
   const changedIds = new Set(controllerChanges.map(([id]) => id));
   const periods = useMemo(() => new Map(romeProvinces.map(province => [province.id, romePeriodAt(province.id, shownYear)])), [shownYear]);
+  const places = useMemo(() => romePlacesAt(shownYear).map(place => ({ ...place, point: projection([place.lon, place.lat])! })), [shownYear]);
+  // Provinces whose holder or status differs from the year shown before flash once.
+  const previousFill = useRef<{ year: number; keys: Map<string, string> } | null>(null);
+  const [flash, setFlash] = useState<{ year: number; ids: string[] } | null>(null);
+  useEffect(() => {
+    const keys = new Map([...periods].map(([id, period]) => [id, `${period?.controllers[0] ?? ""}|${period?.status ?? ""}`]));
+    const previous = previousFill.current;
+    previousFill.current = { year: shownYear, keys };
+    if (!previous || previous.year === shownYear) return;
+    const ids = [...keys].filter(([id, key]) => previous.keys.get(id) !== key).map(([id]) => id);
+    setFlash(ids.length ? { year: shownYear, ids } : null);
+    if (!ids.length) return;
+    const timer = window.setTimeout(() => setFlash(current => current?.year === shownYear ? null : current), 2400);
+    return () => window.clearTimeout(timer);
+  }, [periods, shownYear]);
   const legend = [...new Set([...periods.values()].map(period => period?.controllers[0]).filter((id): id is string => !!id))];
   const activeId = hoveredId ?? selectedId;
   const active = romeProvinces.find(province => province.id === activeId);
@@ -130,6 +161,8 @@ export default function RomeProvinceMap({ year, onYearChange, selectedId, onSele
       {phase && <span>{phase[locale][0]}</span>}
       <button type="button" onClick={togglePlay}>{playing ? (zh ? "暂停" : "Pause") : shownYear >= last ? (zh ? `从 ${first} 年重播` : `Replay from ${first}`) : (zh ? "逐年播放" : "Play")}</button>
       <button type="button" aria-pressed={compare} onClick={() => setCompare(value => !value)}>{zh ? "标出与上年不同" : "Mark changes"}</button>
+      <button type="button" aria-pressed={layers.terrain} onClick={() => toggleLayer("terrain")}>{zh ? "地形" : "Terrain"}</button>
+      <button type="button" aria-pressed={layers.places} onClick={() => toggleLayer("places")}>{zh ? "城市" : "Cities"}</button>
     </div>
     {!inRange && <p className="rome-atlas-range-note">{zh ? `罗马行省图只覆盖 ${first}–${last} 年，这里显示 ${shownYear} 年。` : `The Roman province map covers ${first}–${last}; showing ${shownYear}.`}</p>}
     <div className="rome-atlas-stage">
@@ -161,11 +194,30 @@ export default function RomeProvinceMap({ year, onYearChange, selectedId, onSele
           {period?.status === "abandoned" && <path className="rome-atlas-hatch" d={d} fill="url(#rome-lost)" fillRule="evenodd" />}
         </g>;
       })}
+      {layers.terrain && <g className="rome-atlas-terrain" aria-hidden="true" pointerEvents="none">
+        <image className="map-hillshade" href={romeHillshadeUrl} x="0" y="0" width={width} height={height} preserveAspectRatio="none" />
+        {riverPaths.map(river => <path key={river.id} className={`map-river tier-${river.tier}`} d={river.d} />)}
+      </g>}
+      {flash?.ids.map(id => <path key={`${flash.year}-${id}`} className="cmd-year-flash" d={provincePaths.get(id)} fillRule="evenodd" aria-hidden="true" />)}
       {romeProvinces.map(province => {
         if (smallProvinces.has(province.id) && province.id !== activeId) return null;
         const [x, y] = provinceLabels.get(province.id)!;
         return <text key={province.id} className="rome-atlas-label" x={x} y={y}>{zh ? province.zh : province.name}</text>;
       })}
+      {layers.places && <g className="map-places rome-atlas-places" aria-hidden="true">
+        {places.map(place => {
+          const [x, y] = place.point;
+          const size = place.icon === "imperial" ? 5 : place.icon === "seat" ? 4 : 2.2;
+          return <g key={place.id} className={`map-place ${place.icon}`} transform={`translate(${x} ${y})`}>
+            <title>{(zh ? place.zh : place.en) + (place.role ? ` · ${zh ? place.role.zh : place.role.en}（${place.role.from}–${place.role.to}） · ${place.role.source}` : "")}</title>
+            {place.icon === "imperial" ? <><rect x={-size} y={-size} width={size * 2} height={size * 2} /><rect className="inner" x={-size * .45} y={-size * .45} width={size * .9} height={size * .9} /></>
+              : place.icon === "seat" ? <rect x={-size} y={-size} width={size * 2} height={size * 2} />
+              : place.icon === "pass" ? <path d="M-3 2L0-2.6L3 2" /> : <circle r={size} />}
+            {place.role && <text x={size + 3} y="0" dominantBaseline="central"
+              style={{ fontSize: 12.5 }}>{zh ? place.zh : place.en}</text>}
+          </g>;
+        })}
+      </g>}
     </svg>
     <div className="rome-atlas-legend">
       {legend.map(id => <span key={id}><i style={{ background: data.controllers[id]?.color }} />{romeControllerLabel(id, shownYear, locale)}</span>)}
