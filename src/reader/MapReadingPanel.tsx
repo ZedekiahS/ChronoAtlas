@@ -50,11 +50,13 @@ export function usePublishedRelease(releaseId: string | null) {
   }, [releaseId, attempt]);
   return { release: release?.id === releaseId ? release : null, error, retry: () => setAttempt(n => n + 1) };
 }
-export default function MapReadingPanel({ release, year, placeId, trail, onTrailChange, onOpenReading, onReturnToMap, routeNavigation }: {
+export default function MapReadingPanel({ release, year, placeId, trail, onTrailChange, onOpenReading, onReturnToMap, routeNavigation, yearChange }: {
   release: ReaderRelease; year: number; placeId: string; trail: Panel[]; onTrailChange: (trail: Panel[]) => void;
   onOpenReading: () => void;
   onReturnToMap: () => void;
   routeNavigation?: ReactNode;
+  /** Change since last year for the map block; shown under the place name and its garrison records. */
+  yearChange?: ReactNode;
 }) {
   const panels = trail.length ? trail : [{ kind: "place" as const, id: placeId }];
   const current = panels[panels.length - 1];
@@ -151,6 +153,7 @@ export default function MapReadingPanel({ release, year, placeId, trail, onTrail
             {currentPhases.length > 0 ? phaseList(currentPhases) : <p>这一年在此地尚无已整理的驻守记录。</p>}
             {otherPhases.length > 0 && <details key={year}><summary>其他年份的驻守记载</summary>{phaseList(otherPhases)}</details>}
             <p className="reader-note">{release.map.timeNote}</p></section>}
+          {current.id === placeId && yearChange}
           {place.kind === "commandery" && <p className="reader-note">{release.map.coverageNote}</p>}
           {appointments.length > 0 && <section><h3>这一年的任官记载</h3>{appointments.map(item => <div key={item.id}>
             <button className="reader-text-link" onClick={() => open("person", item.personId)}>{peopleById([item.personId])[0].name} · {item.title}<ArrowRight size={16} /></button>
