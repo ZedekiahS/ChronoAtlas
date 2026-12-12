@@ -66,6 +66,18 @@ test('the wide 207 overview has space for the four close northern landmarks', ()
   }
 });
 
+test('small-scale landmarks yield to existing labels while readings and selected districts still get callouts', () => {
+  const capital = candidate('河南尹', 218);
+  const { x, y, id } = capital;
+  const space = { compact: true, fontSize: 2, reserved: [{ left: x - 1, right: x + 1, top: y - 1, bottom: y + 1 }] };
+  assert.deepEqual(layout([capital], space), []);
+  for (const priority of [{ selectedId: id }, { readingIds: new Set([id]) }]) {
+    const [label] = layout([capital], { ...space, ...priority });
+    assert.equal(label.id, id);
+    assert.notDeepEqual([label.x, label.y], [x, y]);
+  }
+});
+
 test('zoom adds strategic labels inside the current viewport and panning discards offscreen anchors', () => {
   const strategic = candidate('江夏郡', 207);
   const capital = candidate('河南尹', 207);

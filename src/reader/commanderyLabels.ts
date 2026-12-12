@@ -13,6 +13,7 @@ type LabelOptions = {
   bounds: LabelRect;
   fontSize: number;
   zoomedIn: boolean;
+  compact?: boolean;
   selectedId: string | null;
   readingIds: ReadonlySet<string>;
   reserved: LabelRect[];
@@ -56,7 +57,8 @@ export function selectCommanderyLabels(candidates: LabelCandidate[], options: La
     const startY = Math.min(bounds.bottom - halfHeight, Math.max(bounds.top + halfHeight, candidate.y));
     const row = 1.5 * fontSize;
     const side = halfWidth + .7 * fontSize;
-    const offsets = rank <= frontierRank
+    // At a small scale an offset can land on a different commandery. Keep callouts for selections and readings.
+    const offsets = rank <= 1 || (!options.compact && rank <= frontierRank)
       ? [[0, 0], [0, -row], [0, row], [side, 0], [-side, 0],
         [side, -row], [-side, -row], [side, row], [-side, row], [0, -2 * row], [0, 2 * row]]
       : [[0, 0]];

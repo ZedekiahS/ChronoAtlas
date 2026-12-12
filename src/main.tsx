@@ -1,7 +1,7 @@
 import { StrictMode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { geoGraticule10, geoNaturalEarth1, geoPath } from "d3-geo";
+import { geoGraticule10, geoIdentity, geoNaturalEarth1, geoPath } from "d3-geo";
 import { curveLinearClosed, line } from "d3-shape";
 import type { Feature, FeatureCollection, GeoJsonProperties, Geometry, GeometryCollection as GeoJsonGeometryCollection } from "geojson";
 import { feature, merge } from "topojson-client";
@@ -22,7 +22,10 @@ import {
   Layers,
   Link2,
   MapPinned,
+  Maximize,
+  Minus,
   Mountain,
+  Castle,
   Network,
   Plus,
   Search,
@@ -68,6 +71,7 @@ import WorldOverview from "./reader/WorldOverview";
 import { getOverviewTimelineEra, overviewMapAvailable, type OverviewPeriod, type OverviewRegionTimeline, type OverviewRegionTimelineEra, type OverviewGlobalAnchor } from "./reader/worldTimeline";
 import "./reader/atlas-shell.css";
 import "./reader/atlas-maps.css";
+import "./reader/commandery-atlas.css";
 import "./reader/atlas-library.css";
 
 type Region = "china" | "rome" | "sasanian-persia" | "india";
@@ -5003,6 +5007,37 @@ function readMapLayers(): MapLayerToggles {
 const chinaHillshade = hillshadeImage(cmdProject, chinaHillshadeUrl);
 const chinaRivers = riverPaths(cmdProject);
 
+// Project the same borderless land as the world atlas into the commandery map's lon/lat grid.
+// Keep the context independent of the annual, clickable control polygons.
+const contextLand = geoPath(geoIdentity().clipExtent([[0, -30], [180, 89]]))(feature(atlas, atlas.objects.land));
+const [contextX, contextY] = cmdProject(0, 0);
+const contextTransform = `translate(${contextX} ${contextY}) scale(${cmdProject(1, 0)[0] - contextX} ${cmdProject(0, 1)[1] - contextY})`;
+const commanderyContext = <g className="cmd-atlas-context" aria-hidden="true" pointerEvents="none">
+  <g transform={contextTransform}>
+    {/* Leave the coastline from the Red River to Japan to the more detailed local polygons. */}
+    <defs>
+      <clipPath id="cmd-surroundings">
+        <path d="M0-30H180V89H0Z M107 19V42L136 45H146V20H119L112 17H108Z" clipRule="evenodd" />
+      </clipPath>
+    </defs>
+    {contextLand && <path className="cmd-coast" d={contextLand} clipPath="url(#cmd-surroundings)" />}
+    <path className="cmd-graticule" d={[
+      ...Array.from({ length: 17 }, (_, i) => `M${(i + 1) * 10} -30V89`),
+      ...Array.from({ length: 11 }, (_, i) => `M0 ${(i - 2) * 10}H180`),
+    ].join("")} />
+  </g>
+</g>;
+
+const compassRose = <svg className="cmd-compass" aria-hidden="true" viewBox="-36 -48 72 84" fill="none">
+  <text x="0" y="-33" textAnchor="middle">北</text>
+  <circle r="24" strokeWidth=".65" />
+  <circle r="21" strokeWidth="3" strokeDasharray=".7 3.423" />
+  <path d="M-30 0H30M0-31V31M-16-16L16 16M-16 16L16-16" strokeWidth=".65" />
+  <path d="M0-28L5-5L23 0L5 5L0 27L-5 5L-23 0L-5-5Z" strokeWidth="1" fill="#173e44" />
+  <path d="M0-28V0L-5-5ZM0 27V0L5 5ZM-23 0H0L-5 5ZM23 0H0L5-5Z" stroke="none" fill="currentColor" />
+  <circle r="2.5" fill="#173e44" />
+</svg>;
+
 function ChinaCommanderyPuzzleMap({
   yearChanges,
   readingIds,
@@ -5080,7 +5115,7 @@ function ChinaCommanderyPuzzleMap({
   // The SVG fits the viewBox with xMidYMid meet; wide and tall screens expose extra map on either side.
   const unitsPerPixel = svgSize.width && svgSize.height
     ? Math.max(viewWidth / svgSize.width, viewHeight / svgSize.height) : viewWidth / 640;
-  const labelSize = 12 * unitsPerPixel;
+  const labelSize = (svgSize.width >= 640 ? 13 : 12) * unitsPerPixel;
   const flagScale = Math.min(viewWidth / 62, 7 * unitsPerPixel);
   const stripePeriod = viewWidth / 90;
   const sharedStripePeriod = viewWidth / 56;
@@ -5161,16 +5196,19 @@ function ChinaCommanderyPuzzleMap({
   const zoomedIn = viewWidth <= 55;
   const shownPlaces = useMemo(() => layers.places ? yearPlaces.filter(place => place.role || zoomedIn) : [],
     [layers.places, yearPlaces, zoomedIn]);
-  const placeSize = 3.4 * unitsPerPixel;
-  const placeLabelSize = 11 * unitsPerPixel;
+  const showNortheastNames = Boolean(northeastBlock) && (!selectedController || selectedController === "northeast-peoples");
+  const peopleBounds = useMemo(() => showNortheastNames ? northeastNameBounds(year, labelSize) : [],
+    [showNortheastNames, year, labelSize]);
+  const placeSize = (svgSize.width >= 640 ? 4.2 : 3.6) * unitsPerPixel;
+  const placeLabelSize = (svgSize.width >= 640 ? 13 : 12) * unitsPerPixel;
   // Place labels claim their space first, so commandery names move aside rather than overprint them.
   // Capitals win over seats, seats over towns and passes; a label that would overlap one already placed is dropped.
   const { placeBounds, labelledPlaces } = useMemo(() => {
     const rank = { imperial: 0, seat: 1, city: 2, pass: 3 };
-    const placeBounds: LabelRect[] = [];
+    const placeBounds: LabelRect[] = [...peopleBounds];
     const labelledPlaces = new Set<string>();
     for (const { id, name, icon, point: [x, y] } of [...shownPlaces].sort((a, b) => rank[a.icon] - rank[b.icon])) {
-      const rect = { left: x - placeSize * 1.2, right: x + placeSize * 1.8 + name.length * placeLabelSize,
+      const rect = { left: x - placeSize * 1.65, right: x + placeSize * 2.1 + name.length * placeLabelSize,
         top: y - placeLabelSize * .7, bottom: y + placeLabelSize * .7 };
       if (icon !== "imperial" && placeBounds.some(other => other.left < rect.right && other.right > rect.left &&
         other.bottom > rect.top && other.top < rect.bottom)) continue;
@@ -5178,7 +5216,7 @@ function ChinaCommanderyPuzzleMap({
       labelledPlaces.add(id);
     }
     return { placeBounds, labelledPlaces };
-  }, [shownPlaces, placeSize, placeLabelSize]);
+  }, [shownPlaces, placeSize, placeLabelSize, peopleBounds]);
   // Remember each block's fill key; when the year changes, blocks whose holder changed flash once.
   const fillKeys = useMemo(() => new Map(blockEntries.map(({ block, paint }) =>
     [block.id, paint.kind + ":" + paint.controllers.join("/")])), [blockEntries]);
@@ -5208,7 +5246,6 @@ function ChinaCommanderyPuzzleMap({
         name: frontier?.label ?? mapPlaceName(block, province.displayName),
         isFrontier: Boolean(frontier), laterNameOnly: province.laterNameOnly };
     }), [blockEntries, labelAnchors, northeastBlock]);
-  const showNortheastNames = Boolean(northeastBlock) && (!selectedController || selectedController === "northeast-peoples");
   const labelEntries = useMemo(() => {
     const extraX = Math.max(0, (svgSize.width * unitsPerPixel - viewWidth) / 2);
     const extraY = Math.max(0, (svgSize.height * unitsPerPixel - viewHeight) / 2);
@@ -5216,10 +5253,14 @@ function ChinaCommanderyPuzzleMap({
       bounds: { left: viewX - extraX, right: viewX + viewWidth + extraX,
         top: viewY - extraY, bottom: viewY + viewHeight + extraY },
       fontSize: labelSize, zoomedIn: viewWidth <= 60, selectedId: activeBlockId, readingIds,
-      reserved: [...flagBounds, ...placeBounds, ...(showNortheastNames ? northeastNameBounds(year, labelSize) : [])],
+      reserved: [...flagBounds, ...placeBounds], compact: unitsPerPixel > .15,
     });
   }, [viewX, viewY, viewWidth, viewHeight, svgSize, unitsPerPixel, labelCandidates, labelSize,
-    activeBlockId, readingIds, flagBounds, placeBounds, showNortheastNames, year]);
+    activeBlockId, readingIds, flagBounds, placeBounds]);
+  const riverObstacles = useMemo(() => [...flagBounds, ...placeBounds, ...labelEntries.map(({ x, y, name }) => ({
+    left: x - name.length * labelSize / 2, right: x + name.length * labelSize / 2,
+    top: y - labelSize * .65, bottom: y + labelSize * .65,
+  }))], [flagBounds, placeBounds, labelEntries, labelSize]);
 
   const yearControllers = useMemo(() => {
     const controllerSet = new Map<string, string>();
@@ -5296,13 +5337,13 @@ function ChinaCommanderyPuzzleMap({
 
   const handleMouseMove = useCallback((event: React.MouseEvent<SVGSVGElement>) => {
     if (event.buttons) return;
-    const element = (event.target as Element).closest("[data-block-id]");
+    const element = (event.target as Element).closest("[data-block-id], [data-label-for]");
     if (!element) {
       setTooltip(null);
       return;
     }
 
-    const blockId = element.getAttribute("data-block-id");
+    const blockId = element.getAttribute("data-block-id") ?? element.getAttribute("data-label-for");
     if (!blockId) {
       setTooltip(null);
       return;
@@ -5319,6 +5360,21 @@ function ChinaCommanderyPuzzleMap({
       blockId,
     });
   }, []);
+
+  // Callouts may sit over a neighbour. Use the same destination as their polygon,
+  // leaving keyboard navigation on the polygon and drag suppression on the SVG.
+  function labelTarget(id: string | undefined) {
+    if (!id) return {};
+    return {
+      "data-label-for": id,
+      onMouseEnter: () => onHoverBlock(id),
+      onMouseLeave: () => onHoverBlock(null),
+      onClick: (event: React.MouseEvent) => {
+        event.stopPropagation();
+        onSelectBlock(id);
+      },
+    };
+  }
 
   const tooltipBlock = tooltip ? (blockById.get(tooltip.blockId) ?? null) : null;
   const tooltipProvince = tooltipBlock ? provinceForFeature(tooltipBlock.id, year) : null;
@@ -5375,6 +5431,7 @@ function ChinaCommanderyPuzzleMap({
             </pattern>)}
         </defs>
 
+        {commanderyContext}
         <path className="cmd-land-outline" d={eastSeaLand} aria-hidden="true" />
 
         {blockEntries.map(({ block }) => {
@@ -5459,28 +5516,31 @@ function ChinaCommanderyPuzzleMap({
             return <g key={id}>
               {distance > 1 && <line x1={anchorX} y1={anchorY} x2={x + dx / distance} y2={y + dy / distance}
                 stroke="#e8dcc8" strokeWidth="1" vectorEffect="non-scaling-stroke" />}
-              <text className="cmd-label-text" style={{ fontSize: labelSize }} x={x} y={y}
+              <text className="cmd-label-text" {...labelTarget(id)} style={{ fontSize: labelSize }} x={x} y={y}
                 dominantBaseline="central" textAnchor="middle">{name}</text>
             </g>;
           })}
         </g>
         {layers.terrain && <g aria-hidden="true" pointerEvents="none">
-          {chinaRivers.map(river => river.label && (river.tier === 1 || zoomedIn) && !placeBounds.some(rect =>
+          {chinaRivers.map(river => river.label && (river.tier === 1 || zoomedIn) && !riverObstacles.some(rect =>
             Math.abs(river.label![0] - (rect.left + rect.right) / 2) < (rect.right - rect.left) / 2 + river.name.length * labelSize * .45 &&
             Math.abs(river.label![1] - (rect.top + rect.bottom) / 2) < (rect.bottom - rect.top) / 2 + labelSize * .5) &&
             <text key={river.id} className="map-river-label" x={river.label[0]} y={river.label[1]}
               style={{ fontSize: labelSize * .85 }} textAnchor="middle">{river.name}</text>)}
         </g>}
         {shownPlaces.length > 0 && <g className="map-places" aria-hidden="true" pointerEvents="none">
-          {shownPlaces.map(({ id, name, icon, point: [x, y] }) => <g key={id} className={`map-place ${icon}`} transform={`translate(${x} ${y})`}>
-            {icon === "imperial" ? <>
-              <rect x={-placeSize * 1.3} y={-placeSize * 1.3} width={placeSize * 2.6} height={placeSize * 2.6} />
-              <rect className="inner" x={-placeSize * .6} y={-placeSize * .6} width={placeSize * 1.2} height={placeSize * 1.2} />
-            </> : icon === "seat" ? <rect x={-placeSize * .8} y={-placeSize * .8} width={placeSize * 1.6} height={placeSize * 1.6} />
+          {shownPlaces.map(({ id, name, icon, point: [x, y] }) => <g key={id} {...labelTarget(placeBlocks.get(id))}
+            className={`map-place ${icon}`} transform={`translate(${x} ${y})`}>
+            {icon === "imperial" || icon === "seat" ? (
+              <g className="cmd-gate" transform={`scale(${placeSize / 4})`}>
+                <path d="M-5.5 4V-3H-3V-1H-1.5V-4H1.5V-1H3V-3H5.5V4H1.5V2A1.5 1.5 0 0 0-1.5 2V4Z" />
+                {icon === "imperial" && <path className="cmd-banner" d="M0-3V-9L6-7L0-5" />}
+              </g>
+            )
               : icon === "pass" ? <path d={`M${-placeSize * .9} ${placeSize * .6}L0 ${-placeSize * .8}L${placeSize * .9} ${placeSize * .6}`} />
               : <circle r={placeSize * .55} />}
             {labelledPlaces.has(id) &&
-              <text x={placeSize * (icon === "imperial" ? 1.9 : 1.5)} y="0" dominantBaseline="central" style={{ fontSize: icon === "imperial" ? placeLabelSize * 1.08 : placeLabelSize }}>{name}</text>}
+              <text x={placeSize * (icon === "imperial" || icon === "seat" ? 2 : 1.5)} y="0" dominantBaseline="central" style={{ fontSize: icon === "imperial" ? placeLabelSize * 1.08 : placeLabelSize }}>{name}</text>}
           </g>)}
         </g>}
         {[...activityBlocks].map(([id, accounts]) => {
@@ -5507,6 +5567,7 @@ function ChinaCommanderyPuzzleMap({
         {showNortheastNames && <NortheastMapNames year={year} fontSize={labelSize} />}
       </svg>
 
+      {!zoomedIn && compassRose}
       {tooltip && tooltipBlock && (
         <div className="cmd-tip" style={{ left: tooltip.x, top: tooltip.y }}>
           <b>{mapPlaceName(tooltipBlock, tooltipProvince?.displayName)}</b>
@@ -5525,11 +5586,11 @@ function ChinaCommanderyPuzzleMap({
         {colorMode === "faction" && <button type="button" aria-pressed={comparisonMode === "all"} onClick={onToggleComparison}>年度变化</button>}
       </div>
       <div className="main-map-tools" aria-label="地图视野">
-        <button type="button" aria-label="放大地图" onClick={() => zoomMap(.8)}>放大</button>
-        <button type="button" aria-label="缩小地图" onClick={() => zoomMap(1.25)}>缩小</button>
-        <button type="button" aria-label="恢复地图视野" onClick={() => setPuzzleViewBox(PUZZLE_VIEWBOX)}>全图</button>
-        <button type="button" aria-pressed={layers.terrain} title="山地起伏与主要河流" onClick={() => toggleLayer("terrain")}>地形</button>
-        <button type="button" aria-pressed={layers.places} title="都城、治所；放大后显示城邑与关隘" onClick={() => toggleLayer("places")}>城市</button>
+        <button type="button" aria-label="放大地图" title="放大" onClick={() => zoomMap(.8)}><Plus size={16} /></button>
+        <button type="button" aria-label="缩小地图" title="缩小" onClick={() => zoomMap(1.25)}><Minus size={16} /></button>
+        <button type="button" aria-label="恢复地图视野" title="全图" onClick={() => setPuzzleViewBox(PUZZLE_VIEWBOX)}><Maximize size={15} /></button>
+        <button type="button" aria-pressed={layers.terrain} title="山地起伏与主要河流" onClick={() => toggleLayer("terrain")}><Mountain size={16} />地形</button>
+        <button type="button" aria-pressed={layers.places} title="都城、治所；放大后显示城邑与关隘" onClick={() => toggleLayer("places")}><Castle size={16} />城市</button>
       </div>
       <div className="cmd-legend" role="group" aria-label={colorMode === "province" ? "州属分布" : "势力范围"}>
         {showChanges && <div className="map-year-change-key" aria-label="年度变化图例">
