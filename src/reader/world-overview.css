@@ -102,7 +102,7 @@
 .world-actions button:first-child:hover { background: #fff0c9; }
 .world-actions button + button:hover { color: white; }
 .world-plate { position: relative; aspect-ratio: 1000 / 520; }
-.world-plate svg { filter: drop-shadow(0 4px 3px #092a2666); }
+.world-plate .overview-base-map { filter: drop-shadow(0 4px 3px #092a2666); }
 .world-banner .world-plate .overview-base-map .country { fill: #d9c799; stroke: #d9c799; stroke-width: .55; }
 .world-banner .world-plate .overview-base-map .sphere { fill: #0e302e26; stroke: #e8d5a07a; stroke-width: 1.1; }
 .world-banner .world-plate .overview-base-map .graticule { stroke: #b5d2bd52; stroke-width: .65; }
@@ -116,30 +116,13 @@
   pointer-events: none;
   mask-image: radial-gradient(ellipse, black 30%, transparent 71%);
 }
-.world-pin {
+.world-plate .world-pin {
+  --offset: clamp(34px, 3.5vw, 56px);
   position: absolute;
-  transform: translate(-50%, -50%);
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
   z-index: 2;
-  --pin: #1b4844;
-}
-.world-pin::after {
-  content: "";
+  transform: translate(-50%, calc(-100% - var(--offset)));
   background: var(--pin);
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 2px solid #fff0ca;
-  box-shadow: 0 0 0 1px var(--pin), 0 0 0 6px #0d3c3b23;
-}
-.world-pin span {
-  position: absolute;
-  bottom: calc(50% + 32px);
-  background: var(--pin);
-  padding: 6px 11px;
+  padding: 5px 11px;
   font-size: 14px;
   font-weight: 550;
   color: #fff7de;
@@ -148,11 +131,25 @@
   border-radius: 4px;
   box-shadow: 0 3px 9px #0d2b273d;
 }
-.world-pin span::after { position: absolute; left: 50%; top: 100%; content: ""; height: 27px; width: 1px; background: var(--pin); }
-.world-pin[data-region="central-asia"] span { top: calc(50% + 35px); bottom: auto; }
-.world-pin[data-region="central-asia"] span::after { top: auto; bottom: 100%; height: 30px; }
-.world-pin:is([aria-pressed="true"],:hover) { --pin: #a23a26; z-index: 3; }
-.world-pin[aria-pressed="true"]::after { box-shadow: 0 0 0 2px var(--pin), 0 0 0 8px #aa3a2433, 0 0 0 14px #aa3a241a; }
+.world-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: var(--offset);
+  width: 1px;
+  background: var(--pin);
+  pointer-events: none;
+}
+.world-pin[data-region="china"] { --pin: #9e3c25; }
+.world-pin[data-region="rome"] { --pin: #564477; }
+.world-pin[data-region="central-asia"] { --pin: #205c52; transform: translate(-50%, var(--offset)); }
+.world-pin[data-region="central-asia"]::after { top: auto; bottom: 100%; }
+.world-pin:is(:hover,:focus-visible) { filter: brightness(1.2); }
+.world-figure { min-width: 0; padding-block: 8px 14px; }
+.world-map-hint { text-align: center; color: #e2d9bb; font-size: 13px; line-height: 1.6; }
+.world-notes { scroll-margin-top: 86px; }
+.world-notes .world-back { display: inline-flex; gap: 6px; align-items: center; color: var(--atlas-ink); margin-top: 12px; }
 .world-ruler {
   background: color-mix(in srgb, var(--atlas-paper) 90%, #dabe8a);
   border-block: 1px solid var(--atlas-rule);
@@ -269,7 +266,7 @@
   .world-actions { grid-area: 1 / 2 / 3 / 3; margin: 0; }
   .world-chapter, .world-intro p { grid-column: 1 / -1; }
   .world-intro p { max-width: none; min-height: 0; margin-top: 6px; }
-  .world-plate { width: min(100%, 590px); }
+  .world-figure { width: min(100%, 590px); }
   .world-ruler-inner { grid-template-columns: 1fr; padding-block: 14px; gap: 4px; }
   .world-ruler .atlas-rail-date { justify-content: center; }
   .world-desk { grid-template-columns: 1fr; }
@@ -286,11 +283,8 @@
   .world-intro p { font-size: 14px; line-height: 1.6; min-height: 3.2em; }
   .world-actions { grid-area: auto; margin: 12px 0 2px; gap: 20px; }
   .world-actions button { min-height: 38px; }
-  .world-pin span { font-size: 12px; padding: 3px 7px; bottom: calc(50% + 18px); }
-  .world-pin span::after { height: 12px; }
-  .world-pin[data-region="central-asia"] span { top: calc(50% + 22px); }
-  .world-pin[data-region="central-asia"] span::after { height: 17px; }
-  .world-pin::after { width: 8px; height: 8px; }
+  .world-plate .world-pin { --offset: 23px; font-size: 12px; padding: 4px 8px; }
+  .world-map-hint { font-size: 12px; }
   .world-ruler .atlas-milestones b { font-size: 12px; }
   .world-ruler .atlas-milestones { height: 34px; }
   .world-desk-title { gap: 4px; }

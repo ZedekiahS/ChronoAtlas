@@ -32,10 +32,13 @@ test('the focused home pairs the selected year with two maps and keeps the full 
     const { default: Home } = await server.ssrLoadModule('/src/reader/ThreeKingdomsHome.tsx');
     for (const locale of ['zh','en']) {
       const renderYear = initialYear => renderToStaticMarkup(createElement(Home, { initialYear, locale, geography: null,
+        outlines: { viewBox: '0 0 100 50', land: 'M0 0H100V50H0Z', paths: { china: 'M70 10H90V30H70Z', rome: 'M10 10H30V30H10Z' } },
         anchors: { china: {}, rome: {} }, readingLinks: null, onOpenReading() {}, onOpen() {}, onBrowseAll() {} }));
       const html = renderYear(280);
       assert.match(html, /min="193" max="284" value="280"/);
       assert.match(html, /193–284/);
+      assert.match(html, /<path [^>]*data-region="china"[^>]*aria-label="[^"]*280/);
+      assert.match(html, /<path [^>]*data-region="rome"[^>]*aria-label="[^"]*280/);
       assert.doesNotMatch(html, /184–280/);
       assert.match(renderYear(184), /min="193" max="284" value="193"/);
       assert.match(renderYear(284), locale === 'zh' ? /戴克里先即位/ : /Diocletian&#x27;s accession/);

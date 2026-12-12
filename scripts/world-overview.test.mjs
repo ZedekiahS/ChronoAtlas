@@ -41,12 +41,19 @@ test("overview offers the featured topic, the period chooser and only the select
       year, timelineId, status, locale: "zh", periods: data.periods, timelines: data.regionTimelines, anchors: data.globalAnchors,
       period: data.periods.findLast(p => p.startYear <= year && p.endYear >= year),
       min: data.range[0], max: data.range[1], position: () => null, hasMap,
+      outlines: { viewBox: "0 0 100 50", land: "M0 0H100V50H0Z",
+        paths: { china: "M70 10H90V30H70Z", rome: "M10 10H30V30H10Z", "central-asia": "M40 10H60V30H40Z" } },
     }));
     const home = render(208, "china");
     assert.match(home, /世界总览/);
     assert.match(home, /进入中国地图/);
     assert.match(home, /进入专题/);
     assert.match(home, /选择时期/);
+    assert.match(home, /<path [^>]*data-region="china"[^>]*role="button"[^>]*aria-label="进入 208 年中国地图"[^>]*tabindex="0"/i);
+    assert.match(home, /<path [^>]*data-region="rome"[^>]*aria-label="进入 208 年罗马地图"/);
+    assert.match(home, /<path [^>]*data-region="central-asia"[^>]*aria-label="查看 208 年中亚/);
+    assert.doesNotMatch(render(-900, "china"), /data-region="rome"/);
+    assert.doesNotMatch(render(208, "china", "loading"), /data-region=/);
     for (const timeline of data.regionTimelines) {
       for (const era of timeline.eras) assert.ok(home.includes(era.title), era.title);
     }
@@ -54,6 +61,8 @@ test("overview offers the featured topic, the period chooser and only the select
     assert.doesNotMatch(render(208, "central-asia"), /进入(中国|罗马)地图/);
     const tang = render(687, "china");
     assert.match(tang, /687 年的世界/);
+    assert.match(tang, /aria-label="查看 687 年中国 · 唐帝国"/);
+    assert.doesNotMatch(tang, /aria-label="进入 687 年/);
     assert.doesNotMatch(tang, /进入(中国|罗马)地图/);
     assert.match(render(208, "china", "loading"), /正在读取世界时间轴/);
     assert.match(render(208, "china", "error"), /时间轴暂不可用/);

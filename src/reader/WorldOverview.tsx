@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Globe2, Map as MapIcon, ScrollText } from "lucide-react";
 import { focusPeriodForYear, type FocusRegion } from "./threeKingdomsPeriod";
 import { getOverviewTimelineEra, tickToYear, yearToTick, type OverviewPeriod, type OverviewRegionTimeline, type OverviewRegionTimelineEra, type OverviewGlobalAnchor } from "./worldTimeline";
+import AtlasOutlines, { type AtlasOutlinesData } from "./AtlasOutlines";
 import "./world-overview.css";
 
 type Props = {
@@ -16,6 +17,7 @@ type Props = {
   anchors: OverviewGlobalAnchor[];
   timelineId: string;
   geography: ReactNode;
+  outlines: AtlasOutlinesData;
   position: (timeline: OverviewRegionTimeline) => { left: string; top: string } | null;
   hasMap: (region: string, year: number) => boolean;
   onSelectYear: (year: number) => void;
@@ -87,6 +89,7 @@ export default function WorldOverview(props: Props) {
     position, hasMap, onSelectYear, onSelectRegion, onSelectEra, onMap, onTopic, onCompare } = props;
   const zh = locale === "zh";
   const details = useRef<HTMLElement>(null);
+  const notes = useRef<HTMLElement>(null);
   const hero = useRef<HTMLElement>(null);
   const shortName = (t: OverviewRegionTimeline) => {
     if (t.id === "rome") return zh ? "地中海" : "Mediterranean";
@@ -103,6 +106,24 @@ export default function WorldOverview(props: Props) {
   const ready = status === "ready" && periods.length > 0 && !!active;
   const mapRegion = ready && hasMap(active.timeline.id, year) && (active.timeline.id === "china" || active.timeline.id === "rome")
     ? active.timeline.id : null;
+  const { outlines } = props;
+  const destinations = ready ? regions.flatMap(({ timeline, era, pin }) => {
+    if (!era) return [];
+    const id = timeline.id;
+    const map = (id === "china" || id === "rome") && hasMap(id, year) ? id : null;
+    const name = map === "rome" ? (zh ? "罗马" : "Rome") : shortName(timeline);
+    const date = yearText(year, zh);
+    const label = map
+      ? (zh ? `进入 ${date} 年${name}地图` : `Open map of ${name} in ${date}`)
+      : (zh ? `查看 ${date} 年${name} · ${era.title}` : `Explore ${name} in ${date} · ${era.title}`);
+    const open = () => {
+      onSelectRegion(id);
+      if (map) return onMap(map);
+      notes.current?.focus({ preventScroll: true });
+      notes.current?.scrollIntoView({ block: "start" });
+    };
+    return [{ id, name, pin, label, open }];
+  }) : [];
   const noRegion = zh ? "该地区在这一年暂无记录" : "No entry for this region in this year";
   const years = period.snapshotYears.filter(y => y >= min && y <= max);
   const range = (from: number, to: number) => yearText(from, zh) + "–" + yearText(to, zh) + (zh ? " 年" : "");
@@ -134,16 +155,18 @@ export default function WorldOverview(props: Props) {
           </> : <p role="status">{status === "loading" ? (zh ? "正在读取世界时间轴…" : "Loading the world timeline…")
             : (zh ? "世界时间轴暂不可用，请刷新重试。" : "Timeline unavailable. Refresh to try again.")}</p>}
         </div>
-        <div className="world-plate">
-          {geography}
-          {regions.map(({ timeline, era, pin }) => pin && era && <button key={timeline.id} className="world-pin"
-            type="button" style={pin} data-region={timeline.id} aria-pressed={active.timeline.id === timeline.id}
-            title={era.title} onClick={() => onSelectRegion(timeline.id)}
-            onDoubleClick={() => {
-              const id = timeline.id;
-              if ((id === "china" || id === "rome") && hasMap(id, year)) onMap(id);
-              else details.current?.scrollIntoView({ block: "start" });
-            }}><span>{shortName(timeline)}</span></button>)}
+        <div className="world-figure">
+          <div className="world-plate">
+            {geography}
+            <AtlasOutlines geometry={outlines} destinations={destinations}
+              label={zh ? "世界地图，选择地区" : "World map, choose a region"} />
+            {destinations.map(({ id, pin, name, label, open }) => pin &&
+              <button key={id} className="world-pin" type="button" style={pin} data-region={id}
+                title={label} onClick={open}>{name}</button>)}
+          </div>
+          {destinations.length > 0 && <p className="world-map-hint">{zh
+            ? "点选彩色轮廓进入各地 · 范围仅作导航"
+            : "Select a colored outline to explore. Shapes are for navigation only."}</p>}
         </div>
       </div>
     </section>
@@ -184,7 +207,7 @@ export default function WorldOverview(props: Props) {
         <span>{zh ? "进入专题" : "Explore"}<ArrowRight size={17} /></span>
       </button>
     </div>
-    {ready && <section className="world-notes">
+    {ready && <section className="world-notes" ref={notes} tabIndex={-1} aria-label={zh ? "地区概览" : "Regional overview"}>
       <div className="world-note-head">
         <h2>{period.title}</h2>
         <small>{range(period.startYear, period.endYear)}</small>
@@ -194,7 +217,7 @@ export default function WorldOverview(props: Props) {
           aria-pressed={year === y} onClick={() => onSelectYear(y)}>{yearText(y, zh)}</button>)}
       </div>}
       {active.era && <div className="world-annotation">
-        <h3>{active.era.title} · {range(active.era.startYear, active.era.endYear)}</h3>
+        <h3>{shortName(active.timeline)} · {active.era.title} · {range(active.era.startYear, active.era.endYear)}</h3>
         <p>{active.era.summary}</p>
         {active.era.formalStartYear !== undefined && active.era.formalEndYear !== undefined &&
           <p>{zh ? "政权起讫 " : "Political dates "}{range(active.era.formalStartYear, active.era.formalEndYear)}</p>}
@@ -205,6 +228,9 @@ export default function WorldOverview(props: Props) {
           </button>}
       </div>}
       <p>{period.context.join(" · ")}</p>
+      <button type="button" className="world-back" onClick={() => hero.current?.scrollIntoView({ block: "start" })}>
+        <Globe2 size={16} />{zh ? "返回世界地图" : "Back to world map"}
+      </button>
     </section>}
   </div>;
 }

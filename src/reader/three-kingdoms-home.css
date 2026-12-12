@@ -297,6 +297,7 @@
 .atlas-parallel-body { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 4vw; }
 .period-focus-map {
   position: relative;
+  container-type: inline-size;
   aspect-ratio: 400 / 175;
   overflow: hidden;
   border-radius: 7px;
@@ -307,17 +308,24 @@
 .period-focus-map .overview-base-map .sphere { fill: #dce9e6; }
 .period-focus .period-focus-pin {
   position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transform: translate(-8px, -50%);
+  --pin-offset: 10.5cqw;
+  transform: translate(-50%, calc(-100% - var(--pin-offset)));
   background: #fafaf5;
   color: #173f3c;
   border-radius: 4px;
-  padding: 4px 9px 4px 4px;
+  padding: 4px 9px;
   font-size: 13px;
 }
-.period-focus-pin::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ad4935; }
+.period-focus-pin::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: var(--pin-offset);
+  border-left: 1px solid #473720;
+  box-shadow: 1px 0 #fff3ca88;
+  pointer-events: none;
+}
 .atlas-regions h3 button { display: flex; align-items: center; gap: 10px; font: 700 21px var(--atlas-type); text-align: left; }
 .atlas-regions h3 svg { width: 16px; }
 .atlas-regions p { color: var(--atlas-muted); line-height: 1.75; margin: 6px 0 18px; font-size: 15px; }

@@ -1,0 +1,32 @@
+.atlas-outlines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.atlas-outlines [data-region] {
+  pointer-events: visibleFill;
+  cursor: pointer;
+  vector-effect: non-scaling-stroke;
+  fill: var(--area);
+  stroke: color-mix(in srgb, var(--area), #382a1c 23%);
+  stroke-width: .6;
+  stroke-linejoin: round;
+  transition: fill .14s, stroke .14s;
+}
+.atlas-outlines [data-region="china"] { --area: #b4492e; }
+.atlas-outlines [data-region="rome"] { --area: #67548c; }
+.atlas-outlines [data-region="central-asia"] { --area: #337d70; }
+.atlas-outlines [data-region]:is(:hover, :focus-visible),
+.world-plate:has(.world-pin[data-region="china"]:hover) .atlas-outlines [data-region="china"],
+.world-plate:has(.world-pin[data-region="rome"]:hover) .atlas-outlines [data-region="rome"],
+.world-plate:has(.world-pin[data-region="central-asia"]:hover) .atlas-outlines [data-region="central-asia"] {
+  fill: color-mix(in srgb, var(--area), white 25%);
+  stroke: #fff5c8;
+  stroke-width: 1.2;
+}
+.atlas-outlines [data-region]:focus-visible { outline: 2px solid #f8d896; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .atlas-outlines [data-region] { transition: none; }
+}

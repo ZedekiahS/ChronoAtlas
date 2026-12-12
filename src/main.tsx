@@ -4,8 +4,8 @@ import { createRoot } from "react-dom/client";
 import { geoGraticule10, geoNaturalEarth1, geoPath } from "d3-geo";
 import { curveLinearClosed, line } from "d3-shape";
 import type { Feature, FeatureCollection, GeoJsonProperties, Geometry, GeometryCollection as GeoJsonGeometryCollection } from "geojson";
-import { feature } from "topojson-client";
-import type { GeometryCollection, Topology } from "topojson-specification";
+import { feature, merge } from "topojson-client";
+import type { GeometryCollection, MultiPolygon as TopoMultiPolygon, Polygon as TopoPolygon, Topology } from "topojson-specification";
 import countries110 from "world-atlas/countries-110m.json";
 import {
   ArrowLeft,
@@ -1175,7 +1175,7 @@ let chinaPersonLifeEvents: PersonLifeEvent[] = [];
 let chinaPersonRelations: PersonRelation[] = [];
 let chinaPersonById = new Map<string, HistoricalPerson>();
 let eventImportanceById = new Map<string, EventImportance>();
-type WorldAtlasTopology = Topology<{ countries: GeometryCollection }>;
+type WorldAtlasTopology = Topology<{ countries: GeometryCollection; land: GeometryCollection }>;
 
 const atlas = countries110 as unknown as WorldAtlasTopology;
 const world = feature(atlas, atlas.objects.countries) as FeatureCollection<Geometry>;
@@ -4742,7 +4742,7 @@ function WorldMap({
       <svg
         className="world-map"
         viewBox={viewBox}
-        role="img"
+        role="group"
         aria-label="世界地图"
         onClick={onClearSummary}
       >
@@ -4758,7 +4758,10 @@ function WorldMap({
         {regions.filter((region) => worldMapRegionOrder.includes(region.id)).map((region) => {
           const isActive = region.id === activeRegion;
           const isHovered = region.id === hoveredRegion;
-          const era = getRegionEra(region, year);
+          const era = region.eras.find(item => item.startYear <= year && year <= item.endYear);
+          if (!era) return null;
+          const canEnter = hasOverviewMap(region.id, year);
+          const openRegion = () => canEnter ? onEnter(region.id) : onSelect(region.id);
           const boundaryPath = era.boundary ? getBoundaryPath(era.boundary) : null;
           if (!boundaryPath) {
             return null;
@@ -4778,15 +4781,17 @@ function WorldMap({
                 onBlur={() => onHover(null)}
                 onClick={(event) => {
                   event.stopPropagation();
-                  onSelect(region.id);
+                  openRegion();
                 }}
-                onDoubleClick={(event) => {
+                onKeyDown={(event) => {
+                  if (event.key !== "Enter" && event.key !== " ") return;
+                  event.preventDefault();
                   event.stopPropagation();
-                  onEnter(region.id);
+                  if (!event.repeat) openRegion();
                 }}
                 tabIndex={0}
                 role="button"
-                aria-label={`选择${region.label}`}
+                aria-label={`${canEnter ? "进入" : "选择"}${region.label}`}
               />
             </g>
           );
@@ -5845,10 +5850,39 @@ function OverviewWorldMap({ viewBox = worldViewBox, decorative = false }: { view
 }
 
 const overviewGeography = <OverviewWorldMap decorative />;
+const overviewLand = path(feature(atlas, atlas.objects.land)) ?? "";
+
+// These country shapes only locate a regional timeline when dated outlines are unavailable.
+function geographicLink(ids: string[]) {
+  const areas = atlas.objects.countries.geometries.filter((area): area is TopoPolygon | TopoMultiPolygon =>
+    (area.type === "Polygon" || area.type === "MultiPolygon") && ids.includes(String(area.id)));
+  return path(merge(atlas, areas)) ?? "";
+}
+
+const geographicLinks = {
+  china: geographicLink(["156"]),
+  "central-asia": geographicLink(["398", "417", "762", "795", "860"]),
+  rome: geographicLink(["380", "300", "792"]), // Italy, Greece and Anatolia
+};
+const romanProvinceOutline = romeProvinces.flatMap(province => province.rings.map(getBoundaryPath)).join("");
+
+function datedOutline(id: FocusRegion, year: number) {
+  if (id === "rome" && hasOverviewMap("rome", year)) return romanProvinceOutline;
+  const era = regions.find(region => region.id === id)?.eras.find(e => e.startYear <= year && year <= e.endYear);
+  return (era?.boundary && getBoundaryPath(era.boundary)) || geographicLinks[id];
+}
+
+function overviewOutlines(year: number, viewBox = worldViewBox) {
+  return { viewBox, land: overviewLand, paths: {
+    china: datedOutline("china", year), rome: datedOutline("rome", year),
+    "central-asia": geographicLinks["central-asia"],
+  } };
+}
 
 // Use the same projection for the basemap and its two city markers.
 const focusMapFrame = { x: 450, y: 60, width: 400, height: 175 };
-const focusGeography = <OverviewWorldMap viewBox={Object.values(focusMapFrame).join(" ")} decorative />;
+const focusMapViewBox = Object.values(focusMapFrame).join(" ");
+const focusGeography = <OverviewWorldMap viewBox={focusMapViewBox} decorative />;
 function focusMapAnchor(point: LonLat) {
   const [x, y] = projection(point)!;
   return {
@@ -10589,12 +10623,14 @@ function App() {
         {(page === "china" || page === "rome") && timelineDock}
         {page === "home" && !allPeriodsOpen ? (
           <ThreeKingdomsHome initialYear={focusEntryYear} onYearChange={setFocusEntryYear} locale={locale} geography={focusGeography} anchors={focusMapAnchors}
+            outlines={overviewOutlines(focusEntryYear, focusMapViewBox)}
             readingLinks={readerMapLinks} onOpenReading={enterFocusReading}
             onOpen={enterFocusMap} onBrowseAll={() => openHome(true)} />
         ) : page === "home" ? (
           <WorldOverview locale={locale} status={overviewDataStatus} year={overviewYear} min={overviewYearMin} max={overviewYearMax}
             period={activeOverviewPeriod} periods={overviewPeriods} timelines={overviewRegionTimelines} anchors={overviewGlobalAnchors}
-            timelineId={overviewTimelineId} geography={overviewGeography} position={timeline => overviewPin(activeOverviewPeriod, timeline)}
+            timelineId={overviewTimelineId} geography={overviewGeography} outlines={overviewOutlines(overviewYear)}
+            position={timeline => overviewPin(activeOverviewPeriod, timeline)}
             hasMap={hasOverviewMap} onSelectYear={setOverviewYear} onSelectRegion={setOverviewTimelineId}
             onSelectEra={focusOverviewTimelineEra} onMap={openRegionFromNav} onTopic={() => openHome(false)}
             onCompare={(timeline, era) => { window.scrollTo(0, 0); enterOverviewEra(timeline, era, overviewYear); }} />

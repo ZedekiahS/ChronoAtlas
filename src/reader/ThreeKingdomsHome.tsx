@@ -2,12 +2,14 @@ import { useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Map as MapIcon, ScrollText } from "lucide-react";
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
+import AtlasOutlines, { type AtlasOutlinesData } from "./AtlasOutlines";
 import "./three-kingdoms-home.css";
 
 type Props = {
   initialYear: number;
   locale: "zh" | "en";
   geography: ReactNode;
+  outlines?: AtlasOutlinesData;
   anchors: Record<FocusRegion, { left: string; top: string }>;
   readingLinks: readonly ReaderMapLink[] | null;
   onOpenReading: (link: ReaderMapLink) => void;
@@ -76,7 +78,7 @@ export function YearRail({ year, locale, region, onSelect, onPause }: {
   </div>;
 }
 
-export default function ThreeKingdomsHome({ initialYear, locale, geography, anchors, readingLinks, onOpenReading, onOpen, onBrowseAll, onYearChange }: Props) {
+export default function ThreeKingdomsHome({ initialYear, locale, geography, outlines, anchors, readingLinks, onOpenReading, onOpen, onBrowseAll, onYearChange }: Props) {
   const [expanded, setExpanded] = useState(false);
   const year = Math.min(focusRange.end, Math.max(focusRange.start, initialYear));
   const rangeLabel = `${focusRange.start}–${focusRange.end}`;
@@ -142,6 +144,11 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, anch
       <div className="atlas-parallel-body">
         <div className="period-focus-map">
           {geography}
+          {outlines && <AtlasOutlines geometry={outlines} label={zh ? "点选中罗轮廓" : "Explore China and Rome"}
+            destinations={[
+              { id: "china", label: zh ? `进入 ${year} 年中国地图` : `Open map of China in ${year}`, open: () => onOpen("china", year) },
+              { id: "rome", label: zh ? `进入 ${year} 年罗马地图` : `Open map of Rome in ${year}`, open: () => onOpen("rome", year) },
+            ]} />}
           <button type="button" className="period-focus-pin" style={anchors.china} onClick={() => onOpen("china", year)}>{zh ? "洛阳" : "Luoyang"}</button>
           <button type="button" className="period-focus-pin" style={anchors.rome} onClick={() => onOpen("rome", year)}>{zh ? "罗马城" : "Rome"}</button>
         </div>
