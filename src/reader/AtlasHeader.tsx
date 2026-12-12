@@ -10,6 +10,8 @@ type Section = {
 type HeaderProps = {
   zh: boolean;
   home: boolean;
+  topic: boolean;
+  onTopic: () => void;
   collector: boolean;
   sections: Section[];
   onHome: () => void;
@@ -18,7 +20,7 @@ type HeaderProps = {
   children?: ReactNode;
 };
 
-export default function AtlasHeader({ zh, home, collector, sections, onHome, onLanguage, onStyle, children }: HeaderProps) {
+export default function AtlasHeader({ zh, home, topic, onTopic, collector, sections, onHome, onLanguage, onStyle, children }: HeaderProps) {
   const [menu, setMenu] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -53,11 +55,12 @@ export default function AtlasHeader({ zh, home, collector, sections, onHome, onL
   const styleName = collector ? (zh ? "简约" : "Simple") : (zh ? "典藏" : "Collector");
   return <header ref={header} className="atlas-header" aria-label={zh ? "站点工具栏" : "Site toolbar"}>
     <div className="atlas-mast">
-      <button type="button" className="atlas-brand" onClick={goHome} aria-label={zh ? "时期总览" : "Period overview"}>
+      <button type="button" className="atlas-brand" onClick={goHome} aria-label={zh ? "ChronoAtlas 首页" : "ChronoAtlas home"}>
         <span><MountainSnow aria-hidden="true" strokeWidth={1.55} size={26} /></span>ChronoAtlas
       </button>
       <nav className="atlas-nav" aria-label={zh ? "主导航" : "Main navigation"} data-expanded={mobile} id="atlas-nav">
-        <button type="button" onClick={goHome} aria-current={home ? "page" : undefined}>{zh ? "首页" : "Home"}</button>
+        <button type="button" onClick={goHome} aria-current={home ? "page" : undefined}>{zh ? "世界总览" : "World overview"}</button>
+        <button type="button" onClick={() => { close(); onTopic(); }} aria-current={topic ? "page" : undefined}>{zh ? "三国专题" : "Three Kingdoms"}</button>
         {sections.map(({ title, active, items }) => <div className="atlas-nav-item" key={title}>
           <button type="button" aria-expanded={menu === title} data-active={active}
             onClick={() => setMenu(menu === title ? null : title)}>{title}<ChevronDown size={13} /></button>
@@ -67,6 +70,9 @@ export default function AtlasHeader({ zh, home, collector, sections, onHome, onL
         </div>)}
       </nav>
       <div className="atlas-preferences">
+        {(home || topic) && <button type="button" className="atlas-quick-switch" onClick={() => { close(); home ? onTopic() : onHome(); }}>
+          {home ? (zh ? "三国专题" : "Three Kingdoms") : (zh ? "世界总览" : "Overview")}
+        </button>}
         {children}
         <button type="button" className="atlas-edition" onClick={() => { close(); onStyle(); }}
           aria-label={zh ? "切换到" + styleName + "模式" : "Switch to " + styleName} title={styleName}>

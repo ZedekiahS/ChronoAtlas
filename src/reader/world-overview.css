@@ -1,0 +1,304 @@
+/* The map and its pins share the original 1000 × 520 projection. */
+.app-shell[data-page="home"]:has(.world-home) {
+  height: auto;
+  overflow: visible;
+  background: var(--atlas-paper);
+}
+.app-shell[data-page="home"][data-history-theme][data-presentation-mode] .map-workspace:has(.world-home) {
+  padding: 0;
+  width: 100%;
+  display: block;
+  max-width: none;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.app-shell[data-page="home"] .map-workspace:has(.world-home)::before { display: none; }
+.world-home { color: var(--atlas-ink); }
+.world-home :is(h2,h3,p) { margin: 0; }
+.world-home button { border: 0; color: inherit; background: none; padding: 0; }
+.world-banner {
+  background: radial-gradient(ellipse at 64% 42%, #295853 0, #163e3d 53%, #0d3332 98%);
+  color: #fff8e3;
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 86px;
+}
+.world-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/world-unity-atlas-texture.png") center 42% / cover;
+  mix-blend-mode: soft-light;
+  opacity: .48;
+}
+.world-banner-inner, .world-ruler-inner, .world-desk, .world-notes { width: var(--atlas-content); margin-inline: auto; }
+.world-banner-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+  align-items: center;
+  column-gap: 20px;
+  min-height: clamp(382px, 32vw, 565px);
+}
+.world-intro { padding: 36px 0; }
+.world-dates {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  font: 500 clamp(15px, 1.22vw, 19px)/1.4 Georgia, var(--atlas-type);
+  color: #e8cb94;
+  letter-spacing: .09em;
+}
+.world-dates::before, .world-dates::after {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: #c0a46a;
+}
+.world-intro h2 {
+  font: 500 clamp(60px, 5.9vw, 103px)/1.2 "STXingkai", "STKaiti", "KaiTi", "Kaiti SC", var(--atlas-type);
+  letter-spacing: .05em;
+  margin: 9px 0 18px -.04em;
+  color: #fff3d5;
+}
+.world-home:lang(en) .world-intro h2 { font: 500 clamp(40px, 4.7vw, 84px)/1.25 Georgia, serif; letter-spacing: -.055em; }
+.world-chapter { display: flex; gap: 12px; align-items: center; }
+.world-chapter span {
+  color: #f7d79d;
+  border: 1px solid #e4c18585;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.world-chapter strong { font: 700 clamp(20px, 1.6vw, 30px)/1.36 var(--atlas-type); }
+.world-intro p {
+  font-size: clamp(15px, 1.14vw, 19px);
+  color: #e3e8da;
+  max-width: 26em;
+  min-height: 3.7em;
+  line-height: 1.85;
+  margin-top: 11px;
+  text-wrap: balance;
+}
+.world-actions { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-top: 23px; }
+.world-actions button {
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #ffedc3;
+  font-weight: 600;
+}
+.world-actions button:first-child {
+  border-radius: 5px;
+  background: #f0d7a7;
+  padding: 0 20px;
+  color: #1c3932;
+}
+.world-actions button:first-child:hover { background: #fff0c9; }
+.world-actions button + button:hover { color: white; }
+.world-plate { position: relative; aspect-ratio: 1000 / 520; }
+.world-plate svg { filter: drop-shadow(0 4px 3px #092a2666); }
+.world-banner .world-plate .overview-base-map .country { fill: #d9c799; stroke: #d9c799; stroke-width: .55; }
+.world-banner .world-plate .overview-base-map .sphere { fill: #0e302e26; stroke: #e8d5a07a; stroke-width: 1.1; }
+.world-banner .world-plate .overview-base-map .graticule { stroke: #b5d2bd52; stroke-width: .65; }
+.world-plate::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+  background: url("../assets/world-unity-atlas-texture.png") center / cover;
+  mix-blend-mode: multiply;
+  opacity: .42;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse, black 30%, transparent 71%);
+}
+.world-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  --pin: #1b4844;
+}
+.world-pin::after {
+  content: "";
+  background: var(--pin);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #fff0ca;
+  box-shadow: 0 0 0 1px var(--pin), 0 0 0 6px #0d3c3b23;
+}
+.world-pin span {
+  position: absolute;
+  bottom: calc(50% + 32px);
+  background: var(--pin);
+  padding: 6px 11px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #fff7de;
+  white-space: nowrap;
+  border: 1px solid #e6cf9a;
+  border-radius: 4px;
+  box-shadow: 0 3px 9px #0d2b273d;
+}
+.world-pin span::after { position: absolute; left: 50%; top: 100%; content: ""; height: 27px; width: 1px; background: var(--pin); }
+.world-pin[data-region="central-asia"] span { top: calc(50% + 35px); bottom: auto; }
+.world-pin[data-region="central-asia"] span::after { top: auto; bottom: 100%; height: 30px; }
+.world-pin:is([aria-pressed="true"],:hover) { --pin: #a23a26; z-index: 3; }
+.world-pin[aria-pressed="true"]::after { box-shadow: 0 0 0 2px var(--pin), 0 0 0 8px #aa3a2433, 0 0 0 14px #aa3a241a; }
+.world-ruler {
+  background: color-mix(in srgb, var(--atlas-paper) 90%, #dabe8a);
+  border-block: 1px solid var(--atlas-rule);
+}
+.world-ruler-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4vw; align-items: center; min-height: 98px; }
+.world-ruler .atlas-rail-date { gap: 11px; }
+.world-ruler .atlas-rail-date button { border: 1px solid var(--atlas-rule); }
+.world-ruler .atlas-rail-date label { display: flex; align-items: baseline; }
+.world-ruler .atlas-rail-date input {
+  background: transparent;
+  border: 0;
+  font: 500 clamp(28px, 2.4vw, 44px)/1.1 Georgia, serif;
+  color: var(--atlas-accent);
+  text-align: center;
+  padding: 0;
+  width: 2.62em;
+}
+.world-ruler .atlas-milestones { height: 40px; }
+.world-ruler .atlas-ruler { height: 21px; }
+.world-ruler .atlas-milestones b { font-size: 15px; }
+.world-desk {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  align-items: stretch;
+  gap: clamp(32px,4vw,80px);
+  padding-block: clamp(28px,2.8vw,58px);
+}
+.world-timelines { scroll-margin-top: 10px; }
+.world-desk-title, .world-note-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.world-desk h2, .world-notes h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 clamp(21px,1.85vw,32px)/1.45 var(--atlas-type);
+}
+.world-desk h2 svg { width: 22px; color: var(--atlas-accent); }
+.world-selector {
+  position: relative;
+  color: var(--atlas-ink);
+  border: 1px solid var(--atlas-rule);
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.world-selector select { position: absolute; opacity: 0; inset: 0; width: 100%; cursor: pointer; }
+.world-selector:is(:hover,:focus-within) { border-color: var(--atlas-accent); color: var(--atlas-accent); }
+.world-rows { border-top: 1px solid var(--atlas-rule); }
+.world-rows button {
+  display: grid;
+  grid-template-columns: 4em 1fr auto auto;
+  gap: 12px;
+  text-align: left;
+  align-items: center;
+  min-height: 56px;
+  padding: 10px 4px;
+  width: 100%;
+  border-bottom: 1px solid var(--atlas-rule);
+}
+.world-home:lang(en) .world-rows button { grid-template-columns: 8em 1fr auto auto; }
+.world-rows button:hover, .world-rows button[aria-pressed="true"] { color: var(--atlas-accent); }
+.world-rows span { font-size: 14px; }
+.world-rows strong { font: 700 clamp(16px,1.3vw,21px)/1.4 var(--atlas-type); }
+.world-rows small, .world-note-head small { font: 500 14px/1.4 Georgia, var(--atlas-type); color: var(--atlas-muted); }
+.world-home .world-topic {
+  border-radius: 7px;
+  background: linear-gradient(90deg, #fbf3e2f7, #fbf2e1af 35%, transparent 69%),
+    url("../assets/yangtze-fleet.jpg") 87% center / cover no-repeat;
+  color: #19312b;
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 25px 6%;
+  min-height: 200px;
+  box-shadow: inset 0 0 0 1px #754a2026;
+}
+.world-topic span { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #943824; }
+.world-topic strong { font: 500 clamp(35px,3.2vw,61px)/1.25 "STXingkai", KaiTi, var(--atlas-type); letter-spacing: .05em; }
+.world-home:lang(en) .world-topic strong { font: 500 32px Georgia, serif; max-width: 7em; }
+.world-topic:hover span:last-child { text-decoration: underline; text-underline-offset: 4px; }
+.world-notes { padding: 28px 0 50px; border-top: 1px solid var(--atlas-rule); }
+.world-note-head { justify-content: start; gap: 18px; flex-wrap: wrap; }
+.world-snapshots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.world-snapshots button {
+  border-radius: 4px;
+  border: 1px solid var(--atlas-rule);
+  padding: 7px 14px;
+  font: 600 15px/1.2 Georgia, var(--atlas-type);
+}
+.world-snapshots button:is([aria-pressed="true"], :hover) { color: var(--atlas-paper); background: var(--atlas-ink); }
+.world-notes p { margin-block: 8px; color: var(--atlas-muted); line-height: 1.75; font-size: 15px; }
+.world-annotation button { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--atlas-accent); margin-block: 12px; }
+@media (max-width: 1040px) {
+  .world-banner-inner { grid-template-columns: 40fr 60fr; gap: 4px; }
+  .world-intro h2 { font-size: 52px; }
+  .world-actions { gap: 12px; }
+  .world-actions button { font-size: 14px; }
+  .world-actions button:first-child { padding-inline: 12px; }
+  .world-desk { grid-template-columns: 1.25fr 1fr; gap: 25px; }
+  .world-rows button, .world-home:lang(en) .world-rows button { grid-template-columns: auto 1fr auto; }
+  .world-rows small { display: none; }
+}
+@media (max-width: 860px) {
+  .world-banner-inner { display: flex; flex-direction: column; gap: 4px; padding-top: 24px; }
+  .world-intro { width: 100%; padding: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .world-dates, .world-intro h2 { grid-column: 1; }
+  .world-intro h2 { margin-bottom: 14px; }
+  .world-actions { grid-area: 1 / 2 / 3 / 3; margin: 0; }
+  .world-chapter, .world-intro p { grid-column: 1 / -1; }
+  .world-intro p { max-width: none; min-height: 0; margin-top: 6px; }
+  .world-plate { width: min(100%, 590px); }
+  .world-ruler-inner { grid-template-columns: 1fr; padding-block: 14px; gap: 4px; }
+  .world-ruler .atlas-rail-date { justify-content: center; }
+  .world-desk { grid-template-columns: 1fr; }
+  .world-home .world-topic { min-height: clamp(160px,29vw,240px); }
+}
+@media (max-width: 590px) {
+  .world-banner-inner { padding-top: 19px; }
+  .world-intro { grid-template-columns: 1fr; }
+  .world-intro h2 { font-size: 44px; margin: 4px 0 10px; }
+  .world-dates { gap: 8px; font-size: 12px; }
+  .world-dates::after, .world-dates::before { width: 25px; }
+  .world-chapter { gap: 8px; }
+  .world-chapter strong { font-size: 18px; }
+  .world-intro p { font-size: 14px; line-height: 1.6; min-height: 3.2em; }
+  .world-actions { grid-area: auto; margin: 12px 0 2px; gap: 20px; }
+  .world-actions button { min-height: 38px; }
+  .world-pin span { font-size: 12px; padding: 3px 7px; bottom: calc(50% + 18px); }
+  .world-pin span::after { height: 12px; }
+  .world-pin[data-region="central-asia"] span { top: calc(50% + 22px); }
+  .world-pin[data-region="central-asia"] span::after { height: 17px; }
+  .world-pin::after { width: 8px; height: 8px; }
+  .world-ruler .atlas-milestones b { font-size: 12px; }
+  .world-ruler .atlas-milestones { height: 34px; }
+  .world-desk-title { gap: 4px; }
+  .world-selector { padding: 7px; font-size: 13px; }
+  .world-selector > svg:first-child { display: none; }
+  .world-rows button { min-height: 46px; }
+  .world-desk { padding-block: 20px; gap: 18px; }
+  .world-notes { padding-top: 18px; }
+  .world-home .world-topic { min-height: 150px; padding: 18px; gap: 10px; }
+  .world-home:lang(en) .world-desk-title { flex-wrap: wrap; }
+}

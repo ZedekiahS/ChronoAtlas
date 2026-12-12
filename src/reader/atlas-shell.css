@@ -119,7 +119,7 @@
 .atlas-preferences > button { min-height: 40px; }
 .atlas-preferences > button svg { width: 17px; height: 17px; }
 .atlas-lang::before { content: ""; background: var(--atlas-rule); width: 1px; height: 17px; margin-right: 11px; }
-.atlas-header .atlas-menu-toggle { display: none; }
+.atlas-header .atlas-menu-toggle, .atlas-header .atlas-quick-switch { display: none; }
 .atlas-query {
   width: clamp(150px, 16vw, 280px);
   height: 35px;
@@ -173,16 +173,17 @@
 .app-shell[data-page="home"][data-presentation-mode] > .map-workspace:has(.period-focus)::before,
 .app-shell[data-page="home"][data-presentation-mode] > .map-workspace:has(.period-focus)::after { display: none; }
 
-@media (max-width: 1150px) {
+@media (max-width: 1340px) {
   .atlas-nav { gap: 17px; }
   .atlas-nav > button, .atlas-nav-item > button { font-size: 14px; }
   .atlas-preferences { gap: 12px; }
   .atlas-edition > span { display: none; }
   .atlas-lang::before { margin-right: 5px; }
 }
-@media (max-width: 1000px) {
+@media (max-width: 1160px) {
   .atlas-mast, .app-shell:not([data-page="home"]) .atlas-mast { gap: 20px; min-height: 62px; }
   .atlas-header .atlas-menu-toggle { display: flex; }
+  .atlas-header .atlas-quick-switch { display: flex; color: var(--atlas-accent); font-weight: 600; }
   .atlas-header .atlas-menu-toggle svg { width: 23px; height: 23px; }
   .atlas-nav {
     display: none;
@@ -210,7 +211,8 @@
   .atlas-brand > span { width: 30px; height: 30px; }
   .atlas-brand svg { width: 22px; }
   .atlas-mast { gap: 10px; }
-  .atlas-preferences { gap: 14px; font-size: 13px; }
+  .atlas-preferences { gap: 12px; font-size: 13px; }
+  .atlas-header:has(.atlas-quick-switch) .atlas-mast { width: calc(100% - 28px); }
   .atlas-lang::before, .atlas-lang > svg { display: none; }
   .atlas-query { width: auto; border: 0; padding: 7px 0; gap: 0; }
   .atlas-query:focus-within {
@@ -225,4 +227,13 @@
   }
   .atlas-query:not(:focus-within) input { position: absolute; opacity: 0; width: 22px; height: 36px; }
   .app-shell:is([data-page="china"], [data-page="rome"])[data-presentation-mode="simple"] > .map-workspace { padding: 10px 12px 14px; }
+}
+@media (max-width: 440px) {
+  .atlas-header .atlas-quick-switch { max-width: 5em; white-space: normal; line-height: 1.25; }
+  .atlas-preferences { gap: 9px; }
+}
+@media (max-width: 370px) {
+  .atlas-mast .atlas-brand { font-size: 18px; gap: 5px; }
+  .atlas-brand > span { width: 24px; height: 24px; }
+  .atlas-preferences { gap: 7px; font-size: 12px; }
 }

@@ -64,6 +64,8 @@ import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timel
 import "./styles.css";
 import "./archive-context-pages.css";
 import AtlasHeader from "./reader/AtlasHeader";
+import WorldOverview from "./reader/WorldOverview";
+import { getOverviewTimelineEra, overviewMapAvailable, type OverviewPeriod, type OverviewRegionTimeline, type OverviewRegionTimelineEra, type OverviewGlobalAnchor } from "./reader/worldTimeline";
 import "./reader/atlas-shell.css";
 import "./reader/atlas-maps.css";
 import "./reader/atlas-library.css";
@@ -729,69 +731,6 @@ type BoundaryGroup = {
   boundary: LonLat[];
 };
 
-type PeriodStatus = "complete" | "planned" | "background";
-
-type OverviewFocusRegion = {
-  id: string;
-  label: string;
-  tier: "core" | "secondary" | "context";
-  summary: string;
-  coordinates?: LonLat;
-};
-
-type OverviewPeriod = {
-  id: string;
-  title: string;
-  startYear: number;
-  endYear: number;
-  color: string;
-  status: PeriodStatus;
-  focusRegions: OverviewFocusRegion[];
-  context: string[];
-  snapshotYears: number[];
-  summary: string;
-  detailEntryYear?: number;
-};
-
-type OverviewRegionTimelineEra = {
-  id: string;
-  title: string;
-  startYear: number;
-  endYear: number;
-  color: string;
-  status?: PeriodStatus;
-  summary?: string;
-  detailPeriodId?: string;
-  detailEntryYear?: number;
-  formalStartYear?: number;
-  formalEndYear?: number;
-  sourceStartYear?: number;
-  keyCause?: string;
-  keyClimax?: string;
-  keyResult?: string;
-  sources?: string[];
-};
-
-type OverviewRegionTimeline = {
-  id: string;
-  label: string;
-  color: string;
-  eras: OverviewRegionTimelineEra[];
-};
-
-type OverviewGlobalAnchor = {
-  id: string;
-  title: string;
-  year: number;
-  regionId?: string;
-  importance?: "major" | "context";
-};
-
-type OverviewMapRegion = OverviewFocusRegion & {
-  color: string;
-  status?: PeriodStatus;
-  timelineId: string;
-};
 
 type DetailPeriodContext = {
   title: string;
@@ -1421,7 +1360,6 @@ let overviewRegionTimelines: OverviewRegionTimeline[] = [];
 let overviewGlobalAnchors: OverviewGlobalAnchor[] = [];
 let overviewRegionCoordinates: Record<string, LonLat> = {};
 let overviewPeriodRegionCoordinates: Record<string, Record<string, LonLat>> = {};
-let overviewRegionZoneSizes: Record<string, { width: number; height: number; rotate?: number }> = {};
 
 const emptyOverviewPeriod: OverviewPeriod = {
   id: "runtime-loading",
@@ -1684,7 +1622,7 @@ const uiText: Record<Locale, {
       nearbyCount: "附近",
     },
     common: {
-      worldOverview: "世界总览",
+      worldOverview: "时期对照",
       chinaMap: "中国地图",
       peopleCount: "个人物",
       calculablePeople: "个可计算年龄人物",
@@ -1843,7 +1781,7 @@ const uiText: Record<Locale, {
       nearbyCount: "Nearby",
     },
     common: {
-      worldOverview: "World overview",
+      worldOverview: "Period comparison",
       chinaMap: "China map",
       peopleCount: "people",
       calculablePeople: "age-computable people",
@@ -1960,9 +1898,6 @@ function getOverlappingYearRange(left?: [number, number] | null, right?: [number
   return startYear <= endYear ? [startYear, endYear] : null;
 }
 
-function formatHistoricalYearWithEra(year: number) {
-  return year < 0 ? `${Math.abs(year)} BCE` : `${year} CE`;
-}
 
 function getOverviewPeriod(year: number) {
   return (
@@ -1988,17 +1923,6 @@ function getPrimaryDetailRegion(region: Region): Region {
   return region === "sasanian-persia" ? "rome" : region;
 }
 
-function getOverviewTimelineEra(timeline: OverviewRegionTimeline | null, year: number) {
-  if (!timeline) {
-    return null;
-  }
-
-  return (
-    timeline.eras
-      .filter((era) => era.startYear <= year && era.endYear >= year)
-      .sort((left, right) => right.startYear - left.startYear)[0] ?? null
-  );
-}
 
 function getPeriodMidpoint(period: OverviewPeriod) {
   return Math.round((Math.max(period.startYear, overviewYearMin) + Math.min(period.endYear, overviewYearMax)) / 2);
@@ -2476,47 +2400,14 @@ function getCollectorPalette(theme: HistoricalTheme): CollectorPalette {
   }
 }
 
-function getOverviewYearPercent(year: number) {
-  return ((year - overviewYearMin) / (overviewYearMax - overviewYearMin)) * 100;
+function overviewPin(period: OverviewPeriod, timeline: OverviewRegionTimeline) {
+  const coord = overviewPeriodRegionCoordinates[period.id]?.[timeline.id] ?? overviewRegionCoordinates[timeline.id];
+  const point = coord && projection(coord);
+  return point ? { left: (point[0] / 1000) * 100 + "%", top: (point[1] / 520) * 100 + "%" } : null;
 }
 
-function getOverviewRegionCoordinate(period: OverviewPeriod, region: OverviewFocusRegion) {
-  return region.coordinates ?? overviewPeriodRegionCoordinates[period.id]?.[region.id] ?? overviewRegionCoordinates[region.id] ?? [0, 20];
-}
-
-function getOverviewRegionPosition(period: OverviewPeriod, region: OverviewFocusRegion) {
-  const point = projection(getOverviewRegionCoordinate(period, region));
-  if (!point) {
-    return { left: "50%", top: "50%" };
-  }
-
-  return {
-    left: `${(point[0] / 1000) * 100}%`,
-    top: `${(point[1] / 520) * 100}%`,
-  };
-}
-
-function getOverviewRegionZoneStyle(period: OverviewPeriod, region: OverviewFocusRegion) {
-  const size = overviewRegionZoneSizes[region.id] ?? { width: 12, height: 8, rotate: 0 };
-  return {
-    "--period-color": "color" in region ? (region as OverviewMapRegion).color : period.color,
-    "--zone-width": `${size.width}%`,
-    "--zone-height": `${size.height}%`,
-    "--zone-rotate": `${size.rotate ?? 0}deg`,
-    ...getOverviewRegionPosition(period, region),
-  } as React.CSSProperties;
-}
-
-function getPeriodStatusLabel(status: PeriodStatus) {
-  if (status === "complete") {
-    return "已完成";
-  }
-
-  if (status === "background") {
-    return "背景";
-  }
-
-  return "规划中";
+function hasOverviewMap(id: string, atYear: number) {
+  return overviewMapAvailable(id, atYear, mapPlaybackRange, romeMapRange);
 }
 
 function getOverviewPeriodShortLabel(period: OverviewPeriod) {
@@ -4672,7 +4563,6 @@ function applyPeriodOverviewData(data: FrontendPeriodOverviewDb) {
   overviewGlobalAnchors = data.globalAnchors ?? [];
   overviewRegionCoordinates = data.regionCoordinates ?? {};
   overviewPeriodRegionCoordinates = data.periodRegionCoordinates ?? {};
-  overviewRegionZoneSizes = data.regionZoneSizes ?? {};
 }
 
 function getConfidenceLabel(confidence: "high" | "medium" | "low" | undefined) {
@@ -5954,6 +5844,8 @@ function OverviewWorldMap({ viewBox = worldViewBox, decorative = false }: { view
   );
 }
 
+const overviewGeography = <OverviewWorldMap decorative />;
+
 // Use the same projection for the basemap and its two city markers.
 const focusMapFrame = { x: 450, y: 60, width: 400, height: 175 };
 const focusGeography = <OverviewWorldMap viewBox={Object.values(focusMapFrame).join(" ")} decorative />;
@@ -6004,9 +5896,13 @@ function App() {
     regionLabel: "中国",
     color: "#b45235",
   });
-  const defaultChinaMap = (page === "china" || page === "place-detail") && detailPeriodContext.startYear === defaultDetailYearMin && detailPeriodContext.endYear === defaultDetailYearMax;
-  const yearMin = defaultChinaMap ? 184 : detailPeriodContext.startYear;
-  const yearMax = defaultChinaMap ? 317 : detailPeriodContext.endYear;
+  const defaultChinaMap = (page === "china" || page === "place-detail") && (
+    (detailPeriodContext.startYear === defaultDetailYearMin && detailPeriodContext.endYear === defaultDetailYearMax)
+    || (detailPeriodContext.timelineId === "china" && chinaMapTimelinePeriods.some(period =>
+      period.startYear === detailPeriodContext.startYear && period.endYear === detailPeriodContext.endYear))
+  );
+  const yearMin = defaultChinaMap ? mapPlaybackRange[0] : detailPeriodContext.startYear;
+  const yearMax = defaultChinaMap ? mapPlaybackRange[1] : detailPeriodContext.endYear;
   const [chinaSliderPeriodId, setChinaSliderPeriodId] = useState<string | null>(null);
   const chinaSliderPeriod = defaultChinaMap ? timelinePeriodForYear(chinaMapTimelinePeriods, year, chinaSliderPeriodId) : null;
   const chinaSliderLastYears = useRef<Record<string, number>>({});
@@ -6017,8 +5913,8 @@ function App() {
   }, [chinaSliderPeriod, chinaSliderPeriodId, year]);
   const sliderYearMin = chinaSliderPeriod?.startYear ?? yearMin;
   const sliderYearMax = chinaSliderPeriod?.endYear ?? yearMax;
-  const [overviewYear, setOverviewYear] = useState(190);
-  const [allPeriodsOpen, setAllPeriodsOpen] = useState(false);
+  const [overviewYear, setOverviewYear] = useState(208);
+  const [allPeriodsOpen, setAllPeriodsOpen] = useState(true);
   const [focusEntryYear, setFocusEntryYear] = useState(208);
   const [overviewTimelineId, setOverviewTimelineId] = useState("china");
   const [query, setQuery] = useState("");
@@ -6284,7 +6180,6 @@ function App() {
   void eventImportanceStatus;
   void regionsDataStatus;
   void overviewDataVersion;
-  void overviewDataStatus;
   void chinaMapStatus;
   void chinaPhysicalStatus;
   void coverageDataStatus;
@@ -6331,31 +6226,6 @@ function App() {
   const activeOverviewPeriod = getOverviewPeriod(overviewYear);
   const activeOverviewTimeline = getOverviewRegionTimeline(overviewTimelineId);
   const activeOverviewTimelineEra = getOverviewTimelineEra(activeOverviewTimeline, overviewYear);
-  const overviewPrimaryTimelineOptions = overviewRegionTimelines.filter((timeline) => !secondaryTimelineParents[timeline.id]);
-  const activeOverviewMapRegions = overviewRegionTimelines.reduce<OverviewMapRegion[]>((regions, timeline) => {
-      const era = getOverviewTimelineEra(timeline, overviewYear);
-
-      if (!era) {
-        return regions;
-      }
-
-      regions.push({
-        id: timeline.id,
-        label: era.title,
-        tier: secondaryTimelineParents[timeline.id] || era.status === "background" ? "secondary" : "core",
-        summary: `${secondaryTimelineParents[timeline.id] ? "罗马关联势力 · " : ""}${timeline.label} · ${formatHistoricalYear(era.startYear)}-${formatHistoricalYear(era.endYear)}：${era.summary ?? ""}`,
-        coordinates: overviewRegionCoordinates[timeline.id],
-        color: era.color,
-        status: era.status,
-        timelineId: timeline.id,
-      });
-
-      return regions;
-    }, []);
-  const activeOverviewSnapshotYear =
-    activeOverviewPeriod.snapshotYears
-      .filter((snapshotYear) => snapshotYear >= overviewYearMin && snapshotYear <= overviewYearMax)
-      .sort((left, right) => Math.abs(left - overviewYear) - Math.abs(right - overviewYear))[0] ?? overviewYear;
   const selectedRomanProvince = selectedRomanProvinceId === null
     ? null
     : romeProvinces.find((province) => province.id === selectedRomanProvinceId) ?? null;
@@ -8856,21 +8726,41 @@ function App() {
     setPage(previousPage);
   }
 
-  function returnToHome() {
-    if (page !== "home" && year >= focusRange.start && year <= focusRange.end) setFocusEntryYear(year);
+  const navYear = page === "home" ? (allPeriodsOpen ? overviewYear : focusEntryYear) : year;
+
+  function openHome(showOverview: boolean) {
+    if (showOverview) {
+      const keepOtherPeriod = page === "home" && !allPeriodsOpen && (overviewYear < focusRange.start || overviewYear > focusRange.end);
+      if (!keepOtherPeriod) setOverviewYear(Math.max(overviewYearMin, Math.min(overviewYearMax, navYear)));
+      if (page === "china" || page === "rome") setOverviewTimelineId(page);
+    } else if (navYear >= focusRange.start && navYear <= focusRange.end) {
+      setFocusEntryYear(navYear);
+    }
+    setAllPeriodsOpen(showOverview);
     setPage("home");
     setSummaryRegion(null);
     setHoveredRegion(null);
     setSelectedChinaBlockId(null);
     setHoveredChinaBlockId(null);
     setSelectedRomanProvinceId(null);
+    window.scrollTo(0, 0);
   }
 
   function openRegionFromNav(region: FocusRegion) {
-    const entryYear = page === "home" ? (allPeriodsOpen ? overviewYear : focusEntryYear) : year;
-    if (entryYear >= focusRange.start && entryYear <= focusRange.end) enterFocusMap(region, entryYear);
-    else if (region === "rome") enterFocusMap("rome", Math.max(focusRange.start, Math.min(entryYear, focusRange.end)));
-    else selectRegion("china");
+    if (!hasOverviewMap(region, navYear)) {
+      openHome(true);
+      setOverviewTimelineId(region);
+      return;
+    }
+    if (region === "rome" || (!allPeriodsOpen && navYear >= focusRange.start && navYear <= focusRange.end)) {
+      enterFocusMap(region, navYear);
+      return;
+    }
+    if (!syncDetailPeriodToRegion("china", navYear)) return;
+    setChinaSliderPeriodId(null);
+    setSelectedChinaBlockId(null);
+    openChinaMapForPlace();
+    window.scrollTo(0, 0);
   }
 
   function enterFocusReading(link: ReaderMapLink) {
@@ -10361,12 +10251,15 @@ function App() {
   );
   const showTopbarSearch = !(["home", "learning", "people", "person-detail", "places", "place-detail", "evidence", "source-library", "event-detail", "coverage", "governance", "map-debug", "rag-eval", "ai-debug", "ai-history"] as Page[]).includes(page);
   const mapHasPreviousDetail = previousPage && previousPage !== page && previousPage !== "home" && previousPage !== "world";
+  const mapBackLabel = mapHasPreviousDetail ? (locale === "zh" ? "返回" : "Back")
+    : previousPage === "world" ? t.common.worldOverview
+    : allPeriodsOpen ? (locale === "zh" ? "返回总览" : "Back to overview") : (locale === "zh" ? "返回专题" : "Back to topic");
   const mapBackButton = (
     <button className={page === "china" ? "back-button china-world-return" : "back-button"} type="button"
-      onClick={mapHasPreviousDetail ? returnToPreviousPage : returnToWorld}
-      title={mapHasPreviousDetail ? previousPageLabel : t.common.worldOverview}>
+      onClick={mapHasPreviousDetail ? returnToPreviousPage : previousPage === "world" ? returnToWorld : () => openHome(allPeriodsOpen)}
+      title={mapHasPreviousDetail ? previousPageLabel : mapBackLabel}>
       <ArrowLeft size={18} />
-      <span>{mapHasPreviousDetail ? (locale === "zh" ? "返回" : "Back") : t.common.worldOverview}</span>
+      <span>{mapBackLabel}</span>
     </button>
   );
   const isCaoFamilyAtlas = page === "person-detail" && selectedPerson?.id === "cao-cao";
@@ -10399,26 +10292,26 @@ function App() {
         "--collector-muted": collectorPalette.muted,
       } as React.CSSProperties}
     >
-      <AtlasHeader zh={locale === "zh"} home={page === "home" && !allPeriodsOpen}
+      <AtlasHeader zh={locale === "zh"} home={page === "home" && allPeriodsOpen} topic={page === "home" && !allPeriodsOpen}
         collector={presentationMode === "collector"}
-        onHome={() => { setAllPeriodsOpen(false); returnToHome(); window.scrollTo(0, 0); }}
+        onHome={() => openHome(true)} onTopic={() => openHome(false)}
         onStyle={() => setPresentationMode(presentationMode === "simple" ? "collector" : "simple")}
         onLanguage={() => setLocale(locale === "zh" ? "en" : "zh")}
         sections={[
           {
             title: locale === "zh" ? "历史地图" : "Maps",
-            active: ["china", "rome", "places", "place-detail", "world"].includes(page) || (page === "home" && allPeriodsOpen),
+            active: ["china", "rome", "places", "place-detail", "world"].includes(page),
             items: [
-              [locale === "zh" ? "中国地图" : "China", () => openRegionFromNav("china")],
-              [locale === "zh" ? "罗马地图" : "Rome", () => openRegionFromNav("rome")],
+              [hasOverviewMap("china", navYear) ? (locale === "zh" ? "中国地图" : "China") : (locale === "zh" ? "中国时期概览" : "Chinese periods"), () => openRegionFromNav("china")],
+              [hasOverviewMap("rome", navYear) ? (locale === "zh" ? "罗马地图" : "Rome") : (locale === "zh" ? "地中海时期概览" : "Mediterranean periods"), () => openRegionFromNav("rome")],
               [locale === "zh" ? "地点索引" : "Place index", openPlaceIndex],
               [locale === "zh" ? "地点详情" : "Place details", () => openPlaceDetailPanel()],
-              [t.common.worldOverview, returnToWorld],
-              [locale === "zh" ? "全部时期" : "All periods", () => {
-                setOverviewYear(page === "home" ? (allPeriodsOpen ? overviewYear : focusEntryYear) : year);
-                window.scrollTo(0, 0);
-                setPage("home");
-                setAllPeriodsOpen(true);
+              [t.common.worldOverview, () => {
+                if (page !== "home") return returnToWorld();
+                const timeline = allPeriodsOpen ? activeOverviewTimeline : getOverviewRegionTimeline("china");
+                const era = getOverviewTimelineEra(timeline, navYear);
+                if (timeline && era && (timeline.id === "china" || timeline.id === "rome")) enterOverviewEra(timeline, era, navYear);
+                else openHome(true);
               }],
             ],
           },
@@ -10697,310 +10590,14 @@ function App() {
         {page === "home" && !allPeriodsOpen ? (
           <ThreeKingdomsHome initialYear={focusEntryYear} onYearChange={setFocusEntryYear} locale={locale} geography={focusGeography} anchors={focusMapAnchors}
             readingLinks={readerMapLinks} onOpenReading={enterFocusReading}
-            onOpen={enterFocusMap} onBrowseAll={selectedYear => {
-              window.scrollTo(0, 0);
-              setFocusEntryYear(selectedYear);
-              setOverviewYear(selectedYear);
-              setAllPeriodsOpen(true);
-            }} />
+            onOpen={enterFocusMap} onBrowseAll={() => openHome(true)} />
         ) : page === "home" ? (
-          <section className="overview-stage" aria-label={t.pageTitle.home ?? "World history overview"}>
-            <div className="overview-map-panel">
-              <div className="overview-map-header">
-                <div>
-                  <p className="kicker">
-                    <Globe2 size={14} aria-hidden="true" />
-                    {locale === "zh" ? "寰宇导览 · 世界时间轴" : "World Guide · Global Timeline"}
-                  </p>
-                  <h2>{formatHistoricalYearWithEra(overviewYear)}</h2>
-                  <span>{activeOverviewPeriod.title}</span>
-                </div>
-                <button className="back-button" type="button" onClick={() => {
-                  if (overviewYear >= focusRange.start && overviewYear <= focusRange.end) setFocusEntryYear(overviewYear);
-                  setAllPeriodsOpen(false);
-                }}>{locale === "zh" ? "返回三国专题" : "Back to Three Kingdoms"}</button>
-                <button
-                  className={`back-button ${activeOverviewTimelineEra?.status === "complete" ? "active" : ""}`}
-                  type="button"
-                  onClick={() => enterOverviewEra(activeOverviewTimeline, activeOverviewTimelineEra, overviewYear)}
-                >
-                  <MapPinned size={18} />
-                  {t.common.openPeriod}
-                </button>
-              </div>
-
-              <div className="overview-world-canvas" aria-label={t.common.roughWorldMap}>
-                <OverviewWorldMap />
-                {presentationMode === "collector" && (
-                  <>
-                    <div
-                      className="overview-map-archive-seal"
-                      aria-label={locale === "zh" ? "世界地图档案" : "World map archive"}
-                    >
-                      <BookOpen size={15} aria-hidden="true" />
-                      <span>
-                        <small>{locale === "zh" ? "寰宇坐标" : "World Coordinates"}</small>
-                        <strong>{formatHistoricalYear(activeOverviewSnapshotYear)}</strong>
-                      </span>
-                    </div>
-                    <div
-                      className="overview-atlas-guide"
-                      aria-label={locale === "zh" ? "多文明同年导览" : "Same-year civilization guide"}
-                    >
-                      <span className="overview-atlas-guide-title">
-                        <Compass size={17} aria-hidden="true" />
-                        <span>
-                          <small>{locale === "zh" ? "寰宇导览" : "World Guide"}</small>
-                          <strong>{locale === "zh" ? "多文明同年共览" : "Civilizations in Parallel"}</strong>
-                        </span>
-                      </span>
-                      <span className="overview-atlas-guide-stat">
-                        <small>{locale === "zh" ? "叙事区间" : "Narrative Range"}</small>
-                        <strong>
-                          {formatHistoricalYear(activeOverviewPeriod.startYear)}
-                          {" – "}
-                          {formatHistoricalYear(activeOverviewPeriod.endYear)}
-                        </strong>
-                      </span>
-                      <span className="overview-atlas-guide-stat">
-                        <small>{locale === "zh" ? "文明坐标" : "Civilization Anchors"}</small>
-                        <strong>
-                          {activeOverviewMapRegions.length}
-                          {locale === "zh" ? " 处" : ""}
-                        </strong>
-                      </span>
-                      <span className="overview-atlas-guide-stat">
-                        <small>{locale === "zh" ? "当前谱系" : "Current Thread"}</small>
-                        <strong>{activeOverviewTimeline?.label ?? (locale === "zh" ? "待考" : "Pending")}</strong>
-                      </span>
-                      <span className="overview-atlas-guide-note">
-                        {locale === "zh"
-                          ? "单击切换文明 · 双击进入详细时期"
-                          : "Click to switch · Double-click for detail"}
-                      </span>
-                    </div>
-                    <div
-                      className="overview-civilization-lineage"
-                      aria-label={locale === "zh" ? "当前文明谱系" : "Current civilization threads"}
-                    >
-                      <span className="overview-lineage-title">
-                        <Network size={14} aria-hidden="true" />
-                        {locale === "zh" ? "文明谱系" : "Civilization Threads"}
-                      </span>
-                      {activeOverviewMapRegions.map((region) => (
-                        <span
-                          className={`overview-lineage-item ${region.tier}`}
-                          key={`${region.timelineId}-lineage`}
-                          style={{ "--period-color": region.color } as React.CSSProperties}
-                          title={region.summary}
-                        >
-                          <i aria-hidden="true" />
-                          <b>{region.label}</b>
-                          <small>
-                            {secondaryTimelineParents[region.timelineId]
-                              ? locale === "zh"
-                                ? "关联谱系"
-                                : "Related"
-                              : region.tier === "core"
-                                ? locale === "zh"
-                                  ? "文明主脉"
-                                  : "Primary"
-                                : locale === "zh"
-                                  ? "背景谱系"
-                                  : "Context"}
-                          </small>
-                        </span>
-                      ))}
-                    </div>
-                  </>
-                )}
-                {activeOverviewMapRegions.map((region) => (
-                  <span
-                    className="overview-region-zone"
-                    key={`${region.timelineId}-${region.label}-zone`}
-                    style={getOverviewRegionZoneStyle(activeOverviewPeriod, region)}
-                    aria-hidden="true"
-                  />
-                ))}
-                {activeOverviewMapRegions.map((region, index) => (
-                  <button
-                    className={`overview-map-pin ${region.tier !== "core" ? "secondary" : ""}`}
-                    key={`${region.timelineId}-${region.label}`}
-                    style={
-                      {
-                        "--period-color": region.color,
-                        ...getOverviewRegionPosition(activeOverviewPeriod, region),
-                      } as React.CSSProperties
-                    }
-                    type="button"
-                    title={region.summary}
-                    aria-label={
-                      locale === "zh"
-                        ? `${index + 1}，${region.label}。单击切换文明，双击进入详细时期`
-                        : `${index + 1}, ${region.label}. Click to switch civilization, double-click for details`
-                    }
-                    onClick={() => setOverviewTimelineId(getPrimaryTimelineId(region.timelineId))}
-                    onDoubleClick={() => {
-                      const timeline = getOverviewRegionTimeline(getPrimaryTimelineId(region.timelineId));
-                      enterOverviewEra(timeline, getOverviewTimelineEra(timeline, overviewYear), overviewYear);
-                    }}
-                  >
-                    <span>{index + 1}</span>
-                    <strong aria-hidden="true">{region.label}</strong>
-                  </button>
-                ))}
-              </div>
-
-              <div className="overview-slider-card">
-                <div className="overview-year-readout">
-                  <CalendarDays size={19} aria-hidden="true" />
-                  <strong>{formatHistoricalYearWithEra(overviewYear)}</strong>
-                  <label className="overview-timeline-select">
-                    <span>时间条</span>
-                    <select
-                      aria-label="选择区域时间条"
-                      value={overviewTimelineId}
-                      onChange={(event) => setOverviewTimelineId(event.target.value)}
-                    >
-                      {overviewPrimaryTimelineOptions.map((timeline) => (
-                        <option key={timeline.id} value={timeline.id}>
-                          {timeline.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                </div>
-                <div className="overview-period-track">
-                  {activeOverviewTimeline?.eras
-                    .filter((era) => era.endYear >= overviewYearMin && era.startYear <= overviewYearMax)
-                    .map((era) => {
-                      const start = Math.max(era.startYear, overviewYearMin);
-                      const end = Math.min(era.endYear, overviewYearMax);
-                      const left = getOverviewYearPercent(start);
-                      const width = Math.max(0.4, getOverviewYearPercent(end) - left);
-                      const isActive = activeOverviewTimelineEra?.id === era.id;
-                      const formalRange = era.formalStartYear !== undefined || era.formalEndYear !== undefined
-                        ? `严格政权范围：${era.formalStartYear !== undefined ? formatHistoricalYear(era.formalStartYear) : "不适用"}-${era.formalEndYear !== undefined ? formatHistoricalYear(era.formalEndYear) : "不适用"}`
-                        : "严格政权范围：不适用";
-                      const tooltip = [
-                        `${era.title}`,
-                        `叙事阶段范围：${formatHistoricalYear(era.startYear)}-${formatHistoricalYear(era.endYear)}`,
-                        formalRange,
-                        era.sourceStartYear !== undefined ? `叙事/史书起点：${formatHistoricalYear(era.sourceStartYear)}` : "",
-                        era.keyCause ? `关键起因：${era.keyCause}` : "",
-                        era.keyClimax ? `高潮：${era.keyClimax}` : "",
-                        era.keyResult ? `结果：${era.keyResult}` : "",
-                        era.sources?.length ? `主要史书或资料：${era.sources.join("、")}` : "",
-                        era.summary ?? "",
-                      ].filter(Boolean).join("\n");
-                      return (
-                        <button
-                          className={`overview-period-band ${isActive ? "selected" : ""} ${era.status ?? "planned"}`}
-                          key={era.id}
-                          style={{ left: `${left}%`, width: `${width}%`, "--period-color": era.color } as React.CSSProperties}
-                          type="button"
-                          title={tooltip}
-                          onClick={() => focusOverviewTimelineEra(era)}
-                        >
-                          <span>{isActive ? era.title : ""}</span>
-                        </button>
-                      );
-                    })}
-                  {overviewGlobalAnchors
-                    .filter((anchor) => anchor.year >= overviewYearMin && anchor.year <= overviewYearMax)
-                    .map((anchor) => (
-                      <span
-                        className={`overview-global-anchor ${anchor.importance ?? "major"}`}
-                        key={anchor.id}
-                        style={{ left: `${getOverviewYearPercent(anchor.year)}%` } as React.CSSProperties}
-                        title={`${anchor.title} · ${formatHistoricalYear(anchor.year)}`}
-                      />
-                    ))}
-                  <span className="overview-current-year" style={{ left: `${getOverviewYearPercent(overviewYear)}%` }} />
-                </div>
-                <input
-                  aria-label={locale === "zh" ? "选择总览年份" : "Select overview year"}
-                  className="overview-range"
-                  type="range"
-                  min={overviewYearMin}
-                  max={overviewYearMax}
-                  step={1}
-                  value={overviewYear}
-                  onInput={(event) => setOverviewYear(Number(event.currentTarget.value))}
-                  onChange={(event) => setOverviewYear(Number(event.target.value))}
-                />
-                <div className="overview-range-labels">
-                  <span>前 900</span>
-                  <span>前 221</span>
-                  <span>184</span>
-                  <span>755</span>
-                  <span>1279</span>
-                  <span>1912</span>
-                </div>
-              </div>
-            </div>
-
-            <aside className="detail-panel overview-detail-panel" aria-label={locale === "zh" ? "总览相关信息" : "Overview related information"}>
-              <div className="region-detail overview-period-card" style={{ "--period-color": shellHistoricalTheme.accent } as React.CSSProperties}>
-                <div className="detail-eyebrow" style={{ color: shellHistoricalTheme.deep }}>
-                  <Info size={18} aria-hidden="true" />
-                  <span>{getPeriodStatusLabel(activeOverviewPeriod.status)}</span>
-                </div>
-                <h2>{activeOverviewPeriod.title}</h2>
-                <p>{activeOverviewPeriod.summary}</p>
-                <div className="overview-period-meta">
-                  <strong>{formatHistoricalYear(activeOverviewPeriod.startYear)}-{formatHistoricalYear(activeOverviewPeriod.endYear)}</strong>
-                  <small>{activeOverviewPeriod.focusRegions.filter((region) => region.tier === "core").map((region) => region.label).join(" / ")}</small>
-                </div>
-              </div>
-
-              {activeOverviewTimelineEra && (
-                <section className="detail-section overview-context-list">
-                  <h3>{activeOverviewTimeline?.label ?? "区域时间条"}</h3>
-                  <p>
-                    <strong>{activeOverviewTimelineEra.title}</strong>
-                    {" · "}
-                    {formatHistoricalYear(activeOverviewTimelineEra.startYear)}-{formatHistoricalYear(activeOverviewTimelineEra.endYear)}
-                  </p>
-                  <p>{activeOverviewTimelineEra.summary}</p>
-                  {(activeOverviewTimelineEra.formalStartYear !== undefined || activeOverviewTimelineEra.formalEndYear !== undefined) && (
-                    <p>
-                      严格政权范围：
-                      {activeOverviewTimelineEra.formalStartYear !== undefined ? formatHistoricalYear(activeOverviewTimelineEra.formalStartYear) : "不适用"}
-                      -
-                      {activeOverviewTimelineEra.formalEndYear !== undefined ? formatHistoricalYear(activeOverviewTimelineEra.formalEndYear) : "不适用"}
-                    </p>
-                  )}
-                </section>
-              )}
-
-              <section className="detail-section overview-snapshot-list">
-                <h3>{t.common.snapshotYears}</h3>
-                <div>
-                  {activeOverviewPeriod.snapshotYears
-                    .filter((snapshotYear) => snapshotYear >= overviewYearMin && snapshotYear <= overviewYearMax)
-                    .map((snapshotYear) => (
-                      <button
-                        className={snapshotYear === activeOverviewSnapshotYear ? "selected" : ""}
-                        key={`${activeOverviewPeriod.id}-${snapshotYear}`}
-                        type="button"
-                        onClick={() => setOverviewYear(snapshotYear)}
-                        onDoubleClick={() => enterOverviewEra(activeOverviewTimeline, activeOverviewTimelineEra, snapshotYear)}
-                      >
-                        {formatHistoricalYear(snapshotYear)}
-                      </button>
-                    ))}
-                </div>
-              </section>
-
-              <section className="detail-section overview-context-list">
-                <h3>{t.common.contextNotes}</h3>
-                {activeOverviewPeriod.context.map((contextItem, index) => (
-                  <p key={`${activeOverviewPeriod.id}-context-${index}`}>{contextItem}</p>
-                ))}
-              </section>
-            </aside>
-          </section>
+          <WorldOverview locale={locale} status={overviewDataStatus} year={overviewYear} min={overviewYearMin} max={overviewYearMax}
+            period={activeOverviewPeriod} periods={overviewPeriods} timelines={overviewRegionTimelines} anchors={overviewGlobalAnchors}
+            timelineId={overviewTimelineId} geography={overviewGeography} position={timeline => overviewPin(activeOverviewPeriod, timeline)}
+            hasMap={hasOverviewMap} onSelectYear={setOverviewYear} onSelectRegion={setOverviewTimelineId}
+            onSelectEra={focusOverviewTimelineEra} onMap={openRegionFromNav} onTopic={() => openHome(false)}
+            onCompare={(timeline, era) => { window.scrollTo(0, 0); enterOverviewEra(timeline, era, overviewYear); }} />
         ) : page === "learning" ? (
           <section className="learning-stage" aria-label={locale === "zh" ? "190-310 学习模式" : "190-310 learning mode"}>
             <div className="learning-hero">
