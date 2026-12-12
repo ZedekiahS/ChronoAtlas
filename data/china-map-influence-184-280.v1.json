@@ -1,0 +1,859 @@
+{
+  "description": "汉末三国势力图补充着色。与 215–219 年首批记录合用。年初势力只表示变动前的推定归属，名义管辖、交界和交战都不写入整郡实控。",
+  "records": [
+    {
+      "featureIds": ["新城郡"],
+      "startYear": 184, "endYear": 189,
+      "controllers": ["东汉"], "basis": "名义管辖",
+      "note": "图中的新城郡借后世郡界定位。《后汉书·郡国志》把房陵县列在汉中郡下，《华阳国志》也记新城的前身是房陵县。底色按东汉旧县的行政隶属推定，未确定当地驻军。",
+      "sourceIds": ["m208-h113", "m208-hyh"]
+    },
+    {
+      "featureIds": ["合浦郡", "交趾郡"],
+      "startYear": 184, "endYear": 184,
+      "controllers": ["东汉"], "basis": "名义管辖",
+      "note": "交阯刺史和合浦太守被扣，朝廷改派贾琮整顿吏治。按汉廷任官标出辖区，不能确定屯兵控制了哪些县。",
+      "sourceIds": ["han-audit-jia"]
+    },
+    {
+      "featureIds": ["汝南郡", "巨鹿郡"],
+      "startYear": 184, "endYear": 184,
+      "controllers": ["东汉"], "basis": "年初势力",
+      "note": "年初按东汉郡县标色。黄巾军一度在当地起兵，汉军随后进讨，各支部众活动的地点与时间见下方记载。",
+      "sourceIds": ["han-audit-fu", "han-audit-ling"]
+    },
+    {
+      "featureIds": ["桂阳郡"],
+      "startYear": 187, "endYear": 187,
+      "controllers": ["东汉"], "basis": "名义管辖",
+      "note": "观鹄进攻桂阳，长沙太守孙坚出兵将他击败。按汉廷郡县建制保留东汉底色，未见观鹄接管全郡的记载。",
+      "sourceIds": ["han-audit-g4", "han-audit-ling"]
+    },
+    {
+      "featureIds": ["燕国"],
+      "startYear": 187, "endYear": 187,
+      "controllers": ["东汉"], "basis": "名义管辖",
+      "note": "幽州州治在蓟。张纯、张举袭击城郊，未见州治失守的确切记载，按原州府隶属着色。",
+      "sourceIds": ["han-audit-g5", "han-audit-ling", "han-audit-yv"]
+    },
+    {
+      "featureIds": ["辽西郡"],
+      "startYear": 187, "endYear": 187,
+      "controllers": ["东汉"], "basis": "年初势力",
+      "note": "按汉廷原有的辽西郡标出年初范围。张纯等起兵后曾以肥如为营，郡内其余地方的分界不明。",
+      "sourceIds": ["han-audit-g5", "han-audit-ling", "han-audit-yv"]
+    },
+    {
+      "featureIds": ["辽东郡", "右北平郡"],
+      "startYear": 187, "endYear": 187,
+      "controllers": ["东汉"], "basis": "年初势力",
+      "note": "张纯、张举起兵前有汉廷所任郡守。太守遇害后由谁接掌各县，史书没有详述。",
+      "sourceIds": ["han-audit-g5", "han-audit-ling", "han-audit-yv"]
+    },
+    {
+      "featureIds": ["京兆郡"],
+      "startYear": 190, "endYear": 190,
+      "controllers": ["东汉"], "basis": "年初势力",
+      "note": "年初长安在东汉京兆尹辖内。董卓随后迫使献帝迁都长安，朝廷与军队驻地一度分处两地。",
+      "sourceIds": ["han-audit-g1", "han-audit-wu", "han-audit-xian"]
+    },
+    {
+      "featureIds": ["任城郡", "东平国", "济北国"],
+      "startYear": 192, "endYear": 192,
+      "controllers": ["刘岱"], "basis": "年初势力",
+      "note": "按刘岱任兖州刺史时的州辖范围推定。青州黄巾进入兖州，刘岱战死，州吏迎曹操领州，各县接管时间不一。",
+      "sourceIds": ["ytc-bao", "ytc-wu"]
+    },
+    {
+      "featureIds": ["弘农郡"],
+      "startYear": 192, "endYear": 192,
+      "controllers": ["董卓"], "basis": "年初势力",
+      "note": "董卓部将牛辅起初屯兵陕县，董卓、牛辅死后军队重新集结。底色只据陕县一带推定。",
+      "sourceIds": ["han-audit-dong"]
+    },
+    {
+      "featureIds": ["南阳郡"],
+      "startYear": 193, "endYear": 193,
+      "controllers": ["袁术"], "basis": "年初势力",
+      "note": "袁术受刘表进逼，从南阳北上，战败后转往九江。按其离开前的据地标色，各县交接未详。",
+      "sourceIds": ["han-audit-dong", "han-audit-wu"]
+    },
+    {
+      "featureIds": ["陈留国"],
+      "startYear": 194, "endYear": 194,
+      "controllers": ["张邈"], "basis": "年初势力",
+      "note": "张邈任陈留太守，曾与曹操合作。后来他与陈宫迎吕布入兖州，图中取年初郡府所代表的势力。",
+      "sourceIds": ["han-audit-bu", "han-audit-wu"]
+    },
+    {
+      "featureIds": ["东郡"],
+      "startYear": 194, "endYear": 194,
+      "controllers": ["曹操", "吕布"], "basis": "交战区域",
+      "note": "曹操一方守范县、东阿等地，吕布一方与曹军相持于濮阳。两色只表示双方都有军事活动，驻防范围难以逐县划开。",
+      "sourceIds": ["han-audit-bu", "han-audit-g3", "han-audit-wu"]
+    },
+    {
+      "featureIds": ["广汉郡"],
+      "startYear": 194, "endYear": 194,
+      "controllers": ["刘焉"], "basis": "年初势力",
+      "note": "绵竹原为刘焉州治。州府迁至成都，刘焉病死后由刘璋继领益州。",
+      "sourceIds": ["han-audit-h61", "han-audit-liu"]
+    },
+    {
+      "featureIds": ["山阳郡"],
+      "startYear": 195, "endYear": 195,
+      "controllers": ["吕布"], "basis": "势力范围",
+      "note": "据薛兰、李封驻守钜野推定吕布军败退前的范围。曹军随后击破守军，邻县归属不能由钜野一地推定。",
+      "sourceIds": ["han-audit-g3", "han-audit-wu"]
+    },
+    {
+      "featureIds": ["弘农郡"],
+      "startYear": 195, "endYear": 195,
+      "controllers": ["张济"], "basis": "势力范围",
+      "note": "按献帝东返前张济驻陕的记载标色。后来护驾各军和追兵在郡内交战，战线随之移动。",
+      "sourceIds": ["han-audit-dong", "han-audit-h61", "han-audit-xian"]
+    },
+    {
+      "featureIds": ["京兆郡"],
+      "startYear": 195, "endYear": 195,
+      "controllers": ["李傕郭汜"], "basis": "年初势力",
+      "note": "年初李傕、郭汜控制长安朝廷。二人随后各率部众交战，献帝东行后城内外局势分化。",
+      "sourceIds": ["han-audit-dong", "han-audit-xian"]
+    },
+    {
+      "featureIds": ["南阳郡"],
+      "startYear": 196, "endYear": 196,
+      "controllers": ["刘表", "张绣"], "basis": "势力范围",
+      "note": "张济入南阳后战死，张绣接领部众，与刘表联合。两色表示州府与当地独立军队的影响，不能据此划界。",
+      "sourceIds": ["han-audit-hou", "han-audit-wu"]
+    },
+    {
+      "featureIds": ["陈郡"],
+      "startYear": 197, "endYear": 197,
+      "controllers": ["东汉"], "basis": "年初势力",
+      "note": "陈王刘宠与国相骆俊曾合兵保境。按东汉陈国年初的名义归属标色，二人遇刺后各县继任守方未详。",
+      "sourceIds": ["han-audit-chen", "han-audit-xian"]
+    },
+    {
+      "featureIds": ["河内郡"],
+      "startYear": 198, "endYear": 198,
+      "controllers": ["张杨"], "basis": "年初势力",
+      "note": "河内太守张杨起初统兵在郡，冬季先后发生杨丑杀张杨、眭固杀杨丑之事。部众易主的经过见下方。",
+      "sourceIds": ["han-audit-hou", "han-audit-xian"]
+    },
+    {
+      "featureIds": ["淮南郡"],
+      "startYear": 199, "endYear": 199,
+      "controllers": ["袁术"], "basis": "年初势力",
+      "note": "袁术年初尚在淮南，夏季北走未成而死。其部下分投各方，不能把年初底色理解为全年归属。",
+      "sourceIds": ["han-audit-dong", "han-audit-jian", "han-audit-wu"]
+    },
+    {
+      "featureIds": ["会稽郡", "吴郡", "毗陵典农校尉", "丹阳郡", "豫章郡"],
+      "startYear": 200, "endYear": 200,
+      "controllers": ["孙策"], "basis": "年初势力",
+      "note": "孙策在江东已有据点，去世后孙权接领其众。按孙策原辖范围推定年初归属，部分山地尚未归附。",
+      "sourceIds": ["han-audit-jian", "han-audit-lu", "han-audit-master"]
+    },
+    {
+      "featureIds": ["庐江郡"],
+      "startYear": 200, "endYear": 200,
+      "controllers": ["孙策"], "basis": "年初势力",
+      "note": "孙策上年取得皖城。南片以皖城为据标示年初范围，孙权随后承接孙策部众。庐江北片六县一带另考。",
+      "sourceIds": ["han-audit-jian", "han-audit-lu", "han-audit-master"]
+    },
+    {
+      "featureIds": ["上党郡"],
+      "startYear": 204, "endYear": 204,
+      "controllers": ["高干"], "basis": "年初势力",
+      "note": "高干受袁绍任命治理并州。曹操攻克邺城后高干归降，仍领州事。州牧隶属变化不能确定各县守军的更替。",
+      "sourceIds": ["han-audit-wu"]
+    },
+    {
+      "featureIds": ["临川郡"],
+      "startYear": 208, "endYear": 209,
+      "controllers": ["孙吴"], "basis": "名义管辖",
+      "note": "南城、临汝当时属豫章郡。孙权接掌江东时已经领有豫章，故按郡府隶属推定两县一带的底色。豫章东部仍有自行活动的部众，临川郡是后来的建置。",
+      "sourceIds": ["m209-fdnancheng", "se-linru", "wl-sgz-wuzhu", "se-heqi"]
+    },
+    {
+      "featureIds": ["乐平郡"],
+      "startYear": 208, "endYear": 209,
+      "controllers": ["曹操"], "basis": "势力范围",
+      "note": "上艾、沾县分属汉代常山、上党。张辽经略赵、常山，曹操平定壶关后又以梁习治并州。两侧郡府均在曹操一方，太行山中各县的驻守仍待考。",
+      "sourceIds": ["m208-h110", "m208-h113", "n209-zhangliao", "m208-w1", "m208-w15"]
+    },
+    {
+      "featureIds": ["南乡郡"],
+      "startYear": 208, "endYear": 208,
+      "controllers": ["刘表"], "basis": "年初势力",
+      "note": "以筑阳等旧县所在的荆州辖区推定年初范围。曹操南下后析置南乡郡，设郡与接管各县的次序未详。",
+      "sourceIds": ["m208-h112", "m208-j15", "review-zhuyang", "sgz01"]
+    },
+    {
+      "featureIds": ["江夏郡-补片"],
+      "startYear": 208, "endYear": 208,
+      "controllers": ["刘表"], "basis": "年初势力",
+      "note": "按刘表任黄祖为江夏太守时的名义辖区标色。黄祖败亡后刘琦领郡，随后曹操任用文聘，北部所辖各县并不明晰。",
+      "sourceIds": ["f208-w55", "m208-w47", "rc219-jing-wenpin", "se-kongming", "slider-shu-xianzhu"]
+    },
+    {
+      "featureIds": ["雁门郡"],
+      "startYear": 208, "endYear": 209,
+      "controllers": ["曹操"], "basis": "名义管辖",
+      "note": "梁习受曹操任命治理并州，阴馆、广武、繁畤为汉代并州雁门旧县。底色只表示郡县的名义隶属，各部众活动范围另考。",
+      "sourceIds": ["m208-h113", "m208-w15", "n209-fanzhi", "n209-guangwu", "n209-yinguan"]
+    },
+    {
+      "featureIds": ["西河郡"],
+      "startYear": 208, "endYear": 209,
+      "controllers": ["曹操"], "basis": "名义管辖",
+      "note": "梁习治理并州，兹氏、界休等旧县可按州府名义辖区标色。西河郡曾内迁，离石及边地各部的实际归附另考。",
+      "sourceIds": ["m208-h113", "m208-sq6", "m208-w15", "n209-jiexiu", "n209-zishi"]
+    },
+    {
+      "featureIds": ["建宁郡"],
+      "startYear": 208, "endYear": 212,
+      "controllers": ["刘璋"], "basis": "名义管辖",
+      "note": "滇池一带属汉代益州郡。刘璋曾任命董和为益州太守，按郡府隶属推定。董和到任的具体年份未载。",
+      "sourceIds": ["sw-review-dianchi", "sw-review-donghe", "sw-review-lihuilvkai"]
+    },
+    {
+      "featureIds": ["江夏郡"],
+      "startYear": 209, "endYear": 214,
+      "controllers": ["孙吴"], "basis": "势力范围",
+      "note": "赤壁战后，程普受孙权任命领江夏太守，治沙羡，孙皎随后督夏口。底色只表示南片沿江地区。北面文聘的驻防另计。",
+      "sourceIds": ["rc219-jing-chengpu", "rc219-jing-shaxian", "jing-sunjiao-xiakou", "rc219-jing-wenpin"]
+    },
+    {
+      "featureIds": ["江夏郡-补片"],
+      "startYear": 209, "endYear": 214,
+      "controllers": ["曹操", "孙吴"], "basis": "交界地带",
+      "note": "文聘替曹操守江夏北境。安陆有属孙氏江夏的考证，石阳故址又有不同说法。两色标示接壤区域，不划定两军的防线。",
+      "sourceIds": ["rc219-jing-wenpin", "rc219-jing-chengpu", "rc219-jing-anlu", "rc219-jing-shiyang"]
+    },
+    {
+      "featureIds": ["长沙郡"],
+      "startYear": 210, "endYear": 210,
+      "controllers": ["蜀汉", "孙吴"], "basis": "交界地带",
+      "note": "长沙治所临湘在刘备一方，孙权拆分汉昌郡后，刘阳等地另属孙氏。地图的一块地横跨两边。",
+      "sourceIds": ["m208-w47", "rc219-jing-liaoli", "rc219-jing-linxiang", "rc219-jing-liuyang", "rc219-jing-zhouyu", "slider-shu-xianzhu"]
+    },
+    {
+      "featureIds": ["南郡"],
+      "startYear": 210, "endYear": 210,
+      "controllers": ["孙吴", "蜀汉"], "basis": "势力范围",
+      "note": "周瑜屯江陵，刘备在江南岸的公安驻军。后来孙权同意借地给刘备，交接时间没有精确到月。",
+      "sourceIds": ["rc219-jing-chengpu", "rc219-jing-tongjian66"]
+    },
+    {
+      "featureIds": ["京兆郡"],
+      "startYear": 211, "endYear": 211,
+      "controllers": ["曹操"], "basis": "名义管辖",
+      "note": "钟繇曾受曹操之命在长安督理关中。本年马超、韩遂等起兵，双方相持，曹操入秋后在渭南取胜。底色按长安官署的隶属推定，潼关、渭南一带的战线随战事移动。",
+      "sourceIds": ["han-audit-chang", "han-audit-wu"]
+    },
+    {
+      "featureIds": ["梓潼郡"],
+      "startYear": 211, "endYear": 211,
+      "controllers": ["刘璋", "蜀汉"], "basis": "势力范围",
+      "note": "刘璋仍领益州，刘备受邀入蜀后领白水军、驻葭萌。两色表示州府和客军并存，当年尚未决裂。",
+      "sourceIds": ["m208-hyh", "review-huayang-liuzhang", "slider-shu-xianzhu", "sw-review-wanglian"]
+    },
+    {
+      "featureIds": ["梓潼郡"],
+      "startYear": 212, "endYear": 212,
+      "controllers": ["刘璋", "蜀汉"], "basis": "交战区域",
+      "note": "刘备与刘璋决裂后，刘备军南下，梓潼令王连仍守城。两书记载的出兵年份有别，不能据此划出控制线。",
+      "sourceIds": ["m208-hyh", "review-huayang-liuzhang", "slider-shu-xianzhu", "sw-review-wanglian"]
+    },
+    {
+      "featureIds": ["朱提郡"],
+      "startYear": 213, "endYear": 213,
+      "controllers": ["刘璋"], "basis": "名义管辖",
+      "note": "朱提县当时属犍为属国。刘璋仍领益州牧，刘备平定成都后邓方才出任犍为属国都尉。这里依益州旧制推定名义辖区，当年主官和当地各部的实际归附未明。",
+      "sourceIds": ["sw-review-zhuti", "wl-sgz-liuyan", "rc219-dengfang", "m208-hyn"]
+    },
+    {
+      "featureIds": ["梓潼郡"],
+      "startYear": 213, "endYear": 213,
+      "controllers": ["蜀汉", "刘璋"], "basis": "交战区域",
+      "note": "霍峻替刘备守住葭萌，刘璋军围城未克。两方在涪城附近也有交战，不能把围城记成换手。",
+      "sourceIds": ["m208-hyh", "review-huayang-liuzhang", "slider-shu-huojun"]
+    },
+    {
+      "featureIds": ["涪陵郡"],
+      "startYear": 215, "endYear": 215,
+      "controllers": ["蜀汉"], "basis": "名义管辖",
+      "note": "刘备在 214 年平定成都、领益州牧。涪陵一带原有刘璋所置属国，216 年又见刘备一方调整县制的记载。依前后建置推定 215 年属刘备名义辖区，当地交接日期和各县守方未详。",
+      "sourceIds": ["slider-shu-xianzhu", "rc219-huanyu-120", "sw-review-fuling", "m208-hyb"]
+    },
+    {
+      "featureIds": ["湘东郡"],
+      "startYear": 215, "endYear": 215,
+      "controllers": ["蜀汉"], "basis": "年初势力",
+      "note": "酃、茶陵原属长沙，年初按刘备一方推定。吕蒙进兵后，孙刘议和将长沙划给孙权，两县的交接日期未详。",
+      "sourceIds": ["m208-w47", "se-chaling", "se-ling", "slider-shu-xianzhu"]
+    },
+    {
+      "featureIds": ["衡阳郡"],
+      "startYear": 215, "endYear": 215,
+      "controllers": ["蜀汉", "孙吴"], "basis": "交界地带",
+      "note": "孙刘议和后，湘乡随零陵在刘备一方，湘南随长沙在孙权一方。两地在同一地块内。",
+      "sourceIds": ["m208-w47", "se-xiangnan", "se-xiangxiang", "slider-shu-xianzhu"]
+    },
+    {
+      "featureIds": ["上庸郡"],
+      "startYear": 215, "endYear": 215,
+      "controllers": ["曹操"], "basis": "名义管辖",
+      "note": "秋季曹操在锡、上庸置都尉，申耽也曾获任。底色只表示设官后的名义范围，地方部众仍有自己的首领。",
+      "sourceIds": ["m208-w1", "m208-w40"]
+    },
+    {
+      "featureIds": ["魏兴郡"],
+      "startYear": 215, "endYear": 215,
+      "controllers": ["曹操"], "basis": "名义管辖",
+      "note": "曹操取得南郑后，分西城、安阳置西城郡。按设官后推定名义辖区，西城当时的具体守将未详。",
+      "sourceIds": ["m208-hyh", "m208-w1"]
+    },
+    {
+      "featureIds": ["巴西郡"],
+      "startYear": 215, "endYear": 215,
+      "controllers": ["蜀汉", "曹操"], "basis": "交战区域",
+      "note": "张飞、杜濩分别受刘备、曹操任命为巴西太守。曹刘两军在宕渠等地交锋，各自的任命不能证明整郡归属。",
+      "sourceIds": ["m208-w1", "rc219-hy-six", "rc219-zhang-zhao"]
+    },
+    {
+      "featureIds": ["武都郡"],
+      "startYear": 215, "endYear": 215,
+      "controllers": ["曹操"], "basis": "势力范围",
+      "note": "据曹军进入河池、苏则安抚下辨附近部众，推定曹操在郡治一带的影响。山地各部并未同时归附。",
+      "sourceIds": ["m208-hyh", "m208-w1", "rc219-suze"]
+    },
+    {
+      "featureIds": ["鄱阳郡"],
+      "startYear": 216, "endYear": 216,
+      "controllers": ["孙吴"], "basis": "势力范围",
+      "note": "尤突受曹操印绶起兵，孙权部将贺齐、陆逊将其击败。底色按孙权一方的势力范围推定，尤突在鄱阳控制过哪些县邑未详。",
+      "sourceIds": ["se-heqi"]
+    },
+    {
+      "featureIds": ["零陵郡", "武陵郡"],
+      "startYear": 219, "endYear": 219,
+      "controllers": ["蜀汉"], "basis": "年初势力",
+      "note": "215 年和议后归刘备。孙权军在本年冬季攻取荆州要地，原属刘备的郡县先后转隶，各县交接日未详。",
+      "sourceIds": ["m208-w47", "slider-shu-xianzhu", "rc219-hy-six", "rc219-jing-panjun"]
+    },
+    {
+      "featureIds": ["衡阳郡"],
+      "startYear": 219, "endYear": 219,
+      "controllers": ["孙吴", "蜀汉"], "basis": "交界地带",
+      "note": "年初湘南在孙权一侧，湘乡在刘备一侧。孙权夺取江陵后，零陵属县的交接次序不详。",
+      "sourceIds": ["m208-w47", "rc219-hy-six", "se-xiangnan", "se-xiangxiang", "slider-shu-xianzhu"]
+    },
+    {
+      "featureIds": ["南乡郡"],
+      "startYear": 219, "endYear": 219,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "南乡太守傅方原属曹操。傅方后来归降关羽，未见郡城和全郡守军随之换手的明确记载。",
+      "sourceIds": ["rc219-tongjian68"]
+    },
+    {
+      "featureIds": ["魏兴郡"],
+      "startYear": 219, "endYear": 219,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "西城郡由曹操分置，年初按原辖区标色。申耽投降刘备后，刘备改任申仪为西城太守。",
+      "sourceIds": ["m208-hyh", "m208-w1", "m208-w40"]
+    },
+    {
+      "featureIds": ["南阳郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "曹仁在 219 年正月攻破侯音据守的宛城。220 年初按曹操一方标色，曹丕正月继魏王，十月受禅建魏。",
+      "sourceIds": ["a3-w2", "m208-w1", "rc219-jing-caoren"]
+    },
+    {
+      "featureIds": ["琅琊国", "东莞郡", "城阳郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "曹操曾把青、徐部分郡县交由臧霸等人治理。年初按曹操一方的名义辖区标色，曹丕继魏王后又受禅称帝。当地兵众仍有各自的统领。",
+      "sourceIds": ["a3-w2", "wl-sgz-zangba"]
+    },
+    {
+      "featureIds": ["东莱郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "据前后底图推定东莱年初仍在曹操势力范围内。曹丕正月继魏王，十月称帝。东莱各县当年的守备未详。",
+      "sourceIds": ["a3-w2"]
+    },
+    {
+      "featureIds": [
+        "淮南郡", "汝南郡", "谯郡", "陈郡", "梁国", "颍川郡", "陈留国", "沛国",
+        "济阴郡", "东郡", "任城郡", "山阳郡", "东平国", "鲁郡", "济北国", "泰山郡",
+        "广陵郡", "下邳郡", "彭城国", "东海国", "北海国", "齐国", "济南国", "乐陵国",
+        "平原郡", "乐安郡", "清河郡", "渤海郡", "河间郡", "安平郡", "巨鹿郡", "魏郡",
+        "赵国", "常山郡", "中山国", "太原郡", "上党郡", "河内郡", "河南尹", "弘农郡",
+        "河东郡", "京兆郡", "冯翊郡", "扶风郡"
+      ],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "年初按曹操势力范围标色。曹操正月去世，曹丕继为魏王，十月受汉献帝禅让称帝。只据政权承继推定归属，各县当年守备另考。",
+      "sourceIds": ["a3-w2"]
+    },
+    {
+      "featureIds": ["阳平郡", "广平郡", "平阳郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "图中借后设郡名定位。年初按旧县所在的曹操势力范围标色，正月曹丕继魏王，十月受禅建魏。",
+      "sourceIds": ["m208-w1", "m208-w2"]
+    },
+    {
+      "featureIds": ["新城郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["蜀汉"], "basis": "年初势力",
+      "note": "219 年刘备命孟达攻取房陵。220 年初孟达和刘封仍受刘备节制，后来孟达降魏，魏合房陵等三郡为新城。各县交接时间未详。",
+      "sourceIds": ["jy229-xiahoushang", "m208-w40", "m208-w2"]
+    },
+    {
+      "featureIds": ["抚夷护军"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "当时这里是云阳旧县地，年初按三辅的曹操势力范围标色，随曹丕受禅归魏。抚夷护军是后来才设置的军府。",
+      "sourceIds": ["a3-w2", "han-audit-g1", "wl-sgz-wudi", "yuanhe-yunyang"]
+    },
+    {
+      "featureIds": ["西平郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "麴演在曹操去世后起兵，苏则先后出兵应对。年初按曹操一方标色，麴演活动时所据城邑未详。",
+      "sourceIds": ["hexi-su", "hexi-wen"]
+    },
+    {
+      "featureIds": ["武威郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "武威太守毋丘兴向金城求援，苏则率军平乱。年初按曹操一方的郡府标色，当地各部的活动范围另考。",
+      "sourceIds": ["hexi-su", "hexi-wen", "hexi-zhang"]
+    },
+    {
+      "featureIds": ["武都郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "杨阜已把武都郡治迁往小槐里，故道、河池一带仅按曹氏年初的名义辖区推定。杨仆率部归附见于七月，旧郡各县的驻军未详。",
+      "sourceIds": ["m208-w2", "rc219-yangfu", "sw-review-houzhu", "w229-fengzhou"]
+    },
+    {
+      "featureIds": ["阴平郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "《晋书·地理志》将阴平列入曹操时期所置诸郡，刘备此前争取此地未成。年初仅按曹氏名义辖区标色，山地各部实际归附未详。",
+      "sourceIds": ["m208-hyh", "m208-j14", "m208-w2", "w229-counties"]
+    },
+    {
+      "featureIds": ["庐江郡-补片"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "据魏初六县属庐江及后来吴军进攻六安的记载，推定北部六县一带年初属于曹操势力范围。孙权已攻取的皖城在南片。",
+      "sourceIds": ["a3-sjs", "a3-u47", "a3-w2", "wl-sgz-wuzhu"]
+    },
+    {
+      "featureIds": ["江夏郡-补片"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操", "孙吴"], "basis": "交界地带",
+      "note": "年初文聘守江夏，曹丕继魏王后受禅。石阳、安陆的具体分界尚有争议，以曹、孙两方示意。",
+      "sourceIds": ["a3-w2", "rc219-jing-wenpin", "rc219-jing-shiyang", "rc219-jing-anlu"]
+    },
+    {
+      "featureIds": ["昌黎郡"],
+      "startYear": 220, "endYear": 237,
+      "controllers": ["公孙氏"], "basis": "名义管辖",
+      "note": "昌黎、宾徒原是汉代辽东属国旧县。依洪亮吉的考订标为辽东公孙氏名义辖区。附近还有莫护跋等部众活动，不据此断定已有同名郡或全境驻军。",
+      "sourceIds": ["m208-h113", "n238-hong", "n238-murong"]
+    },
+    {
+      "featureIds": ["越嶲郡"],
+      "startYear": 220, "endYear": 222,
+      "controllers": ["蜀汉"], "basis": "名义管辖",
+      "note": "按庲降都督统摄南中的职权推定。高定自有部众，能独立用兵，尚难判断郡府实际管到何处。",
+      "sourceIds": ["rc219-dengfang", "sw-review-lihuilvkai", "slider-shu-liyan", "m208-hyn"]
+    },
+    {
+      "featureIds": ["安丰郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "安丰、蓼在汉庐江郡北部。由魏初阳泉为庐江郡治的考证回推，年初或在曹氏势力范围内。推断较弱，不代表已有安丰郡及各县驻军。",
+      "sourceIds": ["a3-sjs", "n209-anfen", "n209-liao", "a3-w2"]
+    },
+    {
+      "featureIds": ["弋阳郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "田豫任弋阳太守的记载在随曹彰出征之前。按曹氏设官推定年初辖区，建郡时间和西阳一带分界仍有争议。",
+      "sourceIds": ["n209-tianyu", "m208-w1", "n209-xiyang", "a3-w2"]
+    },
+    {
+      "featureIds": ["乐平郡", "雁门郡", "新兴郡", "西河郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "据曹操平定高干后任用梁习治理并州、魏初复置并州等记载，推定年初属曹氏。曹丕继魏王、受禅，郡县建置与各部实际归属另计。",
+      "sourceIds": ["wl-sgz-wudi", "m208-w15", "a3-w2"]
+    },
+    {
+      "featureIds": ["代郡", "上谷郡", "燕国", "范阳郡", "渔阳郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "曹操接收幽州后，曹彰在 218 年率军平定代郡之乱。按幽州旧辖推定年初在曹氏势力范围内，曹丕受禅后归魏。边地各部另考。",
+      "sourceIds": ["wl-sgz-wudi", "n209-tianyu", "a3-w2"]
+    },
+    {
+      "featureIds": ["辽西郡", "右北平郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "曹操北征乌桓后，辽西、右北平一带归入曹氏势力范围。按旧郡名义隶属标示年初情形，不涵盖各部众的实际活动区域。",
+      "sourceIds": ["wl-sgz-wudi", "wl-sgz-wuhuan", "a3-w2"]
+    },
+    {
+      "featureIds": ["广魏郡", "天水郡", "南安郡", "陇西郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "夏侯渊平定陇右后，汉阳、陇西一带在曹氏辖下。按旧县位置推定年初范围，后设郡名只用于定位。河西起兵不等于陇右各郡同时失守。",
+      "sourceIds": ["wl-sgz-xiahouyuan", "hexi-zhang", "a3-w2"]
+    },
+    {
+      "featureIds": ["安定郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "曹操征安定、杨秋投降后，当地进入曹氏势力范围。年初按原辖区标色，曹丕继魏王后受禅称帝。",
+      "sourceIds": ["wl-sgz-wudi", "a3-w2"]
+    },
+    {
+      "featureIds": ["金城郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "苏则为曹氏金城太守。曹操去世后河西诸部起兵，苏则在金城组织兵力，按其郡府归属标示年初势力。",
+      "sourceIds": ["rc219-suze", "hexi-su", "hexi-wen"]
+    },
+    {
+      "featureIds": ["南乡郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "上年傅方归降关羽，但徐晃解围后关羽退兵。按曹氏在南阳西部的设郡与政权承继推定年初辖区，傅方投降不能代表各县一同归降。",
+      "sourceIds": ["rc219-tongjian68", "m208-j15", "a3-w2"]
+    },
+    {
+      "featureIds": ["江夏郡-补片"],
+      "startYear": 221, "endYear": 225,
+      "controllers": ["曹魏", "孙吴"], "basis": "交界地带",
+      "note": "文聘为魏守江夏，安陆另有属孙氏的考证。石阳故址及安陆何时改属均未定，底色只表示两方在此接壤。",
+      "sourceIds": ["rc219-jing-wenpin", "rc219-jing-shiyang", "rc219-jing-anlu"]
+    },
+    {
+      "featureIds": ["武陵郡"],
+      "startYear": 222, "endYear": 222,
+      "controllers": ["孙吴", "蜀汉"], "basis": "势力范围",
+      "note": "郡府原在吴方。马良联络五溪首领，有部众接受蜀汉印号，猇亭战后局势再变。各溪归附时间不能一概而论。",
+      "sourceIds": ["m208-w47", "rc219-jing-luxun", "slider-shu-xianzhu"]
+    },
+    {
+      "featureIds": ["建平郡"],
+      "startYear": 222, "endYear": 222,
+      "controllers": ["蜀汉", "孙吴"], "basis": "交战区域",
+      "note": "蜀军起初集结在秭归，战败后沿江向鱼复退却，吴军追击。双色只示这段战区，不代表一条固定边界。",
+      "sourceIds": ["rc219-jing-luxun", "slider-shu-xianzhu"]
+    },
+    {
+      "featureIds": ["汉嘉郡"],
+      "startYear": 223, "endYear": 223,
+      "controllers": ["蜀汉"], "basis": "名义管辖",
+      "note": "黄元率汉嘉部众起兵，三月兵败被捕。按蜀汉对郡府的名义管辖标色，年初黄元仍然抗命。",
+      "sourceIds": ["s225-zhangyi", "slider-shu-xianzhu"]
+    },
+    {
+      "featureIds": ["兴古郡"],
+      "startYear": 225, "endYear": 225,
+      "controllers": ["蜀汉"], "basis": "名义管辖",
+      "note": "按南征后新置的兴古郡标色，郡治在宛温。年初尚未置郡，地方首领归附时间不一。",
+      "sourceIds": ["m208-hyn", "s225-qielan", "s225-tanfeng", "sw-review-houzhu", "sw-review-wanwen"]
+    },
+    {
+      "featureIds": ["越嶲郡"],
+      "startYear": 225, "endYear": 225,
+      "controllers": ["南中叛军"], "basis": "年初势力",
+      "note": "据高定在旄牛、定笮、卑水设垒推定年初范围。诸葛亮南征击败高定，各地恢复管辖的日期未详。",
+      "sourceIds": ["m208-hyn", "s225-mazhong", "sw-review-houzhu", "sw-review-lihuilvkai"]
+    },
+    {
+      "featureIds": ["云南郡"],
+      "startYear": 225, "endYear": 225,
+      "controllers": ["蜀汉"], "basis": "名义管辖",
+      "note": "按南征后蜀汉设云南郡、任吕凯为太守标色。年初这些旧县分属数郡，不能视作全年同一辖区。",
+      "sourceIds": ["m208-fdyc", "m208-hyn", "s225-longdong", "s225-ye-yu", "sw-review-houzhu", "sw-review-lihuilvkai", "sw-review-yunnan"]
+    },
+    {
+      "featureIds": ["九真郡"],
+      "startYear": 226, "endYear": 226,
+      "controllers": ["孙吴"], "basis": "名义管辖",
+      "note": "孙权任命士徽领九真太守，士徽拒命留在交趾。吕岱平定交趾后又进军九真。底色表示孙权任命郡守的权力，各县归附时间仍待核。",
+      "sourceIds": ["se-shixie", "sgz60-hepu", "map229-tongjian70"]
+    },
+    {
+      "featureIds": ["江夏郡-补片"],
+      "startYear": 226, "endYear": 226,
+      "controllers": ["曹魏", "孙吴"], "basis": "交界地带",
+      "note": "文聘为魏守住石阳，孙权退兵。石阳的位置有异说，安陆的归属及交接年代也未定，双色表示曹孙交界，守城未记作易手。",
+      "sourceIds": ["jy229-mingdi", "rc219-jing-anlu", "rc219-jing-shiyang", "rc219-jing-wenpin"]
+    },
+    {
+      "featureIds": ["鄱阳郡"],
+      "startYear": 227, "endYear": 227,
+      "controllers": ["孙吴"], "basis": "势力范围",
+      "note": "孙权任命周鲂为鄱阳太守。正月周鲂与胡综等擒获彭绮，图上按孙权一方的郡府着色。此前被彭绮攻陷的各县何时恢复管辖仍待考。",
+      "sourceIds": ["slider-zhoufang", "m208-w47"]
+    },
+    {
+      "featureIds": ["新城郡", "上庸郡"],
+      "startYear": 227, "endYear": 227,
+      "controllers": ["曹魏"], "basis": "年初势力",
+      "note": "新城太守孟达年初仍受魏命，十二月举兵。郡治在房陵还是上庸有异说，不能据此断定全郡同时响应。",
+      "sourceIds": ["jy229-mingdi", "jy229-xincheng", "m208-w40"]
+    },
+    {
+      "featureIds": ["江夏郡-补片"],
+      "startYear": 227, "endYear": 229,
+      "controllers": ["曹魏", "孙吴"], "basis": "交界地带",
+      "note": "魏将文聘在 226 年守住石阳，安陆入魏的具体时间仍有争议。两色表示魏、吴交界，石阳一地的守备不能代表全片。",
+      "sourceIds": ["jy229-mingdi", "rc219-jing-wenpin", "rc219-jing-anlu", "rc219-jing-shiyang"]
+    },
+    {
+      "featureIds": ["新城郡", "上庸郡"],
+      "startYear": 228, "endYear": 228,
+      "controllers": ["曹魏"], "basis": "名义管辖",
+      "note": "魏军正月攻破新城，孟达败亡。魏廷随后再分郡县，尚无依据把孟达起兵时的整片地区划给蜀汉。",
+      "sourceIds": ["jy229-mingdi", "jy229-xincheng", "m208-hyh"]
+    },
+    {
+      "featureIds": ["江夏郡-补片"],
+      "startYear": 230, "endYear": 233,
+      "controllers": ["曹魏", "孙吴"], "basis": "交界地带",
+      "note": "石阳有魏方驻守的记载。安陆转属魏方的年代有嘉禾初年等说法，故暂作两方交界示意，不据此确定交接年份。",
+      "sourceIds": ["j230-tong72", "rc219-jing-wenpin", "rc219-jing-anlu", "rc219-jing-shiyang"]
+    },
+    {
+      "featureIds": ["武陵郡"],
+      "startYear": 231, "endYear": 231,
+      "controllers": ["孙吴"], "basis": "名义管辖",
+      "note": "武陵郡府隶属孙吴，孙权派潘濬进讨五溪部众。战事延续数年，底色仅表示郡府隶属，五溪各部的归附时间另计。",
+      "sourceIds": ["m208-w47", "rc219-jing-panjun"]
+    },
+    {
+      "featureIds": ["越嶲郡"],
+      "startYear": 240, "endYear": 240,
+      "controllers": ["蜀汉"], "basis": "名义管辖",
+      "note": "蜀汉任命张嶷为越嶲太守，派他入郡经营。此前太守长期驻在郡外，张嶷到任后逐步招抚各部。底色只表示太守的任命和名义辖区。",
+      "sourceIds": ["sw-review-houzhu", "s225-mazhong"]
+    },
+    {
+      "featureIds": ["昌黎郡"],
+      "startYear": 244, "endYear": 244,
+      "controllers": ["曹魏"], "basis": "名义管辖",
+      "note": "九月魏廷设置辽东属国、昌黎县，按设官后的辖区推定。当地另有鲜卑部众，尚不能按后来的昌黎郡范围确定控制。",
+      "sourceIds": ["m208-h113", "m208-w4", "n238-hong", "n238-murong"]
+    },
+    {
+      "featureIds": ["涪陵郡"],
+      "startYear": 248, "endYear": 248,
+      "controllers": ["蜀汉"], "basis": "势力范围",
+      "note": "涪陵属国部众起兵，杀死都尉。蜀汉派邓芝进讨并平定当地。按郡府隶属和战后局势保留蜀汉底色，参与起兵的地区范围未详。",
+      "sourceIds": ["a3-s33", "cs-s45"]
+    },
+    {
+      "featureIds": ["淮南郡"],
+      "startYear": 255, "endYear": 255,
+      "controllers": ["曹魏"], "basis": "势力范围",
+      "note": "毌丘俭、文钦从寿春起兵后向西进军，魏将诸葛诞进入寿春，吴军随后撤退。图上按魏方所守的寿春一带推定，郡内各处的响应情况另计。",
+      "sourceIds": ["a3-w28"]
+    },
+    {
+      "featureIds": ["巴东郡"],
+      "startYear": 263, "endYear": 263,
+      "controllers": ["蜀汉"], "basis": "年初势力",
+      "note": "年初蜀汉以阎宇、罗宪镇守永安。阎宇西还后，罗宪留守，成都投降后仍守永安、拒绝吴军入城。不能以成都降魏之日作为永安换防之日。",
+      "sourceIds": ["a3-j57", "a3-s41"]
+    },
+    {
+      "featureIds": ["涪陵郡", "巴西郡", "巴郡", "江阳郡", "东广汉郡", "广汉郡", "汶山郡", "犍为郡", "汉嘉郡"],
+      "startYear": 263, "endYear": 263,
+      "controllers": ["蜀汉"], "basis": "年初势力",
+      "note": "年初仍属蜀汉。冬季刘禅在成都降魏，命所部投降。按蜀地整体归附推定其后属魏，各县受命时间未详。",
+      "sourceIds": ["a3-s33", "a3-z78"]
+    },
+    {
+      "featureIds": ["梓潼郡"],
+      "startYear": 263, "endYear": 263,
+      "controllers": ["蜀汉"], "basis": "年初势力",
+      "note": "年初剑阁一带属蜀汉。姜维等守剑阁，钟会进攻未克。蜀军后来撤离，姜维在郪县接到刘禅降令，到涪向钟会投降。",
+      "sourceIds": ["a3-s44", "a3-z78", "s230-dengzhong"]
+    },
+    {
+      "featureIds": ["阴平郡"],
+      "startYear": 263, "endYear": 263,
+      "controllers": ["蜀汉"], "basis": "年初势力",
+      "note": "年初阴平在蜀汉一方。秋季蜀军退向剑阁，冬季邓艾从阴平进军江油。各处守军交接日期未详。",
+      "sourceIds": ["m208-hyh", "s230-dengzhong", "s230-pass"]
+    },
+    {
+      "featureIds": ["牂柯郡", "兴古郡", "朱提郡", "越嶲郡", "建宁郡", "永昌郡", "云南郡"],
+      "startYear": 263, "endYear": 263,
+      "controllers": ["蜀汉"], "basis": "年初势力",
+      "note": "年初南中诸郡奉蜀汉，霍弋任南中都督。成都投降后，霍弋得知刘禅获礼待才率诸郡归魏，各县交接未详。",
+      "sourceIds": ["a3-ht4", "a3-s41"]
+    },
+    {
+      "featureIds": ["蜀郡"],
+      "startYear": 264, "endYear": 264,
+      "controllers": ["曹魏"], "basis": "势力范围",
+      "note": "蜀汉已经投降。钟会进入成都后与姜维相结，数日后两人均在兵变中被杀。成都仍归曹魏，底色按成都一带的归属推定。",
+      "sourceIds": ["a3-w4", "cs-w28"]
+    },
+    {
+      "featureIds": ["交趾郡", "九真郡", "日南郡"],
+      "startYear": 265, "endYear": 265,
+      "controllers": ["曹魏"], "basis": "年初势力",
+      "note": "魏廷上年接纳吕兴所领交趾、九真、日南三郡归附。年初按曹魏名义辖区标色，旧历十二月随魏禅晋。各地实际驻防另考。",
+      "sourceIds": ["a3-ht4", "a3-j57", "a3-w4", "a3-z78"]
+    },
+    {
+      "featureIds": [
+        "淮南郡", "安丰郡", "弋阳郡", "广陵郡", "下邳郡", "彭城国", "东海国", "琅琊国",
+        "东莞郡", "城阳郡", "北海国", "齐国", "济南国", "东莱郡", "乐安郡", "南阳郡",
+        "襄阳郡", "新城郡", "上庸郡", "南乡郡", "魏兴郡"
+      ],
+      "startYear": 265, "endYear": 265,
+      "controllers": ["曹魏"], "basis": "年初势力",
+      "note": "年初当地在魏吴交界的魏方。旧历十二月司马炎受禅，按曹魏州郡官署由晋承接推定其后归晋。边境各县的接收时间未详。",
+      "sourceIds": ["ja-gd", "ja-wu"]
+    },
+    {
+      "featureIds": [
+        "汝南郡", "谯郡", "陈郡", "梁国", "颍川郡", "陈留国", "沛国", "济阴郡",
+        "东郡", "任城郡", "山阳郡", "东平国", "鲁郡", "济北国", "泰山郡", "乐陵国",
+        "平原郡", "阳平郡", "清河郡", "渤海郡", "河间郡", "安平郡", "巨鹿郡", "魏郡",
+        "广平郡", "赵国", "乐平郡", "常山郡", "中山国", "雁门郡", "新兴郡", "太原郡",
+        "西河郡", "上党郡", "河内郡", "河南尹", "弘农郡", "河东郡", "平阳郡", "京兆郡",
+        "冯翊郡", "北地郡", "新平郡", "安定郡", "扶风郡", "广魏郡", "天水郡", "南安郡",
+        "陇西郡", "金城郡", "西平郡", "武威郡", "张掖郡", "酒泉郡", "敦煌郡", "代郡",
+        "上谷郡", "燕国", "范阳郡", "渔阳郡", "辽西郡", "昌黎郡", "玄菟郡", "辽东郡",
+        "乐浪郡", "带方郡", "右北平郡"
+      ],
+      "startYear": 265, "endYear": 265,
+      "controllers": ["曹魏"], "basis": "年初势力",
+      "note": "年初按曹魏州郡的辖区标色。旧历十二月曹奂禅位，司马炎建立西晋。上级政权更替，各地接诏时间未详。",
+      "sourceIds": ["ja-gu", "ja-wu"]
+    },
+    {
+      "featureIds": ["抚夷护军"],
+      "startYear": 265, "endYear": 265,
+      "controllers": ["曹魏"], "basis": "年初势力",
+      "note": "云阳旧县地年初由曹魏所设的抚夷护军管辖。旧历十二月司马炎受禅，军府所在地随之归晋。",
+      "sourceIds": ["ja-wu", "yuanhe-yunyang"]
+    },
+    {
+      "featureIds": ["蜀郡"],
+      "startYear": 265, "endYear": 265,
+      "controllers": ["曹魏"], "basis": "年初势力",
+      "note": "264 年钟会在成都起兵后很快败亡，蜀郡年初仍归曹魏。旧历十二月司马炎受禅，蜀郡随魏地归晋。",
+      "sourceIds": ["ja-gu", "ja-wu", "a3-w4", "cs-w28"]
+    },
+    {
+      "featureIds": ["巴东郡"],
+      "startYear": 265, "endYear": 265,
+      "controllers": ["曹魏"], "basis": "年初势力",
+      "note": "罗宪守永安，吴军于 264 年解围。年初按魏方辖区标色，旧历十二月随魏禅晋。",
+      "sourceIds": ["ja-gu", "ja-wu", "a3-j57", "a3-u48"]
+    },
+    {
+      "featureIds": ["东广汉郡"],
+      "startYear": 265, "endYear": 265,
+      "controllers": ["曹魏"], "basis": "年初势力",
+      "note": "《晋书·地理志》记魏平蜀后省去东广汉郡。图中借旧郡定位，年初按魏方辖区标色，旧历十二月随魏禅晋。",
+      "sourceIds": ["ja-gu", "ja-wu"]
+    },
+    {
+      "featureIds": [
+        "汉中郡", "涪陵郡", "巴西郡", "巴郡", "江阳郡", "广汉郡", "梓潼郡", "武都郡",
+        "阴平郡", "汶山郡", "犍为郡", "汉嘉郡", "牂柯郡", "兴古郡", "朱提郡", "越嶲郡",
+        "建宁郡", "永昌郡", "云南郡"
+      ],
+      "startYear": 265, "endYear": 265,
+      "controllers": ["曹魏"], "basis": "年初势力",
+      "note": "蜀汉灭亡后，原蜀地州郡已由魏接管。年初按魏方辖区标色，旧历十二月随魏禅晋，郡县建置的调整另考。",
+      "sourceIds": ["ja-gu", "ja-wu"]
+    },
+    {
+      "featureIds": ["江夏郡-补片"],
+      "startYear": 265, "endYear": 265,
+      "controllers": ["曹魏"], "basis": "年初势力",
+      "note": "江夏北片以安陆为中心，年初属魏，旧历十二月随魏禅晋。江南的武昌仍属孙吴，不能据此推定整个江夏。",
+      "sourceIds": ["j230-wei27", "j230-wudi", "j230-yuanhe27", "m208-w48", "rc219-jing-anlu"]
+    },
+    {
+      "featureIds": ["庐江郡-补片"],
+      "startYear": 265, "endYear": 265,
+      "controllers": ["曹魏"], "basis": "年初势力",
+      "note": "北片六县一带年初属魏庐江，旧历十二月随魏禅晋。南片皖城一带另计。",
+      "sourceIds": ["a3-sjs", "a3-w4"]
+    },
+    {
+      "featureIds": ["西海郡"],
+      "startYear": 265, "endYear": 265,
+      "controllers": ["曹魏"], "basis": "年初势力",
+      "note": "《晋书·地理志》记西海郡原属张掖，东汉末年置郡。结合前后底图，按凉州郡县的名义隶属推定年初属魏，年末随魏禅晋。未见当地当年守军交接的记载。",
+      "sourceIds": ["ja-gu", "ja-wu"]
+    },
+    {
+      "featureIds": ["jin-280-317:朱崖郡"],
+      "startYear": 280, "endYear": 280,
+      "controllers": ["孙吴"], "basis": "年初势力",
+      "note": "本地块指雷州半岛徐闻一带，年初按孙吴朱崖郡辖区标色。吴亡后徐闻改属合浦。海峡南面的朱崖洲另考。",
+      "sourceIds": ["ja-gd", "ja-tao", "ja-wu", "ls-song38", "se-xuwen"]
+    },
+    {
+      "featureIds": ["jin-280-317:南海郡", "jin-280-317:高凉郡", "jin-280-317:合浦郡", "jin-280-317:苍梧郡", "jin-280-317:郁林郡"],
+      "startYear": 280, "endYear": 280,
+      "controllers": ["孙吴"], "basis": "年初势力",
+      "note": "年初按孙吴在岭南的州郡辖区标色。孙皓降晋后，晋承接吴地州郡。当地各县接收日期未详。",
+      "sourceIds": ["ja-gd", "ja-tao", "ja-wu"]
+    },
+    {
+      "featureIds": [
+        "jin-280-317:建安郡", "jin-280-317:临海郡", "jin-280-317:会稽郡", "jin-280-317:吴郡", "jin-280-317:毗陵典农校尉", "jin-280-317:新都郡", "jin-280-317:鄱阳郡", "jin-280-317:临川郡",
+        "jin-280-317:庐陵郡", "jin-280-317:豫章郡"
+      ],
+      "startYear": 280, "endYear": 280,
+      "controllers": ["孙吴"], "basis": "年初势力",
+      "note": "年初这里属于孙吴扬州。孙皓降晋后，晋接收图籍和郡县官署，部分郡县另有改名、析置。当地接收日期未详。",
+      "sourceIds": ["ja-gd", "ja-wu"]
+    },
+    {
+      "featureIds": ["jin-280-317:庐江郡"],
+      "startYear": 280, "endYear": 280,
+      "controllers": ["孙吴"], "basis": "年初势力",
+      "note": "晋军在 278 年曾袭击吴方皖城屯田，未见其长期驻守。南片皖城一带年初仍按孙吴势力范围推定，吴亡后归晋。北片六县另计。",
+      "sourceIds": ["ja-gd", "ja-wanghun", "ja-wu"]
+    },
+    {
+      "featureIds": ["jin-280-317:长沙郡", "jin-280-317:湘东郡", "jin-280-317:桂阳郡", "jin-280-317:临贺郡", "jin-280-317:零陵郡", "jin-280-317:衡阳郡", "jin-280-317:武陵郡"],
+      "startYear": 280, "endYear": 280,
+      "controllers": ["孙吴"], "basis": "年初势力",
+      "note": "年初这里属于孙吴荆州。晋军攻取江陵后，晋廷命杜预安定荆南诸郡。各县受命日期未详。",
+      "sourceIds": ["ja-gd", "ja-wu"]
+    },
+    {
+      "featureIds": ["jin-280-317:交趾郡", "jin-280-317:九真郡", "jin-280-317:日南郡"],
+      "startYear": 280, "endYear": 280,
+      "controllers": ["孙吴"], "basis": "年初势力",
+      "note": "年初吴将陶璜镇守交趾，交州诸郡按孙吴名义辖区标色。孙皓降晋后陶璜送交印绶，晋仍授其旧职。边地守备另考。",
+      "sourceIds": ["ja-gd", "ja-tao", "ja-wu"]
+    }
+  ]
+}

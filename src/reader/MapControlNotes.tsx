@@ -85,6 +85,7 @@ export default function MapControlNotes({ blockId, year, unresolved, showActivit
   return <>
     {influence && <section className="map-control-notes" aria-label="势力范围推定">
       <h3>{influence.controllers.length > 1 ? "双色点纹" : "点纹"} · {influence.basis}推定</h3>
+      {influence.basis === "年初势力" && <p>底色表示年初推定的{mapControllerName(influence.controllers[0], year)}势力范围。</p>}
       <p>{influence.note}</p>
       <details key={blockId + year}>
         <summary>推定所据史料</summary>

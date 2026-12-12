@@ -1,7 +1,7 @@
 import { StrictMode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { geoGraticule10, geoIdentity, geoNaturalEarth1, geoPath } from "d3-geo";
+import { geoGraticule10, geoNaturalEarth1, geoPath } from "d3-geo";
 import { curveLinearClosed, line } from "d3-shape";
 import type { Feature, FeatureCollection, GeoJsonProperties, Geometry, GeometryCollection as GeoJsonGeometryCollection } from "geojson";
 import { feature, merge } from "topojson-client";
@@ -52,6 +52,7 @@ import { selectCommanderyLabels, type LabelRect } from "./reader/commanderyLabel
 import { commanderyLabelAnchor } from "./reader/commanderyLabelAnchor";
 import FrontierMapFills from "./reader/FrontierMapFills";
 import { eastSeaLandPath } from "./reader/eastSeaLand";
+import chinaCoastUrl from "./assets/terrain/china-map-coast.svg";
 import chinaHillshadeUrl from "./assets/terrain/china-hillshade.webp";
 import { changedFillKeys, hillshadeImage, placeBlockIndex, placeRoleLabel, placesAt, riverPaths } from "./reader/mapLayers";
 import { frontierAreaAt, frontierAreaFill } from "./reader/frontierAreas";
@@ -5008,20 +5009,18 @@ function readMapLayers(): MapLayerToggles {
 const chinaHillshade = hillshadeImage(cmdProject, chinaHillshadeUrl);
 const chinaRivers = riverPaths(cmdProject);
 
-// Project the same borderless land as the world atlas into the commandery map's lon/lat grid.
-// Keep the context independent of the annual, clickable control polygons.
-const contextLand = geoPath(geoIdentity().clipExtent([[0, -30], [180, 89]]))(feature(atlas, atlas.objects.land));
+// The regional coast loads with this map. It shares the commandery projection and never receives clicks.
 const [contextX, contextY] = cmdProject(0, 0);
 const contextTransform = `translate(${contextX} ${contextY}) scale(${cmdProject(1, 0)[0] - contextX} ${cmdProject(0, 1)[1] - contextY})`;
 const commanderyContext = <g className="cmd-atlas-context" aria-hidden="true" pointerEvents="none">
   <g transform={contextTransform}>
-    {/* Leave the coastline from the Red River to Japan to the more detailed local polygons. */}
+    {/* Keep historical shores and Hokkaido on the local layer. Leave Batanes on the regional coast. */}
     <defs>
       <clipPath id="cmd-surroundings">
-        <path d="M0-30H180V89H0Z M107 19V42L136 45H146V20H119L112 17H108Z" clipRule="evenodd" />
+        <path d="M0-30H180V89H0Z M107 19V42L136 45H139V45.7H147.1V21.5H119L112 17H108Z" clipRule="evenodd" />
       </clipPath>
     </defs>
-    {contextLand && <path className="cmd-coast" d={contextLand} clipPath="url(#cmd-surroundings)" />}
+    <use className="cmd-coast" href={`${chinaCoastUrl}#land`} clipPath="url(#cmd-surroundings)" />
     <path className="cmd-graticule" d={[
       ...Array.from({ length: 17 }, (_, i) => `M${(i + 1) * 10} -30V89`),
       ...Array.from({ length: 11 }, (_, i) => `M0 ${(i - 2) * 10}H180`),
@@ -5264,6 +5263,15 @@ function ChinaCommanderyPuzzleMap({
     top: y - labelSize * .65, bottom: y + labelSize * .65,
   }))], [flagBounds, placeBounds, labelEntries, labelSize]);
 
+  // One pattern per palette, including years where a single transition affects most of the map.
+  const influenceFills = useMemo(() => {
+    const fills = new Map<string, string[]>();
+    for (const { paint } of blockEntries) {
+      if (paint.kind === "influence") fills.set(paint.controllers.join("-"), paint.controllers);
+    }
+    return fills;
+  }, [blockEntries]);
+
   const yearControllers = useMemo(() => {
     const controllerSet = new Map<string, string>();
 
@@ -5302,16 +5310,19 @@ function ChinaCommanderyPuzzleMap({
       stateKeys.push({ id: "shared", label: labels.size === 1 ? mapSharedLabel(shared[0]) : "同期或推定分据",
         color: `repeating-linear-gradient(135deg, ${a} 0 4px, ${b} 4px 7px, #3b3831 7px 8px)` });
     }
-    if (blockEntries.some(entry => entry.paint.kind === "influence")) {
-      stateKeys.push({ id: "influence", label: "点纹 · 范围推定", color: "radial-gradient(#352e28 1px, transparent 1.2px) 0 0 / 5px 5px #c5b18b" });
+    if (influenceFills.size) {
+      const hasYearStart = blockEntries.some(({ block, period, paint }) =>
+        paint.kind === "influence" && mapInfluenceAt(period, year, block.id)?.basis === "年初势力");
+      stateKeys.push({ id: "influence", label: hasYearStart ? "点纹 · 年初或范围推定" : "点纹 · 范围推定",
+        color: "radial-gradient(#352e28 1px, transparent 1.2px) 0 0 / 5px 5px #c5b18b" });
     }
     if (blockEntries.some(entry => entry.period?.type === "changing" && !entry.period.handoverPlace)) {
       stateKeys.push({ id: "changing", label: "年内局势有变" });
     }
     const transfers = blockEntries.filter(entry => entry.paint.kind === "handover");
     if (transfers.length) {
-      const example = transfers.find(entry => entry.period?.handoverFrom)?.period;
-      const base = getChinaControllerColor(controllerColorMap, example?.handoverFrom);
+      const previousHolders = new Set(transfers.map(entry => entry.period?.handoverFrom));
+      const base = previousHolders.size === 1 ? getChinaControllerColor(controllerColorMap, transfers[0].period?.handoverFrom) : "#c5b18b";
       stateKeys.push({ id: "handover", label: "当地年内易手 · 底色为易手前势力", color: `repeating-linear-gradient(45deg, ${base} 0 6px, #352e28 6px 7px, #f7eaca 7px 8px)` });
     }
   }
@@ -5427,13 +5438,13 @@ function ChinaCommanderyPuzzleMap({
               <rect width={sharedStripePeriod / 2} height={sharedStripePeriod} fill={getChinaControllerColor(controllerColorMap, shared.controllers[1])} />
               <rect width={sharedStripePeriod / 8} height={sharedStripePeriod} fill="#3b3831" />
             </pattern>)}
-          {colorMode === "faction" && blockEntries.map(({ block, paint }) => paint.kind === "influence" &&
-            <pattern id={`china-influence-${block.id}`} key={block.id} patternUnits="userSpaceOnUse"
+          {colorMode === "faction" && Array.from(influenceFills, ([key, [base, other]]) =>
+            <pattern id={`china-influence-${key}`} key={key} patternUnits="userSpaceOnUse"
               width={dotSpacing} height={dotSpacing}>
-              <rect width={dotSpacing} height={dotSpacing} fill={getChinaControllerColor(controllerColorMap, paint.controllers[0])} />
-              <circle cx={dotSpacing / 2} cy={dotSpacing / 2} r={dotSpacing * (paint.controllers[1] ? .36 : .14)}
-                fill={paint.controllers[1] ? getChinaControllerColor(controllerColorMap, paint.controllers[1]) : "#352e28"}
-                opacity={paint.controllers[1] ? 1 : .55} />
+              <rect width={dotSpacing} height={dotSpacing} fill={getChinaControllerColor(controllerColorMap, base)} />
+              <circle cx={dotSpacing / 2} cy={dotSpacing / 2} r={dotSpacing * (other ? .36 : .14)}
+                fill={other ? getChinaControllerColor(controllerColorMap, other) : "#352e28"}
+                opacity={other ? 1 : .55} />
             </pattern>)}
           {colorMode === "faction" && blockEntries.map(({ block, paint }) => paint.kind === "handover" &&
             <pattern id={`china-handover-${block.id}`} key={block.id} patternUnits="userSpaceOnUse"
@@ -5472,7 +5483,7 @@ function ChinaCommanderyPuzzleMap({
           const color = colorMode === "province" ? province.color
             : block === northeastBlock ? "url(#northeast-peoples-fill)"
             : frontier ? frontierAreaFill(frontier)
-            : paint.kind === "influence" ? `url(#china-influence-${block.id})`
+            : paint.kind === "influence" ? `url(#china-influence-${paint.controllers.join("-")})`
             : paint.kind === "shared" ? `url(#china-split-${block.id})`
             : paint.kind === "handover" ? `url(#china-handover-${block.id})` : getChinaControllerColor(controllerColorMap, paint.controllers[0]);
           const affiliationLabel = colorMode === "province" ? province.mapLabel : mapDisplayLabel(period, year, block.id);
