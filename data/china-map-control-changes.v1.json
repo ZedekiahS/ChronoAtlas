@@ -42,6 +42,7 @@
       "year": 208,
       "place": "襄阳",
       "handoverPlace": "襄阳",
+      "handoverFrom": "刘琮部",
       "phases": [
         {
           "when": "建安十三年八月",
@@ -101,6 +102,7 @@
       "year": 208,
       "place": "长沙郡",
       "handoverPlace": "长沙郡",
+      "handoverFrom": "韩玄郡府",
       "phases": [
         {
           "when": "赤壁战后（《通鉴》系于本年）",
@@ -114,6 +116,7 @@
       "year": 208,
       "place": "桂阳郡",
       "handoverPlace": "桂阳郡",
+      "handoverFrom": "赵范郡府",
       "phases": [
         {
           "when": "赤壁战后（《通鉴》系于本年）",
@@ -127,6 +130,7 @@
       "year": 208,
       "place": "零陵郡",
       "handoverPlace": "零陵郡",
+      "handoverFrom": "刘度郡府",
       "phases": [
         {
           "when": "赤壁战后（《通鉴》系于本年）",
@@ -140,6 +144,7 @@
       "year": 208,
       "place": "武陵郡",
       "handoverPlace": "武陵郡",
+      "handoverFrom": "金旋郡府",
       "phases": [
         {
           "when": "赤壁战后（《通鉴》系于本年）",

@@ -843,6 +843,7 @@
       "year": 315,
       "place": "濮阳、廪丘",
       "handoverPlace": "濮阳",
+      "handoverFrom": "西晋",
       "phases": [
         {
           "when": "旧历七月",
@@ -867,6 +868,7 @@
       "year": 316,
       "place": "濮阳、廪丘",
       "handoverPlace": "廪丘",
+      "handoverFrom": "西晋",
       "phases": [
         {
           "when": "年初",

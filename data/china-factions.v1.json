@@ -373,6 +373,7 @@
       "id": "张邈",
       "slug": "zhang-miao",
       "kind": "warlord",
+      "color": "#986b39",
       "personPolityAliases": [
         "陈留张邈集团"
       ]
@@ -610,6 +611,108 @@
       "personPolityAliases": [
         "鲜卑"
       ]
+    },
+    {
+      "id": "眭固部",
+      "slug": "sui-gu-force",
+      "kind": "group",
+      "color": "#438fa2"
+    },
+    {
+      "id": "华歆郡府",
+      "slug": "hua-xin-commandery",
+      "kind": "regional",
+      "color": "#ad7970"
+    },
+    {
+      "id": "刘勋部",
+      "slug": "liu-xun-force",
+      "kind": "regional",
+      "color": "#97668d"
+    },
+    {
+      "id": "杜通郡府",
+      "slug": "du-tong-commandery",
+      "kind": "regional",
+      "color": "#588c79"
+    },
+    {
+      "id": "赵廞部",
+      "slug": "zhao-xin-force",
+      "kind": "rebel",
+      "color": "#93577b"
+    },
+    {
+      "id": "吕兴部",
+      "slug": "lu-xing-force",
+      "kind": "rebel",
+      "color": "#587ca9"
+    },
+    {
+      "id": "诸葛诞部",
+      "slug": "zhuge-dan-force",
+      "kind": "rebel",
+      "color": "#4d8497"
+    },
+    {
+      "id": "毌丘俭部",
+      "slug": "guanqiu-jian-force",
+      "kind": "rebel",
+      "color": "#648f66"
+    },
+    {
+      "id": "杜曾部",
+      "slug": "du-zeng-force",
+      "kind": "group",
+      "color": "#b16b59"
+    },
+    {
+      "id": "士徽部",
+      "slug": "shi-hui-force",
+      "kind": "regional",
+      "color": "#9a729e"
+    },
+    {
+      "id": "侯音部",
+      "slug": "hou-yin-force",
+      "kind": "rebel",
+      "color": "#527f94"
+    },
+    {
+      "id": "蒯祺郡府",
+      "slug": "kuai-qi-commandery",
+      "kind": "regional",
+      "color": "#528f83"
+    },
+    {
+      "id": "刘琮部",
+      "slug": "liu-cong-force",
+      "kind": "regional",
+      "color": "#7562a8"
+    },
+    {
+      "id": "韩玄郡府",
+      "slug": "han-xuan-commandery",
+      "kind": "regional",
+      "color": "#368f92"
+    },
+    {
+      "id": "赵范郡府",
+      "slug": "zhao-fan-commandery",
+      "kind": "regional",
+      "color": "#a56797"
+    },
+    {
+      "id": "刘度郡府",
+      "slug": "liu-du-commandery",
+      "kind": "regional",
+      "color": "#5274ae"
+    },
+    {
+      "id": "金旋郡府",
+      "slug": "jin-xuan-commandery",
+      "kind": "regional",
+      "color": "#b96a50"
     }
   ],
   "provincialAppointments": [

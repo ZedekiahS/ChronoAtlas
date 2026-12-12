@@ -276,6 +276,7 @@
       "year": 196,
       "place": "北海",
       "handoverPlace": "北海郡内守城",
+      "handoverFrom": "孔融",
       "phases": [
         {
           "when": "春至夏",
@@ -299,6 +300,7 @@
       "year": 199,
       "place": "北海",
       "handoverPlace": "北海",
+      "handoverFrom": "袁绍",
       "phases": [
         {
           "when": "此前",
@@ -345,6 +347,7 @@
       "year": 200,
       "place": "汝南诸县",
       "handoverPlace": "汝南部分县",
+      "handoverFrom": "曹操",
       "phases": [
         {
           "when": "官渡相持时",

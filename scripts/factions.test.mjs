@@ -12,7 +12,8 @@ function controllersIn(value, found = new Set()) {
   if (Array.isArray(value)) value.forEach(item => controllersIn(item, found));
   else if (value && typeof value === 'object') {
     for (const [key, item] of Object.entries(value)) {
-      if (key === 'controller' && typeof item === 'string') found.add(item);
+      if ((key === 'controller' || key === 'handoverFrom') && typeof item === 'string') found.add(item);
+      else if (key === 'handoverFromByFeature') Object.values(item).forEach(name => found.add(name));
       else if (key === 'controllers' && Array.isArray(item) && typeof item[0] === 'string') item.forEach(name => found.add(name));
       else controllersIn(item, found);
     }

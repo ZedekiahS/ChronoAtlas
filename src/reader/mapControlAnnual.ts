@@ -23,6 +23,8 @@ export type AnnualControl = {
   evidenceFeatureId: string;
   sourceRefs: string[];
   handoverPlace?: string;
+  /** Faction at the named place immediately before its documented transfer, not a whole-year controller. */
+  handoverFrom?: string;
   /** Span of the underlying control record; consecutive display states may split that span. */
   controlRange?: [number, number];
   sharedBasis?: string;
@@ -45,6 +47,7 @@ export function annualControlResolver(records: ControlRecord[], blocks: Block[])
     const evidence = factionEvidenceForFeature(evidenceFeatureId, year);
     const site = controlChanges.siteHandovers.find(row => row.featureId === block.id && row.year === year);
     const handoverPlace = site?.handoverPlace ?? (evidenceFeatureId === block.id ? change?.handoverPlace : undefined);
+    const handoverFrom = site ? site.handoverFrom : evidenceFeatureId === block.id ? change?.handoverFrom : undefined;
     const type: AnnualControlType = shared ? "shared" : change ? "changing"
       : single && evidence ? "evidence" : single ? "template" : "unresolved";
     const refs = shared?.sourceIds ?? change?.phases.flatMap(phase => phase.sourceIds)
@@ -61,6 +64,7 @@ export function annualControlResolver(records: ControlRecord[], blocks: Block[])
       evidenceFeatureId,
       sourceRefs: [...new Set([...refs, ...(site?.citations.map(ref => ref.sourceId + " · " + ref.locator) ?? [])])].sort(),
       ...(handoverPlace ? { handoverPlace } : {}),
+      ...(handoverPlace && handoverFrom ? { handoverFrom } : {}),
       record: single,
     };
   };

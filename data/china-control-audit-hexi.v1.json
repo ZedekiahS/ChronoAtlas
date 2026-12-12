@@ -6,7 +6,7 @@
   ],
   "factions": [], "factionHolds": [], "shared": [],
   "changes": [
-    {"featureId":"张掖郡","year":220,"place":"张掖","handoverPlace": "张掖郡府","phases":[
+    {"featureId":"张掖郡","year":220,"place":"张掖","handoverPlace": "张掖郡府", "handoverFrom": "杜通郡府","phases":[
       {"when":"曹丕继魏王后","summary":"张进拘执太守杜通，自称太守，响应西平麴演。","sourceIds":["hexi-su","hexi-zhang"]},
       {"when":"苏则进军后","summary":"苏则与武威太守毋丘兴等进击张掖，围城破敌，张进被杀。曹丕到这年冬十月才受汉禅。","sourceIds":["hexi-su","hexi-wen"]}]},
     {"featureId":"酒泉郡","year":220,"place":"酒泉","handoverPlace": "酒泉郡府","phases":[

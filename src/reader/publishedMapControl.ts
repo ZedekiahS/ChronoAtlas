@@ -44,7 +44,18 @@ export function mapSharedLabel(period: CompiledPeriod) {
   return sharedFactionLabel({ basis: period.sharedBasis ?? "" });
 }
 
+export function mapFactionPaint(period: CompiledPeriod | undefined) {
+  if (period?.handoverPlace) return { kind: "handover", controllers: period.handoverFrom ? [period.handoverFrom] : [] } as const;
+  if (period?.type === "shared") return { kind: "shared", controllers: period.controllers } as const;
+  if (period?.type === "evidence" || period?.type === "template") return { kind: "single", controllers: period.controllers } as const;
+  return { kind: period?.type === "changing" ? "changing" : "unverified", controllers: [] as string[] } as const;
+}
+
 export function mapFactionLabel(period: CompiledPeriod | undefined, year: number, blockId?: string) {
+  if (period?.handoverPlace) {
+    const from = period.handoverFrom ? `易手前属${mapControllerName(period.handoverFrom, year)}` : "易手前势力待考";
+    return `${period.handoverPlace}年内易手（${from}）` + (period.type === "unresolved" ? " · 全年归属待核实" : "");
+  }
   const area = frontierAreaAt(blockId, year, period);
   if (area) return area.label + "活动地域 · 各地辖界待考";
   if (period?.type === "unresolved" && isNortheastBlock(blockId, year)) return "活动地域示意 · 各地辖界待考";

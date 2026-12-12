@@ -2363,6 +2363,7 @@
       "year": 184,
       "place": "宛城",
       "handoverPlace": "宛城",
+      "handoverFrom": "东汉",
       "phases": [
         {
           "when": "三月至夏",
@@ -2387,6 +2388,7 @@
       "year": 189,
       "place": "洛阳",
       "handoverPlace": "洛阳",
+      "handoverFrom": "东汉",
       "phases": [
         {
           "when": "灵帝末",
@@ -2412,6 +2414,7 @@
       "year": 188,
       "place": "绵竹、雒县",
       "handoverPlace": "雒县",
+      "handoverFrom": "东汉",
       "phases": [
         {
           "when": "起事",
@@ -2459,6 +2462,7 @@
       "year": 194,
       "place": "成都",
       "handoverPlace": "成都州府",
+      "handoverFrom": "刘焉",
       "phases": [
         {
           "when": "刘焉迁入",
@@ -2528,6 +2532,7 @@
       "year": 192,
       "place": "长安",
       "handoverPlace": "长安",
+      "handoverFrom": "董卓",
       "phases": [
         {
           "when": "四月",
@@ -2620,6 +2625,7 @@
       "year": 199,
       "place": "射犬、犬城",
       "handoverPlace": "射犬",
+      "handoverFrom": "眭固部",
       "phases": [
         {
           "when": "初",
@@ -2644,6 +2650,7 @@
       "year": 190,
       "place": "南阳郡治宛",
       "handoverPlace": "南阳郡府",
+      "handoverFrom": "东汉",
       "phases": [
         {
           "when": "举兵时",
@@ -2739,6 +2746,7 @@
       "year": 199,
       "place": "张绣部与南阳",
       "handoverPlace": "宛",
+      "handoverFrom": "张绣",
       "phases": [
         {
           "when": "归附前",
@@ -2764,6 +2772,7 @@
       "year": 191,
       "place": "邺",
       "handoverPlace": "邺",
+      "handoverFrom": "韩馥",
       "phases": [
         {
           "when": "初平二年",
@@ -2788,6 +2797,7 @@
       "year": 202,
       "place": "邺",
       "handoverPlace": "邺城州府",
+      "handoverFrom": "袁绍",
       "phases": [
         {
           "when": "建安七年五月以前",
@@ -2812,6 +2822,7 @@
       "year": 204,
       "place": "邺",
       "handoverPlace": "邺城",
+      "handoverFrom": "袁尚",
       "phases": [
         {
           "when": "春夏",
@@ -2954,6 +2965,7 @@
       "year": 205,
       "place": "南皮",
       "handoverPlace": "南皮",
+      "handoverFrom": "袁谭",
       "phases": [
         {
           "when": "建安十年正月",
@@ -2978,6 +2990,7 @@
       "year": 204,
       "place": "平原",
       "handoverPlace": "平原",
+      "handoverFrom": "袁谭",
       "phases": [
         {
           "when": "建安九年",
@@ -3022,6 +3035,7 @@
       "year": 205,
       "place": "壶关",
       "handoverPlace": "壶关",
+      "handoverFrom": "曹操",
       "phases": [
         {
           "when": "年初",
@@ -3044,6 +3058,7 @@
       "year": 206,
       "place": "壶关",
       "handoverPlace": "壶关",
+      "handoverFrom": "高干",
       "phases": [
         {
           "when": "正月至春",
@@ -3066,6 +3081,7 @@
       "year": 193,
       "place": "蓟",
       "handoverPlace": "蓟",
+      "handoverFrom": "刘虞",
       "phases": [
         {
           "when": "初平四年",
@@ -3090,6 +3106,7 @@
       "year": 193,
       "place": "居庸",
       "handoverPlace": "居庸",
+      "handoverFrom": "刘虞",
       "phases": [
         {
           "when": "初平四年",
@@ -3202,6 +3219,7 @@
       "year": 196,
       "place": "山阴、固陵",
       "handoverPlace": "会稽郡府",
+      "handoverFrom": "王朗",
       "phases": [
         {
           "when": "建安元年",
@@ -3253,6 +3271,7 @@
       "year": 199,
       "place": "南昌、椒丘",
       "handoverPlace": "豫章郡府",
+      "handoverFrom": "华歆郡府",
       "phases": [
         {
           "when": "孙策西征前",
@@ -3277,6 +3296,7 @@
       "year": 199,
       "place": "皖城",
       "handoverPlace": "皖城",
+      "handoverFrom": "刘勋部",
       "phases": [
         {
           "when": "建安四年",
@@ -3674,6 +3694,7 @@
       "year": 196,
       "place": "下邳",
       "handoverPlace": "下邳",
+      "handoverFrom": "蜀汉",
       "phases": [
         {
           "when": "建安元年",
@@ -3721,6 +3742,7 @@
       "year": 195,
       "place": "雍丘",
       "handoverPlace": "雍丘",
+      "handoverFrom": "张邈",
       "phases": [
         {
           "when": "吕布东走后",
@@ -3746,6 +3768,7 @@
       "year": 195,
       "place": "定陶",
       "handoverPlace": "定陶",
+      "handoverFrom": "吕布",
       "phases": [
         {
           "when": "兴平二年春",

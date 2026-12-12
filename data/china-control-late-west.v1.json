@@ -778,6 +778,7 @@
       "year": 315,
       "place": "冯翊郡府",
       "handoverPlace": "冯翊郡府",
+      "handoverFrom": "西晋",
       "phases": [
         {
           "when": "汉军再攻关中前",
@@ -801,6 +802,7 @@
       "year": 316,
       "place": "北地郡城",
       "handoverPlace": "北地郡城",
+      "handoverFrom": "西晋",
       "phases": [
         {
           "when": "七月",

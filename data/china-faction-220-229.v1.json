@@ -1110,6 +1110,7 @@
       "year": 229,
       "place": "武都、建威",
       "handoverPlace": "武都郡",
+      "handoverFrom": "曹魏",
       "phases": [
         {
           "when": "建兴七年春",
@@ -1135,6 +1136,7 @@
       "year": 229,
       "place": "阴平",
       "handoverPlace": "阴平郡",
+      "handoverFrom": "曹魏",
       "phases": [
         {
           "when": "建兴七年春",
@@ -1160,6 +1162,7 @@
       "year": 225,
       "place": "益州郡、滇池一带",
       "handoverPlace": "益州郡府",
+      "handoverFrom": "南中叛军",
       "phases": [
         {
           "when": "南征开始时",
@@ -1193,6 +1196,7 @@
       "year": 223,
       "place": "牂牁郡府与平夷",
       "handoverPlace": "牂牁郡府",
+      "handoverFrom": "蜀汉",
       "phases": [
         {
           "when": "起事前",
@@ -1218,6 +1222,7 @@
       "year": 225,
       "place": "牂牁郡府",
       "handoverPlace": "牂牁郡府",
+      "handoverFrom": "南中叛军",
       "phases": [
         {
           "when": "三月，诸葛亮出兵",
@@ -1344,6 +1349,7 @@
       "year": 222,
       "place": "汉嘉郡府",
       "handoverPlace": "汉嘉郡府",
+      "handoverFrom": "蜀汉",
       "phases": [
         {
           "when": "起兵以前",
@@ -1391,6 +1397,7 @@
       "year": 221,
       "place": "巫、秭归",
       "handoverPlace": "秭归",
+      "handoverFrom": "孙吴",
       "phases": [
         {
           "when": "东征前",
@@ -1436,6 +1443,7 @@
       "year": 222,
       "place": "夷陵、猇亭",
       "handoverPlace": "夷陵一线",
+      "handoverFrom": "蜀汉",
       "phases": [
         {
           "when": "春正月、二月",
@@ -1554,6 +1562,7 @@
       "year": 220,
       "place": "上庸",
       "handoverPlace": "上庸",
+      "handoverFrom": "蜀汉",
       "phases": [
         {
           "when": "魏军进攻以前",
@@ -1578,6 +1587,7 @@
       "year": 220,
       "place": "西城、洵口",
       "handoverPlace": "西城郡府",
+      "handoverFrom": "蜀汉",
       "phases": [
         {
           "when": "刘备领有东部三郡时",
@@ -1694,6 +1704,7 @@
       "year": 226,
       "place": "交趾",
       "handoverPlace": "交趾郡府",
+      "handoverFrom": "士徽部",
       "phases": [
         {
           "when": "士燮去世后",
@@ -1748,6 +1759,7 @@
       "year": 223,
       "place": "蕲春郡治",
       "handoverPlace": "蕲春郡治",
+      "handoverFrom": "曹魏",
       "phases": [
         {
           "when": "六月以前",

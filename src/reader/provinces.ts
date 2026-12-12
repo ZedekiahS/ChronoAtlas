@@ -58,13 +58,17 @@ export const provinceCatalog: ProvinceCatalog = {
 };
 
 type ControlPeriod = { blockId: string; startYear: number; endYear: number; controller?: string; status?: string };
-type AnnualChange = Omit<typeof changes208.records[number], "handoverPlace"> & { handoverPlace?: string };
+type AnnualChange = Omit<typeof changes208.records[number], "handoverPlace" | "handoverFrom"> & {
+  handoverPlace?: string; handoverFrom?: string;
+};
 type SharedArea = DatedEvidence & { controllers: string[]; basis: string; note: string };
 type YearReview = {
   sources: ProvinceCatalog["sources"]; factions: RegionalRecord[];
   factionHolds: (DatedEvidence & { note: string })[];
   changes: AnnualChange[]; shared: SharedArea[];
-  groupedChanges?: (Omit<AnnualChange, "featureId"> & { featureIds: string[]; handoverPlaces?: Record<string, string> })[];
+  groupedChanges?: (Omit<AnnualChange, "featureId" | "handoverFrom"> & {
+    featureIds: string[]; handoverPlaces?: Record<string, string>; handoverFromByFeature?: Record<string, string>;
+  })[];
   localAccounts?: AnnualChange[];
 };
 const yearReviews: YearReview[] = [
@@ -89,6 +93,7 @@ export const controlChanges = {
       featureId, year: row.year, phases: row.phases,
       place: row.place.replace("{地块}", featureId.split(":").at(-1)!),
       handoverPlace: row.handoverPlaces?.[featureId],
+      handoverFrom: row.handoverFromByFeature?.[featureId],
     }))))] as AnnualChange[],
   sources: [...changes208.sources, ...factionSourcesById.values()],
 };

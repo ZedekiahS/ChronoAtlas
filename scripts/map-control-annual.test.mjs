@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { basisChangedBlocks, changedBlocks, compileMapControl, compiledControlAt, mapYearChanges } from '../src/reader/mapControlAnnual.ts';
 import { controlChanges, controlChangeForFeature, factionEvidenceForFeature, factionEvidenceIdForMapBlock,
   mapControllerName, reviewedMapFactionTimeline, sharedFactionForFeature, sharedFactionLabel } from '../src/reader/provinces.ts';
-import { mapControlAt, mapControlHistory, mapFactionLabel, mapPeriodAt } from '../src/reader/publishedMapControl.ts';
+import { mapControlAt, mapControlHistory, mapFactionLabel, mapFactionPaint, mapPeriodAt } from '../src/reader/publishedMapControl.ts';
 import { chinaMapControlDatasets, compiledMapControlUrl } from './lib/china-map-control-inputs.mjs';
 
 const datasets = chinaMapControlDatasets();
@@ -41,6 +41,13 @@ test('the map reader preserves annual labels, controllers and original control s
           if (type === 'template') label += '（据旧图推定）';
           else if (entry.status === 'regional-influence') label += '势力范围（推定）';
           else if (entry.status === 'nominal-control') label += '（名义管辖）';
+        }
+        const site = controlChanges.siteHandovers.find(row => row.featureId === block.id && row.year === year);
+        const handover = site ?? (id === block.id ? change : undefined);
+        if (handover?.handoverPlace) {
+          const previous = handover.handoverFrom;
+          const from = previous ? '易手前属' + mapControllerName(previous, year) : '易手前势力待考';
+          label = handover.handoverPlace + '年内易手（' + from + '）' + (type === 'unresolved' ? ' · 全年归属待核实' : '');
         }
         assert.equal(mapFactionLabel(period, year), label, location);
         checked++;
@@ -115,6 +122,26 @@ test('every confirmed handover has an explicitly sourced account for the mapped 
   assert.deepEqual(changedBlocks(table, 250), []);
   assert.ok(changedBlocks(table, 220).includes('张掖郡'));
   assert.equal(mapYearChanges(table, 280).get('jin-280-317:南郡').now.handoverPlace, '江陵');
+});
+
+test('solid faction colours and handover hatching follow the evidence at the named site', () => {
+  const paint = (id, year) => mapFactionPaint(mapPeriodAt(id, year));
+  assert.equal(mapPeriodAt('颍川郡', 208).confidence, 'medium');
+  assert.deepEqual(paint('颍川郡', 208), { kind: 'single', controllers: ['曹操'] });
+  for (const [id, year, from] of [
+    ['下邳郡', 199, '曹操'], ['下邳郡', 200, '蜀汉'], ['庐江郡', 214, '曹操'],
+    ['南郡', 209, '曹操'], ['jin-280-317:南郡', 280, '孙吴'],
+  ]) {
+    assert.deepEqual(paint(id, year), { kind: 'handover', controllers: [from] });
+    assert.equal(mapControlAt(id, year), null);
+  }
+  assert.match(mapFactionLabel(mapPeriodAt('下邳郡', 200), 200), /下邳城.*易手前属刘备/);
+  assert.deepEqual(paint('宜都郡', 208), { kind: 'handover', controllers: [] });
+  assert.equal(paint('江夏郡-补片', 226).kind, 'changing');
+  assert.equal(paint('梓潼郡', 213).kind, 'changing');
+  assert.equal(paint('南郡', 208).kind, 'unverified');
+  assert.equal(paint('庐江郡-补片', 214).kind, 'unverified');
+  assert.equal(paint('长沙郡', 214).kind, 'shared');
 });
 
 test('a defended city stays readable without a handover; a documented surrender highlights only its place', () => {
