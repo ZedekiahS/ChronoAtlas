@@ -48,7 +48,7 @@ import ProvinceAffiliation from "./reader/ProvinceAffiliation";
 import MapControlNotes from "./reader/MapControlNotes";
 import NortheastPeoplesPanel from "./reader/NortheastPeoplesPanel";
 import NortheastMapFill, { NortheastMapNames, northeastLegendFill, northeastNameBounds, northeastPeopleAtPoint } from "./reader/NortheastMapLabels";
-import { selectCommanderyLabels, type LabelRect } from "./reader/commanderyLabels";
+import { layoutPlaceLabels, selectCommanderyLabels, type LabelRect } from "./reader/commanderyLabels";
 import { commanderyLabelAnchor } from "./reader/commanderyLabelAnchor";
 import FrontierMapFills from "./reader/FrontierMapFills";
 import { eastSeaLandPath } from "./reader/eastSeaLand";
@@ -61,7 +61,7 @@ import { annualBorderPath, sharedMapEdges } from "./reader/factionBorders";
 import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yellowTurbanPeriodActivities, yellowTurbanUndatedAccounts } from "./reader/yellowTurbans";
 import { mapChangeLabels, MapYearChangeNotice } from "./reader/MapYearComparison";
 import { changesForMapYear, mapPeriodAt, mapPlaybackRange, mapSharedLabel, mapControlAt, mapControlHistory, singleMapControl, type DisplayedControl, type MapControlStatus } from "./reader/publishedMapControl";
-import { mapDisplayLabel, mapDisplayPaint, mapInfluenceAt } from "./reader/mapInfluence";
+import { influenceDotColor, mapDisplayLabel, mapDisplayPaint, mapInfluenceAt } from "./reader/mapInfluence";
 import type { MapYearChange } from "./reader/mapControlAnnual";
 import { chinaYearContext, mapControllerName, provinceCatalog, provinceForFeature, reviewedFactionPalette, unsupportedTemplateReason } from "./reader/provinces";
 import type { MapColorMode } from "./reader/provinces";
@@ -5201,23 +5201,9 @@ function ChinaCommanderyPuzzleMap({
   const peopleBounds = useMemo(() => showNortheastNames ? northeastNameBounds(year, labelSize) : [],
     [showNortheastNames, year, labelSize]);
   const placeSize = (svgSize.width >= 640 ? 4.2 : 3.6) * unitsPerPixel;
-  const placeLabelSize = (svgSize.width >= 640 ? 13 : 12) * unitsPerPixel;
-  // Place labels claim their space first, so commandery names move aside rather than overprint them.
-  // Capitals win over seats, seats over towns and passes; a label that would overlap one already placed is dropped.
-  const { placeBounds, labelledPlaces } = useMemo(() => {
-    const rank = { imperial: 0, seat: 1, city: 2, pass: 3 };
-    const placeBounds: LabelRect[] = [...peopleBounds];
-    const labelledPlaces = new Set<string>();
-    for (const { id, name, icon, point: [x, y] } of [...shownPlaces].sort((a, b) => rank[a.icon] - rank[b.icon])) {
-      const rect = { left: x - placeSize * 1.65, right: x + placeSize * 2.1 + name.length * placeLabelSize,
-        top: y - placeLabelSize * .7, bottom: y + placeLabelSize * .7 };
-      if (icon !== "imperial" && placeBounds.some(other => other.left < rect.right && other.right > rect.left &&
-        other.bottom > rect.top && other.top < rect.bottom)) continue;
-      placeBounds.push(rect);
-      labelledPlaces.add(id);
-    }
-    return { placeBounds, labelledPlaces };
-  }, [shownPlaces, placeSize, placeLabelSize, peopleBounds]);
+  const { placeBounds, placeMarkers } = useMemo(() =>
+    layoutPlaceLabels(shownPlaces, placeSize, labelSize, peopleBounds),
+    [shownPlaces, placeSize, labelSize, peopleBounds]);
   // Remember each block's fill key; when the year changes, blocks whose holder changed flash once.
   const fillKeys = useMemo(() => new Map(blockEntries.map(({ block, paint }) =>
     [block.id, paint.kind + ":" + paint.controllers.join("/")])), [blockEntries]);
@@ -5265,12 +5251,19 @@ function ChinaCommanderyPuzzleMap({
 
   // One pattern per palette, including years where a single transition affects most of the map.
   const influenceFills = useMemo(() => {
-    const fills = new Map<string, string[]>();
+    const fills = new Map<string, { base: string; other?: string }>();
     for (const { paint } of blockEntries) {
-      if (paint.kind === "influence") fills.set(paint.controllers.join("-"), paint.controllers);
+      if (paint.kind !== "influence") continue;
+      const key = paint.controllers.join("-");
+      if (fills.has(key)) continue;
+      const [first, second] = paint.controllers;
+      fills.set(key, {
+        base: getChinaControllerColor(controllerColorMap, first),
+        other: second && getChinaControllerColor(controllerColorMap, second),
+      });
     }
     return fills;
-  }, [blockEntries]);
+  }, [blockEntries, controllerColorMap]);
 
   const yearControllers = useMemo(() => {
     const controllerSet = new Map<string, string>();
@@ -5438,13 +5431,12 @@ function ChinaCommanderyPuzzleMap({
               <rect width={sharedStripePeriod / 2} height={sharedStripePeriod} fill={getChinaControllerColor(controllerColorMap, shared.controllers[1])} />
               <rect width={sharedStripePeriod / 8} height={sharedStripePeriod} fill="#3b3831" />
             </pattern>)}
-          {colorMode === "faction" && Array.from(influenceFills, ([key, [base, other]]) =>
+          {colorMode === "faction" && Array.from(influenceFills, ([key, { base, other }]) =>
             <pattern id={`china-influence-${key}`} key={key} patternUnits="userSpaceOnUse"
               width={dotSpacing} height={dotSpacing}>
-              <rect width={dotSpacing} height={dotSpacing} fill={getChinaControllerColor(controllerColorMap, base)} />
-              <circle cx={dotSpacing / 2} cy={dotSpacing / 2} r={dotSpacing * (other ? .36 : .14)}
-                fill={other ? getChinaControllerColor(controllerColorMap, other) : "#352e28"}
-                opacity={other ? 1 : .55} />
+              <rect width={dotSpacing} height={dotSpacing} fill={base} />
+              <circle cx={dotSpacing / 2} cy={dotSpacing / 2} r={dotSpacing * (other ? .36 : .17)}
+                fill={other ?? influenceDotColor(base)} opacity={other ? 1 : .75} />
             </pattern>)}
           {colorMode === "faction" && blockEntries.map(({ block, paint }) => paint.kind === "handover" &&
             <pattern id={`china-handover-${block.id}`} key={block.id} patternUnits="userSpaceOnUse"
@@ -5554,19 +5546,19 @@ function ChinaCommanderyPuzzleMap({
             <text key={river.id} className="map-river-label" x={river.label[0]} y={river.label[1]}
               style={{ fontSize: labelSize * .85 }} textAnchor="middle">{river.name}</text>)}
         </g>}
-        {shownPlaces.length > 0 && <g className="map-places" aria-hidden="true" pointerEvents="none">
-          {shownPlaces.map(({ id, name, icon, point: [x, y] }) => <g key={id} {...labelTarget(placeBlocks.get(id))}
+        {placeMarkers.length > 0 && <g className="map-places" aria-hidden="true" pointerEvents="none">
+          {placeMarkers.map(({ id, name, icon, point: [x, y], size, label }) => <g key={id} {...labelTarget(placeBlocks.get(id))}
             className={`map-place ${icon}`} transform={`translate(${x} ${y})`}>
             {icon === "imperial" || icon === "seat" ? (
-              <g className="cmd-gate" transform={`scale(${placeSize / 4})`}>
+              <g className="cmd-gate" transform={`scale(${size / 4})`}>
                 <path d="M-5.5 4V-3H-3V-1H-1.5V-4H1.5V-1H3V-3H5.5V4H1.5V2A1.5 1.5 0 0 0-1.5 2V4Z" />
                 {icon === "imperial" && <path className="cmd-banner" d="M0-3V-9L6-7L0-5" />}
               </g>
             )
-              : icon === "pass" ? <path d={`M${-placeSize * .9} ${placeSize * .6}L0 ${-placeSize * .8}L${placeSize * .9} ${placeSize * .6}`} />
-              : <circle r={placeSize * .55} />}
-            {labelledPlaces.has(id) &&
-              <text x={placeSize * (icon === "imperial" || icon === "seat" ? 2 : 1.5)} y="0" dominantBaseline="central" style={{ fontSize: icon === "imperial" ? placeLabelSize * 1.08 : placeLabelSize }}>{name}</text>}
+              : icon === "pass" ? <path d={`M${-size * .9} ${size * .6}L0 ${-size * .8}L${size * .9} ${size * .6}`} />
+              : <circle r={size * .55} />}
+            {label && <text x={label.x} y={label.y} textAnchor="middle" dominantBaseline="central"
+              style={{ fontSize: label.fontSize }}>{name}</text>}
           </g>)}
         </g>}
         {[...activityBlocks].map(([id, accounts]) => {
@@ -5630,6 +5622,10 @@ function ChinaCommanderyPuzzleMap({
             </button>)}</div>
           </details> : <div className="map-handover-list">{year} 年 · 暂无当地易手记载</div>)}
         <div className="map-state-keys">
+          {colorMode === "faction" && blockEntries.some(({ paint }) => paint.kind === "single") &&
+            <span className="map-solid-key" title="点击地块可查看当年的归属依据">
+              纯色 · 单方势力{blockEntries.some(({ period, paint }) => paint.kind === "single" && period?.type === "template") && "（含旧图推定）"}
+            </span>}
           {stateKeys.map(({ id, label, color }) => (
             <button type="button" key={id} aria-pressed={selectedRange === id} onClick={() => selectRange(id)}>
               {color ? <i style={{ background: color }} /> : <CalendarDays size={14} aria-hidden="true" />}{label}

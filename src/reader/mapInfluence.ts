@@ -22,6 +22,13 @@ export function mapInfluenceAt(period: CompiledPeriod | undefined, year: number,
   return byDate.get(year + "/" + blockId);
 }
 
+// Pick a light or dark ink by the luma of the faction's #RRGGBB fill.
+export function influenceDotColor(base: string) {
+  const rgb = Number.parseInt(base.slice(1), 16);
+  const luma = .299 * (rgb >> 16) + .587 * ((rgb >> 8) & 255) + .114 * (rgb & 255);
+  return luma < 128 ? "#fff0ce" : "#352e28";
+}
+
 export function mapDisplayPaint(period: CompiledPeriod | undefined, year: number, blockId: string) {
   const row = mapInfluenceAt(period, year, blockId);
   return row ? { kind: "influence", controllers: row.controllers } as const : mapFactionPaint(period);

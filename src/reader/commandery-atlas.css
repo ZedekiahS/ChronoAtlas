@@ -95,6 +95,8 @@
   }
   & .cmd-legend { border-color: #cfbe9166; padding: 4px 10px; }
   & .cmd-legend .map-state-keys { flex-wrap: wrap; row-gap: 0; }
+  & .map-solid-key { display: inline-flex; flex: none; align-items: center; white-space: nowrap; gap: 5px; }
+  & .map-solid-key::before { content: ""; width: 18px; height: 12px; background: #c5b18b; border-radius: 2px; }
   & .cmd-legend .map-range-keys {
     border-top: 1px solid #afc7b827;
     padding-top: 3px;

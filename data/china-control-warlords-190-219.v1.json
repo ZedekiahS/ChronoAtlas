@@ -154,6 +154,18 @@
       ]
     },
     {
+      "featureIds": ["陈留国"],
+      "startYear": 190,
+      "endYear": 193,
+      "controller": "张邈",
+      "status": "nominal-control",
+      "note": "张邈任陈留太守，190 年与曹操一同起兵。曹操在 192 年领兖州牧，张邈仍主持陈留郡府。193 年袁术入陈留、屯封丘，曹操出兵迎击。地图按郡府标色，各县的实际控制情况有别。",
+      "citations": [
+        {"sourceId": "han-audit-wu", "locator": "初平元年列陈留太守张邈，三年记曹操领兖州牧，四年春记袁术入陈留、屯封丘。"},
+        {"sourceId": "han-audit-bu", "locator": "张邈传记其迁陈留太守，与曹操起兵，至兴平元年与陈宫迎吕布。"}
+      ]
+    },
+    {
       "featureIds": ["平原郡"],
       "startYear": 192,
       "endYear": 193,

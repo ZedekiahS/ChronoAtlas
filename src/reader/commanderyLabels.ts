@@ -1,3 +1,5 @@
+import type { PlaceAtYear } from "./mapLayers";
+
 export type LabelCandidate = {
   id: string;
   canonicalId: string;
@@ -19,6 +21,69 @@ type LabelOptions = {
   reserved: LabelRect[];
 };
 type PlacedLabel = { id: string; name: string; x: number; y: number; anchorX: number; anchorY: number };
+
+function overlaps(rect: LabelRect, occupied: LabelRect[]) {
+  return occupied.some(r => r.left < rect.right && r.right > rect.left && r.top < rect.bottom && r.bottom > rect.top);
+}
+
+type ProjectedPlace = Pick<PlaceAtYear, "id" | "name" | "icon"> & { point: [number, number] };
+type PlaceMarker = ProjectedPlace & { size: number; label?: { x: number; y: number; fontSize: number } };
+
+export function layoutPlaceLabels(places: ProjectedPlace[], size: number, fontSize: number, reserved: LabelRect[]) {
+  const rank = { imperial: 0, seat: 1, city: 2, pass: 3 };
+  const ordered = [...places].sort((a, b) => rank[a.icon] - rank[b.icon]);
+  const gates = ordered.filter(place => place.icon === "imperial" || place.icon === "seat");
+  const placeBounds = [...reserved];
+  const placeMarkers: PlaceMarker[] = [];
+
+  // A gate spans about three marker units plus its outline. Keep nearby gates at their true locations.
+  const gateIcons = gates.map(gate => {
+    const [x, y] = gate.point;
+    let scale = size;
+    for (const other of gates) {
+      if (other === gate) continue;
+      const [ox, oy] = other.point;
+      scale = Math.min(scale, Math.max(Math.abs(x - ox) / 3.5, Math.abs(y - oy) / 4));
+    }
+    const rect = { left: x - 1.6 * scale, right: x + 1.6 * scale,
+      top: y - (gate.icon === "imperial" ? 2.5 : 1.2) * scale, bottom: y + 1.2 * scale };
+    return { scale, rect };
+  });
+  const gateRects = gateIcons.map(icon => icon.rect);
+  const capitalRects = gateRects.filter((_, i) => gates[i].icon === "imperial");
+
+  for (const [i, place] of ordered.entries()) {
+    const [x, y] = place.point;
+    const gate = gateIcons[i]; // Capitals and seats come first in the sorted list.
+    const r = place.icon === "pass" ? size : .75 * size;
+    const iconRect = gate?.rect ?? { left: x - r, right: x + r, top: y - r, bottom: y + r };
+    if (overlaps(iconRect, placeBounds)) continue;
+    placeBounds.push(iconRect);
+    const marker: PlaceMarker = { ...place, size: gate?.scale ?? size };
+    placeMarkers.push(marker);
+
+    const font = place.icon === "imperial" ? fontSize * 1.08 : fontSize;
+    const w = (place.name.length / 2 + .13) * font, h = .7 * font;
+    const side = (gate ? 1.7 : 1.15) * marker.size + w;
+    const above = -2.7 * marker.size - h, below = 1.4 * marker.size + h;
+    const offsets = gate
+      ? [[side, 0], [-side, 0], [0, below], [0, above],
+        [side, below], [-side, below], [side, above], [-side, above]]
+      : [[side, 0]];
+    const available = offsets.flatMap(([dx, dy]) => {
+      const rect = { left: x + dx - w, right: x + dx + w, top: y + dy - h, bottom: y + dy + h };
+      return overlaps(rect, placeBounds) ? [] : [{ rect, dx, dy }];
+    });
+    // At the widest zoom a capital may displace a regional seat, never another capital.
+    const slot = available.find(row => !overlaps(row.rect, gateRects)) ??
+      (place.icon === "imperial" && available.find(row => !overlaps(row.rect, capitalRects)));
+    if (slot) {
+      placeBounds.push(slot.rect);
+      marker.label = { x: slot.dx, y: slot.dy, fontSize: font };
+    }
+  }
+  return { placeMarkers, placeBounds };
+}
 
 // Stable map landmarks for the whole period. Keys refer to polygons; visible names are dated.
 const core = ["河南尹", "京兆郡", "魏郡", "颍川郡", "蜀郡", "丹阳郡", "南郡", "汉中郡", "吴郡"];
@@ -66,7 +131,7 @@ export function selectCommanderyLabels(candidates: LabelCandidate[], options: La
       const x = startX + dx, y = startY + dy;
       const rect = { left: x - halfWidth, right: x + halfWidth, top: y - halfHeight, bottom: y + halfHeight };
       if (rect.left < bounds.left || rect.right > bounds.right || rect.top < bounds.top || rect.bottom > bounds.bottom) continue;
-      if (occupied.some(r => r.left < rect.right && r.right > rect.left && r.top < rect.bottom && r.bottom > rect.top)) continue;
+      if (overlaps(rect, occupied)) continue;
       occupied.push(rect);
       names.add(candidate.name);
       labels.push({ id: candidate.id, name: candidate.name, x, y, anchorX: candidate.x, anchorY: candidate.y });

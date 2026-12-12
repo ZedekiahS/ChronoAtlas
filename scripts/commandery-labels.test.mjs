@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { selectCommanderyLabels } from '../src/reader/commanderyLabels.ts';
+import { layoutPlaceLabels, selectCommanderyLabels } from '../src/reader/commanderyLabels.ts';
+import { placesAt } from '../src/reader/mapLayers.ts';
 import { commanderyLabelAnchor } from '../src/reader/commanderyLabelAnchor.ts';
 import { provinceForFeature } from '../src/reader/provinces.ts';
 import { chinaMapControlDatasets } from './lib/china-map-control-inputs.mjs';
@@ -10,6 +11,35 @@ import { loadReaderReleases } from './lib/reader-releases.mjs';
 const datasets = chinaMapControlDatasets();
 const mapLinks = loadReaderReleases(fileURLToPath(new URL('../data/reader-releases/', import.meta.url))).mapLinks();
 const wholeMap = { left: -42, right: 118, top: -12, bottom: 116 };
+
+test('capital labels and city gates stay clear of each other on narrow and wide maps, including both courts in 220', () => {
+  for (const [width, height, viewWidth] of [[888, 371, 100], [320, 285, 100], [320, 285, 160], [888, 371, 41]]) {
+    const unit = Math.max(viewWidth / width, viewWidth * .8 / height);
+    const size = (width >= 640 ? 4.2 : 3.6) * unit;
+    const font = (width >= 640 ? 13 : 12) * unit;
+    for (const year of [190, 220, 229, 313]) {
+      const places = placesAt(year).filter(place => place.role || viewWidth <= 55).map(place => {
+        const [lon, lat] = place.lonLat;
+        return { ...place, point: [(lon - 89) * 100 / 47, (55 - lat) * 80 / 39] };
+      });
+      const { placeMarkers, placeBounds } = layoutPlaceLabels(places, size, font, []);
+      const capitals = places.filter(p => p.icon === 'imperial');
+      if (year === 220) assert.deepEqual(capitals.map(p => p.name).sort(), ['洛阳', '许'].sort());
+      for (const capital of capitals) {
+        const marker = placeMarkers.find(p => p.id === capital.id);
+        assert.ok(marker?.label, year + ' ' + capital.name);
+        assert.deepEqual(marker.point, capital.point);
+      }
+      assert.equal(placeBounds.length, placeMarkers.length + placeMarkers.filter(p => p.label).length);
+      for (const [i, a] of placeBounds.entries()) {
+        for (const b of placeBounds.slice(i + 1)) {
+          assert.ok(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom,
+            year + ' at ' + width + 'px and view width ' + viewWidth);
+        }
+      }
+    }
+  }
+});
 
 function candidate(canonicalId, year) {
   const dataset = datasets.find(row => row.startYear <= year && year <= row.endYear);

@@ -99,10 +99,11 @@ test('annual counts match the published 184–317 audit', () => {
   };
   // The seven Samhan, Jeju and Wa blocks carry no control records, so each year has 7 more 待考 blocks.
   assert.deepEqual(count(184), { evidence: 126, shared: 0, changing: 5, template: 0, unresolved: 33 });
-  // 190 rose from 39 to 64 with the third warlord batch, which also marks 青州, 并州, 东莱 and 上庸/魏兴/新城 as 待考.
-  assert.deepEqual(count(190), { evidence: 64, shared: 0, changing: 2, template: 41, unresolved: 57 });
+  // Chenliu now follows its documented prefect rather than the old Cao Cao template.
+  assert.deepEqual(count(190), { evidence: 65, shared: 0, changing: 2, template: 40, unresolved: 57 });
   // 208 rose from 12 to 91 evidence blocks with the 190–219 warlord batches (data/china-control-warlords-190-219.v1.json).
   assert.deepEqual(count(208), { evidence: 91, shared: 0, changing: 10, template: 5, unresolved: 58 });
+  assert.deepEqual(count(220), { evidence: 15, shared: 0, changing: 64, template: 38, unresolved: 47 });
   assert.deepEqual(count(250), { evidence: 69, shared: 0, changing: 0, template: 79, unresolved: 16 });
 });
 

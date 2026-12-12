@@ -7,12 +7,17 @@ import { isNortheastBlock } from '../src/reader/northeastPeoples.ts';
 import { factionById } from '../src/reader/factions.ts';
 import { changedFillKeys } from '../src/reader/mapLayers.ts';
 import { controlChanges, controlChangeForFeature } from '../src/reader/provinces.ts';
-import { mapDisplayLabel, mapDisplayPaint, mapInfluenceAt } from '../src/reader/mapInfluence.ts';
+import { influenceDotColor, mapDisplayLabel, mapDisplayPaint, mapInfluenceAt } from '../src/reader/mapInfluence.ts';
 import { changesForMapYear, mapControlAt, mapFactionLabel, mapFactionPaint, mapPeriodAt } from '../src/reader/publishedMapControl.ts';
 import { chinaMapControlDatasets } from './lib/china-map-control-inputs.mjs';
 
 const paint = (id, year) => mapDisplayPaint(mapPeriodAt(id, year), year, id);
 const label = (id, year) => mapDisplayLabel(mapPeriodAt(id, year), year, id);
+
+test('single-faction stippling contrasts with the dark Cao and green Sun fills and the light Liu fill', () => {
+  for (const id of ['曹操', '孙吴']) assert.equal(influenceDotColor(factionById(id).color), '#fff0ce', id);
+  assert.equal(influenceDotColor(factionById('蜀汉').color), '#352e28');
+});
 
 test('218 separates the two Lujiang areas and shows both sides of the Jiangxia frontier', () => {
   assert.deepEqual(paint('庐江郡', 218), { kind: 'influence', controllers: ['孙吴'] });
@@ -51,8 +56,38 @@ test('influence alone never flashes on playback, but Hanzhong still flashes in 2
   assert.deepEqual(changedFillKeys(keys(218), keys(219)), ['汉中郡', '新城郡']);
 });
 
+test('Chenliu follows Zhang Miao’s prefecture through the opening of 194, with a transfer only at Yongqiu in 195', () => {
+  const id = '陈留国';
+  for (let year = 190; year <= 193; year++) {
+    const period = mapPeriodAt(id, year);
+    assert.equal(period.type, 'evidence');
+    assert.equal(period.status, 'nominal-control');
+    assert.deepEqual(paint(id, year), { kind: 'single', controllers: ['张邈'] });
+    assert.notEqual(changesForMapYear(year).get(id)?.kind, 'handover');
+  }
+  assert.deepEqual(paint(id, 194), { kind: 'influence', controllers: ['张邈'] });
+  assert.equal(changesForMapYear(194).get(id).kind, 'basis');
+  assert.deepEqual(paint(id, 195), { kind: 'handover', controllers: ['张邈'] });
+  assert.equal(mapPeriodAt(id, 195).handoverPlace, '雍丘');
+  assert.equal(mapControlAt(id, 196).controller, '曹操');
+});
+
+test('Qichun follows the succession in 220 without dating Jin Zong’s appointment or moving the 223 transfer', () => {
+  const id = '蕲春郡';
+  assert.deepEqual(paint(id, 219).controllers, ['曹操']);
+  assert.deepEqual(paint(id, 220), { kind: 'influence', controllers: ['曹操'] });
+  assert.match(label(id, 220), /年初属曹操.*年内局势有变/);
+  assert.equal(changesForMapYear(220).get(id).kind, 'basis');
+  assert.equal(mapControlAt(id, 220), null);
+  assert.match(controlChangeForFeature(id, 220).phases.map(p => p.summary).join(''), /晋宗.*未详/);
+  for (const year of [221, 222]) assert.deepEqual(paint(id, year), { kind: 'single', controllers: ['曹魏'] });
+  assert.deepEqual(paint(id, 223), { kind: 'handover', controllers: ['曹魏'] });
+  assert.equal(mapPeriodAt(id, 223).handoverPlace, '蕲春郡治');
+});
+
 test('political transitions preserve the opening side without manufacturing local transfers', () => {
-  for (const [year, count, side] of [[220, 59, '曹操'], [263, 19, '蜀汉'], [265, 116, '曹魏'], [280, 27, '孙吴']]) {
+  // Qichun now follows the other 59 opening-year estimates in 220.
+  for (const [year, count, side] of [[220, 60, '曹操'], [263, 19, '蜀汉'], [265, 116, '曹魏'], [280, 27, '孙吴']]) {
     const { blocks } = chinaMapControlDatasets().find(d => d.startYear <= year && year <= d.endYear);
     const changes = changesForMapYear(year);
     let seen = 0;

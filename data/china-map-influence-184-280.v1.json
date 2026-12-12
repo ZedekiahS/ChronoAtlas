@@ -380,6 +380,13 @@
       "sourceIds": ["a3-w2", "wl-sgz-zangba"]
     },
     {
+      "featureIds": ["蕲春郡"],
+      "startYear": 220, "endYear": 220,
+      "controllers": ["曹操"], "basis": "年初势力",
+      "note": "这里按曹氏政权更替前的郡治归属推定。郡境西北的西陵旧县界有争议，点纹不代表全郡各县的实际驻守。",
+      "sourceIds": ["q223-jiangyu", "rc219-xiling", "m208-w2"]
+    },
+    {
       "featureIds": ["东莱郡"],
       "startYear": 220, "endYear": 220,
       "controllers": ["曹操"], "basis": "年初势力",
