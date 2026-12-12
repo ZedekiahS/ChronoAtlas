@@ -59,7 +59,8 @@ import { isNortheastBlock, northeastPeopleId } from "./reader/northeastPeoples";
 import { annualBorderPath, sharedMapEdges } from "./reader/factionBorders";
 import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yellowTurbanPeriodActivities, yellowTurbanUndatedAccounts } from "./reader/yellowTurbans";
 import { mapChangeLabels, MapYearChangeNotice } from "./reader/MapYearComparison";
-import { changesForMapYear, mapPeriodAt, mapPlaybackRange, mapFactionLabel, mapFactionPaint, mapSharedLabel, mapControlAt, mapControlHistory, singleMapControl, type DisplayedControl, type MapControlStatus } from "./reader/publishedMapControl";
+import { changesForMapYear, mapPeriodAt, mapPlaybackRange, mapSharedLabel, mapControlAt, mapControlHistory, singleMapControl, type DisplayedControl, type MapControlStatus } from "./reader/publishedMapControl";
+import { mapDisplayLabel, mapDisplayPaint, mapInfluenceAt } from "./reader/mapInfluence";
 import type { MapYearChange } from "./reader/mapControlAnnual";
 import { chinaYearContext, mapControllerName, provinceCatalog, provinceForFeature, reviewedFactionPalette, unsupportedTemplateReason } from "./reader/provinces";
 import type { MapColorMode } from "./reader/provinces";
@@ -5119,6 +5120,7 @@ function ChinaCommanderyPuzzleMap({
   const flagScale = Math.min(viewWidth / 62, 7 * unitsPerPixel);
   const stripePeriod = viewWidth / 90;
   const sharedStripePeriod = viewWidth / 56;
+  const dotSpacing = 6 * unitsPerPixel;
   const { flagLabels, flagBounds } = useMemo(() => {
     const flagLabels = new Map<string, string>();
     const flagBounds: LabelRect[] = [];
@@ -5180,7 +5182,7 @@ function ChinaCommanderyPuzzleMap({
     () =>
       blocks.map(block => {
         const period = mapPeriodAt(block.id, year);
-        return { block, period, paint: mapFactionPaint(period),
+        return { block, period, paint: mapDisplayPaint(period, year, block.id),
           frontier: colorMode === "faction" ? frontierAreaAt(block.id, year, period) : undefined,
           shared: period?.type === "shared" ? period : null,
           province: provinceForFeature(block.id, year), control: singleMapControl(block.id, period) };
@@ -5283,7 +5285,7 @@ function ChinaCommanderyPuzzleMap({
   }, [blockEntries]);
   const namedRanges = colorMode === "province" ? yearProvinces :
     yearControllers.map(([name, color]) => ({ id: name, label: mapControllerName(name, year), color }));
-  const stateKeys: { id: string; label: string; color: string }[] = [];
+  const stateKeys: { id: string; label: string; color?: string }[] = [];
   const pendingLabel = colorMode === "province" ? "州属待考" : "全年归属待考";
   if (colorMode === "province") {
     const pending = blockEntries.find(entry => !entry.province.provinceId);
@@ -5300,8 +5302,11 @@ function ChinaCommanderyPuzzleMap({
       stateKeys.push({ id: "shared", label: labels.size === 1 ? mapSharedLabel(shared[0]) : "同期或推定分据",
         color: `repeating-linear-gradient(135deg, ${a} 0 4px, ${b} 4px 7px, #3b3831 7px 8px)` });
     }
-    if (blockEntries.some(entry => entry.paint.kind === "changing")) {
-      stateKeys.push({ id: "changing", label: "年内局势有变", color: getChinaControllerColor(controllerColorMap) });
+    if (blockEntries.some(entry => entry.paint.kind === "influence")) {
+      stateKeys.push({ id: "influence", label: "点纹 · 范围推定", color: "radial-gradient(#352e28 1px, transparent 1.2px) 0 0 / 5px 5px #c5b18b" });
+    }
+    if (blockEntries.some(entry => entry.period?.type === "changing" && !entry.period.handoverPlace)) {
+      stateKeys.push({ id: "changing", label: "年内局势有变" });
     }
     const transfers = blockEntries.filter(entry => entry.paint.kind === "handover");
     if (transfers.length) {
@@ -5312,7 +5317,7 @@ function ChinaCommanderyPuzzleMap({
   }
   const selectedRange = colorMode === "province" ? selectedProvince : selectedController;
   const selectedKey = [...stateKeys, ...namedRanges].find(item => item.id === selectedRange);
-  const statusLabels: Record<string, string> = { unverified: pendingLabel, shared: "双方分据", changing: "年内局势有变", handover: "当地年内易手", "northeast-peoples": "活动地域示意" };
+  const statusLabels: Record<string, string> = { unverified: pendingLabel, influence: "范围推定", shared: "双方分据", changing: "年内局势有变", handover: "当地年内易手", "northeast-peoples": "活动地域示意" };
   const selectedLabel = selectedKey?.label ?? statusLabels[selectedRange] ?? (colorMode === "province"
     ? provinceCatalog.provinces.find(item => item.id === selectedRange)?.name ?? "所选州"
     : mapControllerName(selectedRange, year));
@@ -5422,6 +5427,14 @@ function ChinaCommanderyPuzzleMap({
               <rect width={sharedStripePeriod / 2} height={sharedStripePeriod} fill={getChinaControllerColor(controllerColorMap, shared.controllers[1])} />
               <rect width={sharedStripePeriod / 8} height={sharedStripePeriod} fill="#3b3831" />
             </pattern>)}
+          {colorMode === "faction" && blockEntries.map(({ block, paint }) => paint.kind === "influence" &&
+            <pattern id={`china-influence-${block.id}`} key={block.id} patternUnits="userSpaceOnUse"
+              width={dotSpacing} height={dotSpacing}>
+              <rect width={dotSpacing} height={dotSpacing} fill={getChinaControllerColor(controllerColorMap, paint.controllers[0])} />
+              <circle cx={dotSpacing / 2} cy={dotSpacing / 2} r={dotSpacing * (paint.controllers[1] ? .36 : .14)}
+                fill={paint.controllers[1] ? getChinaControllerColor(controllerColorMap, paint.controllers[1]) : "#352e28"}
+                opacity={paint.controllers[1] ? 1 : .55} />
+            </pattern>)}
           {colorMode === "faction" && blockEntries.map(({ block, paint }) => paint.kind === "handover" &&
             <pattern id={`china-handover-${block.id}`} key={block.id} patternUnits="userSpaceOnUse"
               width={stripePeriod} height={stripePeriod} patternTransform="rotate(-45)">
@@ -5459,12 +5472,14 @@ function ChinaCommanderyPuzzleMap({
           const color = colorMode === "province" ? province.color
             : block === northeastBlock ? "url(#northeast-peoples-fill)"
             : frontier ? frontierAreaFill(frontier)
+            : paint.kind === "influence" ? `url(#china-influence-${block.id})`
             : paint.kind === "shared" ? `url(#china-split-${block.id})`
             : paint.kind === "handover" ? `url(#china-handover-${block.id})` : getChinaControllerColor(controllerColorMap, paint.controllers[0]);
-          const affiliationLabel = colorMode === "province" ? province.mapLabel : mapFactionLabel(period, year, block.id);
+          const affiliationLabel = colorMode === "province" ? province.mapLabel : mapDisplayLabel(period, year, block.id);
           const rangeId = colorMode === "province" ? province.provinceId || "unverified"
             : block === northeastBlock || frontier ? "northeast-peoples" : paint.kind;
-          const inRange = rangeId === selectedRange || (colorMode === "faction" && paint.controllers.includes(selectedRange));
+          const inRange = rangeId === selectedRange || (colorMode === "faction" && (paint.controllers.includes(selectedRange)
+            || (selectedRange === "changing" && period?.type === "changing" && !period.handoverPlace)));
           const isActive = activeBlockId === block.id;
           const isHovered = hoveredBlockId === block.id;
           const activity = activityBlocks.get(block.id)?.map(row => `${row.group.label} · ${row.kind}`).join("、");
@@ -5572,7 +5587,7 @@ function ChinaCommanderyPuzzleMap({
         <div className="cmd-tip" style={{ left: tooltip.x, top: tooltip.y }}>
           <b>{mapPlaceName(tooltipBlock, tooltipProvince?.displayName)}</b>
           <br />
-          <span>{colorMode === "province" ? tooltipProvince?.mapLabel : mapFactionLabel(tooltipPeriod, year, tooltipBlock.id)} · {year} 年</span>
+          <span>{colorMode === "province" ? tooltipProvince?.mapLabel : mapDisplayLabel(tooltipPeriod, year, tooltipBlock.id)} · {year} 年</span>
           {tooltipChange && mapChangeLabels(tooltipChange, year).map(label => <div key={label}>{label}</div>)}
           {yearPlaces.filter(place => placeBlocks.get(place.id) === tooltipBlock.id).map(place =>
             <div key={place.id} className="cmd-tip-place">{place.name} · {placeRoleLabel(place)}</div>)}
@@ -5606,7 +5621,7 @@ function ChinaCommanderyPuzzleMap({
         <div className="map-state-keys">
           {stateKeys.map(({ id, label, color }) => (
             <button type="button" key={id} aria-pressed={selectedRange === id} onClick={() => selectRange(id)}>
-              <i style={{ background: color }} />{label}
+              {color ? <i style={{ background: color }} /> : <CalendarDays size={14} aria-hidden="true" />}{label}
             </button>
           ))}
           {borderPath && <span className="map-frontier-key" title="虚线沿不同势力的相邻地块绘制">地块归属示意线</span>}
@@ -7014,7 +7029,7 @@ function App() {
       : null)
     : null;
   const selectedPlaceControlLabel = isChinaPlaceLayerAvailableForYear && selectedPlaceBlock
-    ? mapFactionLabel(selectedPeriod, year, selectedPlaceBlock.id)
+    ? mapDisplayLabel(selectedPeriod, year, selectedPlaceBlock.id)
     : selectedActivities.length ? "全年归属待考" : locale === "zh" ? "当前年份未覆盖" : "Year not covered";
   const selectedShared = selectedPeriod?.type === "shared" ? selectedPeriod : undefined;
   const selectedChange = selectedPeriod?.type === "changing";
@@ -7022,14 +7037,16 @@ function App() {
     ?? getChinaBlockControl(runtimeChinaControlDb.controlTimeline, getChinaBlockControlId(selectedPlaceBlock), year));
   const selectedUnresolved = !selectedPlaceControl ? unsupportedTemplateReason(selectedBaseRecord, year) : undefined;
   const selectedMapInference = selectedPeriod?.type === "template";
+  const selectedInfluence = selectedPlaceBlock && mapInfluenceAt(selectedPeriod, year, selectedPlaceBlock.id);
   const selectedPlaceControlStatusLabel = selectedShared ? mapSharedLabel(selectedShared) : selectedChange ? "年内有变" : selectedMapInference ? "据旧图推定" : isChinaPlaceLayerAvailableForYear
-    ? getChinaControlStatusLabel(selectedPlaceControl?.status)
+    ? selectedInfluence ? "整郡实控待考" : getChinaControlStatusLabel(selectedPlaceControl?.status)
     : selectedActivities.length ? "有当地部众活动记载" : locale === "zh"
       ? "当前年份未覆盖"
       : "Year not covered";
   const selectedPlaceControlRangeLabel = selectedPlaceControl
     ? formatChinaControlRange(selectedPlaceControl)
     : selectedShared?.controlRange ? formatChinaControlRange({ startYear: selectedShared.controlRange[0], endYear: selectedShared.controlRange[1] }) : selectedChange ? `${year} 年`
+    : selectedInfluence ? `推定范围 ${selectedInfluence.startYear}–${selectedInfluence.endYear} 年`
     : selectedActivities.length ? "借用后世地块定位" : locale === "zh"
       ? `图层范围 ${chinaPlaceLayerRangeLabel}`
       : `layer range ${chinaPlaceLayerRangeLabel}`;
@@ -14931,7 +14948,7 @@ function App() {
                           >
                             <span className="controller-swatch" aria-hidden="true" />
                             <span>{displayName}</span>
-                            <small>{mapFactionLabel(mapPeriodAt(block.id, year), year, block.id)}</small>
+                            <small>{mapDisplayLabel(mapPeriodAt(block.id, year), year, block.id)}</small>
                           </button>
                         ))}
                       </div>

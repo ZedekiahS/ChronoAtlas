@@ -76,5 +76,11 @@ export function placeBlockIndex(blocks: { id: string; geometry: { coordinates: n
  */
 export function changedFillKeys(previous: Map<string, string> | null, next: Map<string, string>) {
   if (!previous) return [];
-  return [...next].filter(([id, key]) => previous.has(id) && previous.get(id) !== key).map(([id]) => id);
+  return [...next].filter(([id, key]) => {
+    const before = previous.get(id);
+    if (before === undefined || before === key) return false;
+    // A change in regional shading alone is not an acquisition. Keep documented site transfers.
+    if (key.startsWith("influence:")) return false;
+    return !before.startsWith("influence:") || key.startsWith("handover:");
+  }).map(([id]) => id);
 }

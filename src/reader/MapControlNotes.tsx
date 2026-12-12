@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { frontierAreaAt } from "./frontierAreas.ts";
+import { mapInfluenceAt } from "./mapInfluence.ts";
 import { controlChanges as changes, controlChangeForFeature, factionEvidenceForFeature, factionHoldForFeature, localAccounts, mapControllerName, sharedFactionForFeature } from "./provinces";
 import { mapPeriodAt, mapSharedLabel } from "./publishedMapControl";
 import type { CompiledPeriod } from "./mapControlAnnual";
@@ -74,6 +75,7 @@ export default function MapControlNotes({ blockId, year, unresolved, showActivit
 }) {
   const period = mapPeriodAt(blockId, year);
   const area = showActivityArea ? frontierAreaAt(blockId, year, period) : undefined;
+  const influence = showActivityArea ? mapInfluenceAt(period, year, blockId) : undefined;
   const datedArea = area?.periods?.find(row => row.startYear <= year && year <= row.endYear);
   const featureId = period?.evidenceFeatureId ?? blockId;
   const change = period?.type === "changing" && controlChangeForFeature(featureId, year);
@@ -81,6 +83,17 @@ export default function MapControlNotes({ blockId, year, unresolved, showActivit
   const activities = yellowTurbanActivities(year, featureId);
   const datedChange = change && <YearAccount key={featureId + year} account={change} label="年内局势" />;
   return <>
+    {influence && <section className="map-control-notes" aria-label="势力范围推定">
+      <h3>{influence.controllers.length > 1 ? "双色点纹" : "点纹"} · {influence.basis}推定</h3>
+      <p>{influence.note}</p>
+      <details key={blockId + year}>
+        <summary>推定所据史料</summary>
+        {changes.sources.filter(source => influence.sourceIds.includes(source.id)).map(source =>
+          <p key={source.id}>
+            <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} <ExternalLink size={13} aria-hidden="true" /></a>
+          </p>)}
+      </details>
+    </section>}
     {area && <section className="map-control-notes" aria-label="活动地域">
       <h3>{area.label}</h3>
       <p>{area.note}</p>

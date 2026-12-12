@@ -1,0 +1,101 @@
+{
+  "description": "建安二十至二十四年的势力范围示意。底色只表达郡治、名义辖区或区域联系，不能据此判定整郡实控或年内易手。",
+  "records": [
+    {
+      "featureId": "江夏郡-补片", "startYear": 215, "endYear": 219,
+      "controllers": ["曹操", "孙吴"], "basis": "交界地带",
+      "note": "文聘替曹操守江夏北境，孙权一方则以沙羡为据点。安陆有归孙氏的考证，石阳故址也有争议。两色表示双方的势力在这里交接，无法画出逐县分界。",
+      "sourceIds": ["rc219-jing-wenpin", "rc219-jing-chengpu", "rc219-jing-anlu", "rc219-jing-shiyang"]
+    },
+    {
+      "featureId": "庐江郡", "startYear": 215, "endYear": 219,
+      "controllers": ["孙吴"], "basis": "势力范围",
+      "note": "214 年孙权攻克皖城，吕蒙随后领庐江太守。这里按皖城一带推定孙权的势力范围，北面的六县另计。",
+      "sourceIds": ["wl-sgz-wuzhu", "wl-sgz-lumeng"]
+    },
+    {
+      "featureId": "庐江郡-补片", "startYear": 215, "endYear": 219,
+      "controllers": ["曹操"], "basis": "势力范围",
+      "note": "209 年曹军平定灊、六一带的叛乱。《水经注疏》考六县在魏初仍属庐江。对照前后记载，推测六县一带在曹操势力范围内。孙权攻克的皖城在南面。",
+      "sourceIds": ["rc219-jing-tongjian66", "a3-sjs", "wl-sgz-lumeng"]
+    },
+    {
+      "featureId": "蕲春郡", "startYear": 215, "endYear": 219,
+      "controllers": ["曹操"], "basis": "势力范围",
+      "note": "曹操曾在蕲春置典农官，魏后来又任命晋宗为蕲春太守。依《补三国疆域志》的考订，暂将蕲水东岸的郡治一带归入曹操势力范围。江边迁民后各县的控制线仍不清楚。",
+      "sourceIds": ["q223-jiangyu", "m208-w47", "q223-heqi"]
+    },
+    {
+      "featureId": "弋阳郡", "startYear": 218, "endYear": 219,
+      "controllers": ["曹操"], "basis": "名义管辖",
+      "note": "《田豫传》先记曹操任用田豫、田豫升任弋阳太守，后记他随曹彰征代。对照《武帝纪》所记的 218 年征代，推定此时曹操已在弋阳设官。置郡年代有异说，西阳等县归属待考。",
+      "sourceIds": ["n209-tianyu", "m208-w1", "n209-xiyang"]
+    },
+    {
+      "featureId": "安丰郡", "startYear": 218, "endYear": 219,
+      "controllers": ["曹操"], "basis": "势力范围",
+      "note": "这一带当时仍属汉代庐江郡。《水经注疏》考阳泉为魏初庐江郡治。由此回推，安丰、蓼附近可能在曹操势力范围内。依据较弱，尚无当年驻军的直接记载。",
+      "sourceIds": ["a3-sjs", "n209-anfen", "n209-liao"]
+    },
+    {
+      "featureId": "新城郡", "startYear": 216, "endYear": 218,
+      "controllers": ["曹操"], "basis": "名义管辖",
+      "note": "此处当时称房陵。《三国郡县表》推测曹操于 215 年受降张鲁后设房陵郡，也有刘表置郡的说法。图上依前说标示名义辖区。蒯祺任太守的确切记载见于 219 年。",
+      "sourceIds": ["sw-review-shangyong", "m208-w40", "m208-hyh"]
+    },
+    {
+      "featureId": "汉中郡", "startYear": 218, "endYear": 218,
+      "controllers": ["曹操"], "basis": "势力范围",
+      "note": "刘备已经进兵阳平，夏侯渊、张郃仍为曹操守汉中。底色按原守方推定，双方正在相持，刘备取得汉中在次年。",
+      "sourceIds": ["slider-shu-xianzhu", "m208-w1"]
+    },
+    {
+      "featureId": "武都郡", "startYear": 217, "endYear": 218,
+      "controllers": ["曹操"], "basis": "名义管辖",
+      "note": "杨阜任曹操的武都太守。刘备派兵进争下辨，部分氐人响应，曹洪率军迎击。底色按郡府的名义归属推定，山地各部的立场并不一致。",
+      "sourceIds": ["rc219-yangfu", "m208-w1"]
+    },
+    {
+      "featureId": "东广汉郡", "startYear": 218, "endYear": 218,
+      "controllers": ["蜀汉"], "basis": "势力范围",
+      "note": "马秦、高胜在广汉郡郪县起兵，李严平乱后，余众复归民籍。郪县一带仍按刘备势力范围显示。",
+      "sourceIds": ["slider-shu-liyan", "m209-fdqixian"]
+    },
+    {
+      "featureId": "犍为郡", "startYear": 218, "endYear": 218,
+      "controllers": ["蜀汉"], "basis": "势力范围",
+      "note": "李严以犍为太守身份率郡兵平乱，随后驰援新道，事后仍领本郡。因此保留刘备的底色。",
+      "sourceIds": ["slider-shu-liyan"]
+    },
+    {
+      "featureId": "汉嘉郡", "startYear": 215, "endYear": 219,
+      "controllers": ["蜀汉"], "basis": "名义管辖",
+      "note": "严道一带当时属蜀郡属国。刘备平定成都、领益州牧，后来于 221 年将蜀郡属国改为汉嘉郡。依此推定当地在刘备名义辖区内。",
+      "sourceIds": ["slider-shu-xianzhu", "m208-j14", "sw-review-yandao"]
+    },
+    {
+      "featureId": "越嶲郡", "startYear": 215, "endYear": 219,
+      "controllers": ["蜀汉"], "basis": "名义管辖",
+      "note": "按刘备在南中设置庲降都督的管辖范围推定。越嶲首领高定能自行出兵，218 年曾派兵围新道。当地仍有独立行动的部众，刘备对各县的实际掌握程度不明。",
+      "sourceIds": ["rc219-dengfang", "sw-review-lihuilvkai", "slider-shu-liyan", "m208-hyn"]
+    },
+    {
+      "featureId": "建宁郡", "startYear": 215, "endYear": 219,
+      "controllers": ["蜀汉"], "basis": "名义管辖",
+      "note": "滇池一带当时称益州郡。刘备定蜀后征调太守董和入府，另设庲降都督统摄南中，据此推定郡府隶属。接任者何时到郡仍待考。",
+      "sourceIds": ["sw-review-donghe", "rc219-dengfang", "sw-review-lihuilvkai", "m208-hyn"]
+    },
+    {
+      "featureId": "云南郡", "startYear": 215, "endYear": 219,
+      "controllers": ["蜀汉"], "basis": "名义管辖",
+      "note": "汉代云南县属永昌郡。按当时永昌的名义隶属推定云南县一带归刘备，后设的云南郡仅用于定位。",
+      "sourceIds": ["sw-review-yunnan", "sw-review-lihuilvkai", "m208-hyn"]
+    },
+    {
+      "featureId": "兴古郡", "startYear": 215, "endYear": 219,
+      "controllers": ["蜀汉"], "basis": "名义管辖",
+      "note": "兴古郡到 225 年才设置。刘备定蜀后曾以费诗为牂牁太守，图中宛温一带按旧属牂牁推定名义辖区，当地各部的实际归附情况未明。",
+      "sourceIds": ["rc219-feishi", "sw-review-wanwen", "m208-hyn"]
+    }
+  ]
+}
