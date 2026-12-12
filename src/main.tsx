@@ -22,7 +22,6 @@ import {
   Layers,
   Link2,
   MapPinned,
-  Menu,
   Mountain,
   Network,
   Plus,
@@ -33,7 +32,7 @@ import {
 } from "lucide-react";
 import { CaoFamilyAtlas } from "./CaoFamilyAtlas";
 import ContentGovernanceWorkbench from "./ContentGovernanceWorkbench";
-import ThreeKingdomsHome from "./reader/ThreeKingdomsHome";
+import ThreeKingdomsHome, { YearRail } from "./reader/ThreeKingdomsHome";
 import RomeProvinceMap, { romeMapRange, romeProvinces, type RomeProvince } from "./reader/RomeProvinceMap";
 import { focusRange, type FocusRegion } from "./reader/threeKingdomsPeriod";
 import MapReadingPanel, { usePublishedRelease, useReaderMapLinks } from "./reader/MapReadingPanel";
@@ -64,6 +63,10 @@ import type { MapColorMode } from "./reader/provinces";
 import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timelineRange, timelineTickOffset } from "./reader/timelinePeriods";
 import "./styles.css";
 import "./archive-context-pages.css";
+import AtlasHeader from "./reader/AtlasHeader";
+import "./reader/atlas-shell.css";
+import "./reader/atlas-maps.css";
+import "./reader/atlas-library.css";
 
 type Region = "china" | "rome" | "sasanian-persia" | "india";
 
@@ -282,7 +285,6 @@ type PersonAnnualTimelineItem = {
 };
 
 type Page = "home" | "learning" | "world" | "china" | "rome" | "people" | "person-detail" | "places" | "place-detail" | "age" | "evidence" | "source-library" | "events" | "event-detail" | "evidence-graph" | "compare" | "coverage" | "governance" | "map-debug" | "rag-eval" | "ai-debug" | "ai-history";
-type TopbarMenu = "people" | "sources" | "events" | "geo" | "ai" | "tools";
 type ThreeKingdomsFilter = "all" | "cao-wei" | "shu-han" | "sun-wu" | "late-han" | "war" | "politics";
 type PersonIndexFilter = "all" | "cao-wei" | "shu-han" | "sun-wu" | "late-han" | "rome" | "sasanian-persia";
 type PersonRoleFilter = "all" | "ruler" | "military" | "strategist" | "civil" | "scholar" | "religion" | "family";
@@ -1481,7 +1483,8 @@ const coveragePeriods: Array<{ id: CoveragePeriodId; endpoint: string; label: Re
 ];
 
 const uiText: Record<Locale, {
-  nav: Partial<Record<"home" | "learning" | "people" | "age" | "evidence" | "sourceLibrary" | "evidenceGraph" | "compare" | "coverage" | "governance" | "mapDebug" | "ragEval" | "aiDebug" | "aiHistory", string>>;
+  nav: Record<"home" | "learning" | "people" | "age" | "evidence" | "sourceLibrary" | "evidenceGraph" | "compare" | "coverage" | "governance" | "mapDebug" | "ragEval", string>
+    & { aiDebug?: string; aiHistory?: string };
   pageTitle: Partial<Record<Page, string>>;
   search: {
     people: string;
@@ -5990,7 +5993,6 @@ function App() {
   const [blockIndexController, setBlockIndexController] = useState("all");
   const [openBlockIndexRegions, setOpenBlockIndexRegions] = useState<ChinaBlockBrowseRegion[]>([]);
   const [regionalEventLimit, setRegionalEventLimit] = useState<RegionalEventLimit>("6");
-  const [openTopbarMenu, setOpenTopbarMenu] = useState<TopbarMenu | null>(null);
   const [year, setYear] = useState(initialPlace?.year ?? initialMap?.year ?? 220);
   const [detailPeriodContext, setDetailPeriodContext] = useState<DetailPeriodContext>(() => (initialPlace && window.history.state?.placePeriod) || {
     title: "汉末三国与同期罗马",
@@ -6017,7 +6019,7 @@ function App() {
   const sliderYearMax = chinaSliderPeriod?.endYear ?? yearMax;
   const [overviewYear, setOverviewYear] = useState(190);
   const [allPeriodsOpen, setAllPeriodsOpen] = useState(false);
-  const [focusEntryYear, setFocusEntryYear] = useState<number>(focusRange.start);
+  const [focusEntryYear, setFocusEntryYear] = useState(208);
   const [overviewTimelineId, setOverviewTimelineId] = useState("china");
   const [query, setQuery] = useState("");
   const [chinaMapMode, setChinaMapMode] = useState<ChinaMapMode>(initialMap?.mapMode ?? "political");
@@ -6268,6 +6270,10 @@ function App() {
     }
   }
   const [selectedRomanProvinceId, setSelectedRomanProvinceId] = useState<string | null>(null);
+  const [romePlaying, setRomePlaying] = useState(false);
+  useEffect(() => {
+    if (page !== "rome") setRomePlaying(false);
+  }, [page]);
   const [coveragePeriodId, setCoveragePeriodId] = useState<CoveragePeriodId>("190-310");
   const [coverageData, setCoverageData] = useState<FrontendCoverageDb | null>(null);
   const [coverageDataStatus, setCoverageDataStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -8830,7 +8836,6 @@ function App() {
       return;
     }
 
-    setOpenTopbarMenu(null);
     if (page === "place-detail" && previousPage === window.history.state?.placePrevious) {
       window.history.back();
       return;
@@ -8861,6 +8866,13 @@ function App() {
     setSelectedRomanProvinceId(null);
   }
 
+  function openRegionFromNav(region: FocusRegion) {
+    const entryYear = page === "home" ? (allPeriodsOpen ? overviewYear : focusEntryYear) : year;
+    if (entryYear >= focusRange.start && entryYear <= focusRange.end) enterFocusMap(region, entryYear);
+    else if (region === "rome") enterFocusMap("rome", Math.max(focusRange.start, Math.min(entryYear, focusRange.end)));
+    else selectRegion("china");
+  }
+
   function enterFocusReading(link: ReaderMapLink) {
     enterFocusMap("china", link.year);
     focusReadingBlock(link);
@@ -8872,6 +8884,7 @@ function App() {
   }
 
   function enterFocusMap(region: FocusRegion, entryYear: number) {
+    window.scrollTo(0, 0);
     setFocusEntryYear(entryYear);
     setYear(entryYear);
     setOverviewYear(entryYear);
@@ -10191,7 +10204,15 @@ function App() {
     setYear(current => stepTimelineYear(chinaMapTimelinePeriods, current, direction));
   }
 
-  const timelineDock = (
+  const timelineDock = (page === "china" || page === "rome") && yearMin === focusRange.start && yearMax === focusRange.end ? (
+    <section className="atlas-map-rail" aria-label={locale === "zh" ? "时间轴" : "Timeline"}>
+      <YearRail region={page} year={year} locale={locale} onPause={() => page === "rome" ? setRomePlaying(false) : setMapPlaying(false)}
+        onSelect={next => {
+          setReadingOrigin(null);
+          setYear(next);
+        }} />
+    </section>
+  ) : (
     <section className={`timeline-dock ${page === "age" ? "age-timeline-dock" : ""} ${page === "china" || page === "rome" ? "map-timeline-dock" : ""}`} aria-label="时间轴">
       <button
         className="icon-button"
@@ -10339,6 +10360,15 @@ function App() {
     </section>
   );
   const showTopbarSearch = !(["home", "learning", "people", "person-detail", "places", "place-detail", "evidence", "source-library", "event-detail", "coverage", "governance", "map-debug", "rag-eval", "ai-debug", "ai-history"] as Page[]).includes(page);
+  const mapHasPreviousDetail = previousPage && previousPage !== page && previousPage !== "home" && previousPage !== "world";
+  const mapBackButton = (
+    <button className={page === "china" ? "back-button china-world-return" : "back-button"} type="button"
+      onClick={mapHasPreviousDetail ? returnToPreviousPage : returnToWorld}
+      title={mapHasPreviousDetail ? previousPageLabel : t.common.worldOverview}>
+      <ArrowLeft size={18} />
+      <span>{mapHasPreviousDetail ? (locale === "zh" ? "返回" : "Back") : t.common.worldOverview}</span>
+    </button>
+  );
   const isCaoFamilyAtlas = page === "person-detail" && selectedPerson?.id === "cao-cao";
   const usesArchiveContextShell =
     (["world", "evidence", "source-library", "events", "event-detail", "compare", "coverage", "places", "place-detail", "evidence-graph"] as Page[]).includes(page)
@@ -10369,198 +10399,85 @@ function App() {
         "--collector-muted": collectorPalette.muted,
       } as React.CSSProperties}
     >
-      <header className="global-topbar" aria-label={locale === "zh" ? "站点工具栏" : "Site toolbar"}>
-        <button
-          className="utility-menu-button"
-          type="button"
-          aria-label={locale === "zh" ? "打开用户菜单" : "Open user menu"}
-          title={locale === "zh" ? "用户、收藏与浏览记录" : "User, saved events, and history"}
-          onClick={() => setOpenTopbarMenu(null)}
-        >
-          <Menu size={20} aria-hidden="true" />
-        </button>
-        <div className="global-topbar-controls">
-          <span className="theme-scope-label">
-            {page === "home" && !allPeriodsOpen ? (locale === "zh" ? "中罗对照" : "China and Rome")
-              : locale === "zh" ? shellHistoricalTheme.labelZh : shellHistoricalTheme.labelEn}
-            {presentationMode === "collector" && shellHistoricalTheme.id === "han-cinnabar"
-              ? ` · ${chinaArchiveEraLabel}`
-              : ""}
-          </span>
-          <div
-            className="presentation-mode-control"
-            role="group"
-            aria-label={locale === "zh" ? "界面风格" : "Presentation style"}
-          >
-            <button
-              className={presentationMode === "simple" ? "active" : ""}
-              type="button"
-              aria-pressed={presentationMode === "simple"}
-              onClick={() => setPresentationMode("simple")}
-            >
-              {locale === "zh" ? "简约" : "Simple"}
-            </button>
-            <button
-              className={presentationMode === "collector" ? "active" : ""}
-              type="button"
-              aria-pressed={presentationMode === "collector"}
-              onClick={() => setPresentationMode("collector")}
-            >
-              {locale === "zh" ? "典藏" : "Collector"}
-            </button>
-          </div>
-          <button
-            className="topbar-action locale-toggle topbar-language"
-            type="button"
-            aria-label={locale === "zh" ? "Switch to English" : "切换到中文"}
-            onClick={() => {
-              setOpenTopbarMenu(null);
-              setLocale((current) => current === "zh" ? "en" : "zh");
-            }}
-          >
-            <Globe2 size={17} aria-hidden="true" />
-            <span>{locale === "zh" ? "EN" : "中文"}</span>
-          </button>
-        </div>
-      </header>
+      <AtlasHeader zh={locale === "zh"} home={page === "home" && !allPeriodsOpen}
+        collector={presentationMode === "collector"}
+        onHome={() => { setAllPeriodsOpen(false); returnToHome(); window.scrollTo(0, 0); }}
+        onStyle={() => setPresentationMode(presentationMode === "simple" ? "collector" : "simple")}
+        onLanguage={() => setLocale(locale === "zh" ? "en" : "zh")}
+        sections={[
+          {
+            title: locale === "zh" ? "历史地图" : "Maps",
+            active: ["china", "rome", "places", "place-detail", "world"].includes(page) || (page === "home" && allPeriodsOpen),
+            items: [
+              [locale === "zh" ? "中国地图" : "China", () => openRegionFromNav("china")],
+              [locale === "zh" ? "罗马地图" : "Rome", () => openRegionFromNav("rome")],
+              [locale === "zh" ? "地点索引" : "Place index", openPlaceIndex],
+              [locale === "zh" ? "地点详情" : "Place details", () => openPlaceDetailPanel()],
+              [t.common.worldOverview, returnToWorld],
+              [locale === "zh" ? "全部时期" : "All periods", () => {
+                setOverviewYear(page === "home" ? (allPeriodsOpen ? overviewYear : focusEntryYear) : year);
+                window.scrollTo(0, 0);
+                setPage("home");
+                setAllPeriodsOpen(true);
+              }],
+            ],
+          },
+          {
+            title: locale === "zh" ? "人物" : "People", active: ["people", "person-detail", "age"].includes(page),
+            items: [
+              [t.nav.people, openPeopleIndex],
+              [locale === "zh" ? "人物详情" : "Biography", () => openPersonDetailPanel()],
+              [t.nav.age, openAgeComparison],
+            ],
+          },
+          {
+            title: locale === "zh" ? "事件" : "Events", active: ["events", "event-detail", "compare", "coverage"].includes(page),
+            items: [
+              [locale === "zh" ? "事件索引" : "Event index", openEventIndex],
+              [t.nav.compare, openEventComparison], [t.nav.coverage, openCoveragePanel],
+            ],
+          },
+          {
+            title: locale === "zh" ? "史料" : "Sources", active: ["evidence", "source-library", "evidence-graph"].includes(page),
+            items: [
+              [t.nav.evidence, () => openEvidencePanel({ resetSearch: true })],
+              [t.nav.sourceLibrary ?? (locale === "zh" ? "原文库" : "Original texts"), () => openSourceLibrary()],
+              [t.nav.evidenceGraph, () => openEvidenceGraph(selectedEvent)],
+            ],
+          },
+          {
+            title: locale === "zh" ? "更多" : "More",
+            active: ["learning", "ai-debug", "ai-history", "governance", "map-debug", "rag-eval"].includes(page),
+            items: [
+              [t.nav.learning, openLearningGuide],
+              [t.nav.aiDebug ?? (locale === "zh" ? "AI 问答" : "AI Q&A"), openAiDebugPanel],
+              [t.nav.aiHistory ?? (locale === "zh" ? "AI 记录" : "AI history"), openAiHistoryPanel],
+              [t.nav.governance, openGovernanceWorkbench], [t.nav.mapDebug, openMapDebugPanel], [t.nav.ragEval, openRagEvalPanel],
+            ],
+          },
+        ]}>
+        {showTopbarSearch && <label className="atlas-query">
+          <Search size={16} aria-hidden="true" />
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)}
+            aria-label={page === "age" ? t.search.people : t.search.default}
+            placeholder={page === "age" ? t.search.people : t.search.default} />
+        </label>}
+      </AtlasHeader>
       <section className="map-workspace">
-        <header className="workspace-header">
-          <button className="brand-home" type="button" onClick={() => { setOpenTopbarMenu(null); returnToHome(); }} aria-label={t.nav.home}>
-            <span className="brand-kicker-row">
-              <span className="kicker">ChronoAtlas</span>
-            </span>
-            <h1>{pageHeadingTitle}</h1>
-          </button>
-          <div className="topbar-secondary">
-            <div className="topbar-actions">
-            <details className={`topbar-menu ${page === "people" || page === "person-detail" || page === "age" ? "active" : ""}`} open={openTopbarMenu === "people"}>
-              <summary onClick={(event) => {
-                event.preventDefault();
-                setOpenTopbarMenu((current) => current === "people" ? null : "people");
-              }}>
-                <UsersRound size={17} aria-hidden="true" />
-                <span>{locale === "zh" ? "人物" : "People"}</span>
-              </summary>
-              <div className="topbar-menu-panel">
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openPeopleIndex(); }}>{t.nav.people}</button>
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openPersonDetailPanel(); }}>{locale === "zh" ? "人物详情" : "Person Detail"}</button>
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openAgeComparison(); }}>{t.nav.age}</button>
-              </div>
-            </details>
-            <details className={`topbar-menu ${page === "evidence" || page === "source-library" || page === "evidence-graph" ? "active" : ""}`} open={openTopbarMenu === "sources"}>
-              <summary onClick={(event) => {
-                event.preventDefault();
-                setOpenTopbarMenu((current) => current === "sources" ? null : "sources");
-              }}>
-                <BookOpen size={17} aria-hidden="true" />
-                <span>{locale === "zh" ? "史料" : "Sources"}</span>
-              </summary>
-              <div className="topbar-menu-panel">
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openEvidencePanel({ resetSearch: true }); }}>{t.nav.evidence}</button>
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openSourceLibrary(); }}>{t.nav.sourceLibrary ?? (locale === "zh" ? "原文库" : "Original Texts")}</button>
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openEvidenceGraph(selectedEvent); }}>{t.nav.evidenceGraph}</button>
-              </div>
-            </details>
-            <details className={`topbar-menu ${page === "events" || page === "event-detail" || page === "compare" || page === "coverage" ? "active" : ""}`} open={openTopbarMenu === "events"}>
-              <summary onClick={(event) => {
-                event.preventDefault();
-                setOpenTopbarMenu((current) => current === "events" ? null : "events");
-              }}>
-                <CircleDot size={17} aria-hidden="true" />
-                <span>{locale === "zh" ? "事件" : "Events"}</span>
-              </summary>
-              <div className="topbar-menu-panel">
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openEventIndex(); }}>{locale === "zh" ? "事件索引" : "Event Index"}</button>
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openEventComparison(); }}>{t.nav.compare}</button>
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openCoveragePanel(); }}>{t.nav.coverage}</button>
-              </div>
-            </details>
-            <details className={`topbar-menu ${page === "places" || page === "place-detail" || page === "china" || page === "rome" ? "active" : ""}`} open={openTopbarMenu === "geo"}>
-              <summary onClick={(event) => {
-                event.preventDefault();
-                setOpenTopbarMenu((current) => current === "geo" ? null : "geo");
-              }}>
-                <MapPinned size={17} aria-hidden="true" />
-                <span>{locale === "zh" ? "地理" : "Geo"}</span>
-              </summary>
-              <div className="topbar-menu-panel">
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openPlaceIndex(); }}>{locale === "zh" ? "地点索引" : "Place Index"}</button>
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); selectRegion("china"); }}>{locale === "zh" ? "中国地图" : "China Map"}</button>
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openPlaceDetailPanel(); }}>{locale === "zh" ? "地点详情" : "Place Detail"}</button>
-              </div>
-            </details>
-            <details className={`topbar-menu ${page === "ai-debug" || page === "ai-history" ? "active" : ""}`} open={openTopbarMenu === "ai"}>
-              <summary onClick={(event) => {
-                event.preventDefault();
-                setOpenTopbarMenu((current) => current === "ai" ? null : "ai");
-              }}>
-                <Network size={17} aria-hidden="true" />
-                <span>AI</span>
-              </summary>
-              <div className="topbar-menu-panel">
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openAiDebugPanel(); }}>{t.nav.aiDebug ?? (locale === "zh" ? "AI 问答" : "AI Q&A")}</button>
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openAiHistoryPanel(); }}>{t.nav.aiHistory ?? (locale === "zh" ? "AI 记录" : "AI History")}</button>
-              </div>
-            </details>
-            <details className={`topbar-menu ${page === "learning" || page === "governance" || page === "map-debug" || page === "rag-eval" ? "active" : ""}`} open={openTopbarMenu === "tools"}>
-              <summary onClick={(event) => {
-                event.preventDefault();
-                setOpenTopbarMenu((current) => current === "tools" ? null : "tools");
-              }}>
-                <Grid3x3 size={17} aria-hidden="true" />
-                <span>{locale === "zh" ? "工具" : "Tools"}</span>
-              </summary>
-              <div className="topbar-menu-panel">
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openLearningGuide(); }}>{t.nav.learning}</button>
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openGovernanceWorkbench(); }}>{t.nav.governance}</button>
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openMapDebugPanel(); }}>{t.nav.mapDebug}</button>
-                <button type="button" onClick={() => { setOpenTopbarMenu(null); openRagEvalPanel(); }}>{t.nav.ragEval}</button>
-              </div>
-            </details>
-            {showTopbarSearch && (
-              <label className="search-box">
-                <Search size={18} aria-hidden="true" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  aria-label={
-                    page === "people" || page === "age"
-                      ? t.search.people
-                      : page === "evidence"
-                        ? t.search.evidence
-                        : t.search.default
-                  }
-                  placeholder={
-                    page === "people" || page === "age"
-                      ? t.search.people
-                      : page === "evidence"
-                        ? t.search.evidence
-                        : t.search.default
-                  }
-                />
-              </label>
-            )}
-            </div>
-          </div>
-        </header>
-
-        {previousPage && previousPage !== page && page !== "home" && (
+        <h1 className="atlas-page-heading">{pageHeadingTitle}</h1>
+        {previousPage && previousPage !== page && page !== "home" && page !== "china" && page !== "rome" && (
           <div className="page-return-row">
-            <button className="back-button" type="button" onClick={returnToPreviousPage}>
-              <ArrowLeft size={18} />
-              返回上一页：{previousPageLabel}
+            <button className="back-button" type="button" onClick={returnToPreviousPage} title={previousPageLabel}>
+              <ArrowLeft size={16} />{locale === "zh" ? "返回" : "Back"}
             </button>
+            <span>{pageHeadingTitle}</span>
           </div>
         )}
 
         {page === "china" && (
           <><div className="region-toolbar">
             <div className="china-region-heading">
-              <button className="back-button china-world-return" type="button" onClick={returnToWorld}>
-                <ArrowLeft size={18} />
-                <span>{t.common.worldOverview}</span>
-              </button>
+              {mapBackButton}
               <div className="china-region-copy">
                 <span>{locale === "zh" && year >= 184 && year <= 317 ? `中国 · ${chinaYearContext(year)}` : locale === "zh" ? "中国" : "China"}</span>
                 <strong>{locale === "zh" ? "历史地图" : "Historical map"}</strong>
@@ -10763,10 +10680,11 @@ function App() {
 
         {page === "rome" && (
           <div className="region-toolbar">
-            <button className="back-button" type="button" onClick={returnToWorld}>
-              <ArrowLeft size={18} />
-              {t.common.worldOverview}
-            </button>
+            {mapBackButton}
+            <div className="china-region-copy">
+              <span>{locale === "zh" ? "罗马帝国" : "Roman Empire"}</span>
+              <strong>{locale === "zh" ? "行省地图" : "Provinces"}</strong>
+            </div>
             <span>
               {locale === "zh"
                 ? `${romeProvinces.length} 个行省 · ${romeMapRange[0]}–${romeMapRange[1]} 年逐年归属`
@@ -10777,9 +10695,10 @@ function App() {
 
         {(page === "china" || page === "rome") && timelineDock}
         {page === "home" && !allPeriodsOpen ? (
-          <ThreeKingdomsHome initialYear={focusEntryYear} locale={locale} geography={focusGeography} anchors={focusMapAnchors}
+          <ThreeKingdomsHome initialYear={focusEntryYear} onYearChange={setFocusEntryYear} locale={locale} geography={focusGeography} anchors={focusMapAnchors}
             readingLinks={readerMapLinks} onOpenReading={enterFocusReading}
             onOpen={enterFocusMap} onBrowseAll={selectedYear => {
+              window.scrollTo(0, 0);
               setFocusEntryYear(selectedYear);
               setOverviewYear(selectedYear);
               setAllPeriodsOpen(true);
@@ -13555,7 +13474,7 @@ function App() {
                         onClick={() => openPersonDetailPanel(person.id)}
                       >
                         <span>{person.name}</span>
-                        <small>{person.life ?? (locale === "zh" ? "生卒未详" : "life unknown")} · {person.primaryPolity}</small>
+                        <small>{[person.life ?? (locale === "zh" ? "生卒未详" : "life unknown"), person.primaryPolity].filter(Boolean).join(" · ")}</small>
                       </button>
                     ))
                   ) : (
@@ -13833,7 +13752,7 @@ function App() {
                   {evidenceSearchTerm
                     ? `${t.evidencePage.searchTitle}: ${evidenceSearchTerm}`
                     : evidenceYearRangeLabel
-                      ? `${t.evidencePage.searchTitle}: ${evidenceYearRangeLabel}`
+                      ? `${t.evidencePage.title} · ${evidenceYearRangeLabel}`
                       : t.evidencePage.title}
                 </h2>
                 <p>{t.evidencePage.summary}</p>
@@ -14632,7 +14551,7 @@ function App() {
                         {person.courtesyName && <small>字{person.courtesyName}</small>}
                       </span>
                       <span className="person-index-life">{person.life ?? "生卒未详"}</span>
-                      <span className="person-index-polity">{getAgeRegionLabel(person.region)} · {person.primaryPolity}</span>
+                      <span className="person-index-polity">{[getAgeRegionLabel(person.region), person.primaryPolity].filter(Boolean).join(" · ")}</span>
                       {periodRelevance !== "active" && (
                         <span className="person-period-relevance">
                           <strong>{relevanceLabel}</strong>
@@ -14674,6 +14593,8 @@ function App() {
           ) : page === "rome" ? (
             <RomeProvinceMap
               year={year}
+              playing={romePlaying}
+              setPlaying={setRomePlaying}
               onYearChange={setYear}
               selectedId={selectedRomanProvinceId}
               onSelect={(provinceId) => {

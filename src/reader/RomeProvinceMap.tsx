@@ -141,17 +141,18 @@ export function romeProvinceHistory(provinceId: string) {
 type Props = {
   year: number;
   onYearChange: (year: number) => void;
+  playing: boolean;
+  setPlaying: (playing: boolean) => void;
   selectedId: string | null;
   onSelect: (provinceId: string | null) => void;
   locale: "zh" | "en";
 };
 
-export default function RomeProvinceMap({ year, onYearChange, selectedId, onSelect, locale }: Props) {
+export default function RomeProvinceMap({ year, onYearChange, playing, setPlaying, selectedId, onSelect, locale }: Props) {
   const [first, last] = romeMapRange;
   const inRange = year >= first && year <= last;
   const shownYear = Math.min(last, Math.max(first, year));
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [playing, setPlaying] = useState(false);
   const [compare, setCompare] = useState(true);
   const zh = locale === "zh";
   const [layers, setLayers] = useState(readLayers);
@@ -179,7 +180,7 @@ export default function RomeProvinceMap({ year, onYearChange, selectedId, onSele
     if (shownYear >= last) { setPlaying(false); return; }
     const timer = window.setTimeout(() => onYearChange(shownYear + 1), 850);
     return () => window.clearTimeout(timer);
-  }, [playing, shownYear, last, onYearChange]);
+  }, [playing, shownYear, last, onYearChange, setPlaying]);
 
   const changes = useMemo(() => inRange && shownYear > first
     ? mapYearChanges(table as unknown as CompiledMapControl, shownYear) : new Map(), [inRange, shownYear, first]);

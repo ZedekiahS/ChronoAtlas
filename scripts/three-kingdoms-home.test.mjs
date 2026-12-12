@@ -66,3 +66,26 @@ test('the China year card offers only its published opening stop for Wancheng an
     assert.ok(!render(263, 'zh', null).includes('读魏灭蜀'));
   } finally { await server.close(); }
 });
+
+test('home story covers follow published map stops and the comparison slider keeps its endpoints', async () => {
+  const links = loadReaderReleases(fileURLToPath(new URL('../data/reader-releases/', import.meta.url))).mapLinks();
+  const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null } });
+  try {
+    const { default: Home } = await server.ssrLoadModule('/src/reader/ThreeKingdomsHome.tsx');
+    const render = (initialYear, readingLinks) => renderToStaticMarkup(createElement(Home, {
+      initialYear, locale: 'zh', geography: null, anchors: { china: {}, rome: {} }, readingLinks,
+      onOpenReading() {}, onOpen() {}, onBrowseAll() {}, onYearChange() {},
+    }));
+    const start = render(193, links);
+    assert.match(start, /aria-label="上一年" disabled=""/);
+    assert.match(render(284, links), /aria-label="下一年" disabled=""/);
+    assert.equal(start.match(/class="atlas-cover /g)?.length, 4);
+    for (const [year, block, story] of [[200, '河南尹', '官渡之战'], [208, '南郡', '赤壁之战'], [222, '宜都郡', '夷陵之战'], [263, '汉中郡', '魏灭蜀']]) {
+      assert.ok(start.includes('<strong>' + story + '</strong>'));
+      assert.ok(render(year, links).includes('读' + story));
+      const remaining = links.filter(link => link.year !== year || link.featureId !== block);
+      assert.ok(!render(year, remaining).includes('<strong>' + story + '</strong>'));
+    }
+    assert.ok(!render(208, null).includes('class="atlas-cover '));
+  } finally { await server.close(); }
+});

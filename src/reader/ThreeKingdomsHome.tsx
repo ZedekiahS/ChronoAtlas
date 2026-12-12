@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, BookOpen, Globe2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Map as MapIcon, ScrollText } from "lucide-react";
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
-import { focusRange, focusYears, focusPeriodForYear, type FocusRegion } from "./threeKingdomsPeriod";
+import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
 import "./three-kingdoms-home.css";
 
 type Props = {
@@ -13,63 +13,150 @@ type Props = {
   onOpenReading: (link: ReaderMapLink) => void;
   onOpen: (region: FocusRegion, year: number) => void;
   onBrowseAll: (year: number) => void;
+  onYearChange: (year: number) => void;
 };
 
-const featuredReadings = [
-  { year: 214, featureId: "庐江郡", zh: "读皖城", en: "Read the capture of Wancheng" },
-  { year: 263, featureId: "汉中郡", zh: "读魏灭蜀", en: "Read the fall of Shu" },
+const stories = [
+  { year: 200, block: "河南尹", zh: "官渡之战", en: "Guandu", image: "guandu" },
+  { year: 208, block: "南郡", zh: "赤壁之战", en: "Red Cliffs", image: "red-cliffs" },
+  { year: 222, block: "宜都郡", zh: "夷陵之战", en: "Yiling", image: "yiling" },
+  { year: 263, block: "汉中郡", zh: "魏灭蜀", en: "The fall of Shu", image: "shu" },
+  { year: 199, block: "下邳郡", zh: "下邳易手", en: "Xiapi changes hands" },
+  { year: 214, block: "庐江郡", zh: "孙权取皖城", en: "Wancheng" },
+  { year: 219, block: "襄阳郡", zh: "樊城与江陵", en: "Fan and Jiangling" },
 ];
 
-export default function ThreeKingdomsHome({ initialYear, locale, geography, anchors, readingLinks, onOpenReading, onOpen, onBrowseAll }: Props) {
-  const [selectedYear, setYear] = useState(initialYear);
-  const year = Math.min(focusRange.end, Math.max(focusRange.start, selectedYear));
-  const rangeLabel = `${focusRange.start}–${focusRange.end}`;
-  const reading = featuredReadings.find(item => item.year === year);
-  const link = reading && readerLinkForBlock(readingLinks, reading.featureId, year);
+const storyLeads: Record<number, { zh: string; en: string }> = {
+  199: { zh: "刘备夺取下邳，次年曹操东征。沿着下邳城的两次易手，追踪关羽的去向。", en: "Liu Bei took Xiapi. Follow Guan Yu through two changes of control as Cao Cao marched east the next year." },
+  200: { zh: "袁绍和曹操在官渡相持。乌巢的粮草失守后，袁军的防线如何瓦解？", en: "Cao Cao and Yuan Shao faced off at Guandu. How did the loss of the supplies at Wuchao turn the battle?" },
+  208: { zh: "曹操率军南下，孙刘联军在赤壁迎战。沿长江上溯，看战局如何转向江陵。", en: "Cao Cao marched south to face Sun Quan and Liu Bei. Follow the fighting upriver from Red Cliffs to Jiangling." },
+  214: { zh: "孙权攻克皖城。城池已经易手，为何不能把整个庐江郡都涂成孙氏的颜色？", en: "Sun Quan took Wancheng. Why is the capture of one city insufficient to assign all of Lujiang to him?" },
+  219: { zh: "关羽在前线围攻樊城，后方的公安与江陵却相继易手。荆州的局势就此逆转。", en: "While Guan Yu besieged Fan, he lost Gong’an and Jiangling behind him. Control of Jing Province shifted." },
+  222: { zh: "从秭归到猇亭，刘备沿江东进。夷陵一败，蜀军沿着怎样的路线退回鱼复？", en: "Liu Bei advanced along the Yangtze to Xiaoting. Trace the retreat to Yufu after the defeat at Yiling." },
+  263: { zh: "钟会受阻于剑阁，邓艾却从阴平绕进蜀地。沿着两路魏军的行程，看成都如何失守。", en: "Zhong Hui stalled at Jiange. Deng Ai took a detour through Yinping. Follow the two armies to the fall of Chengdu." },
+};
+
+const chinaMilestones = focusMilestones.filter(mark => mark.year !== 235)
+  .map(mark => mark.year === focusRange.end ? { year: mark.year, zh: "西晋", en: "Jin" } : mark);
+const progress = (year: number) => (year - focusRange.start) * 100 / (focusRange.end - focusRange.start) + "%";
+
+export function YearRail({ year, locale, region, onSelect, onPause }: {
+  year: number;
+  locale: Props["locale"];
+  region?: FocusRegion;
+  onSelect: (year: number) => void;
+  onPause?: () => void;
+}) {
   const zh = locale === "zh";
-  const regions = ["china", "rome"] as const;
-  const names = zh ? { china: "中国", rome: "罗马" } : { china: "China", rome: "Rome" };
-  const openLabel = (region: FocusRegion) => zh ? `进入${names[region]}地图` : `Open map of ${names[region]}`;
-  return <section className="period-focus" aria-label={zh ? `${rangeLabel} 年中罗对照` : `China and Rome, ${rangeLabel} CE`}>
-    <div className="period-focus-atlas">
-      <header className="period-focus-mast">
-        <h2>{zh ? `公元 ${year} 年` : `${year} CE`}</h2>
-        <button type="button" className="back-button" onClick={() => onBrowseAll(year)}><Globe2 size={16} />{zh ? "全部时期" : "All periods"}</button>
-      </header>
-      <div className="period-focus-map">
-        {geography}
-        {regions.map(region => <button key={region} className={`period-focus-pin ${region}`} type="button" aria-label={openLabel(region)} style={anchors[region]} onClick={() => onOpen(region, year)}>
-          {region === "china" ? (zh ? "洛阳" : "Luoyang") : (zh ? "罗马城" : "Rome")}
-        </button>)}
+  const milestones = region === "rome" ? romeMilestones : region === "china" ? chinaMilestones : focusMilestones;
+  const yearLabel = region ? (zh ? "选择年份" : "Select year") : (zh ? "对照年份" : "Compare year");
+  return <div className="atlas-year-rail" lang={zh ? "zh-CN" : "en"} onPointerDown={onPause} onFocus={onPause}>
+    <div className="atlas-rail-date">
+      <button type="button" aria-label={zh ? "上一年" : "Previous year"} disabled={year === focusRange.start} onClick={() => onSelect(year - 1)}><ChevronLeft /></button>
+      <label htmlFor="period-focus-year">{zh && "公元"} <strong>{year}</strong> {zh ? "年" : "CE"}</label>
+      <button type="button" aria-label={zh ? "下一年" : "Next year"} disabled={year === focusRange.end} onClick={() => onSelect(year + 1)}><ChevronRight /></button>
+    </div>
+    <div className="atlas-scrubber">
+      <div className="atlas-ruler">
+        <div className="atlas-ruler-progress" style={{ width: progress(year) }} />
+        {milestones.map(mark => <i key={mark.year} style={{ left: progress(mark.year) }} />)}
+        <input id="period-focus-year" type="range" aria-label={yearLabel}
+          min={focusRange.start} max={focusRange.end} value={year} onChange={event => onSelect(Number(event.currentTarget.value))} />
       </div>
-      <div className="period-focus-years">
-        <label htmlFor="period-focus-year">{zh ? "对照年份" : "Compare year"}</label>
-        <span>{rangeLabel} {zh ? "年" : "CE"}</span>
-        <input id="period-focus-year" type="range" min={focusRange.start} max={focusRange.end} value={year} onChange={event => setYear(Number(event.currentTarget.value))} />
-        <div>{focusYears.map(value => <button type="button" key={value}
-          style={{ left: `${100 * (value - focusRange.start) / (focusRange.end - focusRange.start)}%` }}
-          aria-pressed={value === year} onClick={() => setYear(value)}>{value}</button>)}</div>
+      <div className="atlas-milestones">
+        {milestones.map(mark => {
+          const text = mark[locale];
+          return <button key={mark.year} data-year={mark.year} style={{ left: progress(mark.year) }} type="button"
+            title={text} aria-pressed={year === mark.year} onClick={() => onSelect(mark.year)}>
+            <b>{mark.year}</b><span>{text}</span>
+          </button>;
+        })}
       </div>
     </div>
-    <aside className="period-focus-reading" aria-label={zh ? "同年对照" : "In the same year"}>
-      {regions.map(region => {
-        const [title, summary] = focusPeriodForYear(region, year)![locale];
-        return <section key={region} className={`period-focus-entry ${region}`}>
-          <h3>{names[region]}<span>{title}</span></h3>
-          <p>{summary}</p>
-          <div className="period-focus-actions">
-            {region === "china" && reading && link && <button type="button" onClick={() => onOpenReading(link)}>
-              <BookOpen size={16} aria-hidden="true" />{reading[locale]}
-            </button>}
-            <button type="button" onClick={() => onOpen(region, year)}>{openLabel(region)}<ArrowRight size={16} /></button>
-          </div>
-        </section>;
-      })}
-      <details className="period-focus-note"><summary>{zh ? "四帝共治在什么时候？" : "When did the Tetrarchy begin?"}</summary>
-        <p>{zh ? "戴克里先于 284 年即位。286 年马克西米安成为另一位正帝，293 年两人各有一位副帝，四帝共治由此开始，距晋灭吴已有 13 年。" : "Diocletian came to power in 284. Maximian became co-emperor in 286. In 293 two junior emperors joined them, beginning the Tetrarchy thirteen years after Jin conquered Wu."}</p>
-        <a href="https://www.metmuseum.org/essays/the-roman-empire-27-b-c-393-a-d" target="_blank" rel="noreferrer">{zh ? "大都会艺术博物馆 · 罗马帝国史" : "The Met · The Roman Empire"}</a>
-        <a href="https://penelope.uchicago.edu/encyclopaedia_romana/britannia/ruins/tetrarchy.html" target="_blank" rel="noreferrer">{zh ? "罗马百科 · 四帝共治" : "Encyclopaedia Romana · Tetrarchy"}</a>
-      </details>
-    </aside>
+  </div>;
+}
+
+export default function ThreeKingdomsHome({ initialYear, locale, geography, anchors, readingLinks, onOpenReading, onOpen, onBrowseAll, onYearChange }: Props) {
+  const [expanded, setExpanded] = useState(false);
+  const year = Math.min(focusRange.end, Math.max(focusRange.start, initialYear));
+  const rangeLabel = `${focusRange.start}–${focusRange.end}`;
+  const zh = locale === "zh";
+  const [chinaTitle, chinaSummary] = focusPeriodForYear("china", year)![locale];
+  const [romeTitle, romeSummary] = focusPeriodForYear("rome", year)![locale];
+  const readings = stories.flatMap(story => {
+    const link = readerLinkForBlock(readingLinks, story.block, story.year);
+    return link ? [{ ...story, link }] : [];
+  });
+  const featured = readings.find(item => item.year === year);
+  const bookLabel = year === 214 ? (zh ? "读皖城" : "Read the capture of Wancheng")
+    : zh ? "读" + featured?.zh : "Read " + featured?.en.replace(/^The /, "the ");
+  const china = zh ? "进入中国地图" : "Open map of China";
+  const rome = zh ? "进入罗马地图" : "Open map of Rome";
+  return <section className="period-focus" lang={zh ? "zh-CN" : "en"} aria-label={zh ? `${rangeLabel} 年中罗对照` : `China and Rome, ${rangeLabel} CE`}>
+    <div className="atlas-panorama">
+      <section className="period-focus-entry china">
+        <div className="atlas-era">{zh ? "公元 " + rangeLabel + " 年" : rangeLabel + " CE"}</div>
+        <h2>{zh ? (year > 280 ? "西晋初年" : "汉末三国") : (year > 280 ? "Western Jin" : "Three Kingdoms")}{zh && <span aria-hidden="true">舆图</span>}</h2>
+        <p>{storyLeads[year]?.[locale] ?? chinaSummary}</p>
+        <div className="atlas-entrances">
+          <button type="button" className="atlas-primary" onClick={() => onOpen("china", year)}><MapIcon />{china}</button>
+          <button type="button" aria-label={rome} onClick={() => onOpen("rome", year)}><Landmark />{zh ? "同期罗马" : "Explore Rome"}</button>
+        </div>
+        <div className="atlas-featured">
+          {featured && <button type="button" className="atlas-year-story" onClick={() => onOpenReading(featured.link)}>
+            <BookOpen size={16} />{bookLabel}<ArrowRight size={15} />
+          </button>}
+        </div>
+      </section>
+    </div>
+    <div className="atlas-rail-band">
+      <YearRail year={year} locale={locale} onSelect={onYearChange} />
+    </div>
+
+    {readings.length > 0 && <section className="atlas-stories">
+      <div className="atlas-section-title">
+        <h2><ScrollText />{zh ? "地图故事" : "Stories on the map"}</h2>
+        {readings.some(item => !item.image) && <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {zh ? (expanded ? "收起" : "全部故事") : (expanded ? "Show less" : "All stories")}<ChevronDown size={16} />
+        </button>}
+      </div>
+      <div className="atlas-covers">
+        {readings.filter(item => item.image).map(item => <button type="button" key={item.block}
+          className={`atlas-cover ${item.image}`} onClick={() => onOpenReading(item.link)}>
+          <span className="atlas-cover-year">{zh ? `公元 ${item.year} 年` : `${item.year} CE`}</span>
+          <strong>{item[locale]}</strong><ArrowUpRight size={19} />
+        </button>)}
+      </div>
+      {expanded && <div className="atlas-more-stories">
+        {readings.filter(item => !item.image).map(item => <button type="button" key={item.block} onClick={() => onOpenReading(item.link)}>
+          <span>{item.year} {zh ? "年" : "CE"}</span>{item[locale]}<ArrowRight size={16} />
+        </button>)}
+      </div>}
+    </section>}
+
+    <section className="atlas-parallel">
+      <div className="atlas-section-title">
+        <h2><Globe2 />{zh ? `${year} 年的中国和罗马` : `China and Rome in ${year} CE`}</h2>
+        <button type="button" onClick={() => onBrowseAll(year)}>{zh ? "全部时期" : "All periods"}<ArrowRight size={16} /></button>
+      </div>
+      <div className="atlas-parallel-body">
+        <div className="period-focus-map">
+          {geography}
+          <button type="button" className="period-focus-pin" style={anchors.china} onClick={() => onOpen("china", year)}>{zh ? "洛阳" : "Luoyang"}</button>
+          <button type="button" className="period-focus-pin" style={anchors.rome} onClick={() => onOpen("rome", year)}>{zh ? "罗马城" : "Rome"}</button>
+        </div>
+        <div className="atlas-regions">
+          <h3><button type="button" onClick={() => onOpen("china", year)}>{chinaTitle}<ArrowUpRight /></button></h3>
+          <p>{chinaSummary}</p>
+          <h3><button type="button" onClick={() => onOpen("rome", year)}>{romeTitle}<ArrowUpRight /></button></h3>
+          <p>{romeSummary}</p>
+          <details><summary>{zh ? "四帝共治在什么时候？" : "When did the Tetrarchy begin?"}</summary>
+            <p>{zh ? "戴克里先于 284 年即位。286 年马克西米安成为另一位正帝，293 年两人各有一位副帝，四帝共治由此开始，距晋灭吴已有 13 年。" : "Diocletian came to power in 284. Maximian became co-emperor in 286. In 293 two junior emperors joined them, beginning the Tetrarchy thirteen years after Jin conquered Wu."}</p>
+            <a href="https://www.metmuseum.org/essays/the-roman-empire-27-b-c-393-a-d" target="_blank" rel="noreferrer">{zh ? "大都会艺术博物馆 · 罗马帝国史" : "The Met · The Roman Empire"}</a>
+            <a href="https://penelope.uchicago.edu/encyclopaedia_romana/britannia/ruins/tetrarchy.html" target="_blank" rel="noreferrer">{zh ? "罗马百科 · 四帝共治" : "Encyclopaedia Romana · Tetrarchy"}</a>
+          </details>
+        </div>
+      </div>
+    </section>
   </section>;
 }

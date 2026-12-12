@@ -1,5 +1,23 @@
 export const focusRange = { start: 193, end: 284 } as const;
-export const focusYears = [focusRange.start, 208, 220, 235, 260, focusRange.end];
+export const focusMilestones = [
+  { year: focusRange.start, zh: "群雄", en: "Warlords" },
+  { year: 200, zh: "官渡", en: "Guandu" },
+  { year: 208, zh: "赤壁", en: "Red Cliffs" },
+  { year: 220, zh: "魏立", en: "Wei" },
+  { year: 235, zh: "三世纪危机", en: "Rome in crisis" },
+  { year: 249, zh: "高平陵", en: "Gaoping" },
+  { year: 263, zh: "蜀亡", en: "Shu falls" },
+  { year: focusRange.end, zh: "戴克里先即位", en: "Diocletian" },
+];
+export const focusYears = focusMilestones.map(mark => mark.year);
+export const romeMilestones = [
+  { year: focusRange.start, zh: "塞维鲁", en: "Severus" },
+  { year: 211, zh: "帝位更替", en: "Succession" },
+  { year: 235, zh: "危机开始", en: "Crisis" },
+  { year: 260, zh: "帝国分裂", en: "Division" },
+  { year: 274, zh: "再统一", en: "Reunion" },
+  { year: focusRange.end, zh: "戴克里先", en: "Diocletian" },
+];
 export type FocusRegion = "china" | "rome";
 type Period = { from: number; zh: [string, string]; en: [string, string] };
 

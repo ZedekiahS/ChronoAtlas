@@ -1,0 +1,336 @@
+/* Reading and reference views share the atlas paper. The family atlas and
+   collector editions supply their own palettes and page architecture. */
+.app-shell[data-presentation-mode="simple"]:not(.family-atlas-shell):is(
+  [data-page="people"], [data-page="person-detail"], [data-page="age"],
+  [data-page="events"], [data-page="event-detail"], [data-page="compare"],
+  [data-page="places"], [data-page="place-detail"], [data-page="learning"],
+  [data-page="evidence"], [data-page="source-library"], [data-page="evidence-graph"]
+) {
+  --library-ink: #173f3c;
+  --library-seal: #a83d29;
+  --library-rule: #d9d3c4;
+  --library-page: #fffef9;
+  --library-wash: #e8efea;
+  --library-muted: #596863;
+  --library-display: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", "SimSun", serif;
+  background: #f8f6ef;
+  color: #273a35;
+
+  /* Use intrinsic rows so a scope message never expands to fill the page. */
+  & :is(.person-index-stage, .age-comparison-stage, .evidence-stage, .event-compare-stage) {
+    align-content: start;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+  }
+
+  & :is(.event-index-summary, .person-index-summary, .evidence-summary, .age-comparison-summary,
+         .event-compare-summary, .event-detail-hero, .person-detail-hero, .learning-hero) {
+    align-items: center;
+    padding: 8px 0 20px;
+    border: 0;
+    border-bottom: 1px solid var(--library-rule);
+    border-radius: 0;
+    background: transparent;
+    gap: 16px;
+
+    & h2 {
+      margin: 0;
+      color: var(--library-ink);
+      font: 700 clamp(26px, 2.45vw, 38px)/1.3 var(--library-display);
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    & .kicker {
+      color: var(--library-seal);
+      margin: 0 0 5px;
+      font-size: 13px;
+      letter-spacing: .07em;
+    }
+
+    & p:not(.kicker) {
+      max-width: 52em;
+      color: var(--library-muted);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.75;
+      margin: 8px 0 0;
+    }
+  }
+
+  & :is(.event-detail-actions, .person-detail-actions) {
+    max-width: 26rem;
+  }
+
+  & :is(.person-index-metrics, .event-index-metrics, .age-index-metrics, .person-stats) {
+    gap: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    & > div {
+      align-content: start;
+      min-width: 0;
+      min-height: 0;
+      padding: 2px clamp(9px, 1.4vw, 22px);
+      border: 0;
+      border-radius: 0;
+      border-left: 1px solid var(--library-rule);
+      background: transparent;
+      gap: 5px;
+    }
+
+    & span {
+      color: var(--library-muted);
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    & strong {
+      color: var(--library-ink);
+      font: 600 clamp(20px, 1.8vw, 28px)/1.15 Georgia, var(--library-display);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  & .event-index-metrics { min-width: min(21rem, 100%); }
+
+  & .source-library-stage .age-index-metrics > div:last-child strong {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  & :is(.person-index-search-panel, .evidence-search-panel, .age-search-panel,
+         .evidence-graph-search-panel, .person-detail-search) {
+    min-width: 0;
+    border: 1px solid #b8b7a9;
+    border-radius: 6px;
+    background: var(--library-page);
+    color: var(--library-ink);
+    padding-inline: 14px;
+    min-height: 46px;
+
+    &:focus-within {
+      border-color: var(--library-ink);
+      box-shadow: 0 0 0 3px rgb(23 63 60 / 10%);
+    }
+
+    & input {
+      min-width: 0;
+      font-weight: 400;
+      color: #1c302d;
+      font-size: 15px;
+    }
+
+    & input::placeholder { color: #687670; }
+  }
+
+  & .context-scope-bar {
+    align-self: start;
+    background: transparent;
+    flex-wrap: wrap;
+    padding: 0;
+    border: 0;
+    color: var(--library-muted);
+    font-weight: 400;
+
+    & strong { color: var(--library-ink); font-weight: 600; }
+    & button { color: var(--library-seal); border: 0; background: transparent; font-weight: 600; }
+    & button:hover { text-decoration: underline; }
+  }
+
+  & :is(.person-filter-button, .evidence-quick-searches button, .person-detail-actions button,
+         .event-detail-actions button, .place-index-card-actions button, .source-library-pagination button,
+         .evidence-meta-action, .scope-toggle) {
+    color: var(--library-ink);
+    border: 1px solid var(--library-rule);
+    background: var(--library-page);
+    border-radius: 5px;
+    font-weight: 550;
+
+    &:enabled:hover { border-color: #77908a; background: var(--library-wash); }
+    & small { color: var(--library-muted); background: transparent; font-weight: 500; }
+
+    &:is(.selected, .active, [aria-pressed="true"]) {
+      background: var(--library-ink);
+      border-color: var(--library-ink);
+      color: #fffef8;
+      & small { background: transparent; color: #d4e6df; }
+    }
+  }
+
+  & :is(.event-index-year-events, .person-index-grid, .place-index-grid, .evidence-results) {
+    gap: 14px;
+    padding-right: 0;
+  }
+
+  & :is(.person-index-card, .event-index-card, .place-index-card, .evidence-card,
+         .person-detail-main, .event-detail-main, .event-detail-side > section,
+         .source-library-reader, .source-library-list, .learning-card, .evidence-graph-panel,
+         .person-detail-browser, .age-pool-panel, .age-selected-panel) {
+    min-width: 0;
+    border: 1px solid var(--library-rule);
+    border-radius: 7px;
+    background: var(--library-page);
+    padding: clamp(15px, 1.4vw, 22px);
+  }
+
+  & :is(.person-index-card, .place-index-card, .event-index-card) {
+    align-content: start;
+    gap: 9px;
+
+    &:hover { border-color: #78938b; box-shadow: 0 4px 14px rgb(33 48 43 / 7%); }
+    &.selected { background: var(--library-wash); border-color: #698b81; box-shadow: inset 3px 0 var(--library-ink); }
+  }
+
+  & :is(.person-index-name strong, .place-index-card h3, .event-index-card > strong,
+         .evidence-card-heading h3, .event-detail-page-section h3, .event-detail-side h3,
+         .learning-card h3, .person-card-header h4) {
+    font: 700 20px/1.4 var(--library-display);
+    color: var(--library-ink);
+    overflow-wrap: anywhere;
+  }
+
+  & :is(.person-index-summary-text, .event-index-card > p, .place-index-card > p,
+         .evidence-card > p, .learning-card p, .person-detail-overview > p) {
+    font-size: 14px;
+    line-height: 1.75;
+    font-weight: 400;
+    color: #41514c;
+  }
+
+  & :is(.event-index-card-type, .person-index-polity, .person-meta > span, .place-index-card-stats span) {
+    color: var(--library-ink);
+    background: var(--library-wash);
+    border: 0;
+    border-radius: 3px;
+    font-weight: 550;
+    font-size: 12px;
+  }
+
+  & :is(.event-index-card-footer, .person-index-card-stats span, .evidence-card-heading > strong) {
+    color: var(--library-seal);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  & .event-index-year-group {
+    border-color: var(--library-rule);
+    &:first-child { border: 0; padding: 0; }
+  }
+
+  & .event-index-year-heading {
+    border-color: #ad9a74;
+    & strong { font: 700 20px/1.3 Georgia, var(--library-display); color: var(--library-ink); }
+    & span { color: var(--library-muted); font-size: 12px; font-weight: 400; }
+  }
+
+  & .event-index-year-group.current .event-index-year-heading {
+    border-color: var(--library-seal);
+    & strong { color: var(--library-seal); }
+  }
+
+  & .evidence-field {
+    padding: 9px 11px;
+    align-content: start;
+    background: #f5f4ec;
+    border: 0;
+    border-radius: 4px;
+    gap: 5px;
+    & > span { color: var(--library-muted); font-size: 12px; font-weight: 500; }
+    & > strong { color: #253d37; font-size: 14px; font-weight: 600; line-height: 1.55; }
+  }
+
+  & .event-detail-page-section {
+    padding-top: 20px;
+    border-color: var(--library-rule);
+    & :is(p, ol, ul) { color: #30403c; font-size: 15px; line-height: 1.9; }
+  }
+
+  & :is(.source-library-list, .person-detail-result-list) {
+    padding: 6px;
+    gap: 2px;
+    scrollbar-color: #bebba9 transparent;
+    scrollbar-width: thin;
+  }
+
+  & :is(.source-library-list-item, .person-result) {
+    border: 0;
+    border-bottom: 1px solid #e9e5da;
+    border-radius: 0;
+    color: var(--library-ink);
+    background: transparent;
+    padding: 12px 14px;
+    &:hover { background: #f2f2e9; }
+    &.selected { background: var(--library-wash); box-shadow: inset 3px 0 var(--library-ink); }
+  }
+
+  & .source-library-reader {
+    padding: clamp(16px, 3vw, 48px);
+    & h2 { font-family: var(--library-display); color: var(--library-ink); line-height: 1.45; }
+    & .source-library-pagination { background: #f5f4ec; border: 0; }
+  }
+
+  & .source-library-passage {
+    padding: 18px 0;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--library-rule);
+    background: transparent;
+
+    & :is(p, blockquote) {
+      max-width: 46em;
+      overflow-wrap: anywhere;
+      font: 400 clamp(17px, 1.3vw, 20px)/2 var(--library-display);
+    }
+
+    & blockquote { border-left-color: #ae9873; color: #4e6059; font-size: 16px; }
+  }
+
+  @media (min-width: 901px) {
+    & :is(.person-detail-browser, .event-detail-side, .source-library-list) {
+      position: sticky;
+      top: 90px;
+      max-height: calc(100dvh - 110px);
+      overflow-y: auto;
+    }
+    & .event-index-year-heading { position: sticky; top: 90px; }
+  }
+
+  @media (max-width: 900px) {
+    & :is(.person-detail-browser, .place-detail-browser) { position: static; min-width: 0; }
+    & :is(.person-detail-result-list, .source-library-list) { max-height: 230px; overflow-y: auto; }
+    & :is(.person-detail-layout, .event-detail-page-layout, .place-detail-workbench,
+           .source-library-layout, .person-detail-hero, .event-detail-hero) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & :is(.person-detail-actions, .event-detail-actions) { max-width: none; }
+  }
+
+  @media (max-width: 620px) {
+    & :is(.person-index-metrics, .event-index-metrics, .age-index-metrics, .person-stats) > div:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    & :is(.person-filter-bar, .evidence-source-filter) {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 3px 0 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #b7b29e transparent;
+      & button { flex: none; min-height: 38px; }
+    }
+    & :is(.event-detail-facts-row, .evidence-card-standard) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & :is(.event-detail-two-columns, .place-index-grid) { grid-template-columns: minmax(0, 1fr); }
+    & .source-library-pagination {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      & span { grid-column: 1 / -1; grid-row: 1; }
+      & button { min-width: 0; justify-content: center; }
+    }
+    & .event-index-year-heading { padding-block: 0; }
+    & .evidence-card-heading > strong { max-width: 9em; overflow-wrap: anywhere; }
+  }
+}

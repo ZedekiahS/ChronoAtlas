@@ -1,0 +1,436 @@
+/* The map is a dark plate set into the same paper as the reading column. */
+.app-shell:is([data-page="china"], [data-page="rome"])[data-presentation-mode="simple"] {
+  --map-paper: #f8f6ef;
+  --map-page: #fffdf7;
+  --map-ink: #173f3c;
+  --map-type: #263a37;
+  --map-dim: #586b64;
+  --map-rule: #d7d1bf;
+  --map-seal: #a83d29;
+  --map-serif: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+  --map-plate: #172528;
+  --map-lamp: #f2dfb4;
+  grid-template-columns: minmax(0, 1fr) clamp(335px, 27vw, 410px);
+  background: var(--map-paper);
+  color: var(--map-type);
+
+  & > .map-workspace {
+    gap: 10px;
+    min-height: 0;
+    background: transparent;
+  }
+
+  & .region-toolbar {
+    min-height: 38px;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  & .region-toolbar > span, & .map-record-count, & .china-region-copy small {
+    color: var(--map-dim);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  & :is(.china-region-heading, .china-toolbar-actions, .china-region-copy) {
+    display: flex;
+    align-items: center;
+    flex-flow: row wrap;
+    width: auto;
+    gap: 6px 12px;
+  }
+
+  & .region-toolbar .china-region-copy > span {
+    color: var(--map-seal);
+    font-size: 13px;
+    letter-spacing: .04em;
+  }
+
+  & .china-region-copy strong {
+    color: var(--map-ink);
+    font: 700 23px/1.35 var(--map-serif);
+  }
+
+  & .region-toolbar .back-button, & .main-map-matches button {
+    color: var(--map-ink);
+    border: 1px solid var(--map-rule);
+    background: transparent;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 34px;
+  }
+
+  & :is(.timeline-period-switch, .map-mode-control) {
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid var(--map-rule);
+    border-radius: 6px;
+    background: #efede3;
+  }
+
+  & :is(.map-mode-control, .timeline-period-switch) button {
+    min-height: 30px;
+    padding: 5px 10px;
+    color: var(--map-dim);
+    border: 0;
+    border-radius: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  & .map-mode-control button span { color: inherit; font-weight: inherit; }
+  & :is(.map-mode-control, .timeline-period-switch) button.active, & .main-map-location-search .map-playback {
+    background: var(--map-ink);
+    color: var(--map-page);
+    box-shadow: none;
+  }
+
+  & .main-map-location-search {
+    margin: 0;
+    font-size: 14px;
+    color: var(--map-ink);
+    gap: 8px;
+    position: relative;
+  }
+
+  & .main-map-location-search > svg { position: absolute; left: 12px; pointer-events: none; }
+  & .main-map-location-search :is(input, summary, button, select), & .main-map-matches button {
+    min-height: 36px;
+    border-radius: 5px;
+    border-color: var(--map-rule);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  & .main-map-location-search :is(input, summary, select) { background: var(--map-page); }
+  & .main-map-location-search input[type="search"] { flex: 1; max-width: none; padding-left: 36px; }
+  & .main-map-location-search .main-map-year-select { width: 78px; margin-left: 3px; }
+  & .main-map-location-search .map-playback { padding-inline: 16px; border-color: var(--map-ink); }
+  & .map-playback:disabled { opacity: .56; }
+  & .map-more-filters-panel { background: var(--map-page); border-color: var(--map-rule); }
+  & .map-activity-picker select { max-width: 100%; }
+  & .main-map-matches { margin: 0; }
+  & :is(.map-mode-button, .timeline-period-switch button, .region-toolbar .back-button, .main-map-matches button, .map-more-filters summary):hover:not(.active) {
+    color: var(--map-ink);
+    background: #e0e9df;
+  }
+
+  & .timeline-dock.map-timeline-dock {
+    --timeline-period-active: var(--map-seal);
+    top: 0;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--map-page);
+    border-radius: 6px;
+    border: 1px solid var(--map-rule);
+    box-shadow: none;
+  }
+
+  & .timeline-dock .icon-button {
+    color: var(--map-ink);
+    border-radius: 50%;
+    background: transparent;
+    border-color: var(--map-rule);
+  }
+
+  & .timeline-dock .icon-button:disabled { opacity: .4; }
+  & .timeline-dock .icon-button:hover:enabled { background: #e0e9df; }
+  & .timeline-dock .year-readout { min-width: 0; align-items: center; gap: 5px; color: var(--map-ink); }
+  & .timeline-dock .year-readout span { font: 600 30px/1 var(--map-serif); color: var(--map-ink); }
+  & .timeline-dock :is(.year-readout small, .timeline-key-years, .range-labels) { color: var(--map-dim); }
+  & .timeline-dock input[type="range"] { cursor: pointer; accent-color: var(--map-seal); }
+  & .timeline-key-years { height: 30px; }
+  & .timeline-track { padding-top: 0; }
+  & .timeline-key-years button { font-size: 13px; }
+  & .timeline-key-years button.active { color: var(--map-seal); }
+
+  & .map-stage {
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--map-plate);
+    border: 0;
+    border-radius: 8px;
+    box-shadow: none;
+    min-height: 0;
+  }
+
+  /* Both control rows sit outside the SVG, so the legend never hides a district. */
+  &[data-page="china"] .map-stage {
+    flex: auto;
+    height: max(490px, calc(100dvh - 286px));
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  & .map-frame.map-mode-commandery {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 48px minmax(0, 1fr) auto;
+    min-height: 0;
+    padding: 0;
+    background: var(--map-plate);
+    color: #f2eee3;
+  }
+
+  & .commandery-puzzle-svg {
+    grid-area: 2 / 1 / 3 / -1;
+    background: #101b1e;
+    min-height: 0;
+  }
+
+  & .cmd-tip { margin-top: 48px; color: #f2eee3; }
+  & :is(.main-map-color-switch, .main-map-tools, .rome-atlas-bar) {
+    position: static;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: none;
+    gap: 4px;
+    padding: 5px 10px;
+    background: transparent;
+    border: 0;
+    scrollbar-width: thin;
+  }
+
+  & .main-map-color-switch { grid-area: 1 / 1; padding-right: 0; }
+  & .main-map-tools { grid-area: 1 / 2; justify-content: safe end; }
+  & :is(.main-map-color-switch, .main-map-tools, .rome-atlas-bar) button {
+    flex: none;
+    min-width: 0;
+    min-height: 34px;
+    padding: 4px 10px;
+    background: transparent;
+    border: 1px solid #526060;
+    border-radius: 4px;
+    white-space: nowrap;
+    color: #d4ded8;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  & :is(.main-map-color-switch, .main-map-tools, .rome-atlas-bar) button:hover { border-color: var(--map-lamp); }
+  & :is(.main-map-color-switch, .main-map-tools, .rome-atlas-bar) button[aria-pressed="true"],
+  & .rome-atlas-bar button:first-of-type {
+    background: var(--map-lamp);
+    border-color: var(--map-lamp);
+    color: #18302e;
+  }
+
+  & .map-mode-commandery .cmd-legend, & .rome-atlas-legend {
+    position: static;
+    grid-column: 1 / -1;
+    max-width: none;
+    padding: 7px 12px;
+    border-top: 1px solid #38484a;
+    background: var(--map-plate);
+    color: #e2e5d8;
+    font-weight: 500;
+  }
+
+  & .cmd-legend span, & .cmd-legend button { color: #e9ebdf; }
+  & .cmd-legend :is(.map-range-keys, .map-state-keys) {
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    flex-wrap: nowrap;
+    gap: 4px;
+    scrollbar-color: #647372 transparent;
+    scrollbar-width: thin;
+    mask-image: none;
+    padding: 0;
+  }
+
+  & .cmd-legend button { flex: none; white-space: nowrap; min-height: 28px; font-size: 13px; }
+  & .cmd-legend button[aria-pressed="true"] { border-color: var(--map-lamp); background: #374443; }
+  & .cmd-legend button:hover { background: #314345; }
+  & .cmd-legend i { width: 12px; height: 12px; border: 1px solid #ffffff48; border-radius: 2px; }
+  & .cmd-legend .map-state-keys i { width: 18px; }
+  & .map-year-change-key { padding: 3px 4px; }
+  & .map-handover-list { padding: 2px 4px; }
+
+  /* Rome already has a separate column of events. Place the province text below the full-width map. */
+  &[data-page="rome"] .map-stage { align-items: start; flex: none; }
+  & .rome-atlas { grid-template-columns: minmax(0, 1fr); padding: 0; background: var(--map-plate); gap: 0; }
+  & .rome-atlas-stage { min-width: 0; gap: 0; }
+  & .rome-atlas-map { border-radius: 0; }
+  & .rome-atlas-bar { min-height: 48px; gap: 6px; }
+  & .rome-atlas-bar strong { color: var(--map-lamp); font: 600 18px var(--map-serif); white-space: nowrap; }
+  & .rome-atlas-bar span { color: #d4ded8; margin-right: auto; white-space: nowrap; font-size: 14px; font-weight: 500; }
+  & .rome-atlas-range-note { padding: 4px 12px; }
+  & .rome-atlas-card {
+    color: var(--map-type);
+    background: var(--map-page);
+    font-size: 15px;
+    line-height: 1.75;
+    padding: 18px 22px;
+    max-height: none;
+    border: 1px solid var(--map-rule);
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+  }
+
+  & .rome-atlas-card :is(small, .rome-atlas-about, .rome-atlas-hint, .rome-atlas-meta, .rome-atlas-sources) {
+    color: var(--map-dim);
+    font-size: 13px;
+  }
+
+  & :is(.rome-atlas-changes h4, .rome-atlas-history li.current) { color: var(--map-seal); }
+  & .rome-atlas-card button { background: transparent; color: var(--map-ink); border-color: var(--map-rule); }
+  & .rome-atlas-card summary, & .detail-panel summary { cursor: pointer; }
+  & .rome-atlas-card h3, & .detail-panel h2 {
+    color: var(--map-ink);
+    font: 700 25px/1.35 var(--map-serif);
+    letter-spacing: .035em;
+  }
+
+  & > .detail-panel {
+    --reader-line: var(--map-rule);
+    --han-gold: var(--map-seal);
+    --han-line: var(--map-rule);
+    --han-gold-muted: var(--map-dim);
+    --han-panel: var(--map-page);
+    --han-panel-raised: #e9f0e7;
+    --han-paper: var(--map-ink);
+    --collector-line: var(--map-rule);
+    --collector-foil: var(--map-seal);
+    top: 0;
+    min-width: 0;
+    height: 100dvh;
+    padding: 22px clamp(18px, 1.6vw, 28px);
+    gap: 18px;
+    background: var(--map-page);
+    border-color: var(--map-rule);
+    color: var(--map-type);
+    line-height: 1.7;
+    scrollbar-width: thin;
+    scrollbar-color: #b9b6a6 transparent;
+  }
+
+  & .detail-panel .map-reading-panel {
+    --reader-bg: var(--map-page);
+    --reader-surface: var(--map-page);
+    --reader-ink: var(--map-type);
+    --reader-accent: var(--map-seal);
+    --reader-border: #9baf9d;
+    --reader-muted: var(--map-dim);
+    --reader-line: var(--map-rule);
+    --reader-block: #edf1e8;
+    font-size: 15px;
+  }
+
+  & .detail-panel .reader-panel-nav { padding-bottom: 8px; background: var(--map-page); top: 0; }
+  & .detail-panel .reader-panel-body { padding-top: 14px; }
+  & .detail-panel .reader-panel-body section { margin-top: 18px; }
+  & .detail-panel .reader-control { padding-top: 16px; }
+  & .detail-panel .province-affiliation { border-color: var(--map-rule); padding-bottom: 12px; margin-bottom: 0; }
+  & .detail-panel .map-year-change-notice {
+    padding: 8px 12px;
+    background: #f3f1e7;
+    border-left: 2px solid #b49c6f;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  & .map-year-change-notice :is(h3, ul) { margin-block: 3px; }
+  & .detail-panel :is(.event-list, .detail-summary, .detail-subtitle, .event-card span:last-child, .block-chip small, .selected-place-card p, .event-list-heading span) {
+    color: var(--map-dim);
+  }
+  & .detail-panel :is(.event-card, .event-filter-button, .selected-place-card, .block-index-disclosure > summary, .block-chip) {
+    color: var(--map-type);
+    background: var(--map-page);
+    border-color: var(--map-rule);
+  }
+  & .detail-panel :is(.event-card, .event-filter-button, .block-chip):is(.selected, :hover) {
+    background: #edf1e8;
+    border-color: #9baf9d;
+    color: var(--map-ink);
+  }
+  & .detail-panel :is(.block-index-search, .block-index-select select, .event-display-control select, .block-index-group, .event-list-overflow-note) {
+    color-scheme: light;
+    background: var(--map-page);
+    color: var(--map-type);
+    border-color: var(--map-rule);
+  }
+  & .detail-panel :is(.block-index-group-heading, .block-index-result-meta, .block-index-governance-note, .event-display-control),
+  & .detail-panel .block-index-search input::placeholder { color: var(--map-dim); }
+  & .detail-panel .selected-place-card button, & .detail-panel :is(.event-filter-button:not(.selected), .block-index-disclosure > summary, .block-index-group-heading) small {
+    color: var(--map-ink);
+    background: #edf1e8;
+  }
+}
+
+@media (min-width: 761px) {
+  .app-shell[data-page="china"] .map-more-filters-panel { left: auto; right: 0; }
+}
+
+@media (max-width: 1280px) {
+  .app-shell[data-page="china"][data-presentation-mode="simple"] .timeline-period-switch button small { display: none; }
+}
+
+@media (max-width: 1180px) {
+  .app-shell:is([data-page="china"], [data-page="rome"])[data-presentation-mode="simple"] {
+    grid-template-columns: minmax(0, 1fr);
+    & > .detail-panel { height: auto; border-top: 1px solid var(--map-rule); }
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell:is([data-page="china"], [data-page="rome"])[data-presentation-mode="simple"] {
+    & .region-toolbar { gap: 6px; }
+    & .region-toolbar .back-button { padding-inline: 6px; gap: 4px; font-size: 12px; }
+    & .china-region-heading { flex: 1 1 auto; gap: 8px; }
+    & .china-region-copy { gap: 4px 8px; flex: 1 1 180px; }
+    &[data-page="rome"] .china-region-copy { justify-content: end; }
+    & .china-region-copy strong { font-size: 19px; }
+    & .china-region-copy small { flex-basis: 100%; font-size: 11px; }
+    & .main-map-location-search { gap: 6px; font-size: 13px; }
+    & .main-map-location-search > svg { top: 10px; }
+    & .main-map-location-search input[type="search"] { flex: 1 1 125px; }
+    & .main-map-location-search .map-playback { padding-inline: 9px; }
+    & .map-more-filters > summary { font-size: 13px; }
+    & .map-more-filters-panel { width: auto; }
+    & .timeline-dock.map-timeline-dock { padding: 5px 8px; gap: 6px; }
+    & .timeline-dock .year-readout span { font-size: 23px; }
+    & .timeline-dock .year-control { gap: 2px 4px; }
+    & .timeline-period-switch { justify-self: end; }
+    & .timeline-period-switch button { padding: 4px 7px; min-height: 26px; font-size: 12px; }
+    & .timeline-key-years button { font-size: 12px; }
+    & .timeline-key-years { height: 26px; }
+    & :is(.main-map-tools, .main-map-color-switch, .rome-atlas-bar) { padding-inline: 5px; gap: 3px; }
+    & :is(.main-map-tools, .main-map-color-switch, .rome-atlas-bar) button { padding-inline: 5px; font-size: 12px; }
+    & .rome-atlas-bar { flex-wrap: wrap; }
+    & .rome-atlas-bar span { flex: 1 1 50%; }
+    & .map-mode-commandery .cmd-legend, & .rome-atlas-legend { padding: 5px 7px; }
+    & .cmd-legend button { min-height: 33px; }
+    & .map-year-change-key { gap: 3px 8px; font-size: 11px; }
+    & .detail-panel .map-reading-panel { font-size: 16px; scroll-margin-top: 12px; }
+    & .detail-panel .reader-panel-nav { padding-block: 8px; }
+    &[data-page="china"] .map-stage { height: clamp(430px, 59dvh, 620px); }
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell[data-page="china"][data-presentation-mode="simple"] {
+    & .map-mode-control { width: 100%; }
+    & .china-toolbar-actions { width: 100%; }
+    & .map-mode-control button { flex: 1; justify-content: center; padding: 4px; }
+    & .main-map-location-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    & .main-map-location-search input[type="search"] { width: 100%; }
+    & .main-map-location-search .main-map-year-select { width: 84px; }
+    & .main-map-location-search > label { text-align: end; }
+    & .map-more-filters > summary { width: 100%; justify-content: center; }
+    & .timeline-dock .year-readout svg { display: none; }
+    & .timeline-key-years button:not(.is-start):not(.is-end):not(.active) strong {
+      width: auto;
+      height: auto;
+      color: inherit;
+      margin-top: 0;
+      background: transparent;
+      border-radius: 0;
+      opacity: 1;
+    }
+    & .timeline-dock .timeline-track { min-width: 0; }
+    & .timeline-key-years button:not(.is-start):not(.is-end):not(.active) { align-content: start; }
+    & .timeline-key-years { height: 17px; }
+    & .timeline-key-years button.active span { display: none; }
+  }
+}
