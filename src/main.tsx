@@ -5024,13 +5024,13 @@ const commanderyContext = <g className="cmd-atlas-context" aria-hidden="true" po
     {/* Keep historical shores and Hokkaido on the local layer. Leave Batanes on the regional coast. */}
     <defs>
       <clipPath id="cmd-surroundings">
-        <path d="M0-30H180V89H0Z M107 19V42L136 45H139V45.7H147.1V21.5H119L112 17H108Z" clipRule="evenodd" />
+        <path d="M0-30H200V89H0Z M107 19V42L136 45H139V45.7H147.1V21.5H119L112 17H108Z" clipRule="evenodd" />
       </clipPath>
     </defs>
     <use className="cmd-coast" href={`${chinaCoastUrl}#land`} clipPath="url(#cmd-surroundings)" />
     <path className="cmd-graticule" d={[
-      ...Array.from({ length: 17 }, (_, i) => `M${(i + 1) * 10} -30V89`),
-      ...Array.from({ length: 11 }, (_, i) => `M0 ${(i - 2) * 10}H180`),
+      ...Array.from({ length: 19 }, (_, i) => `M${(i + 1) * 10} -30V89`),
+      ...Array.from({ length: 11 }, (_, i) => `M0 ${(i - 2) * 10}H200`),
     ].join("")} />
   </g>
 </g>;
