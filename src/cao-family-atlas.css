@@ -13,7 +13,7 @@
   --cao-green: #718c4b;
   min-height: 100vh;
   background-color: var(--cao-ink);
-  background-image: url("./assets/han-lacquer-texture.png");
+  background-image: url("./assets/han-lacquer-texture.webp");
   background-repeat: repeat;
   background-size: 720px auto;
   color: var(--cao-paper);
@@ -682,7 +682,7 @@ button.family-person-node:hover {
   overflow: hidden;
   min-height: 0;
   background-color: #17130e;
-  background-image: url("./assets/cao-family-location-map.png");
+  background-image: url("./assets/cao-family-location-map.webp");
   background-position: center 42%;
   background-size: 118% auto;
   box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.66);
@@ -990,7 +990,7 @@ button.family-person-node:hover {
   padding: 17px;
   border: 1px solid #8d6a39;
   background-color: #17130f;
-  background-image: url("./assets/han-lacquer-texture.png");
+  background-image: url("./assets/han-lacquer-texture.webp");
   background-size: 640px auto;
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.54);
 }

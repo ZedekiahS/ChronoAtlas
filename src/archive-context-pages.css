@@ -157,7 +157,7 @@
   opacity: 0.17;
   background-image:
     linear-gradient(180deg, transparent 58%, var(--collector-canvas-soft) 100%),
-    url("./assets/world-unity-atlas-texture.png");
+    url("./assets/world-unity-atlas-texture.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;
@@ -380,7 +380,7 @@
 
 .app-shell.archive-context-shell[data-presentation-mode="collector"][data-history-theme="han-cinnabar"][data-archive-era="late-han"] .map-workspace::before {
   opacity: 0.4;
-  background-image: url("./assets/archive-yellow-turban-v2.png");
+  background-image: url("./assets/archive-yellow-turban-v2.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;
@@ -389,7 +389,7 @@
 
 .app-shell.archive-context-shell[data-presentation-mode="collector"][data-history-theme="han-cinnabar"][data-archive-era="warlords"] .map-workspace::before {
   opacity: 0.35;
-  background-image: url("./assets/archive-warlords-v1.png");
+  background-image: url("./assets/archive-warlords-v1.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;
@@ -398,7 +398,7 @@
 
 .app-shell.archive-context-shell[data-presentation-mode="collector"][data-history-theme="han-cinnabar"][data-archive-era="three-kingdoms"] .map-workspace::before {
   opacity: 0.38;
-  background-image: url("./assets/han-three-kingdoms-archive-bg-v1.png");
+  background-image: url("./assets/han-three-kingdoms-archive-bg-v1.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;
@@ -407,7 +407,7 @@
 
 .app-shell.archive-context-shell[data-presentation-mode="collector"][data-history-theme="han-cinnabar"][data-archive-era="jin-unification"] .map-workspace::before {
   opacity: 0.42;
-  background-image: url("./assets/archive-jin-unification-v1.png");
+  background-image: url("./assets/archive-jin-unification-v1.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;
@@ -416,7 +416,7 @@
 
 .app-shell.archive-context-shell[data-presentation-mode="collector"]:is([data-page="compare"], [data-page="coverage"]) .map-workspace::before {
   opacity: 0.24;
-  background-image: url("./assets/world-unity-atlas-texture.png");
+  background-image: url("./assets/world-unity-atlas-texture.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;
@@ -1538,7 +1538,7 @@
 
 body .app-shell[data-presentation-mode="collector"][data-history-theme="han-cinnabar"][data-archive-era="late-han"] {
   background-color: var(--collector-canvas);
-  background-image: url("./assets/archive-yellow-turban-v2.png");
+  background-image: url("./assets/archive-yellow-turban-v2.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;
@@ -1547,7 +1547,7 @@ body .app-shell[data-presentation-mode="collector"][data-history-theme="han-cinn
 
 body .app-shell[data-presentation-mode="collector"][data-history-theme="han-cinnabar"][data-archive-era="warlords"] {
   background-color: var(--collector-canvas);
-  background-image: url("./assets/archive-warlords-v1.png");
+  background-image: url("./assets/archive-warlords-v1.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;
@@ -1556,7 +1556,7 @@ body .app-shell[data-presentation-mode="collector"][data-history-theme="han-cinn
 
 body .app-shell[data-presentation-mode="collector"][data-history-theme="han-cinnabar"][data-archive-era="three-kingdoms"] {
   background-color: var(--collector-canvas);
-  background-image: url("./assets/han-three-kingdoms-archive-bg-v1.png");
+  background-image: url("./assets/han-three-kingdoms-archive-bg-v1.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;
@@ -1565,7 +1565,7 @@ body .app-shell[data-presentation-mode="collector"][data-history-theme="han-cinn
 
 body .app-shell[data-presentation-mode="collector"][data-history-theme="han-cinnabar"][data-archive-era="jin-unification"] {
   background-color: var(--collector-canvas);
-  background-image: url("./assets/archive-jin-unification-v1.png");
+  background-image: url("./assets/archive-jin-unification-v1.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;

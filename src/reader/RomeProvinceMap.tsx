@@ -3,10 +3,11 @@ import { geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import land110 from "world-atlas/land-110m.json";
-import provinceData from "../../data/rome-provinces-200.v1.json" with { type: "json" };
+import { romeMapRange, romeProvinces, type LonLat } from "./romeMapOverview.ts";
 import controlData from "../../data/rome-control-193-284.v1.json" with { type: "json" };
 import compiled from "../../data/generated/rome-map-control-annual.v1.json" with { type: "json" };
-import { compiledControlAt, mapYearChanges, type CompiledMapControl } from "./mapControlAnnual.ts";
+import { compiledControlAt, mapYearChanges } from "./compiledMapControl.ts";
+import type { CompiledMapControl } from "./mapControlAnnual.ts";
 import type { CompiledRomeControl, RomeControlData, RomePeriod } from "./romeMapControl.ts";
 import { focusPeriodForYear } from "./threeKingdomsPeriod.ts";
 import { romeMapHeight, romeMapWidth, romeProjection } from "./romeProjection.ts";
@@ -14,13 +15,8 @@ import { romePlacesAt, romeRiverFeatures } from "./romeMapLayers.ts";
 import romeHillshadeUrl from "../assets/terrain/rome-hillshade.webp";
 import "./rome-map.css";
 
-type LonLat = [number, number];
-export type RomeProvince = { id: string; name: string; zh: string; label: LonLat; rings: LonLat[][] };
-
-export const romeProvinces = provinceData.provinces as unknown as RomeProvince[];
 const data = controlData as unknown as RomeControlData;
 const table = compiled as unknown as CompiledRomeControl;
-export const romeMapRange = table.years;
 
 const width = romeMapWidth;
 const height = romeMapHeight;

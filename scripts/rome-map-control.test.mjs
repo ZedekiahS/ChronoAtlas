@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { compileRomeControl, romeRecordAt, validateRomeControl } from '../src/reader/romeMapControl.ts';
 import { compiledControlAt, mapYearChanges } from '../src/reader/mapControlAnnual.ts';
 import { focusRange } from '../src/reader/threeKingdomsPeriod.ts';
+import { romeMapRange, romeProvinces } from '../src/reader/romeMapOverview.ts';
 
 const read = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf8'));
 const geometry = read('../data/rome-provinces-200.v1.json');
@@ -11,6 +12,11 @@ const control = read('../data/rome-control-193-284.v1.json');
 const ids = geometry.provinces.map((province) => province.id);
 const table = compileRomeControl(control, ids);
 const at = (id, year) => compiledControlAt(table, id, year);
+
+test('world overview keeps the exact Roman province geometry and playback dates', () => {
+  assert.deepEqual(romeMapRange, table.years);
+  assert.deepEqual(romeProvinces, geometry.provinces);
+});
 
 test('province geometry is licensed, named and complete', () => {
   assert.equal(geometry.license, 'ODbL-1.0');

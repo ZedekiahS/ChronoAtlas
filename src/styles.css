@@ -9270,7 +9270,7 @@ a.source-title-link:hover {
 
 .app-shell[data-page="china"][data-history-theme="han-cinnabar"][data-presentation-mode="collector"] {
   background-color: #0f0d0a;
-  background-image: url("./assets/han-lacquer-texture.png");
+  background-image: url("./assets/han-lacquer-texture.webp");
   background-position: center top;
   background-size: 1280px auto;
   background-attachment: fixed;
@@ -10668,7 +10668,7 @@ a.source-title-link:hover {
   z-index: 0;
   inset: 0 0 auto;
   height: min(792px, calc(100vh - 44px));
-  background-image: url("./assets/world-unity-atlas-texture.png");
+  background-image: url("./assets/world-unity-atlas-texture.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;

@@ -1,4 +1,4 @@
-import { StrictMode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, StrictMode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { geoGraticule10, geoNaturalEarth1, geoPath } from "d3-geo";
@@ -36,16 +36,16 @@ import {
 import { CaoFamilyAtlas } from "./CaoFamilyAtlas";
 import ContentGovernanceWorkbench from "./ContentGovernanceWorkbench";
 import ThreeKingdomsHome, { YearRail } from "./reader/ThreeKingdomsHome";
-import RomeProvinceMap, { romeMapRange, romeProvinces, type RomeProvince } from "./reader/RomeProvinceMap";
+import { romeMapRange, romeProvinces, type RomeProvince } from "./reader/romeMapOverview";
 import { focusRange, type FocusRegion } from "./reader/threeKingdomsPeriod";
 import MapReadingPanel, { usePublishedRelease, useReaderMapLinks } from "./reader/MapReadingPanel";
 import { ReadingRouteNeighbors, ReadingRoutePicker } from "./reader/MapReadingRoutes";
 import { focusedReadingView, publishedReadingRoutes, revealMapPoint, stepKey, type PublishedStep } from "./reader/readingRoutes";
 import { chinaMapUrl, chinaPlaceUrl, DEFAULT_MAP_VIEW, findMapPlaceMatches, needsMapHistoryEntry, normalizeMapView, readChinaMapLocation, readChinaPlaceLocation, readerLinkForBlock, readingTrailForBlock } from "./reader/navigation";
+import { pageResources, type Page } from "./reader/pageResources";
 import { attachMapPan } from "./reader/mapPan";
 import type { ChinaMapLocation, ChinaMapMode, Panel, ReaderMapLink } from "./reader/navigation";
 import ProvinceAffiliation from "./reader/ProvinceAffiliation";
-import MapControlNotes from "./reader/MapControlNotes";
 import NortheastPeoplesPanel from "./reader/NortheastPeoplesPanel";
 import NortheastMapFill, { NortheastMapNames, northeastLegendFill, northeastNameBounds, northeastPeopleAtPoint } from "./reader/NortheastMapLabels";
 import { layoutPlaceLabels, selectCommanderyLabels, type LabelRect } from "./reader/commanderyLabels";
@@ -59,11 +59,8 @@ import { frontierAreaAt, frontierAreaFill } from "./reader/frontierAreas";
 import { isNortheastBlock, northeastPeopleId } from "./reader/northeastPeoples";
 import { annualBorderPath, sharedMapEdges } from "./reader/factionBorders";
 import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yellowTurbanPeriodActivities, yellowTurbanUndatedAccounts } from "./reader/yellowTurbans";
-import { mapChangeLabels, MapYearChangeNotice } from "./reader/MapYearComparison";
-import { changesForMapYear, mapPeriodAt, mapPlaybackRange, mapSharedLabel, mapControlAt, mapControlHistory, singleMapControl, type DisplayedControl, type MapControlStatus } from "./reader/publishedMapControl";
-import { influenceDotColor, mapDisplayLabel, mapDisplayPaint, mapInfluenceAt } from "./reader/mapInfluence";
+import type { DisplayedControl, MapControlStatus } from "./reader/publishedMapControl";
 import type { MapYearChange } from "./reader/mapControlAnnual";
-import { chinaYearContext, mapControllerName, provinceCatalog, provinceForFeature, reviewedFactionPalette, unsupportedTemplateReason } from "./reader/provinces";
 import type { MapColorMode } from "./reader/provinces";
 import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timelineRange, timelineTickOffset } from "./reader/timelinePeriods";
 import "./styles.css";
@@ -75,6 +72,17 @@ import "./reader/atlas-shell.css";
 import "./reader/atlas-maps.css";
 import "./reader/commandery-atlas.css";
 import "./reader/atlas-library.css";
+
+// The overview keeps the clickable outlines and dates, not the two annual atlases.
+const mapPlaybackRange = timelineRange(chinaMapTimelinePeriods);
+const RomeProvinceMap = lazy(() => import("./reader/RomeProvinceMap").catch(error => {
+  console.error("Could not load the Rome map", error);
+  return { default: ({ locale }: { locale: Locale }) =>
+    <DataLoadState status="error" label={locale === "zh" ? "罗马地图" : "Rome map"} locale={locale} /> };
+}));
+type ChinaMapRuntime = typeof import("./reader/chinaMapRuntime");
+type ChinaDataset = { data: FrontendChinaControlDb; atlas: ChinaMapRuntime };
+type ChinaAffiliations = Map<string, ReturnType<ChinaMapRuntime["provinceForFeature"]>>;
 
 type Region = "china" | "rome" | "sasanian-persia" | "india";
 
@@ -292,7 +300,6 @@ type PersonAnnualTimelineItem = {
   startYear: number;
 };
 
-type Page = "home" | "learning" | "world" | "china" | "rome" | "people" | "person-detail" | "places" | "place-detail" | "age" | "evidence" | "source-library" | "events" | "event-detail" | "evidence-graph" | "compare" | "coverage" | "governance" | "map-debug" | "rag-eval" | "ai-debug" | "ai-history";
 type ThreeKingdomsFilter = "all" | "cao-wei" | "shu-han" | "sun-wu" | "late-han" | "war" | "politics";
 type PersonIndexFilter = "all" | "cao-wei" | "shu-han" | "sun-wu" | "late-han" | "rome" | "sasanian-persia";
 type PersonRoleFilter = "all" | "ruler" | "military" | "strategist" | "civil" | "scholar" | "religion" | "family";
@@ -5039,6 +5046,8 @@ const compassRose = <svg className="cmd-compass" aria-hidden="true" viewBox="-36
 </svg>;
 
 function ChinaCommanderyPuzzleMap({
+  atlas,
+  affiliations,
   yearChanges,
   readingIds,
   comparisonMode,
@@ -5061,6 +5070,8 @@ function ChinaCommanderyPuzzleMap({
   selectedProvince,
   onSelectProvince,
 }: {
+  atlas: ChinaMapRuntime;
+  affiliations: ChinaAffiliations;
   yearChanges: Map<string, MapYearChange>;
   readingIds: ReadonlySet<string>;
   comparisonMode: MapComparisonMode;
@@ -5083,6 +5094,8 @@ function ChinaCommanderyPuzzleMap({
   selectedProvince: string;
   onSelectProvince: (province: string) => void;
 }) {
+  const { mapPeriodAt, singleMapControl, mapDisplayPaint, mapDisplayLabel, mapInfluenceAt,
+    mapControllerName, mapSharedLabel, mapChangeLabels, provinceCatalog, influenceDotColor } = atlas;
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [svgSize, setSvgSize] = useState({ width: 0, height: 0 });
   useEffect(() => {
@@ -5094,7 +5107,14 @@ function ChinaCommanderyPuzzleMap({
     observer.observe(svg);
     return () => observer.disconnect();
   }, []);
-  const [tooltip, setTooltip] = useState<{ x: number; y: number; blockId: string } | null>(null);
+  // A pointer move inside one block only repositions the tooltip, not all the polygons.
+  const [tooltipId, setTooltipId] = useState<string | null>(null);
+  const tooltipRef = useRef<HTMLDivElement>(null);
+  const tipTransform = useRef("");
+  const attachTooltip = useCallback((node: HTMLDivElement | null) => {
+    tooltipRef.current = node;
+    if (node) node.style.transform = tipTransform.current;
+  }, []);
   const [layers, setLayers] = useState(readMapLayers);
   const toggleLayer = (layer: keyof MapLayerToggles) => setLayers(current => {
     const next = { ...current, [layer]: !current[layer] };
@@ -5142,7 +5162,7 @@ function ChinaCommanderyPuzzleMap({
   }, [activityBlocks, activeBlockId, blockById, flagScale]);
   useEffect(() => {
     const svg = svgRef.current;
-    if (svg) return attachMapPan(svg, () => setTooltip(null), setPuzzleViewBox);
+    if (svg) return attachMapPan(svg, () => setTooltipId(null), setPuzzleViewBox);
   }, [setPuzzleViewBox]);
   const zoomMap = useCallback((scale: number) => {
     const [x, y, width, height] = puzzleViewBox.split(" ").map(Number);
@@ -5184,9 +5204,9 @@ function ChinaCommanderyPuzzleMap({
         return { block, period, paint: mapDisplayPaint(period, year, block.id),
           frontier: colorMode === "faction" ? frontierAreaAt(block.id, year, period) : undefined,
           shared: period?.type === "shared" ? period : null,
-          province: provinceForFeature(block.id, year), control: singleMapControl(block.id, period) };
+          province: affiliations.get(block.id)!, control: singleMapControl(block.id, period) };
       }),
-    [blocks, year, colorMode],
+    [atlas, affiliations, blocks, year, colorMode],
   );
   const northeastBlock = colorMode === "faction" ? blockEntries.find(({ block, period }) =>
     period?.type === "unresolved" && isNortheastBlock(block.id, year))?.block : undefined;
@@ -5348,13 +5368,13 @@ function ChinaCommanderyPuzzleMap({
     if (event.buttons) return;
     const element = (event.target as Element).closest("[data-block-id], [data-label-for]");
     if (!element) {
-      setTooltip(null);
+      setTooltipId(null);
       return;
     }
 
     const blockId = element.getAttribute("data-block-id") ?? element.getAttribute("data-label-for");
     if (!blockId) {
-      setTooltip(null);
+      setTooltipId(null);
       return;
     }
 
@@ -5363,11 +5383,11 @@ function ChinaCommanderyPuzzleMap({
       return;
     }
 
-    setTooltip({
-      x: event.clientX - rect.left + 14,
-      y: event.clientY - rect.top - 35,
-      blockId,
-    });
+    const x = event.clientX - rect.left + 14;
+    const y = event.clientY - rect.top - 35;
+    tipTransform.current = `translate(${x}px, ${y}px)`;
+    if (tooltipRef.current) tooltipRef.current.style.transform = tipTransform.current;
+    setTooltipId(blockId);
   }, []);
 
   // Callouts may sit over a neighbour. Use the same destination as their polygon,
@@ -5385,8 +5405,8 @@ function ChinaCommanderyPuzzleMap({
     };
   }
 
-  const tooltipBlock = tooltip ? (blockById.get(tooltip.blockId) ?? null) : null;
-  const tooltipProvince = tooltipBlock ? provinceForFeature(tooltipBlock.id, year) : null;
+  const tooltipBlock = tooltipId ? blockById.get(tooltipId) : null;
+  const tooltipProvince = tooltipBlock ? affiliations.get(tooltipBlock.id) : null;
   const tooltipPeriod = tooltipBlock ? mapPeriodAt(tooltipBlock.id, year) : undefined;
   const showHandovers = showChanges && comparisonMode === "handovers";
   const handoverSites = showHandovers ? blockEntries.flatMap(({ block, province }) => {
@@ -5419,7 +5439,7 @@ function ChinaCommanderyPuzzleMap({
         onClick={onClearSummary}
         onWheel={handleWheel}
         onMouseMove={handleMouseMove}
-        onMouseLeave={() => setTooltip(null)}
+        onMouseLeave={() => setTooltipId(null)}
       >
         <defs>
           {northeastBlock && <NortheastMapFill />}
@@ -5586,8 +5606,8 @@ function ChinaCommanderyPuzzleMap({
       </svg>
 
       {!zoomedIn && compassRose}
-      {tooltip && tooltipBlock && (
-        <div className="cmd-tip" style={{ left: tooltip.x, top: tooltip.y }}>
+      {tooltipBlock && (
+        <div className="cmd-tip" ref={attachTooltip} style={{ left: 0, top: 0 }}>
           <b>{mapPlaceName(tooltipBlock, tooltipProvince?.displayName)}</b>
           <br />
           <span>{colorMode === "province" ? tooltipProvince?.mapLabel : mapDisplayLabel(tooltipPeriod, year, tooltipBlock.id)} · {year} 年</span>
@@ -5655,6 +5675,8 @@ function ChinaCommanderyPuzzleMap({
 }
 
 function ChinaRegionMap({
+  atlas,
+  affiliations,
   yearChanges,
   readingIds,
   comparisonMode,
@@ -5679,6 +5701,8 @@ function ChinaRegionMap({
   selectedProvince,
   onSelectProvince,
 }: {
+  atlas: ChinaMapRuntime;
+  affiliations: ChinaAffiliations;
   activeBlockId: string | null;
   blocks: ChinaBlock[];
   cities: ChinaMapLayer["cities"];
@@ -5704,11 +5728,6 @@ function ChinaRegionMap({
   onSelectProvince: (province: string) => void;
 }) {
   const blockById = useMemo(() => new Map(blocks.map((block) => [block.id, block])), [blocks]);
-  const blockEntries = blocks.map((block) => ({
-    block,
-    control: mapControlAt(block.id, year),
-  }));
-
   if (mapMode === "three-d") {
     return <ChinaTerrain3DMap onClearSummary={onClearSummary} physical={physical} />;
   }
@@ -5716,6 +5735,8 @@ function ChinaRegionMap({
   if (mapMode === "commandery") {
     return (
       <ChinaCommanderyPuzzleMap
+        atlas={atlas}
+        affiliations={affiliations}
         readingIds={readingIds}
         yearChanges={yearChanges}
         comparisonMode={comparisonMode}
@@ -5741,6 +5762,7 @@ function ChinaRegionMap({
     );
   }
 
+  const blockEntries = blocks.map(block => ({ block, control: atlas.mapControlAt(block.id, year) }));
   return (
     <div className={`map-frame map-mode-${mapMode}`} aria-label="中国区域地图">
       <svg
@@ -6204,6 +6226,13 @@ function App() {
   const [eventCompareEndYear, setEventCompareEndYear] = useState(year + 5);
   const [eventCompareScopeLocked, setEventCompareScopeLocked] = useState(false);
   const [selectedCompareEventIds, setSelectedCompareEventIds] = useState<string[]>([]);
+  // The overview and topic have their own summaries. Retain the last loaded
+  // language on return so going back and opening a second map reuses both indices.
+  const { needsIndex, needsChinaBlocks, needsPhysical, needsSources } = pageResources(page, chinaMapMode);
+  const [indexLocale, setIndexLocale] = useState<Locale | null>(needsIndex ? locale : null);
+  useEffect(() => {
+    if (needsIndex) setIndexLocale(locale);
+  }, [needsIndex, locale]);
   const [events, setEvents] = useState<HistoricalEvent[]>([]);
   const [eventsStatus, setEventsStatus] = useState<"loading" | "ready" | "error">("loading");
   const [selectedPersonFullEvents, setSelectedPersonFullEvents] = useState<{
@@ -6216,7 +6245,6 @@ function App() {
   const [sourceDataVersion, setSourceDataVersion] = useState(0);
   const [sourceDataStatus, setSourceDataStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const sourceDataLocaleRef = useRef<Locale | null>(null);
-  const sourceDataLoadingRef = useRef(false);
   const sourceMentionSubjectCacheRef = useRef(new Set<string>());
   const [regionsDataVersion, setRegionsDataVersion] = useState(0);
   const [regionsDataStatus, setRegionsDataStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -6231,10 +6259,13 @@ function App() {
   const [chinaPhysicalStatus, setChinaPhysicalStatus] = useState<"loading" | "ready" | "error">("loading");
   // The API returns the whole period, including all annual control records.
   const chinaDatasetYear = year >= 280 && year <= 317 ? 280 : 190;
-  const [chinaDatasets, setChinaDatasets] = useState<Partial<Record<190 | 280, FrontendChinaControlDb>>>({});
+  const [chinaDatasets, setChinaDatasets] = useState<Partial<Record<190 | 280, ChinaDataset>>>({});
   const [failedChinaDataset, setFailedChinaDataset] = useState<number | null>(null);
   const loadedChinaDataset = chinaDatasets[chinaDatasetYear];
-  const runtimeChinaControlDb = loadedChinaDataset ?? emptyChinaControlDb;
+  const runtimeChinaControlDb = loadedChinaDataset?.data ?? emptyChinaControlDb;
+  const atlas = loadedChinaDataset?.atlas;
+  const MapYearChangeNotice = atlas?.MapYearChangeNotice;
+  const MapControlNotes = atlas?.MapControlNotes;
   const chinaControlDbStatus = loadedChinaDataset ? "ready" : failedChinaDataset === chinaDatasetYear ? "error" : "loading";
   const placeDataStatus = combineDataStatus(chinaMapStatus, chinaControlDbStatus);
   const playbackStart = Math.max(yearMin, mapPlaybackRange[0]);
@@ -6321,8 +6352,8 @@ function App() {
   }, [page]);
 
   const chinaBlocks = runtimeChinaControlDb.adminBlocks.blocks;
-  const chinaAffiliations = useMemo(() => new Map(chinaBlocks.map(block =>
-    [block.id, provinceForFeature(block.id, year)] as const)), [chinaBlocks, year]);
+  const chinaAffiliations = useMemo<ChinaAffiliations>(() => new Map(atlas ? chinaBlocks.map(block =>
+    [block.id, atlas.provinceForFeature(block.id, year)] as const) : []), [atlas, chinaBlocks, year]);
   const chinaControlTimeline = runtimeChinaControlDb.controlTimeline;
   const baseLayerRange = getOverlappingYearRange(runtimeChinaControlDb.adminBlocks.range, chinaControlTimeline.range);
   const chinaPlaceLayerRange: [number, number] | null = baseLayerRange?.[0] === 190 ? [184, baseLayerRange[1]] : baseLayerRange;
@@ -6337,8 +6368,8 @@ function App() {
       : "not connected";
   const chinaBlockById = useMemo(() => new Map(chinaBlocks.map((block) => [block.id, block])), [chinaBlocks]);
   const chinaControllerColorMap = useMemo(
-    () => reviewedFactionPalette(chinaControlTimeline.controllers),
-    [chinaControlTimeline.controllers],
+    () => atlas?.reviewedFactionPalette(chinaControlTimeline.controllers) ?? new Map<string, string>(),
+    [atlas, chinaControlTimeline.controllers],
   );
   const activeOverviewPeriod = getOverviewPeriod(overviewYear);
   const activeOverviewTimeline = getOverviewRegionTimeline(overviewTimelineId);
@@ -6397,7 +6428,7 @@ function App() {
 
     return [...markers.values()].sort((left, right) => left.year - right.year || left.region.label.localeCompare(right.region.label, "zh-Hans-CN"));
   }, [eventImportanceVersion, matchingEvents, regionsDataVersion, yearMax, yearMin]);
-  const worldComparisonItems = worldPrimaryComparisonRegionOrder
+  const worldComparisonItems = page !== "world" ? [] : worldPrimaryComparisonRegionOrder
     .map((regionId) => regions.find((region) => region.id === regionId))
     .filter((region): region is RegionInfo => Boolean(region))
     .map((region) => {
@@ -6460,7 +6491,7 @@ function App() {
   const chinaMapLayer = getChinaMapLayer(runtimeChinaMap, year);
   const chinaBlockSnapshots = useMemo(
     () => {
-      if (!isChinaPlaceLayerAvailableForPeriod) {
+      if (!atlas || !isChinaPlaceLayerAvailableForPeriod) {
         return [];
       }
 
@@ -6468,11 +6499,11 @@ function App() {
         block,
         displayName: mapPlaceName(block, chinaAffiliations.get(block.id)?.displayName),
         control: isChinaPlaceLayerAvailableForYear
-          ? mapControlAt(block.id, year)
+          ? atlas.mapControlAt(block.id, year)
           : null,
       }));
     },
-    [chinaBlocks, chinaAffiliations, isChinaPlaceLayerAvailableForPeriod, isChinaPlaceLayerAvailableForYear, year],
+    [atlas, chinaBlocks, chinaAffiliations, isChinaPlaceLayerAvailableForPeriod, isChinaPlaceLayerAvailableForYear, year],
   );
   const mapPlaceMatches = useMemo(() => findMapPlaceMatches(mapPlaceQuery, year, chinaBlockSnapshots, readerMapLinks),
     [mapPlaceQuery, year, chinaBlockSnapshots, readerMapLinks]);
@@ -6491,7 +6522,7 @@ function App() {
     return chinaBlockSnapshots.filter(({ block, control, displayName }) => {
       const matchesQuery =
         !normalizedBlockQuery ||
-        normalizeChinaPlaceText([displayName, block.name, control?.controller, control && mapControllerName(control.controller, year)].filter(Boolean).join(" "))
+        normalizeChinaPlaceText([displayName, block.name, control?.controller, control && atlas?.mapControllerName(control.controller, year)].filter(Boolean).join(" "))
           .toLowerCase()
           .includes(normalizedBlockQuery);
       const matchesRegion =
@@ -6519,14 +6550,14 @@ function App() {
   const selectedChinaBlock = selectedChinaBlockId ? (chinaBlockById.get(selectedChinaBlockId) ?? null) : null;
   const showNortheastReading = page === "china" && chinaMapColorMode === "faction"
     && (chinaMapMode === "political" || chinaMapMode === "commandery") && isNortheastBlock(selectedChinaBlock?.id, year);
-  const chinaYearChanges = useMemo(() => page === "china" ? changesForMapYear(year) : new Map<string, MapYearChange>(), [page, year]);
+  const chinaYearChanges = useMemo(() => page === "china" && atlas ? atlas.changesForMapYear(year) : new Map<string, MapYearChange>(), [atlas, page, year]);
   const selectedYearChange = selectedChinaBlock && chinaMapColorMode === "faction" ? chinaYearChanges.get(selectedChinaBlock.id) : undefined;
   const selectedChinaAffiliation = selectedChinaBlock ? chinaAffiliations.get(selectedChinaBlock.id) : undefined;
   const selectedChinaName = selectedChinaBlock && mapPlaceName(selectedChinaBlock, selectedChinaAffiliation?.displayName);
   const hoveredChinaBlock = hoveredChinaBlockId ? (chinaBlockById.get(hoveredChinaBlockId) ?? null) : null;
   const inspectedChinaBlock = (hoveredChinaBlock ?? selectedChinaBlock)!;
-  const inspectedChinaControl = inspectedChinaBlock
-    ? mapControlAt(inspectedChinaBlock.id, year)
+  const inspectedChinaControl = atlas && inspectedChinaBlock
+    ? atlas.mapControlAt(inspectedChinaBlock.id, year)
     : null;
 
   const detailRegionAllEvents = matchingEvents.filter((event) => event.region === detailRegionId);
@@ -6659,7 +6690,7 @@ function App() {
           : person;
       });
   }, [events, peopleDataVersion]);
-  const knownPersonIndexIds = new Set(personIndexItems.map((person) => person.id));
+  const knownPersonIndexIds = useMemo(() => new Set(personIndexItems.map(person => person.id)), [personIndexItems]);
   function resolvePersonIndexId(referenceId: string) {
     return knownPersonIndexIds.has(referenceId) ? referenceId : getPersonIdFromEntityId(referenceId);
   }
@@ -6675,19 +6706,22 @@ function App() {
     });
     return lookup;
   }, [personIndexItems]);
-  const selectedEventPersonIds = (selectedEvent.personIds ?? [])
-    .map(resolvePersonIndexId)
-    .filter((id, index, ids) => knownPersonIndexIds.has(id) && ids.indexOf(id) === index);
-  selectedEvent.people.forEach((personName) => {
-    const candidateIds = [...new Set(
-      getLookupKeysFromText(personName)
-        .flatMap((key) => personIdsByLookupKey.get(key) ?? [])
-        .filter((personId) => knownPersonIndexIds.has(personId)),
-    )];
-    if (candidateIds.length === 1 && !selectedEventPersonIds.includes(candidateIds[0])) {
-      selectedEventPersonIds.push(candidateIds[0]);
-    }
-  });
+  const selectedEventPersonIds = useMemo(() => {
+    const people = (selectedEvent.personIds ?? [])
+      .map(resolvePersonIndexId)
+      .filter((id, index, ids) => knownPersonIndexIds.has(id) && ids.indexOf(id) === index);
+    selectedEvent.people.forEach((personName) => {
+      const candidateIds = [...new Set(
+        getLookupKeysFromText(personName)
+          .flatMap((key) => personIdsByLookupKey.get(key) ?? [])
+          .filter((personId) => knownPersonIndexIds.has(personId)),
+      )];
+      if (candidateIds.length === 1 && !people.includes(candidateIds[0])) {
+        people.push(candidateIds[0]);
+      }
+    });
+    return people;
+  }, [knownPersonIndexIds, personIdsByLookupKey, selectedEvent]);
   const selectedEventPlaceLinks = useMemo(() => {
     const links = new Map<string, { label: string; role: string; block: ChinaBlock | null; control: DisplayedControl | null }>();
     const mergeLink = (
@@ -6704,8 +6738,8 @@ function App() {
         label: block.name,
         role,
         block,
-        control: yearInRange(selectedEvent.startYear, chinaPlaceLayerRange)
-          ? mapControlAt(block.id, selectedEvent.startYear)
+        control: atlas && yearInRange(selectedEvent.startYear, chinaPlaceLayerRange)
+          ? atlas.mapControlAt(block.id, selectedEvent.startYear)
           : null,
       });
     };
@@ -6750,6 +6784,7 @@ function App() {
 
     return [...links.values()];
   }, [
+    atlas,
     chinaBlockById,
     chinaBlocks,
     chinaPlaceLayerRange,
@@ -6848,22 +6883,6 @@ function App() {
       })
     : [];
   const selectedEventSourceRefs = selectedEvent.sourceRefs ?? [];
-  const currentPeriodRecommendedEvents = useMemo(() => {
-    const importanceRank: Record<EventImportance, number> = { major: 0, medium: 1, minor: 2, detail: 3 };
-    return events
-      .filter((event) => {
-        const eventEndYear = event.endYear ?? event.startYear;
-        return event.region === detailPeriodContext.regionId && event.startYear <= yearMax && eventEndYear >= yearMin;
-      })
-      .sort(
-        (left, right) =>
-          Math.abs(left.startYear - year) - Math.abs(right.startYear - year) ||
-          importanceRank[getEventImportance(left)] - importanceRank[getEventImportance(right)] ||
-          left.startYear - right.startYear ||
-          left.title.localeCompare(right.title, "zh-Hans-CN"),
-      )
-      .slice(0, 12);
-  }, [detailPeriodContext.regionId, eventImportanceVersion, events, year, yearMax, yearMin]);
   const eventIndexEvents = useMemo(() => (
     events
       .filter((event) => {
@@ -7020,32 +7039,34 @@ function App() {
     });
     return relevance;
   }, [personIndexEventCounts, personIndexItems, personIndexPeriodEventCounts, yearMax, yearMin]);
-  const selectedPlaceBlock = isChinaPlaceLayerAvailableForPeriod
-    ? (selectedChinaBlock ?? (page === "place-detail" ? (chinaBlocks[0] ?? null) : null))
-    : null;
+  // On a cold entry the polygons may arrive before the event used to pick a place.
+  // Never show the first polygon temporarily while resolving that selection.
+  const choosingPlace = page === "place-detail" && !selectedChinaBlockId &&
+    (chinaControlDbStatus === "loading" || (isChinaPlaceLayerAvailableForPeriod && chinaBlocks.length > 0));
+  const selectedPlaceBlock = isChinaPlaceLayerAvailableForPeriod ? selectedChinaBlock : null;
   const selectedPlaceName = selectedPlaceBlock
     ? mapPlaceName(selectedPlaceBlock, chinaAffiliations.get(selectedPlaceBlock.id)?.displayName)
     : undefined;
   const selectedPlaceAffiliation = selectedPlaceBlock ? chinaAffiliations.get(selectedPlaceBlock.id) : undefined;
   const selectedActivities = selectedPlaceBlock ? yellowTurbanActivities(year, selectedPlaceBlock.id) : [];
   const selectedActivity = selectedActivities[0] ?? (selectedPlaceBlock && yellowTurbanPeriodActivities(year, selectedPlaceBlock.id)[0]);
-  const selectedPeriod = selectedPlaceBlock && isChinaPlaceLayerAvailableForYear ? mapPeriodAt(selectedPlaceBlock.id, year) : undefined;
-  const selectedPlaceControl = selectedPlaceBlock
+  const selectedPeriod = selectedPlaceBlock && isChinaPlaceLayerAvailableForYear ? atlas?.mapPeriodAt(selectedPlaceBlock.id, year) : undefined;
+  const selectedPlaceControl = atlas && selectedPlaceBlock
     ? (isChinaPlaceLayerAvailableForYear
-      ? singleMapControl(selectedPlaceBlock.id, selectedPeriod)
+      ? atlas.singleMapControl(selectedPlaceBlock.id, selectedPeriod)
       : null)
     : null;
-  const selectedPlaceControlLabel = isChinaPlaceLayerAvailableForYear && selectedPlaceBlock
-    ? mapDisplayLabel(selectedPeriod, year, selectedPlaceBlock.id)
+  const selectedPlaceControlLabel = atlas && isChinaPlaceLayerAvailableForYear && selectedPlaceBlock
+    ? atlas.mapDisplayLabel(selectedPeriod, year, selectedPlaceBlock.id)
     : selectedActivities.length ? "全年归属待考" : locale === "zh" ? "当前年份未覆盖" : "Year not covered";
   const selectedShared = selectedPeriod?.type === "shared" ? selectedPeriod : undefined;
   const selectedChange = selectedPeriod?.type === "changing";
   const selectedBaseRecord = selectedPlaceBlock && (getChinaBlockControl(runtimeChinaControlDb.controlTimeline, selectedPlaceBlock.id, year)
     ?? getChinaBlockControl(runtimeChinaControlDb.controlTimeline, getChinaBlockControlId(selectedPlaceBlock), year));
-  const selectedUnresolved = !selectedPlaceControl ? unsupportedTemplateReason(selectedBaseRecord, year) : undefined;
+  const selectedUnresolved = !selectedPlaceControl ? atlas?.unsupportedTemplateReason(selectedBaseRecord, year) : undefined;
   const selectedMapInference = selectedPeriod?.type === "template";
-  const selectedInfluence = selectedPlaceBlock && mapInfluenceAt(selectedPeriod, year, selectedPlaceBlock.id);
-  const selectedPlaceControlStatusLabel = selectedShared ? mapSharedLabel(selectedShared) : selectedChange ? "年内有变" : selectedMapInference ? "据旧图推定" : isChinaPlaceLayerAvailableForYear
+  const selectedInfluence = selectedPlaceBlock && atlas?.mapInfluenceAt(selectedPeriod, year, selectedPlaceBlock.id);
+  const selectedPlaceControlStatusLabel = selectedShared && atlas ? atlas.mapSharedLabel(selectedShared) : selectedChange ? "年内有变" : selectedMapInference ? "据旧图推定" : isChinaPlaceLayerAvailableForYear
     ? selectedInfluence ? "整郡实控待考" : getChinaControlStatusLabel(selectedPlaceControl?.status)
     : selectedActivities.length ? "有当地部众活动记载" : locale === "zh"
       ? "当前年份未覆盖"
@@ -7058,12 +7079,12 @@ function App() {
       ? `图层范围 ${chinaPlaceLayerRangeLabel}`
       : `layer range ${chinaPlaceLayerRangeLabel}`;
   const selectedPlaceControlRecords = useMemo(() => {
-    if (!selectedPlaceBlock) {
+    if (!atlas || !selectedPlaceBlock) {
       return [];
     }
 
-    return mapControlHistory(selectedPlaceBlock.id).filter(record => yearRangesOverlap(record.startYear, record.endYear, yearMin, yearMax));
-  }, [selectedPlaceBlock, yearMax, yearMin]);
+    return atlas.mapControlHistory(selectedPlaceBlock.id).filter(record => yearRangesOverlap(record.startYear, record.endYear, yearMin, yearMax));
+  }, [atlas, selectedPlaceBlock, yearMax, yearMin]);
   // Place links depend on the map dataset and selected period. Only their reading order depends on the year.
   const periodEventsByBlock = useMemo(() => {
     const byBlock = new Map<string, HistoricalEvent[]>();
@@ -7316,8 +7337,9 @@ function App() {
       })
       .sort((left, right) => Number(right.selected) - Number(left.selected) || right.eventCount - left.eventCount || left.label.localeCompare(right.label, "zh-Hans-CN"));
   }, [globalPlaceIndexItems, normalizedPlaceIndexQuery, normalizedQuery, placeAreaFilter, placeScopeFilter]);
-  const visiblePlaceIndex = useMemo(() => {
-    return placeIndexItems
+  const visibleLocalPlaceIndex = useMemo(() => {
+    if (page !== "places") return [];
+    const matches = placeIndexItems
       .filter(({ block, control, displayName }) => {
         const scopeMatches = placeScopeFilter === "all" || placeScopeFilter === "local";
         const areaMatches = placeAreaFilter === "all" || placeAreaFilter === "china";
@@ -7325,19 +7347,10 @@ function App() {
         const controllerMatches = placeControllerFilter === "all" || (control?.controller ?? "待补") === placeControllerFilter;
         const matchesName = normalizeChinaPlaceText(displayName).toLowerCase().includes(normalizedPlaceIndexQuery);
         return scopeMatches && areaMatches && levelMatches && controllerMatches && (matchesName || placeMatchesIndexQuery(block, control, normalizedPlaceIndexQuery));
-      })
-      .sort(
-        (left, right) =>
-          (left.block.id === selectedChinaBlockId ? -1 : 0) - (right.block.id === selectedChinaBlockId ? -1 : 0) ||
-          right.eventCount - left.eventCount ||
-          (right.control?.controller ?? "").localeCompare(left.control?.controller ?? "", "zh-Hans-CN") ||
-          left.block.name.localeCompare(right.block.name, "zh-Hans-CN"),
-      );
-  }, [normalizedPlaceIndexQuery, placeAreaFilter, placeControllerFilter, placeIndexItems, placeLevelFilter, placeScopeFilter, selectedChinaBlockId]);
-  const visibleLocalPlaceIndex = useMemo(() => {
-    const visibleIds = new Set(visiblePlaceIndex.map(({ block }) => block.id));
+      });
+    const visibleIds = new Set(matches.map(({ block }) => block.id));
     return localPlaceIndexItems.filter((item) => item.block && visibleIds.has(item.block.id));
-  }, [localPlaceIndexItems, visiblePlaceIndex]);
+  }, [page, localPlaceIndexItems, normalizedPlaceIndexQuery, placeAreaFilter, placeControllerFilter, placeIndexItems, placeLevelFilter, placeScopeFilter]);
   const placeDetailSearchResults = useMemo(() => {
     return localPlaceIndexItems
       .filter((item) => {
@@ -7360,6 +7373,7 @@ function App() {
   const displayedLocalPlaceIndex = placeScopeFilter === "local" || normalizedPlaceIndexQuery
     ? visibleLocalPlaceIndex
     : visibleLocalPlaceIndex.slice(0, 12);
+  const loadingPlaceIndex = page === "places" && (placeDataStatus === "loading" || eventsStatus === "loading");
   const visiblePlaceIndexTotal = visibleGlobalPlaceIndex.length + displayedLocalPlaceIndex.length;
   const personIndexCounts = Object.fromEntries(
     personIndexFilters.map((filter) => [
@@ -7781,7 +7795,7 @@ function App() {
       return displayItems;
     }, []);
   }, [evidenceResults]);
-  const compareCandidateEvents = matchingEvents
+  const compareCandidateEvents = page !== "compare" ? [] : matchingEvents
     .filter(
       (event) =>
         event.startYear >= compareStartYear &&
@@ -7798,7 +7812,7 @@ function App() {
         sortEventsByYearThenTitle(left, right),
     );
   const compareCandidateCounts = Object.fromEntries(
-    eventCompareTypes.map((type) => [
+    (page === "compare" ? eventCompareTypes : []).map((type) => [
       type.id,
       matchingEvents.filter(
         (event) =>
@@ -7820,10 +7834,11 @@ function App() {
   const selectedPersonIsInEvent = selectedPerson ? selectedEventPersonIds.includes(selectedPerson.id) : false;
 
   useEffect(() => {
+    if (!indexLocale) return;
     let cancelled = false;
 
     setPeopleDataStatus("loading");
-    fetch(`/api/frontend-people-index?locale=${locale}`)
+    fetch(`/api/frontend-people-index?locale=${indexLocale}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error(`People index API failed: ${response.status}`);
@@ -7853,9 +7868,10 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, [locale]);
+  }, [indexLocale]);
 
   useEffect(() => {
+    if (!needsIndex || mapPlaying || romePlaying) return;
     if (!selectedPersonId) {
       setSelectedPersonFullEvents(null);
       return;
@@ -7887,27 +7903,12 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, [locale, selectedPersonId]);
+  }, [needsIndex, locale, selectedPersonId, mapPlaying, romePlaying]);
 
   useEffect(() => {
     let cancelled = false;
-    const shouldLoadSourceData =
-      page === "people" ||
-      page === "person-detail" ||
-      page === "place-detail" ||
-      page === "china" ||
-      page === "event-detail" ||
-      page === "evidence" ||
-      page === "evidence-graph" ||
-      page === "source-library";
+    if (!needsSources || sourceDataLocaleRef.current === locale) return;
 
-    if (!shouldLoadSourceData || sourceDataLoadingRef.current || sourceDataLocaleRef.current === locale) {
-      return () => {
-        cancelled = true;
-      };
-    }
-
-    sourceDataLoadingRef.current = true;
     setSourceDataStatus("loading");
     fetch(`/api/frontend-source-summary?locale=${locale}`)
       .then((response) => {
@@ -7936,21 +7937,18 @@ function App() {
         sourceDataLocaleRef.current = null;
         setSourceDataVersion((version) => version + 1);
         setSourceDataStatus("error");
-      })
-      .finally(() => {
-        sourceDataLoadingRef.current = false;
       });
 
     return () => {
       cancelled = true;
     };
-  }, [locale, page]);
+  }, [locale, needsSources]);
 
   useEffect(() => {
     const shouldLoadPersonMentions =
       Boolean(selectedPersonId) &&
       (page === "people" || page === "person-detail" || page === "place-detail" || page === "china" || page === "event-detail");
-    if (!shouldLoadPersonMentions || !selectedPersonId) {
+    if (!shouldLoadPersonMentions || !selectedPersonId || mapPlaying) {
       return;
     }
 
@@ -7986,7 +7984,7 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, [locale, page, selectedPersonId]);
+  }, [locale, page, selectedPersonId, mapPlaying]);
 
   useEffect(() => {
     let cancelled = false;
@@ -8025,6 +8023,7 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (!indexLocale) return;
     let cancelled = false;
 
     setEventImportanceStatus("loading");
@@ -8062,7 +8061,7 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [Boolean(indexLocale)]);
 
   useEffect(() => {
     let cancelled = false;
@@ -8111,10 +8110,11 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (!indexLocale) return;
     let cancelled = false;
 
     setEventsStatus("loading");
-    fetch(`/api/frontend-events?locale=${locale}`)
+    fetch(`/api/frontend-events?locale=${indexLocale}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error(`Events API failed: ${response.status}`);
@@ -8142,9 +8142,10 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, [locale]);
+  }, [indexLocale]);
 
   useEffect(() => {
+    if (!needsChinaBlocks || chinaMapStatus === "ready") return;
     let cancelled = false;
 
     setChinaMapStatus("loading");
@@ -8176,9 +8177,10 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [needsChinaBlocks, chinaMapStatus === "ready"]);
 
   useEffect(() => {
+    if (!needsPhysical || chinaPhysicalStatus === "ready") return;
     let cancelled = false;
 
     setChinaPhysicalStatus("loading");
@@ -8210,9 +8212,10 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [needsPhysical, chinaPhysicalStatus === "ready"]);
 
   useEffect(() => {
+    if (page !== "coverage") return;
     let cancelled = false;
     const coveragePeriod = coveragePeriods.find((period) => period.id === coveragePeriodId) ?? coveragePeriods[0];
 
@@ -8246,9 +8249,10 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, [coveragePeriodId]);
+  }, [page, coveragePeriodId]);
 
   useEffect(() => {
+    if (page !== "map-debug") return;
     let cancelled = false;
 
     setMapDebugDataStatus("loading");
@@ -8280,9 +8284,10 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, [mapDebugYear]);
+  }, [page, mapDebugYear]);
 
   useEffect(() => {
+    if (page !== "ai-history") return;
     let cancelled = false;
 
     setAiHistoryStatus("loading");
@@ -8314,9 +8319,10 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [page]);
 
   useEffect(() => {
+    if (page !== "rag-eval") return;
     let cancelled = false;
 
     setRagEvalStatus("loading");
@@ -8332,6 +8338,7 @@ function App() {
           return;
         }
         setRagEvalRuns(data.runs);
+        if (!data.runs.length) setRagEvalStatus("ready");
         setSelectedRagEvalRunId((current) => current ?? data.runs[0]?.id ?? null);
       })
       .catch(() => {
@@ -8346,9 +8353,10 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [page]);
 
   useEffect(() => {
+    if (page !== "rag-eval") return;
     if (!selectedRagEvalRunId) {
       return;
     }
@@ -8380,23 +8388,22 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, [selectedRagEvalRunId]);
+  }, [page, selectedRagEvalRunId]);
 
   useEffect(() => {
-    if (loadedChinaDataset) return;
+    if (!needsChinaBlocks || loadedChinaDataset) return;
     const request = new AbortController();
     setFailedChinaDataset(null);
-    fetch(`/api/frontend-china-control?year=${chinaDatasetYear}`, { signal: request.signal })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`China control API failed: ${response.status}`);
-        }
-
+    // Start both requests together. A block is usable only once its rules are available.
+    const blocks = fetch(`/api/frontend-china-control?year=${chinaDatasetYear}`, { signal: request.signal })
+      .then(response => {
+        if (!response.ok) throw new Error(`China control API failed: ${response.status}`);
         return response.json() as Promise<FrontendChinaControlDb>;
-      })
-      .then((data) => {
+      });
+    Promise.all([blocks, import("./reader/chinaMapRuntime")])
+      .then(([data, atlas]) => {
         if (!request.signal.aborted) {
-          setChinaDatasets(previous => ({ ...previous, [chinaDatasetYear]: data }));
+          setChinaDatasets(previous => ({ ...previous, [chinaDatasetYear]: { data, atlas } }));
         }
       })
       .catch(() => {
@@ -8404,7 +8411,7 @@ function App() {
       });
 
     return () => request.abort();
-  }, [chinaDatasetYear, loadedChinaDataset]);
+  }, [needsChinaBlocks, chinaDatasetYear, loadedChinaDataset]);
 
   useEffect(() => {
     if (page !== "evidence") {
@@ -8585,10 +8592,14 @@ function App() {
   }, [evidenceGraphTarget, locale, page]);
 
   useEffect(() => {
+    if (page === "person-detail" && !selectedPersonId && peopleDataStatus === "ready") {
+      const recommended = getRecommendedPersonDetailId();
+      if (recommended) setSelectedPersonId(recommended);
+    }
     if (page === "person-detail" && selectedPersonIndexItem) {
       syncPersonDetailContext(selectedPersonIndexItem);
     }
-  }, [page, peopleDataVersion, selectedPersonIndexItem?.id]);
+  }, [page, peopleDataVersion, peopleDataStatus, selectedPersonId, selectedPersonIndexItem?.id]);
 
   useEffect(() => {
     if (page === "person-detail") {
@@ -8657,6 +8668,10 @@ function App() {
     }
 
     if (chinaControlDbStatus !== "ready") return;
+    if (choosingPlace && eventsStatus !== "loading") {
+      const recommended = getRecommendedPlaceDetailBlockId();
+      if (recommended) setSelectedChinaBlockId(recommended);
+    }
     if (!selectedChinaBlockId) {
       lastSelectedMapFeature.current = null;
       return;
@@ -8676,7 +8691,7 @@ function App() {
     restoringMap.current = true;
     restoreChinaBlockId(counterpart?.id ?? null);
     setReadingOrigin(null);
-  }, [chinaBlocks, chinaBlockById, chinaControlDbStatus, chinaMapMode, page, selectedChinaBlockId, selectedReadingStep, year]);
+  }, [chinaBlocks, chinaBlockById, chinaControlDbStatus, chinaMapMode, choosingPlace, eventsStatus, page, selectedChinaBlockId, selectedReadingStep, year]);
 
   function visitReadingStep(step: PublishedStep) {
     if (step.year !== year) requestedReadingStop.current = stepKey(step);
@@ -9333,7 +9348,7 @@ function App() {
   }
 
   function openEvidenceGraph(event: HistoricalEvent = selectedEvent) {
-    setEvidenceGraphTarget({ type: "event", id: event.id });
+    setEvidenceGraphTarget({ type: "event", id: event === emptyHistoricalEvent ? selectedId : event.id });
     setPage("evidence-graph");
     setQuery("");
     setSummaryRegion(null);
@@ -10491,7 +10506,7 @@ function App() {
             <div className="china-region-heading">
               {mapBackButton}
               <div className="china-region-copy">
-                <span>{locale === "zh" && year >= 184 && year <= 317 ? `中国 · ${chinaYearContext(year)}` : locale === "zh" ? "中国" : "China"}</span>
+                <span>{locale === "zh" && atlas && year >= 184 && year <= 317 ? `中国 · ${atlas.chinaYearContext(year)}` : locale === "zh" ? "中国" : "China"}</span>
                 <strong>{locale === "zh" ? "历史地图" : "Historical map"}</strong>
                 {year >= 184 && year <= 317 && <small>{year < 190
                   ? (locale === "zh" ? "借约 262 年的郡界和地名定位汉末旧县" : "Later commanderies (c. 262) locate Han-era settlements")
@@ -10596,7 +10611,7 @@ function App() {
           </div>
         )}
 
-        {page === "places" && (
+        {page === "places" && !loadingPlaceIndex && (
           <div className="region-toolbar">
             <button className="back-button" type="button" onClick={returnToWorld}>
               <ArrowLeft size={18} />
@@ -11712,6 +11727,8 @@ function App() {
               </>
             )}
           </section>
+        ) : loadingPlaceIndex ? (
+          <DataLoadState status="loading" label={locale === "zh" ? "地点索引" : "places"} locale={locale} />
         ) : page === "places" ? (
           <section className="person-index-stage place-index-stage" aria-label={locale === "zh" ? "地理地点索引" : "Geography place index"}>
             <div className="person-index-summary place-index-summary">
@@ -12353,6 +12370,8 @@ function App() {
               </article>
             </div>
           </section>
+        ) : choosingPlace ? (
+          <DataLoadState status="loading" label={locale === "zh" ? "地点" : "place"} locale={locale} />
         ) : page === "place-detail" ? (
           <section className="event-detail-stage place-detail-stage" aria-label={locale === "zh" ? "地点详情" : "Place detail"}>
             <div className="event-detail-hero place-detail-hero">
@@ -12540,7 +12559,7 @@ function App() {
                     <p>
                       {selectedPlaceName}的轮廓为近似范围。
                     </p>
-                    <MapControlNotes blockId={selectedPlaceBlock.id} year={year} unresolved={selectedUnresolved} />
+                    {MapControlNotes && <MapControlNotes blockId={selectedPlaceBlock.id} year={year} unresolved={selectedUnresolved} />}
                     {selectedPlaceAffiliation && <ProvinceAffiliation affiliation={selectedPlaceAffiliation} year={year} showProvince />}
                   </section>
 
@@ -13055,7 +13074,9 @@ function App() {
             </div>
           </section>
         ) : page === "person-detail" ? (
-          selectedPerson?.id === "cao-cao" ? (
+          peopleDataStatus !== "ready" ? (
+            <DataLoadState status={peopleDataStatus} label={locale === "zh" ? "人物" : "people"} locale={locale} />
+          ) : selectedPerson?.id === "cao-cao" ? (
             <CaoFamilyAtlas
               year={year}
               onOpenPerson={openPersonDetailPanel}
@@ -13452,9 +13473,7 @@ function App() {
                   </>
                 ) : (
                   <div className="empty-state">
-                    {peopleDataStatus === "loading"
-                      ? (locale === "zh" ? "人物数据加载中..." : "People data is loading...")
-                      : (locale === "zh" ? "从左侧选择一个人物。" : "Select a person from the left.")}
+                    {locale === "zh" ? "从左侧选择一个人物。" : "Select a person from the left."}
                   </div>
                 )}
               </article>
@@ -14309,21 +14328,27 @@ function App() {
               year={year}
             />
           ) : page === "rome" ? (
-            <RomeProvinceMap
-              year={year}
-              playing={romePlaying}
-              setPlaying={setRomePlaying}
-              onYearChange={setYear}
-              selectedId={selectedRomanProvinceId}
-              onSelect={(provinceId) => {
-                setHoveredRegion(null);
-                setSelectedRomanProvinceId(provinceId);
-              }}
-              locale={locale}
-            />
+            <Suspense fallback={<div className="empty-state" role="status">{locale === "zh" ? "正在载入地图…" : "Loading map…"}</div>}>
+              <RomeProvinceMap
+                year={year}
+                playing={romePlaying}
+                setPlaying={setRomePlaying}
+                onYearChange={setYear}
+                selectedId={selectedRomanProvinceId}
+                onSelect={(provinceId) => {
+                  setHoveredRegion(null);
+                  setSelectedRomanProvinceId(provinceId);
+                }}
+                locale={locale}
+              />
+            </Suspense>
           ) : (
-            chinaBlocks.length ? (
+            needsPhysical && chinaPhysicalStatus !== "ready" ? (
+              <DataLoadState status={chinaPhysicalStatus} label={locale === "zh" ? "自然地理" : "physical map"} locale={locale} />
+            ) : atlas && chinaBlocks.length ? (
               <ChinaRegionMap
+                atlas={atlas}
+                affiliations={chinaAffiliations}
                 readingIds={readingIds}
                 yearChanges={chinaYearChanges}
                 comparisonMode={comparisonMode}
@@ -14591,7 +14616,7 @@ function App() {
             trail={mapReadingTrail} onTrailChange={trail => setReadingOrigin({ block: selectedChinaBlockId, year, trail })}
             onOpenReading={() => setMapPlaying(false)}
             onReturnToMap={returnToReadingBlock}
-            yearChange={<MapYearChangeNotice change={selectedYearChange} year={year} />}
+            yearChange={MapYearChangeNotice && <MapYearChangeNotice change={selectedYearChange} year={year} />}
             routeNavigation={<ReadingRouteNeighbors routes={readingRoutes} selected={selectedReadingStep} onSelect={visitReadingStep} />} /> : <div role={publishedContent.error ? "alert" : "status"}><h2>{selectedPlaceName ?? selectedChinaBlockId}</h2><p>{publishedContent.error ? "这段记载暂时无法载入，请重试。" : "正在载入记载…"}</p>{publishedContent.error && <button type="button" onClick={publishedContent.retry}>重新载入</button>}</div>}
         </aside>
       ) : (
@@ -14626,16 +14651,16 @@ function App() {
         </div>}
 
         {page === "china" && selectedChinaBlock && !showNortheastReading && <div id="china-map-local-notes" tabIndex={-1}>
-          <MapYearChangeNotice change={selectedYearChange} year={year} />
-          <MapControlNotes blockId={selectedChinaBlock.id} year={year} unresolved={selectedUnresolved} showActivityArea={chinaMapColorMode === "faction"} />
+          {MapYearChangeNotice && <MapYearChangeNotice change={selectedYearChange} year={year} />}
+          {MapControlNotes && <MapControlNotes blockId={selectedChinaBlock.id} year={year} unresolved={selectedUnresolved} showActivityArea={chinaMapColorMode === "faction"} />}
           {(chinaMapMode === "political" || chinaMapMode === "commandery") &&
             (selectedActivities.length > 0 || yellowTurbanPeriodActivities(year, selectedChinaBlock.id).length > 0) &&
             <button type="button" className="map-activity-back" onClick={() => document.getElementById("china-commandery-map")?.focus()}>返回本年地图 ↑</button>}
         </div>}
-        {page === "china" && chinaMapColorMode === "faction" && chinaMapFaction === "shared" &&
-          chinaBlocks.some(block => mapPeriodAt(block.id, year)?.type === "shared") &&
+        {page === "china" && atlas && chinaMapColorMode === "faction" && chinaMapFaction === "shared" &&
+          chinaBlocks.some(block => atlas.mapPeriodAt(block.id, year)?.type === "shared") &&
           <div className="main-map-matches" aria-label="本年双方分据的地块">
-            {chinaBlocks.filter(block => mapPeriodAt(block.id, year)?.type === "shared").map(block =>
+            {chinaBlocks.filter(block => atlas.mapPeriodAt(block.id, year)?.type === "shared").map(block =>
               <button type="button" key={block.id} aria-pressed={selectedChinaBlockId === block.id}
                 onClick={() => setSelectedChinaBlockId(block.id)}>{mapPlaceName(block, chinaAffiliations.get(block.id)?.displayName)}</button>)}
           </div>}
@@ -14836,7 +14861,7 @@ function App() {
           </section>
         )}
 
-        {showRegionalEventSections && page === "china" && (chinaMapMode === "political" || chinaMapMode === "commandery") && (
+        {showRegionalEventSections && page === "china" && atlas && (chinaMapMode === "political" || chinaMapMode === "commandery") && (
           <section className="event-list">
             {selectedChinaBlock && (
               <article className="selected-place-card">
@@ -14891,7 +14916,7 @@ function App() {
                     <option value="all">{locale === "zh" ? "全部控制方" : "All controllers"}</option>
                     {chinaBlockIndexControllers.map((controller) => (
                       <option key={controller} value={controller}>
-                        {mapControllerName(controller, year)}
+                        {atlas.mapControllerName(controller, year)}
                       </option>
                     ))}
                   </select>
@@ -14955,7 +14980,7 @@ function App() {
                           >
                             <span className="controller-swatch" aria-hidden="true" />
                             <span>{displayName}</span>
-                            <small>{mapDisplayLabel(mapPeriodAt(block.id, year), year, block.id)}</small>
+                            <small>{atlas.mapDisplayLabel(atlas.mapPeriodAt(block.id, year), year, block.id)}</small>
                           </button>
                         ))}
                       </div>

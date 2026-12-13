@@ -12,7 +12,7 @@
   min-height: clamp(360px, 30.5vw, 600px);
   color: var(--ink);
   background: linear-gradient(90deg, #faf4e9cf, #fcf7eb8f 25%, transparent 57%),
-    url("../assets/yangtze-fleet.jpg") center 48% / cover no-repeat, #f6e6cc;
+    url("../assets/yangtze-fleet.webp") center 48% / cover no-repeat, #f6e6cc;
 }
 .period-focus-entry {
   width: var(--atlas-content);
@@ -268,7 +268,7 @@
 }
 .atlas-cover::before {
   inset: -2%;
-  background: url("../assets/battle-scrolls.jpg") var(--scene) / 200% 200% no-repeat;
+  background: url("../assets/battle-scrolls.webp") var(--scene) / 200% 200% no-repeat;
   transition: transform .45s ease;
 }
 .atlas-cover::after { background: linear-gradient(0deg, #101e1dde, #0f1c1a70 34%, transparent 72%); }
@@ -345,7 +345,7 @@
   .atlas-rail-date { justify-content: center; gap: 20px; }
   .atlas-panorama {
     background: linear-gradient(90deg, #faf2e5ef, #faf2e5c9 40%, transparent 93%),
-      url("../assets/yangtze-fleet.jpg") 66% center / cover no-repeat;
+      url("../assets/yangtze-fleet.webp") 66% center / cover no-repeat;
   }
   .period-focus-entry p { max-width: min(65vw, 390px); }
   .atlas-milestones button span { font-size: 11px; }
@@ -354,7 +354,7 @@
   .atlas-panorama {
     align-items: start;
     min-height: 435px;
-    background: linear-gradient(#fbf1e0 42%, #fbf1e0b5 51%, #fbf1e000 70%), url("../assets/yangtze-fleet.jpg") 88% bottom / auto 58% no-repeat, #fbf1e0;
+    background: linear-gradient(#fbf1e0 42%, #fbf1e0b5 51%, #fbf1e000 70%), url("../assets/yangtze-fleet.webp") 88% bottom / auto 58% no-repeat, #fbf1e0;
   }
   .period-focus-entry { margin-block: 0; padding: 25px 0 0; }
   .atlas-era { gap: 9px; font-size: 13px; }

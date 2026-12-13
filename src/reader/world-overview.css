@@ -30,7 +30,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("../assets/world-unity-atlas-texture.png") center 42% / cover;
+  background: url("../assets/world-unity-atlas-texture.webp") center 42% / cover;
   mix-blend-mode: soft-light;
   opacity: .48;
 }
@@ -110,7 +110,7 @@
   content: "";
   inset: 0;
   position: absolute;
-  background: url("../assets/world-unity-atlas-texture.png") center / cover;
+  background: url("../assets/world-unity-atlas-texture.webp") center / cover;
   mix-blend-mode: multiply;
   opacity: .42;
   pointer-events: none;
@@ -221,7 +221,7 @@
 .world-home .world-topic {
   border-radius: 7px;
   background: linear-gradient(90deg, #fbf3e2f7, #fbf2e1af 35%, transparent 69%),
-    url("../assets/yangtze-fleet.jpg") 87% center / cover no-repeat;
+    url("../assets/yangtze-fleet.webp") 87% center / cover no-repeat;
   color: #19312b;
   display: flex;
   align-items: start;
