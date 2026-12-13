@@ -505,6 +505,13 @@
           "locator": "公孙瓒传",
           "excerpt": "后从涿郡卢植学于缑氏山中",
           "passageId": "guoxue123:hhs:houhanshu-guoxue123-079:0002"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主不甚乐读书，喜狗马、音乐、美衣服",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0001"
         }
       ],
       "links": {}
@@ -963,7 +970,7 @@
       "locationNote": "史文点名小沛。",
       "onMap": true,
       "office": "豫州刺史（陶谦所表）",
-      "situation": "曹操攻徐州，陶谦向田楷告急。他带着千余兵、乌丸杂胡骑和数千饥民来救。到了以后陶谦拨给他四千丹杨兵，他就离开田楷归了陶谦，驻在小沛。此后人称“刘豫州”。",
+      "situation": "曹操攻徐州，陶谦向田楷告急。他带着千余兵、乌丸杂胡骑和数千饥民来救。到了以后陶谦拨给他四千丹杨兵，他就离开田楷归了陶谦，驻在小沛。此后人称“刘豫州”，十四年后诸葛亮对孙权说话时还这样称他。",
       "decision": null,
       "sourceRefs": [
         {
@@ -972,6 +979,13 @@
           "layer": "正文",
           "excerpt": "时先主自有兵千馀人及幽州乌丸杂胡骑，又略得饥民数千人。既到，谦以丹杨兵四千益先主，先主遂去楷归谦。谦表先主为豫州刺史，屯小沛",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0001"
+        },
+        {
+          "sourceId": "sgz35",
+          "locator": "诸葛亮传",
+          "layer": "正文",
+          "excerpt": "刘豫州王室之胄，英才盖世",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-034:0002"
         }
       ],
       "links": {}
@@ -1385,6 +1399,13 @@
           "layer": "正文",
           "excerpt": "吕布袭刘备，取下邳。备来奔",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0005"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主败走归曹公",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
         }
       ],
       "links": {}
@@ -1657,6 +1678,20 @@
           "locator": "",
           "excerpt": "夏六月，袁术死",
           "passageId": "guoxue123:hhs:houhanshu-guoxue123-010:0003"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主复得妻子，从曹公还许",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "未至，术病死",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
         }
       ],
       "links": {}
@@ -1850,6 +1885,13 @@
                   "layer": "考异",
                   "excerpt": "計備必不至此，魏書多妄",
                   "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-064:0005"
+                },
+                {
+                  "sourceId": "zztj63",
+                  "locator": "建安五年（200）",
+                  "layer": "正文",
+                  "excerpt": "曹操擊劉備，破之",
+                  "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-064:0005"
                 }
               ]
             }
@@ -1886,6 +1928,13 @@
           "layer": "正文",
           "excerpt": "曹公尽收其众，虏先主妻子，并禽关羽以归",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "五年春正月，董承等谋泄，皆伏诛。公将自东征备",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0006"
         }
       ],
       "links": {
@@ -2423,6 +2472,14 @@
           "citedWork": "世语",
           "excerpt": "备屯樊城，刘表礼焉，惮其为人，不甚信用",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "裴注",
+          "citedWork": "汉魏春秋",
+          "excerpt": "今断卿头，不足以解忿",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0003"
         }
       ],
       "links": {}
@@ -2989,6 +3046,14 @@
           "citedWork": "江表传",
           "excerpt": "乃乘单舸往见瑜",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0003"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "裴注",
+          "citedWork": "江表传",
+          "excerpt": "战卒有几？\"瑜曰：\"三万人。\"备曰：\"恨少。\"",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0003"
         }
       ],
       "links": {}
@@ -3423,7 +3488,7 @@
             ]
           }
         ],
-        "outcome": "他照殷观说的办，孙权果然作罢。殷观升为别驾从事。一年之后，他自己入了蜀。",
+        "outcome": "他照殷观说的办，孙权果然作罢。殷观升为别驾从事。到 211 年，他自己入了蜀。",
         "outcomeRefs": [
           {
             "sourceId": "sgz32",
@@ -3574,6 +3639,14 @@
         "outcome": "“备遂行。”他留诸葛亮、关羽等守荆州，自己带几万步兵入益州。",
         "outcomeRefs": [
           {
+            "sourceId": "sgz37",
+            "locator": "庞统传",
+            "layer": "裴注",
+            "citedWork": "九州春秋",
+            "excerpt": "今日不取，终为人利耳。\"备遂行",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-036:0001"
+          },
+          {
             "sourceId": "sgz32",
             "locator": "先主传",
             "layer": "正文",
@@ -3589,6 +3662,13 @@
           "locator": "先主传",
           "layer": "正文",
           "excerpt": "璋然之，遣法正将四千人迎先主，前后赂遗以巨亿计",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0004"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "十六年，益州牧刘璋遥闻曹公将遣锺繇等向汉中讨张鲁，内怀恐惧",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0004"
         }
       ],
@@ -3638,6 +3718,13 @@
           "citedWork": "华阳国志",
           "excerpt": "先主入蜀，至巴郡，颜拊心叹曰：\"此所谓独坐穷山，放虎自卫也！\"",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-035:0002"
+        },
+        {
+          "sourceId": "sgz31",
+          "locator": "刘璋传",
+          "layer": "正文",
+          "excerpt": "去成都三百六十里，是岁建安十六年也",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-030:0002"
         }
       ],
       "links": {}
@@ -4020,6 +4107,13 @@
           "layer": "正文",
           "excerpt": "伐人之国而以为欢，非仁者之兵也",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-036:0001"
+        },
+        {
+          "sourceId": "sgz37",
+          "locator": "庞统传",
+          "layer": "正文",
+          "excerpt": "今日之会，可谓乐矣",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-036:0001"
         }
       ],
       "links": {}
@@ -4081,6 +4175,13 @@
           "locator": "先主传",
           "layer": "正文",
           "excerpt": "诸葛亮、张飞、赵云等将兵溯流定白帝、江州、江阳，惟关羽留镇荆州",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0004"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "十九年夏，雒城破",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0004"
         }
       ],
@@ -4388,7 +4489,7 @@
           },
           {
             "label": "不可争汉中",
-            "advocates": "张裕；周群说能得地而不能得民",
+            "advocates": "张裕。周群没有劝阻，只预言能得地而不能得民，派偏军出去必定不利",
             "chosen": false,
             "sourceRefs": [
               {
@@ -4408,7 +4509,7 @@
             ]
           }
         ],
-        "outcome": "他亲率诸将北上，打了一年多，219 年夏天得了汉中。先派出去的吴兰、雷铜一路在武都覆没。《周群传》说结果和两人说的一样，“果得地而不得民也”。",
+        "outcome": "他亲率诸将北上，打了一年多，219 年夏天得了汉中。《周群传》说“果得地而不得民也”，先派出去的吴兰、雷铜一路在武都覆没，“悉如群言”。张裕后来被下狱处死：史文说刘备早就恼他出言不逊，又恨他私下说刘氏气数将尽，便把他谏争汉中“不验”公开出来治罪。",
         "outcomeRefs": [
           {
             "sourceId": "sgz37",
@@ -4423,9 +4524,23 @@
             "layer": "正文",
             "excerpt": "先主竟不用裕言，果得地而不得民也",
             "passageId": "ctext:sgz:sanguozhi-guoxue123-041:0001"
+          },
+          {
+            "sourceId": "sgz42",
+            "locator": "周群传",
+            "layer": "正文",
+            "excerpt": "遣将军吴兰、雷铜等入武都，皆没不还，悉如群言",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-041:0001"
+          },
+          {
+            "sourceId": "sgz42",
+            "locator": "周群传",
+            "layer": "正文",
+            "excerpt": "先主常衔其不逊，加忿其漏言，乃显裕谏争汉中不验，下狱，将诛之",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-041:0001"
           }
         ],
-        "note": "法正的话见《法正传》，张裕、周群的话见《周群传》，都是正文。张裕、周群是按占候说的。"
+        "note": "法正的话见《法正传》，张裕、周群的话见《周群传》，都是正文。张裕、周群是按占候说的。张裕说“军必不利”，结果汉中打下来了，所以后来被说成“不验”；周群说的两条则都应验了。"
       },
       "sourceRefs": [
         {
@@ -4434,6 +4549,20 @@
           "layer": "正文",
           "excerpt": "曹操一举而降张鲁，定汉中，不因此势以图巴、蜀，而留夏侯渊、张郃屯守，身遽北还",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-036:0003"
+        },
+        {
+          "sourceId": "sgz37",
+          "locator": "法正传",
+          "layer": "正文",
+          "excerpt": "二十二年，正说先主曰",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-036:0003"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主亦还成都",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0005"
         }
       ],
       "links": {}
@@ -5002,6 +5131,13 @@
           "layer": "正文",
           "excerpt": "是岁，刘备帅军来伐，至巫山、秭归，使使诱导武陵蛮夷，假与印传，许之封赏",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0003"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "二年春正月，先主军还秭归",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0007"
         }
       ],
       "links": {
@@ -5105,6 +5241,13 @@
           "locator": "先主传",
           "layer": "正文",
           "excerpt": "二年春正月，先主军还秭归，将军吴班、陈式水军屯夷陵，夹江东西岸",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0007"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "二月，先主自秭归率诸将进军",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0007"
         }
       ],
@@ -5320,6 +5463,13 @@
           "citedWork": "云别传",
           "excerpt": "先主失利於秭归，云进兵至永安，吴军已退",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-035:0004"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "孙权遣书请和，先主盛怒不许",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0007"
         }
       ],
       "links": {
@@ -5503,6 +5653,13 @@
       },
       "suggestedFlow": "跟到沔阳称王之后，可以切到关羽的座位看樊城和江陵，再回到成都看刘备两年后的决定。",
       "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "於是还治成都",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0006"
+        },
         {
           "sourceId": "sgz32",
           "locator": "先主传",
