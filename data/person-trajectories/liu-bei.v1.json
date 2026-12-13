@@ -4516,11 +4516,76 @@
       "block": "汉中郡",
       "locationConfidence": "exact",
       "locationConfidenceLabel": "确切地点",
-      "locationNote": "史文点名定军。今地为大致位置。",
+      "locationNote": "史文点名定军山。“兴势”二字各本不同，见异说。今地为大致位置。",
       "onMap": true,
       "office": "左将军，领司隶校尉，豫、荆、益三州牧",
-      "situation": "南渡沔水，沿山推进，在定军、兴势扎营。夏侯渊来争，他命黄忠居高临下擂鼓进攻，斩了夏侯渊。曹操从长安亲自赶来，他说“曹公虽来，无能为也”，收拢兵力守住险要，始终不交战。曹操攻了几个月攻不下，逃兵越来越多，夏天撤走。",
+      "situation": "南渡沔水，沿山推进，在定军山扎营。夏侯渊来争，他命黄忠居高临下擂鼓进攻，斩了夏侯渊。曹操从长安亲自赶来，他说“曹公虽来，无能为也”，收拢兵力守住险要，始终不交战。曹操攻了几个月攻不下，逃兵越来越多，夏天撤走。",
       "decision": null,
+      "variants": [
+        {
+          "point": "营扎在哪里",
+          "versions": [
+            {
+              "says": "《先主传》（史料库所收本）作“於定军兴势作营”，《法正传》作“定军、兴势”，像是两处。",
+              "sourceRefs": [
+                {
+                  "sourceId": "sgz32",
+                  "locator": "先主传",
+                  "layer": "正文",
+                  "excerpt": "於定军兴势作营",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0005"
+                },
+                {
+                  "sourceId": "sgz37",
+                  "locator": "法正传",
+                  "layer": "正文",
+                  "excerpt": "於定军、兴势作营",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-036:0003"
+                }
+              ]
+            },
+            {
+              "says": "《黄忠传》只说定军山。《资治通鉴》写作“营于定军山”，《考异》说所见《先主传》作“定军山势”，取《黄忠传》。",
+              "sourceRefs": [
+                {
+                  "sourceId": "sgz36",
+                  "locator": "黄忠传",
+                  "layer": "正文",
+                  "excerpt": "於汉中定军山击夏侯渊",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-035:0004"
+                },
+                {
+                  "sourceId": "zztj68",
+                  "locator": "建安二十四年（219）",
+                  "layer": "正文",
+                  "excerpt": "營於定軍山",
+                  "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-069:0003"
+                },
+                {
+                  "sourceId": "zztj68",
+                  "locator": "建安二十四年（219）",
+                  "layer": "考异",
+                  "excerpt": "備傳云：「於定軍山勢作營」",
+                  "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-069:0004"
+                }
+              ]
+            },
+            {
+              "says": "胡三省：兴势山在洋州，离沔阳很远，定军山在沔阳，应当只是定军山。",
+              "sourceRefs": [
+                {
+                  "sourceId": "zztj68",
+                  "locator": "建安二十四年（219）",
+                  "layer": "胡注",
+                  "excerpt": "今按興勢山在洋州興道縣西北二十里，去沔陽地里相遠，當從華陽國志",
+                  "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-069:0003"
+                }
+              ]
+            }
+          ],
+          "note": "这一站按《资治通鉴》只取定军山。"
+        }
+      ],
       "sourceRefs": [
         {
           "sourceId": "sgz32",
