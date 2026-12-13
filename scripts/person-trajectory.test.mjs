@@ -61,6 +61,15 @@ test('the stops run in order from 161 to 223 and twenty of them form the core wa
   assert.equal(stops.filter(stop => stop.tier === 'core').length, 20);
 });
 
+test('year-by-year playback never has to guess: some stop covers every year from 184 to 223', () => {
+  const [first, last] = [control.years[0], stops.at(-1).year];
+  const uncovered = [];
+  for (let year = first; year <= last; year += 1) {
+    if (!stops.some(stop => stop.year <= year && year <= (stop.yearEnd ?? stop.year))) uncovered.push(year);
+  }
+  assert.deepEqual(uncovered, []);
+});
+
 test('only the stops from 184 onward go on the map', () => {
   for (const stop of stops) assert.equal(stop.onMap, stop.year >= control.years[0], stop.id);
   assert.deepEqual(stops.filter(stop => !stop.onMap).map(stop => stop.year), [161, 175]);

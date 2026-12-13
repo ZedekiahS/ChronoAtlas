@@ -14,7 +14,7 @@
   "compiledOn": "2026-12-13",
   "purpose": "“跟着刘备走完一生”的小规模试验用内容。只整理刘备一人，不改动现有人物数据和阅读包。",
   "conventions": {
-    "order": "seq 是全程的先后顺序。同一年有多站时按 seq 排。“按事件推进”用 seq；“按年播放”用 year 和 yearEnd，某年没有站点时停在上一站。",
+    "order": "seq 是全程的先后顺序。同一年有多站时按 seq 排。“按事件推进”用 seq；“按年播放”用 year 和 yearEnd：从 184 年到 223 年，每一年都至少有一站覆盖，当年覆盖到的站按 seq 依次走，不需要沿用上一年的位置。",
     "tier": "core 是建议先做的 20 站，估计走一遍十分钟左右；more 是其余有驻留或有转折的站；pass 是史文一笔带过的经过或短暂停留，只为把路线连起来。",
     "whereHeWas": "每一站记的是刘备本人所在的地方，不从事件的人物表或地点表推导。他有份却不在场的事放在 offstage。",
     "onMap": "184 年以前的站 onMap 为 false，只作序章交代。",
@@ -851,6 +851,7 @@
       "chapterId": "c2",
       "tier": "core",
       "year": 191,
+      "yearEnd": 192,
       "timeLabel": "191 年冬起",
       "timePrecision": "season",
       "timeBasis": "《资治通鉴》卷六十把他投公孙瓒、任平原相追叙在初平二年（191）冬十月之后。",
@@ -4569,7 +4570,8 @@
       "seq": 53,
       "chapterId": "c8",
       "tier": "more",
-      "year": 217,
+      "year": 215,
+      "yearEnd": 217,
       "timeLabel": "215 年底至 217 年（争汉中之议在 217 年）",
       "timePrecision": "range",
       "timeBasis": "《法正传》“二十二年，正说先主”。《资治通鉴》卷六十八系于建安二十二年（217）冬十月之后。",
@@ -4973,8 +4975,74 @@
       }
     },
     {
-      "id": "liu-bei-stop-chengdu-221",
+      "id": "liu-bei-stop-chengdu-219",
       "seq": 57,
+      "chapterId": "c8",
+      "tier": "more",
+      "year": 219,
+      "yearEnd": 221,
+      "timeLabel": "219 年秋至 221 年春",
+      "timePrecision": "range",
+      "timeBasis": "《先主传》称王之后“於是还治成都”。《资治通鉴》卷六十八系于建安二十四年（219）秋七月之后。此后到 221 年四月称帝，史文没有记他离开成都。",
+      "timeRef": {
+        "sourceId": "zztj68",
+        "locator": "建安二十四年（219）",
+        "layer": "正文",
+        "excerpt": "備還治成都",
+        "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-069:0004"
+      },
+      "orderNote": "称王之后回到成都，住了一年多。荆州失守和曹丕代汉，都发生在这段时间。",
+      "place": {
+        "name": "成都",
+        "modern": "今四川成都",
+        "kind": "city",
+        "adminThen": "蜀郡成都县",
+        "point": {
+          "lon": 104.06,
+          "lat": 30.66,
+          "source": "places-layer:chengdu"
+        }
+      },
+      "block": "蜀郡",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "史文写明“还治成都”。",
+      "onMap": true,
+      "office": "汉中王、大司马",
+      "situation": "回到成都，留魏延镇守汉中。这年冬天，孙权袭取荆州，关羽败死，他不在场。220 年曹丕称帝，改元黄初。成都传言汉献帝已经遇害，他发丧制服，追谥献帝为孝愍皇帝。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "於是还治成都。拔魏延为都督，镇汉中",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0006"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "时关羽攻曹公将曹仁，禽于禁於樊。俄而孙权袭杀羽，取荆州",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0006"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "二十五年，魏文帝称尊号，改年曰黄初。或传闻汉帝见害，先主乃发丧制服，追谥曰孝愍皇帝",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0006"
+        }
+      ],
+      "links": {
+        "offstageIds": [
+          "liu-bei-offstage-jingzhou-219"
+        ]
+      }
+    },
+    {
+      "id": "liu-bei-stop-chengdu-221",
+      "seq": 58,
       "chapterId": "c8",
       "tier": "core",
       "year": 221,
@@ -5007,7 +5075,7 @@
       "locationNote": "史文点名成都武担之南。",
       "onMap": true,
       "office": "汉中王；自此为皇帝，改元章武",
-      "situation": "220 年曹丕称帝，传言汉献帝已经遇害，他发丧制服，追谥献帝为孝愍皇帝。此后各地纷纷上报祥瑞，群臣前后八百多人上书劝进。",
+      "situation": "上一年曹丕称帝，成都传言汉献帝遇害，他已经为献帝发丧。此后各地纷纷上报祥瑞，群臣前后八百多人上书劝进。",
       "decision": {
         "question": "要不要称帝？",
         "options": [
@@ -5104,7 +5172,7 @@
     },
     {
       "id": "liu-bei-stop-chengdu-221b",
-      "seq": 58,
+      "seq": 59,
       "chapterId": "c8",
       "tier": "more",
       "year": 221,
@@ -5218,7 +5286,7 @@
     },
     {
       "id": "liu-bei-stop-zigui-221",
-      "seq": 59,
+      "seq": 60,
       "chapterId": "c9",
       "tier": "more",
       "year": 221,
@@ -5314,7 +5382,7 @@
     },
     {
       "id": "liu-bei-stop-zigui-222",
-      "seq": 60,
+      "seq": 61,
       "chapterId": "c9",
       "tier": "more",
       "year": 222,
@@ -5425,7 +5493,7 @@
     },
     {
       "id": "liu-bei-stop-xiaoting-222",
-      "seq": 61,
+      "seq": 62,
       "chapterId": "c9",
       "tier": "core",
       "year": 222,
@@ -5510,7 +5578,7 @@
     },
     {
       "id": "liu-bei-stop-zigui-222b",
-      "seq": 62,
+      "seq": 63,
       "chapterId": "c9",
       "tier": "pass",
       "year": 222,
@@ -5564,7 +5632,7 @@
     },
     {
       "id": "liu-bei-stop-yongan-222",
-      "seq": 63,
+      "seq": 64,
       "chapterId": "c9",
       "tier": "more",
       "year": 222,
@@ -5660,7 +5728,7 @@
     },
     {
       "id": "liu-bei-stop-yongan-223",
-      "seq": 64,
+      "seq": 65,
       "chapterId": "c9",
       "tier": "core",
       "year": 223,
@@ -5826,7 +5894,8 @@
       "whoWent": "关羽（留镇荆州）",
       "whereLiuBeiWas": {
         "stopIds": [
-          "liu-bei-stop-mianyang-219"
+          "liu-bei-stop-mianyang-219",
+          "liu-bei-stop-chengdu-219"
         ],
         "text": "七月在沔阳称汉中王，随后回成都。"
       },
