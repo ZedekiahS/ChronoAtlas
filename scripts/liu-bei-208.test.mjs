@@ -51,6 +51,8 @@ test("Sun Quan at Chaisang is an optional perspective, never a Liu Bei stop", ()
   assert.equal(id, court.id);
   assert.ok(!stops.some(stop => stop.place.name.includes("柴桑")));
   assert.equal(scene(visit(state, xiakou)).decision, null);
+  assert.equal(decision.options.find(o => !o.chosen).label, "迎曹操，不战");
+  assert.equal(decision.options.find(o => o.chosen).label, "与刘备合兵迎战");
   assert.match(decision.options.find(o => !o.chosen).sourceRefs[0].excerpt, /不如迎之/);
   assert.ok(decision.options.find(o => o.chosen).sourceRefs.some(r => r.excerpt.includes("欲安所归")));
   assert.ok(citation(decision.outcomeRefs[0], true).name.includes("吴主传"));

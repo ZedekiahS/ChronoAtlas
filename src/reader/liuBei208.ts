@@ -26,7 +26,7 @@ const council = cliffs.events.find(event => event.id === court.packEvent!.eventI
 const sunDecision: Decision = {
   question: seat.question,
   options: seat.voices.map(voice => ({
-    label: voice.stance === "迎曹" ? "接受曹操的招降" : "与刘备合兵迎战",
+    label: voice.stance === "迎曹" ? "迎曹操，不战" : "与刘备合兵迎战",
     advocates: voice.who,
     chosen: voice.stance === "联刘抗曹",
     sourceRefs: voice.sourceRefs,

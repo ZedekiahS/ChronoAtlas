@@ -4,15 +4,36 @@
   --journey-seal: #9f3724;
   --journey-dim: #556963;
   --journey-line: #d6d0bd;
+  --journey-body: #273b34;
+  --journey-border: #b3bfae;
+  --journey-hover: #e4e9db;
+  --journey-choice: #e1ebdd;
+  --journey-seat: #e9efe1;
+  --journey-play-text: #fff9e6;
+  --journey-play-hover: #235953;
   --journey-song: "Noto Serif SC", "Songti SC", SimSun, serif;
-  & .journey-panel { background: #fffdf6; color: #253c36; }
+  &[data-presentation-mode="simple"] .journey-panel { background: #fffdf6; color: #253c36; }
+  /* The toolbar and the reading panel are siblings. Share their palette here. */
+  &[data-presentation-mode="collector"] {
+    --journey-ink: var(--atlas-ink);
+    --journey-body: var(--han-paper);
+    --journey-seal: var(--atlas-accent);
+    --journey-dim: var(--atlas-muted);
+    --journey-line: var(--han-line);
+    --journey-border: var(--han-gold-muted);
+    --journey-hover: #392f23;
+    --journey-choice: #4a3821;
+    --journey-seat: var(--han-panel-raised);
+    --journey-play-text: var(--han-ink);
+    --journey-play-hover: var(--han-gold);
+  }
   & .map-stage { height: max(410px, calc(100dvh - 212px)); }
 }
 .journey-bar {
   display: grid;
   color: var(--journey-ink);
   gap: 9px;
-  background: #f8f6ef;
+  background: var(--atlas-paper);
   padding: 3px 0;
 }
 .journey-row, .journey-row h2, .journey-actions, .journey-turn, .journey-dateline {
@@ -39,9 +60,9 @@
   cursor: pointer;
 }
 .journey-actions button { border-color: var(--journey-line); padding-inline: 13px; font-size: 14px; }
-.journey-bar button:hover:enabled, .journey-story button:hover:enabled { background: #e4e9db; }
-.journey-actions .journey-primary { background: var(--journey-ink); color: #fff9e6; border-color: transparent; }
-.journey-actions .journey-primary:hover:enabled { background: #235953; }
+.journey-bar button:hover:enabled, .journey-story button:hover:enabled { background: var(--journey-hover); }
+.journey-actions .journey-primary { background: var(--journey-ink); color: var(--journey-play-text); border-color: transparent; }
+.journey-actions .journey-primary:hover:enabled { background: var(--journey-play-hover); }
 .journey-actions button:disabled, .journey-story button:disabled { opacity: .55; cursor: default; }
 .journey-bar svg, .journey-story svg { width: 16px; height: 16px; flex: none; }
 .journey-bar nav { display: grid; grid-template-columns: repeat(9, 1fr); padding-top: 2px; }
@@ -57,14 +78,14 @@
 .journey-bar nav button:first-child::before { width: 50%; right: 0; }
 .journey-bar nav button:last-child::before { width: 50%; left: 0; }
 .journey-bar nav button::after {
-  width: 7px; height: 7px; background: #f8f6ef; border: 1px solid #939984;
+  width: 7px; height: 7px; background: var(--atlas-paper); border: 1px solid #939984;
   left: 50%; transform: translate(-50%,-50%) rotate(45deg);
 }
 .journey-bar nav .passed::after { background: var(--journey-ink); border-color: var(--journey-ink); }
 .journey-bar nav button[aria-current] { color: var(--journey-seal); font-weight: 700; }
 .journey-bar nav button[aria-current]::after {
   background: var(--journey-seal); width: 12px; height: 12px;
-  border: 2px solid #f8f6ef; outline: 1px solid var(--journey-seal);
+  border: 2px solid var(--atlas-paper); outline: 1px solid var(--journey-seal);
 }
 .journey-sign { transform: scale(var(--journey-unit)); }
 .journey-sign text { font-family: var(--journey-song); stroke: none; }
@@ -104,23 +125,23 @@
 .journey-turn button:nth-child(2) { color: var(--journey-dim); font-size: 13px; }
 .journey-turn button:last-child { color: var(--journey-seal); font-weight: 600; }
 .journey-story :is(p, figure, h3, h4, blockquote) { margin: 0; }
-.journey-story p { font-size: 16px; color: #273b34; }
+.journey-story p { font-size: 16px; color: var(--journey-body); }
 .journey-story h3 { font: 700 19px/1.55 var(--journey-song); color: var(--journey-ink); }
 .journey-question, .journey-outcome { display: grid; gap: 9px; }
 .journey-question button, .journey-story .journey-seat {
   width: 100%;
   padding: 10px 13px;
   justify-content: space-between;
-  border: 1px solid #b3bfae;
+  border: 1px solid var(--journey-border);
   font-size: 15px;
   text-align: left;
 }
-.journey-question button[aria-pressed="true"] { background: #e1ebdd; border-color: var(--journey-ink); }
+.journey-question button[aria-pressed="true"] { background: var(--journey-choice); border-color: var(--journey-ink); }
 .journey-question button.journey-reveal { border: 0; padding: 0; font-size: 14px; color: var(--journey-seal); }
 .journey-outcome { padding-top: 6px; }
 .journey-outcome strong { color: var(--journey-seal); }
 .journey-story small { color: var(--journey-dim); font-size: 13px; }
-.journey-story .journey-seat { background: #e9efe1; font-weight: 600; justify-content: start; gap: 10px; }
+.journey-story .journey-seat { background: var(--journey-seat); font-weight: 600; justify-content: start; gap: 10px; }
 .journey-seat svg:last-child { margin-left: auto; }
 .journey-seat small { display: block; font-weight: normal; }
 .journey-story details { border-block: 1px solid var(--journey-line); padding: 3px 0; }
