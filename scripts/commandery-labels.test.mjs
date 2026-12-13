@@ -121,6 +121,23 @@ test('zoom adds strategic labels inside the current viewport and panning discard
   assert.deepEqual(layout([ordinary, strategic], { bounds: south, zoomedIn: true, selectedId: ordinary.id }).map(row => row.id), [ordinary.id]);
 });
 
+test('Chenliu uses its dated administrative name across both maps, independent of royal titles', () => {
+  for (let year = 184; year <= 317; year++) {
+    const block = candidate('陈留国', year);
+    const name = year < 222 || (year >= 224 && year < 232) ? '陈留郡' : '陈留国';
+    assert.equal(block.id, year < 280 ? '陈留国' : 'jin-280-317:陈留国', String(year));
+    assert.equal(block.name, name, String(year));
+    assert.equal(layout([block], { selectedId: block.id })[0].name, name, String(year));
+    const place = provinceForFeature(block.id, year);
+    assert.equal(place.displayName, name, String(year));
+    assert.ok(place.nameSources.length && place.nameSources.every(s => s.url), String(year));
+  }
+  const reign = provinceForFeature('陈留国', 189);
+  assert.match(reign.nameNote, /刘协.*陈留王.*即位/);
+  assert.ok(reign.nameSources.some(s => s.id === 'm208-h9'));
+  assert.match(provinceForFeature('陈留国', 224).nameNote, /曹峻.*襄邑/);
+});
+
 test('labels use the name for the year and omit a later name in the ordinary label layer', () => {
   const renamed = candidate('陈留国', 214);
   const future = candidate('建安郡', 214);

@@ -364,6 +364,22 @@
       "edition": "在线文字本"
     },
     {
+      "id": "m208-fd-chenliu",
+      "title": "复旦时空地名库·陈留县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_44324",
+      "summary": "陈留县在东汉为陈留郡治，曹魏时先后为陈留国治、郡治和国治。",
+      "reviewedOn": "2026-12-12",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
+      "id": "m208-fd-yongqiu",
+      "title": "复旦时空地名库·雍丘县",
+      "url": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_44326",
+      "summary": "雍丘县的隶属沿革列出陈留郡、国改称的时段，232 年至西晋均属陈留国。",
+      "reviewedOn": "2026-12-12",
+      "edition": "复旦大学时空地名库在线地名考释"
+    },
+    {
       "id": "m208-fq-yan",
       "title": "《三国疆域志补注》卷四·兖州",
       "url": "https://www.shidianguji.com/zh/book/CADAL02030991/chapter/1lmngzbjwuko6",
@@ -1502,12 +1518,66 @@
   "names": [
     {
       "featureIds": ["陈留国"],
-      "startYear": 208,
+      "startYear": 184,
+      "endYear": 188,
+      "name": "陈留郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h111", "m208-fd-chenliu"],
+      "note": "《后汉书·郡国志》列陈留郡，郡治在陈留县。"
+    },
+    {
+      "featureIds": ["陈留国"],
+      "startYear": 189,
+      "endYear": 189,
+      "name": "陈留郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-h9", "m208-h111", "m208-fd-chenliu"],
+      "note": "刘协在这一年徙封陈留王，九月即位为汉献帝。地图按陈留县当年的行政隶属标作陈留郡。"
+    },
+    {
+      "featureIds": ["陈留国"],
+      "startYear": 190,
       "endYear": 221,
       "name": "陈留郡",
       "reviewStatus": "verified",
-      "sourceIds": ["m208-h111", "m208-w7", "m208-w20"],
+      "sourceIds": ["m208-h111", "m208-w7", "m208-w20", "m208-fd-chenliu"],
       "note": "汉末沿称陈留郡。魏黄初三年（222），曹峻始封陈留王。"
+    },
+    {
+      "featureIds": ["陈留国"],
+      "startYear": 222,
+      "endYear": 223,
+      "name": "陈留国",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-w20", "m208-fd-chenliu", "m208-fd-yongqiu"],
+      "note": "黄初三年（222），曹峻封陈留王。这里按陈留、雍丘两县的隶属记作陈留国，地块轮廓只供定位，不能据此确定封地范围。"
+    },
+    {
+      "featureIds": ["陈留国"],
+      "startYear": 224,
+      "endYear": 231,
+      "name": "陈留郡",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-w20", "m208-fd-chenliu", "m208-fd-yongqiu"],
+      "note": "黄初五年（224），曹峻改封襄邑。陈留县复为郡治，至太和六年（232）再改称陈留国。"
+    },
+    {
+      "featureIds": ["陈留国"],
+      "startYear": 232,
+      "endYear": 279,
+      "name": "陈留国",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-w20", "m208-fd-yongqiu", "m208-j14"],
+      "note": "太和六年（232），曹峻再封陈留。此后雍丘县隶属陈留国，《晋书·地理志》也沿用陈留国之名。"
+    },
+    {
+      "featureIds": ["jin-280-317:陈留国"],
+      "startYear": 280,
+      "endYear": 317,
+      "name": "陈留国",
+      "reviewStatus": "verified",
+      "sourceIds": ["m208-j14", "m208-fd-yongqiu"],
+      "note": "《晋书·地理志》列陈留国，所领县包括雍丘。"
     },
     {
       "featureIds": ["任城郡"],
