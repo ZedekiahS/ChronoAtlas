@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Map as MapIcon, ScrollText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Map as MapIcon, Route, ScrollText } from "lucide-react";
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
 import AtlasOutlines, { type AtlasOutlinesData } from "./AtlasOutlines";
@@ -14,6 +14,7 @@ type Props = {
   readingLinks: readonly ReaderMapLink[] | null;
   onOpenReading: (link: ReaderMapLink) => void;
   onOpen: (region: FocusRegion, year: number) => void;
+  onJourney: () => void;
   onBrowseAll: (year: number) => void;
   onYearChange: (year: number) => void;
 };
@@ -78,7 +79,7 @@ export function YearRail({ year, locale, region, onSelect, onPause }: {
   </div>;
 }
 
-export default function ThreeKingdomsHome({ initialYear, locale, geography, outlines, anchors, readingLinks, onOpenReading, onOpen, onBrowseAll, onYearChange }: Props) {
+export default function ThreeKingdomsHome({ initialYear, locale, geography, outlines, anchors, readingLinks, onOpenReading, onOpen, onJourney, onBrowseAll, onYearChange }: Props) {
   const [expanded, setExpanded] = useState(false);
   const year = Math.min(focusRange.end, Math.max(focusRange.start, initialYear));
   const rangeLabel = `${focusRange.start}–${focusRange.end}`;
@@ -105,6 +106,9 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
           <button type="button" aria-label={rome} onClick={() => onOpen("rome", year)}><Landmark />{zh ? "同期罗马" : "Explore Rome"}</button>
         </div>
         <div className="atlas-featured">
+          <button type="button" className="atlas-year-story" onClick={onJourney}>
+            <Route size={16} />{zh ? "208 年 · 跟着刘备走" : "Liu Bei’s journey · 208 CE"}<ArrowRight size={15} />
+          </button>
           {featured && <button type="button" className="atlas-year-story" onClick={() => onOpenReading(featured.link)}>
             <BookOpen size={16} />{bookLabel}<ArrowRight size={15} />
           </button>}

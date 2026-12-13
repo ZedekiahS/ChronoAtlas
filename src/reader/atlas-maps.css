@@ -108,6 +108,14 @@
   & .main-map-location-search input[type="search"] { flex: 1; max-width: none; padding-left: 36px; }
   & .main-map-location-search .main-map-year-select { width: 78px; margin-left: 3px; }
   & .main-map-location-search .map-playback { padding-inline: 16px; border-color: var(--map-ink); }
+  & .main-map-location-search .journey-start {
+    padding-inline: 12px;
+    color: var(--map-seal);
+    background: var(--map-page);
+    border: 1px solid var(--map-rule);
+    white-space: nowrap;
+  }
+  & .main-map-location-search .journey-start:hover { border-color: var(--map-seal); }
   & .map-playback:disabled { opacity: .56; }
   & .map-more-filters-panel { background: var(--map-page); border-color: var(--map-rule); }
   & .map-activity-picker select { max-width: 100%; }
@@ -417,6 +425,11 @@
     & .main-map-location-search input[type="search"] { width: 100%; }
     & .main-map-location-search .main-map-year-select { width: 84px; }
     & .main-map-location-search > label { text-align: end; }
+    & .main-map-location-search:has(.journey-start) {
+      grid-template-columns: 1fr 1fr auto;
+      & input[type="search"] { grid-column: span 2; }
+      & :is(.journey-start, .map-playback, .map-more-filters > summary) { padding-inline: 5px; font-size: 13px; }
+    }
     & .map-more-filters > summary { width: 100%; justify-content: center; }
     & .timeline-dock .year-readout svg { display: none; }
     & .timeline-key-years button:not(.is-start):not(.is-end):not(.active) strong {

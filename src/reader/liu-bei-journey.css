@@ -1,0 +1,164 @@
+/* Journey controls sit outside the map so the whole SVG remains draggable. */
+.app-shell[data-page="china"]:has(.journey-bar) {
+  --journey-ink: #163f3b;
+  --journey-seal: #9f3724;
+  --journey-dim: #556963;
+  --journey-line: #d6d0bd;
+  --journey-song: "Noto Serif SC", "Songti SC", SimSun, serif;
+  & .journey-panel { background: #fffdf6; color: #253c36; }
+  & .map-stage { height: max(410px, calc(100dvh - 212px)); }
+}
+.journey-bar {
+  display: grid;
+  color: var(--journey-ink);
+  gap: 9px;
+  background: #f8f6ef;
+  padding: 3px 0;
+}
+.journey-row, .journey-row h2, .journey-actions, .journey-turn, .journey-dateline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.journey-row h2 { font: 700 24px/1.3 var(--journey-song); margin: 0; color: inherit; }
+.journey-row h2 span { color: var(--journey-seal); font: 600 16px Georgia, var(--journey-song); }
+.journey-bar button, .journey-story button, .journey-story summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--journey-ink);
+  min-height: 36px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.journey-actions button { border-color: var(--journey-line); padding-inline: 13px; font-size: 14px; }
+.journey-bar button:hover:enabled, .journey-story button:hover:enabled { background: #e4e9db; }
+.journey-actions .journey-primary { background: var(--journey-ink); color: #fff9e6; border-color: transparent; }
+.journey-actions .journey-primary:hover:enabled { background: #235953; }
+.journey-actions button:disabled, .journey-story button:disabled { opacity: .55; cursor: default; }
+.journey-bar svg, .journey-story svg { width: 16px; height: 16px; flex: none; }
+.journey-bar nav { display: grid; grid-template-columns: repeat(9, 1fr); padding-top: 2px; }
+.journey-bar nav button {
+  font-size: 14px;
+  position: relative;
+  color: var(--journey-dim);
+  padding: 14px 0 3px;
+  line-height: 1.4;
+}
+.journey-bar nav button::before, .journey-bar nav button::after { content: ""; position: absolute; top: 5px; }
+.journey-bar nav button::before { width: 100%; height: 1px; background: #bcb9a8; }
+.journey-bar nav button:first-child::before { width: 50%; right: 0; }
+.journey-bar nav button:last-child::before { width: 50%; left: 0; }
+.journey-bar nav button::after {
+  width: 7px; height: 7px; background: #f8f6ef; border: 1px solid #939984;
+  left: 50%; transform: translate(-50%,-50%) rotate(45deg);
+}
+.journey-bar nav .passed::after { background: var(--journey-ink); border-color: var(--journey-ink); }
+.journey-bar nav button[aria-current] { color: var(--journey-seal); font-weight: 700; }
+.journey-bar nav button[aria-current]::after {
+  background: var(--journey-seal); width: 12px; height: 12px;
+  border: 2px solid #f8f6ef; outline: 1px solid var(--journey-seal);
+}
+.journey-sign { transform: scale(var(--journey-unit)); }
+.journey-sign text { font-family: var(--journey-song); stroke: none; }
+.journey-leg path { vector-effect: non-scaling-stroke; stroke-linecap: round; fill: none; }
+/* The flag replaces the coincident city name without changing its hit area. */
+#china-commandery-map:has([data-journey-stop="32"]) [data-place-id="xiangyang"] text,
+#china-commandery-map:has([data-journey-stop="36"]) [data-place-id="xiakou"] text { opacity: 0; }
+#china-commandery-map:has([data-journey-stop="39"]) .cmd[data-block-id="南郡"] {
+  stroke: #ffe29c; stroke-width: 2.5px; stroke-opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey-reveal-line { transform-box: fill-box; transform-origin: center; animation: draw-journey .68s ease-in-out; }
+  .journey-sign.arrival { animation: show-arrival .3s .38s backwards; }
+}
+@keyframes draw-journey { from { transform: scale(0); } }
+@keyframes show-arrival { from { opacity: 0; } }
+
+.journey-story { display: grid; gap: 18px; line-height: 1.8; }
+.journey-dateline { font-size: 13px; color: var(--journey-dim); }
+.journey-dateline span:first-child { color: var(--journey-seal); font-weight: 600; }
+.journey-panel .journey-story header h2 {
+  margin: 8px 0 0;
+  font: 700 32px/1.35 var(--journey-song);
+  color: var(--journey-ink);
+}
+.journey-story h2 span {
+  display: inline-block; font-size: 19px; font-weight: 500;
+  border-left: 1px solid var(--journey-line); margin-left: 12px; padding-left: 12px;
+}
+.journey-story .journey-turn {
+  padding-block: 6px;
+  border-block: 1px solid var(--journey-line);
+  gap: 2px;
+  margin-top: -4px;
+}
+.journey-turn button { font-size: 14px; padding-inline: 4px; }
+.journey-turn button:nth-child(2) { color: var(--journey-dim); font-size: 13px; }
+.journey-turn button:last-child { color: var(--journey-seal); font-weight: 600; }
+.journey-story :is(p, figure, h3, h4, blockquote) { margin: 0; }
+.journey-story p { font-size: 16px; color: #273b34; }
+.journey-story h3 { font: 700 19px/1.55 var(--journey-song); color: var(--journey-ink); }
+.journey-question, .journey-outcome { display: grid; gap: 9px; }
+.journey-question button, .journey-story .journey-seat {
+  width: 100%;
+  padding: 10px 13px;
+  justify-content: space-between;
+  border: 1px solid #b3bfae;
+  font-size: 15px;
+  text-align: left;
+}
+.journey-question button[aria-pressed="true"] { background: #e1ebdd; border-color: var(--journey-ink); }
+.journey-question button.journey-reveal { border: 0; padding: 0; font-size: 14px; color: var(--journey-seal); }
+.journey-outcome { padding-top: 6px; }
+.journey-outcome strong { color: var(--journey-seal); }
+.journey-story small { color: var(--journey-dim); font-size: 13px; }
+.journey-story .journey-seat { background: #e9efe1; font-weight: 600; justify-content: start; gap: 10px; }
+.journey-seat svg:last-child { margin-left: auto; }
+.journey-seat small { display: block; font-weight: normal; }
+.journey-story details { border-block: 1px solid var(--journey-line); padding: 3px 0; }
+.journey-story summary { width: 100%; justify-content: flex-start; padding-inline: 0; font-size: 15px; }
+.journey-story summary svg:last-child { margin-left: auto; }
+.journey-story details[open] summary svg:last-child { transform: rotate(180deg); }
+.journey-story figure { margin-block: 10px 16px; padding-left: 12px; border-left: 2px solid #cbb788; }
+.journey-story blockquote { font: 500 16px/1.7 var(--journey-song); }
+.journey-story figcaption { line-height: 1.65; font-size: 13px; margin: 4px 0; }
+.journey-story figcaption span { display: block; color: var(--journey-dim); }
+.journey-story a { color: var(--journey-seal); text-underline-offset: 3px; }
+.journey-story details p { font-size: 14px; margin-top: 10px; }
+.journey-story h4 { font-size: 16px; color: var(--journey-ink); }
+.journey-story footer { color: var(--journey-dim); font-size: 14px; }
+.journey-story footer p { margin: 4px 0; color: inherit; font-size: 14px; }
+
+@media (max-width: 1180px) {
+  .app-shell[data-page="china"][data-presentation-mode]:has(.journey-bar) .map-stage {
+    height: clamp(315px, 46dvh, 480px); min-height: 0; flex: none;
+  }
+  .app-shell[data-page="china"]:has(.journey-bar) .journey-panel {
+    height: auto; overflow: visible; padding-block: 14px 36px;
+  }
+  .journey-story { width: 100%; max-width: 700px; margin-inline: auto; gap: 12px; }
+}
+@media (max-width: 600px) {
+  .journey-row h2 { font-size: 19px; gap: 5px; }
+  .journey-row h2 span { font-size: 13px; }
+  .journey-actions { gap: 5px; }
+  .journey-actions button { padding-inline: 7px; gap: 3px; font-size: 13px; }
+  .journey-bar nav button { font-size: 13px; }
+  .journey-bar { gap: 5px; }
+  .journey-panel .journey-story header h2 { font-size: 26px; margin-top: 4px; }
+  .journey-story h2 span { font-size: 18px; }
+  .journey-story p { font-size: 15px; }
+  .journey-turn button { min-height: 39px; }
+}
+@media (max-width: 375px) {
+  .journey-actions svg { display: none; }
+  .journey-row h2 { font-size: 16px; }
+}

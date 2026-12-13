@@ -78,7 +78,7 @@
 .atlas-entrances .atlas-primary { background: #173f3c; border-color: #173f3c; color: #fffcf4; }
 .atlas-entrances button:hover { background: #fffdf2; }
 .atlas-entrances .atlas-primary:hover { background: #235953; }
-.atlas-featured { min-height: 36px; }
+.atlas-featured { min-height: 36px; display: flex; flex-wrap: wrap; column-gap: 18px; }
 .period-focus .atlas-year-story {
   display: inline-flex;
   align-items: center;

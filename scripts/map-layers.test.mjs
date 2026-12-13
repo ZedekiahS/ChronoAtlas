@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { changedFillKeys, mapPlaces, mapRivers, placeBlockIndex, placesAt } from '../src/reader/mapLayers.ts';
+import { changedFillKeys, mapPlaces, mapRivers, placeBlockIndex, placeReadingBlockIndex, placesAt } from '../src/reader/mapLayers.ts';
 
 const blocks = JSON.parse(fs.readFileSync(new URL('../data/china-admin-blocks-190-280.json', import.meta.url), 'utf8'));
 const blockList = (blocks.blocks ?? blocks.features ?? blocks);
@@ -39,6 +39,26 @@ test('every place falls inside a map block, so the block tooltip can name it', (
   const index = placeBlockIndex(blockList);
   const missing = mapPlaces.filter(place => !index.has(place.id)).map(place => place.id);
   assert.deepEqual(missing, []);
+});
+
+test('Ye opens Wei commandery in 200–204 without moving the city or leaking across years', () => {
+  const geometry = placeBlockIndex(blockList);
+  assert.equal(geometry.get('ye'), '广平郡');
+  const reading = new Map(geometry).set('ye', '魏郡');
+  for (const year of [200, 201, 202, 203, 204, 205, 199]) {
+    assert.deepEqual(placeReadingBlockIndex(blockList, year), year >= 200 && year <= 204 ? reading : geometry);
+  }
+  assert.deepEqual(placeBlockIndex(blockList), geometry);
+});
+
+test('the Nanyang estimate distinguishes Liu Bei at Xinye from Cao Cao’s regional influence', () => {
+  const audit = JSON.parse(fs.readFileSync(new URL('../data/china-control-audit-han.v1.json', import.meta.url), 'utf8'));
+  const hold = audit.factions.find(row => row.featureIds.includes('南阳郡') && row.startYear === 200);
+  assert.equal(hold.endYear, 207);
+  assert.equal(hold.controller, '曹操');
+  assert.equal(hold.status, 'regional-influence');
+  assert.match(hold.note, /201.*刘备.*刘表.*新野/);
+  assert.ok(hold.citations.some(row => row.sourceId === 'han-audit-xianzhu' && row.locator.includes('使屯新野')));
 });
 
 test('river lines are drawable and stay near the map frame', () => {

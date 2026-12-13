@@ -54,7 +54,7 @@ import FrontierMapFills from "./reader/FrontierMapFills";
 import { eastSeaLandPath } from "./reader/eastSeaLand";
 import chinaCoastUrl from "./assets/terrain/china-map-coast.svg";
 import chinaHillshadeUrl from "./assets/terrain/china-hillshade.webp";
-import { changedFillKeys, hillshadeImage, placeBlockIndex, placeRoleLabel, placesAt, riverPaths } from "./reader/mapLayers";
+import { changedFillKeys, hillshadeImage, placeReadingBlockIndex, placeRoleLabel, placesAt, riverPaths } from "./reader/mapLayers";
 import { frontierAreaAt, frontierAreaFill } from "./reader/frontierAreas";
 import { isNortheastBlock, northeastPeopleId } from "./reader/northeastPeoples";
 import { annualBorderPath, sharedMapEdges } from "./reader/factionBorders";
@@ -75,6 +75,11 @@ import "./reader/atlas-library.css";
 
 // The overview keeps the clickable outlines and dates, not the two annual atlases.
 const mapPlaybackRange = timelineRange(chinaMapTimelinePeriods);
+const LiuBeiJourney = lazy(() => import("./reader/LiuBeiJourney").catch(error => {
+  console.error("Could not load the Liu Bei journey", error);
+  return { default: ({ onExit }: { onExit: () => void }) =>
+    <div role="alert">行迹加载失败，请刷新后重试。<button type="button" onClick={onExit}>退出行迹</button></div> };
+}));
 const RomeProvinceMap = lazy(() => import("./reader/RomeProvinceMap").catch(error => {
   console.error("Could not load the Rome map", error);
   return { default: ({ locale }: { locale: Locale }) =>
@@ -5047,6 +5052,7 @@ const compassRose = <svg className="cmd-compass" aria-hidden="true" viewBox="-36
 
 function ChinaCommanderyPuzzleMap({
   atlas,
+  journeyLayer,
   affiliations,
   yearChanges,
   readingIds,
@@ -5071,6 +5077,7 @@ function ChinaCommanderyPuzzleMap({
   onSelectProvince,
 }: {
   atlas: ChinaMapRuntime;
+  journeyLayer?: (element: SVGGElement | null) => void;
   affiliations: ChinaAffiliations;
   yearChanges: Map<string, MapYearChange>;
   readingIds: ReadonlySet<string>;
@@ -5212,7 +5219,7 @@ function ChinaCommanderyPuzzleMap({
     period?.type === "unresolved" && isNortheastBlock(block.id, year))?.block : undefined;
   const hasFrontierAreas = blockEntries.some(entry => entry.frontier);
   const borderEdges = useMemo(() => sharedMapEdges(blocks, cmdProject), [blocks]);
-  const placeBlocks = useMemo(() => placeBlockIndex(blocks), [blocks]);
+  const placeBlocks = useMemo(() => placeReadingBlockIndex(blocks, year), [blocks, year]);
   const yearPlaces = useMemo(() => placesAt(year).map(place => ({ ...place, point: cmdProject(...place.lonLat) })), [year]);
   const zoomedIn = viewWidth <= 55;
   const shownPlaces = useMemo(() => layers.places ? yearPlaces.filter(place => place.role || zoomedIn) : [],
@@ -5568,7 +5575,7 @@ function ChinaCommanderyPuzzleMap({
         </g>}
         {placeMarkers.length > 0 && <g className="map-places" aria-hidden="true" pointerEvents="none">
           {placeMarkers.map(({ id, name, icon, point: [x, y], size, label }) => <g key={id} {...labelTarget(placeBlocks.get(id))}
-            className={`map-place ${icon}`} transform={`translate(${x} ${y})`}>
+            className={`map-place ${icon}`} data-place-id={journeyLayer ? id : undefined} transform={`translate(${x} ${y})`}>
             {icon === "imperial" || icon === "seat" ? (
               <g className="cmd-gate" transform={`scale(${size / 4})`}>
                 <path d="M-5.5 4V-3H-3V-1H-1.5V-4H1.5V-1H3V-3H5.5V4H1.5V2A1.5 1.5 0 0 0-1.5 2V4Z" />
@@ -5603,6 +5610,8 @@ function ChinaCommanderyPuzzleMap({
           );
         })}
         {showNortheastNames && <NortheastMapNames year={year} fontSize={labelSize} />}
+        {journeyLayer && <g ref={journeyLayer} pointerEvents="none" aria-hidden="true"
+          style={{ "--journey-unit": unitsPerPixel } as React.CSSProperties} />}
       </svg>
 
       {!zoomedIn && compassRose}
@@ -5676,6 +5685,7 @@ function ChinaCommanderyPuzzleMap({
 
 function ChinaRegionMap({
   atlas,
+  journeyLayer,
   affiliations,
   yearChanges,
   readingIds,
@@ -5702,6 +5712,7 @@ function ChinaRegionMap({
   onSelectProvince,
 }: {
   atlas: ChinaMapRuntime;
+  journeyLayer?: (element: SVGGElement | null) => void;
   affiliations: ChinaAffiliations;
   activeBlockId: string | null;
   blocks: ChinaBlock[];
@@ -5735,6 +5746,7 @@ function ChinaRegionMap({
   if (mapMode === "commandery") {
     return (
       <ChinaCommanderyPuzzleMap
+        journeyLayer={journeyLayer}
         atlas={atlas}
         affiliations={affiliations}
         readingIds={readingIds}
@@ -6078,6 +6090,42 @@ function App() {
   const pendingReadingFocus = useRef<string | null>(null);
   const requestedReadingStop = useRef<string | null>(null);
   const mapLocationRef = useRef<ChinaMapLocation | null>(initialMap);
+  const [journeyOpen, setJourneyOpen] = useState(() => initialMap?.year === 208 &&
+    !initialMap.mapMode && initialUrlParams.get("journey") === "liu-bei");
+  const journeyOrigin = useRef<{ location: ChinaMapLocation; comparison: MapComparisonMode } | null>(null);
+  const inJourney = journeyOpen && page === "china" && year === 208 && chinaMapMode === "political";
+  const [journeyLayer, setJourneyLayer] = useState<SVGGElement | null>(null);
+  const [journeyPanel, setJourneyPanel] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!inJourney) {
+      setJourneyOpen(false);
+      journeyOrigin.current = null;
+    }
+  }, [inJourney]);
+  function startJourney() {
+    if (page === "china" && mapLocationRef.current) {
+      journeyOrigin.current = { location: mapLocationRef.current, comparison: comparisonMode };
+      setSelectedChinaBlockId(null);
+      setChinaMapMode("political");
+    } else {
+      enterFocusMap("china", 208);
+    }
+    setChinaMapFaction("");
+    setChinaMapProvince("");
+    setChinaMapColorMode("faction");
+    setComparisonMode("off");
+    setJourneyOpen(true);
+    window.scrollTo(0, 0);
+  }
+  function exitJourney() {
+    const origin = journeyOrigin.current;
+    setJourneyOpen(false);
+    setComparisonMode(origin?.comparison ?? "off");
+    if (origin) restoreMapLocation(origin.location);
+    else restoreMapLocation({ year: 208, block: null, view: DEFAULT_MAP_VIEW, faction: "", trail: [] });
+    restoringMap.current = true;
+    window.scrollTo(0, 0);
+  }
   const placeMapOrigin = useRef<ChinaMapLocation | null>(initialPlace?.fromMap ?? null);
   const mapPeriod = useRef(detailPeriodContext);
   const lastPlaceDetail = useRef<{ year: number; block: string | null; period: DetailPeriodContext } | null>(null);
@@ -6124,6 +6172,9 @@ function App() {
       const location = readChinaMapLocation(window.location.search);
       const place = readChinaPlaceLocation(window.location.search);
       restoringMap.current = Boolean(location);
+      journeyOrigin.current = null;
+      setJourneyOpen(location?.year === 208 && !location.mapMode &&
+        new URLSearchParams(window.location.search).get("journey") === "liu-bei");
       if (location) {
         setPage("china");
         setDetailPeriodContext(mapPeriod.current);
@@ -6150,16 +6201,16 @@ function App() {
     const peopleId = northeastPeopleId(selectedChinaBlockId, year, selectedPeopleId);
     const next = { year, block: selectedChinaBlockId, view: chinaMapView, faction: chinaMapFaction, trail: mapReadingTrail, colorMode: chinaMapColorMode, province: chinaMapProvince, mapMode: chinaMapMode, peopleId };
     const previous = mapLocationRef.current;
-    const nextUrl = chinaMapUrl(next);
+    const nextUrl = chinaMapUrl(next) + (inJourney ? "&journey=liu-bei" : "");
     const changedReading = needsMapHistoryEntry(previous, next, requestedReadingStop.current === selectedReadingStep);
     requestedReadingStop.current = null;
     if (window.location.search !== nextUrl) {
       if (readChinaPlaceLocation(window.location.search)) window.history.pushState({ previousPlace: true }, "", nextUrl);
-      else window.history[changedReading && !restoringMap.current ? "pushState" : "replaceState"](null, "", nextUrl);
+      else window.history[changedReading && !inJourney && !restoringMap.current ? "pushState" : "replaceState"](null, "", nextUrl);
     }
     mapLocationRef.current = next;
     restoringMap.current = false;
-  }, [page, year, selectedChinaBlockId, selectedPeopleId, selectedReadingStep, chinaMapView, chinaMapFaction, mapReadingTrail, chinaMapColorMode, chinaMapProvince, chinaMapMode]);
+  }, [page, year, selectedChinaBlockId, selectedPeopleId, selectedReadingStep, inJourney, chinaMapView, chinaMapFaction, mapReadingTrail, chinaMapColorMode, chinaMapProvince, chinaMapMode]);
   useEffect(() => {
     if (page !== "place-detail") return;
     const url = chinaPlaceUrl({ year, block: selectedChinaBlockId, fromMap: placeMapOrigin.current });
@@ -8649,7 +8700,7 @@ function App() {
       nextUrl.searchParams.set("page", "governance");
       nextUrl.searchParams.delete("person");
     } else if (nextUrl.searchParams.get("page") === "china") {
-      for (const key of ["page", "year", "block", "mapView", "mapMode", "read", "people", "faction", "colorBy", "province"]) nextUrl.searchParams.delete(key);
+      for (const key of ["page", "year", "block", "mapView", "mapMode", "read", "people", "faction", "colorBy", "province", "journey"]) nextUrl.searchParams.delete(key);
     } else if (["person-detail", "governance"].includes(nextUrl.searchParams.get("page") ?? "")) {
       nextUrl.searchParams.delete("page");
       nextUrl.searchParams.delete("person");
@@ -10501,7 +10552,13 @@ function App() {
           </div>
         )}
 
-        {page === "china" && (
+        {inJourney ? (
+          <Suspense fallback={<div role="status">正在读取刘备行迹…</div>}>
+            <LiuBeiJourney layer={journeyLayer} panel={journeyPanel} project={cmdProject}
+              inspecting={Boolean(selectedChinaBlockId)} onView={setChinaMapView}
+              onResume={() => setSelectedChinaBlockId(null)} onExit={exitJourney} />
+          </Suspense>
+        ) : page === "china" && (
           <><div className="region-toolbar">
             <div className="china-region-heading">
               {mapBackButton}
@@ -10540,6 +10597,7 @@ function App() {
               if (next < yearMin || next > yearMax) syncDetailPeriodToRegion("china", next);
               else setYear(next);
             }} />
+            {year === 208 && <button type="button" className="journey-start" onClick={startJourney}>刘备行迹</button>}
             {canPlayMap && <button type="button" className="map-playback" disabled={!mapPlaying && chinaControlDbStatus !== "ready"}
               onClick={toggleMapPlayback}>{mapPlaying ? "暂停播放" : year === playbackEnd ? `从 ${playbackStart} 年重播` : "逐年播放"}</button>}
             {(readingRoutes.length > 0 || ((chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220)) && (
@@ -10720,12 +10778,12 @@ function App() {
           </div>
         )}
 
-        {(page === "china" || page === "rome") && timelineDock}
+        {!inJourney && (page === "china" || page === "rome") && timelineDock}
         {page === "home" && !allPeriodsOpen ? (
           <ThreeKingdomsHome initialYear={focusEntryYear} onYearChange={setFocusEntryYear} locale={locale} geography={focusGeography} anchors={focusMapAnchors}
             outlines={overviewOutlines(focusEntryYear, focusMapViewBox)}
             readingLinks={readerMapLinks} onOpenReading={enterFocusReading}
-            onOpen={enterFocusMap} onBrowseAll={() => openHome(true)} />
+            onOpen={enterFocusMap} onJourney={startJourney} onBrowseAll={() => openHome(true)} />
         ) : page === "home" ? (
           <WorldOverview locale={locale} status={overviewDataStatus} year={overviewYear} min={overviewYearMin} max={overviewYearMax}
             period={activeOverviewPeriod} periods={overviewPeriods} timelines={overviewRegionTimelines} anchors={overviewGlobalAnchors}
@@ -14347,6 +14405,7 @@ function App() {
               <DataLoadState status={chinaPhysicalStatus} label={locale === "zh" ? "自然地理" : "physical map"} locale={locale} />
             ) : atlas && chinaBlocks.length ? (
               <ChinaRegionMap
+                journeyLayer={inJourney ? setJourneyLayer : undefined}
                 atlas={atlas}
                 affiliations={chinaAffiliations}
                 readingIds={readingIds}
@@ -14609,7 +14668,9 @@ function App() {
         {showTimelineDock && page !== "age" && page !== "china" && page !== "rome" && timelineDock}
       </section>
 
-      {showDetailPanel && (page === "china" && isPublishedMapSelection ? (
+      {showDetailPanel && (inJourney && !selectedChinaBlockId ? (
+        <aside className="detail-panel journey-panel" aria-label="刘备行迹" ref={setJourneyPanel} />
+      ) : page === "china" && isPublishedMapSelection ? (
         <aside className="detail-panel map-reading-detail" aria-label="区域与事件详情" onClickCapture={mapPlaying ? pauseForMapSource : undefined}>
           {selectedChinaAffiliation && <ProvinceAffiliation affiliation={selectedChinaAffiliation} year={year} showProvince={chinaMapColorMode === "province"} />}
           {publishedContent.release && publishedPlace ? <MapReadingPanel key={publishedContent.release.id + "/" + publishedPlace} release={publishedContent.release} year={year} placeId={publishedPlace}

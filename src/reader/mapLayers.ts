@@ -70,6 +70,24 @@ export function placeBlockIndex(blocks: { id: string; geometry: { coordinates: n
   return index;
 }
 
+// Reuse the point-in-polygon calculation during annual playback.
+type PlaceBlocks = Parameters<typeof placeBlockIndex>[0];
+const geometricPlaceBlocks = new WeakMap<PlaceBlocks, Map<string, string>>();
+
+/** City labels open their historical reading block when it differs from the later geometry. */
+export function placeReadingBlockIndex(blocks: PlaceBlocks, year: number): ReadonlyMap<string, string> {
+  let index = geometricPlaceBlocks.get(blocks);
+  if (!index) {
+    index = placeBlockIndex(blocks);
+    geometricPlaceBlocks.set(blocks, index);
+  }
+  // 《续汉书·郡国志》冀州魏郡列邺县。仅校正刘备赴邺至官渡阅读包末年，保留原点位。
+  if (year >= 200 && year <= 204 && index.get("ye") === "广平郡" && blocks.some(block => block.id === "魏郡")) {
+    return new Map(index).set("ye", "魏郡");
+  }
+  return index;
+}
+
 /**
  * Blocks whose fill differs from the previous year shown: these flash once when
  * the year changes, so a handover is noticed without opening the comparison.

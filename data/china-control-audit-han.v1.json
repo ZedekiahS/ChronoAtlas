@@ -106,7 +106,7 @@
       "id": "han-audit-xianzhu",
       "title": "《三国志·先主传》",
       "url": "https://zh.wikisource.org/zh-hans/三國志/卷32",
-      "summary": "215年和议规定孙、刘双方分领荆州诸郡。"
+      "summary": "记刘备投刘表后屯新野，以及 215 年和议后孙、刘双方分领荆州诸郡。"
     },
     {
       "id": "han-audit-master",
@@ -1205,7 +1205,7 @@
       "endYear": 207,
       "controller": "曹操",
       "status": "regional-influence",
-      "note": "张绣于建安四年冬率众归曹。其部此后随曹操作战，宛、叶一带成为曹操南方军防所及。南缘刘表另有部将驻守，区域推定以宛城为据。",
+      "note": "张绣于建安四年冬率众归曹。其部此后随曹操作战，宛、叶一带成为曹操南方军防所及。建安六年（201）刘备投刘表后，刘表增兵给他，命他屯驻郡南的新野。图色依据宛城推定曹操的势力范围，郡南另有刘表部将驻守。",
       "citations": [
         {
           "sourceId": "han-audit-hou",
@@ -1214,6 +1214,10 @@
         {
           "sourceId": "han-audit-wu",
           "locator": "张绣来降、南征刘表前后。"
+        },
+        {
+          "sourceId": "han-audit-xianzhu",
+          "locator": "建安六年刘备奔荆州，刘表“益其兵，使屯新野”。"
         }
       ]
     },
