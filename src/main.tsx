@@ -62,6 +62,7 @@ import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yello
 import type { DisplayedControl, MapControlStatus } from "./reader/publishedMapControl";
 import type { MapYearChange } from "./reader/mapControlAnnual";
 import type { MapColorMode } from "./reader/provinces";
+import { coreYears, journeyQuery, journeyYear, readJourney, type JourneyCursor } from "./reader/liuBeiItinerary";
 import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timelineRange, timelineTickOffset } from "./reader/timelinePeriods";
 import "./styles.css";
 import "./archive-context-pages.css";
@@ -6090,39 +6091,48 @@ function App() {
   const pendingReadingFocus = useRef<string | null>(null);
   const requestedReadingStop = useRef<string | null>(null);
   const mapLocationRef = useRef<ChinaMapLocation | null>(initialMap);
-  const [journeyOpen, setJourneyOpen] = useState(() => initialMap?.year === 208 &&
-    !initialMap.mapMode && initialUrlParams.get("journey") === "liu-bei");
-  const journeyOrigin = useRef<{ location: ChinaMapLocation; comparison: MapComparisonMode } | null>(null);
-  const inJourney = journeyOpen && page === "china" && year === 208 && chinaMapMode === "political";
+  const [journey, setJourney] = useState(() => readJourney(initialUrlParams, initialMap));
+  const journeyOrigin = useRef<{ location: ChinaMapLocation; comparison: MapComparisonMode; period: DetailPeriodContext } | null>(null);
+  const inJourney = journey !== null && page === "china" && year === journeyYear(journey) && chinaMapMode === "political";
   const [journeyLayer, setJourneyLayer] = useState<SVGGElement | null>(null);
   const [journeyPanel, setJourneyPanel] = useState<HTMLElement | null>(null);
   useEffect(() => {
     if (!inJourney) {
-      setJourneyOpen(false);
+      setJourney(null);
       journeyOrigin.current = null;
     }
   }, [inJourney]);
+  function travelTo({ mode, index }: JourneyCursor) {
+    setYear(journeyYear({ mode, index }));
+    setJourney({ mode, index });
+  }
   function startJourney() {
-    if (page === "china" && mapLocationRef.current) {
-      journeyOrigin.current = { location: mapLocationRef.current, comparison: comparisonMode };
-      setSelectedChinaBlockId(null);
-      setChinaMapMode("political");
-    } else {
-      enterFocusMap("china", 208);
+    const fromMap = page === "china";
+    if (fromMap && mapLocationRef.current) {
+      journeyOrigin.current = { location: mapLocationRef.current, comparison: comparisonMode, period: detailPeriodContext };
     }
+    // The topic comparison starts in 193. The first stop predates that range.
+    const period = chinaMapTimelinePeriods[0];
+    setDetailPeriodContext({
+      title: period.label, startYear: period.startYear, endYear: period.endYear, summary: "",
+      timelineId: "china", regionId: "china", regionLabel: "中国", color: "#b45235",
+    });
+    setSelectedChinaBlockId(null);
+    openChinaMapForPlace();
     setChinaMapFaction("");
     setChinaMapProvince("");
     setChinaMapColorMode("faction");
     setComparisonMode("off");
-    setJourneyOpen(true);
+    travelTo(fromMap && year === 208 ? { mode: "208", index: 0 }
+      : { mode: "core", index: fromMap ? Math.max(0, coreYears.indexOf(year)) : 0 });
     window.scrollTo(0, 0);
   }
   function exitJourney() {
     const origin = journeyOrigin.current;
-    setJourneyOpen(false);
+    setJourney(null);
     setComparisonMode(origin?.comparison ?? "off");
-    if (origin) restoreMapLocation(origin.location);
-    else restoreMapLocation({ year: 208, block: null, view: DEFAULT_MAP_VIEW, faction: "", trail: [] });
+    if (origin) setDetailPeriodContext(origin.period);
+    restoreMapLocation(origin?.location ?? { year, block: null, view: DEFAULT_MAP_VIEW, faction: "", trail: [] });
     restoringMap.current = true;
     window.scrollTo(0, 0);
   }
@@ -6173,8 +6183,7 @@ function App() {
       const place = readChinaPlaceLocation(window.location.search);
       restoringMap.current = Boolean(location);
       journeyOrigin.current = null;
-      setJourneyOpen(location?.year === 208 && !location.mapMode &&
-        new URLSearchParams(window.location.search).get("journey") === "liu-bei");
+      setJourney(readJourney(new URLSearchParams(window.location.search), location));
       if (location) {
         setPage("china");
         setDetailPeriodContext(mapPeriod.current);
@@ -6201,7 +6210,7 @@ function App() {
     const peopleId = northeastPeopleId(selectedChinaBlockId, year, selectedPeopleId);
     const next = { year, block: selectedChinaBlockId, view: chinaMapView, faction: chinaMapFaction, trail: mapReadingTrail, colorMode: chinaMapColorMode, province: chinaMapProvince, mapMode: chinaMapMode, peopleId };
     const previous = mapLocationRef.current;
-    const nextUrl = chinaMapUrl(next) + (inJourney ? "&journey=liu-bei" : "");
+    const nextUrl = chinaMapUrl(next) + (inJourney ? journeyQuery(journey) : "");
     const changedReading = needsMapHistoryEntry(previous, next, requestedReadingStop.current === selectedReadingStep);
     requestedReadingStop.current = null;
     if (window.location.search !== nextUrl) {
@@ -6210,7 +6219,7 @@ function App() {
     }
     mapLocationRef.current = next;
     restoringMap.current = false;
-  }, [page, year, selectedChinaBlockId, selectedPeopleId, selectedReadingStep, inJourney, chinaMapView, chinaMapFaction, mapReadingTrail, chinaMapColorMode, chinaMapProvince, chinaMapMode]);
+  }, [page, year, selectedChinaBlockId, selectedPeopleId, selectedReadingStep, inJourney, journey, chinaMapView, chinaMapFaction, mapReadingTrail, chinaMapColorMode, chinaMapProvince, chinaMapMode]);
   useEffect(() => {
     if (page !== "place-detail") return;
     const url = chinaPlaceUrl({ year, block: selectedChinaBlockId, fromMap: placeMapOrigin.current });
@@ -8700,7 +8709,7 @@ function App() {
       nextUrl.searchParams.set("page", "governance");
       nextUrl.searchParams.delete("person");
     } else if (nextUrl.searchParams.get("page") === "china") {
-      for (const key of ["page", "year", "block", "mapView", "mapMode", "read", "people", "faction", "colorBy", "province", "journey"]) nextUrl.searchParams.delete(key);
+      for (const key of ["page", "year", "block", "mapView", "mapMode", "read", "people", "faction", "colorBy", "province", "journey", "stop"]) nextUrl.searchParams.delete(key);
     } else if (["person-detail", "governance"].includes(nextUrl.searchParams.get("page") ?? "")) {
       nextUrl.searchParams.delete("page");
       nextUrl.searchParams.delete("person");
@@ -8932,6 +8941,7 @@ function App() {
   }
 
   function openRegionFromNav(region: FocusRegion) {
+    setJourney(null);
     if (!hasOverviewMap(region, navYear)) {
       openHome(true);
       setOverviewTimelineId(region);
@@ -10554,7 +10564,7 @@ function App() {
 
         {inJourney ? (
           <Suspense fallback={<div role="status">正在读取刘备行迹…</div>}>
-            <LiuBeiJourney layer={journeyLayer} panel={journeyPanel} project={cmdProject}
+            <LiuBeiJourney cursor={journey} onTravel={travelTo} layer={journeyLayer} panel={journeyPanel} project={cmdProject}
               inspecting={Boolean(selectedChinaBlockId)} onView={setChinaMapView}
               onResume={() => setSelectedChinaBlockId(null)} onExit={exitJourney} />
           </Suspense>
@@ -10597,7 +10607,7 @@ function App() {
               if (next < yearMin || next > yearMax) syncDetailPeriodToRegion("china", next);
               else setYear(next);
             }} />
-            {year === 208 && <button type="button" className="journey-start" onClick={startJourney}>刘备行迹</button>}
+            {year >= coreYears[0] && year <= coreYears[coreYears.length - 1] && <button type="button" className="journey-start" onClick={startJourney}>刘备行迹</button>}
             {canPlayMap && <button type="button" className="map-playback" disabled={!mapPlaying && chinaControlDbStatus !== "ready"}
               onClick={toggleMapPlayback}>{mapPlaying ? "暂停播放" : year === playbackEnd ? `从 ${playbackStart} 年重播` : "逐年播放"}</button>}
             {(readingRoutes.length > 0 || ((chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220)) && (

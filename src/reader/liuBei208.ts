@@ -1,3 +1,4 @@
+import type { JourneyCursor, JourneyMode } from "./liuBeiItinerary";
 import draft from "../../data/person-trajectories/liu-bei.v1.json" with { type: "json" };
 import cliffs from "../../data/reader-releases/red-cliffs-208-209.v3.json" with { type: "json" };
 
@@ -16,24 +17,58 @@ export type Decision = {
   note?: string;
 };
 
-// The journey is a chapter, not all events in 208 (and not all places naming Liu Bei).
+// The nine-stop chapter and the main route share three historical scenes.
 export const stops = draft.stops.filter(stop => stop.chapterId === "c5");
 export const names = ["樊城", "襄阳", "当阳", "长坂", "汉津", "夏口", "樊口", "赤壁", "南郡"];
+export const coreStops = draft.stops.filter(stop => stop.tier === "core");
+export const coreNames = ["涿郡", "平原", "小沛", "许", "邺", "新野", "隆中", "当阳", "夏口", "赤壁",
+  "公安", "京口", "涪", "葭萌", "成都", "定军山", "沔阳", "成都", "猇亭", "白帝城"];
+
+export function itinerary(mode: JourneyMode) {
+  return mode === "core" ? { stops: coreStops, names: coreNames } : { stops, names };
+}
+
 export const court = draft.offstage.find(scene => scene.id === "liu-bei-offstage-chaisang-208")!;
-const seat = draft.otherSeats.find(item => item.id === "liu-bei-seat-sunquan-208")!;
-export const xiakou = stops.findIndex(stop => stop.id === seat.relatedStopId);
 const council = cliffs.events.find(event => event.id === court.packEvent!.eventId)!;
-const sunDecision: Decision = {
-  question: seat.question,
-  options: seat.voices.map(voice => ({
-    label: voice.stance === "迎曹" ? "迎曹操，不战" : "与刘备合兵迎战",
-    advocates: voice.who,
-    chosen: voice.stance === "联刘抗曹",
-    sourceRefs: voice.sourceRefs,
-  })),
-  outcome: council.summary,
-  outcomeRefs: council.sourceRefs.filter(ref => ref.sourceId === "sgz47"),
+export const xiakou = stops.findIndex(stop => stop.seq === 36);
+
+type Viewpoint = {
+  id: string;
+  author: string;
+  where: string;
+  heading: string;
+  situation: string;
+  decision: Decision;
 };
+
+function viewpoint(seq: number, heading: string, situation: string, labels: [string, string], chosen: number): Viewpoint {
+  const stop = coreStops.find(item => item.seq === seq)!;
+  const seat = draft.otherSeats.find(item => item.relatedStopId === stop.id)!;
+  // In Xu and Jingkou two voices favor the same course. Keep all their evidence.
+  const groups = [seat.voices.slice(0, -1), seat.voices.slice(-1)];
+  return {
+    id: seq === 36 ? court.id : seat.id, author: seat.seat, where: seat.where, heading, situation,
+    decision: {
+      question: seat.question,
+      options: groups.map((group, i) => ({
+        label: labels[i],
+        advocates: seq === 30 && i === 1 ? "郭嘉对刘表的预判" : group.map(voice => voice.who).join("、"),
+        chosen: i === chosen,
+        sourceRefs: group.flatMap(voice => voice.sourceRefs),
+      })),
+      outcome: seq === 36 ? council.summary : seat.outcome,
+      outcomeRefs: seq === 36 ? council.sourceRefs.filter(ref => ref.sourceId === "sgz47") : seat.noteRefs ?? [],
+      note: seq === 30 ? "郭嘉在曹操一方预判刘表不会出兵，并非当面劝谏刘表。刘表事后悔恨一说见裴注引《汉晋春秋》。" : seat.note,
+    },
+  };
+}
+
+const viewpoints = new Map([
+  [20, viewpoint(20, "去留之议", "截击袁术的命令已下，军队也交给了刘备。程昱、郭嘉这时才听到消息，担心刘备从此脱离控制。", ["派人追回刘备", "照原命放行"], 0)],
+  [30, viewpoint(30, "北方的空隙", "刘备驻在新野，向刘表献上一计。此时曹操的主力远在北方。", ["听从刘备，出兵袭许", "留守荆州"], 1)],
+  [36, viewpoint(36, "江东议战", "诸葛亮随鲁肃前来。刘备仍在江夏，等候江东的消息。曹操得到荆州水军，江东的长江之险还能倚靠吗？", ["迎曹操，不战", "与刘备合兵迎战"], 1)],
+  [41, viewpoint(41, "江东的客人", "刘备到了京口。周瑜担心他不会久居人下，鲁肃却看重与他联手牵制曹操的机会。", ["把刘备留在吴地", "不扣留，继续联手"], 1)],
+]);
 
 export function citation(ref: Reference, fromPack = false) {
   const source = (fromPack ? cliffs.sources : draft.sources).find(item => item.id === ref.sourceId)!;
@@ -45,26 +80,38 @@ export function citation(ref: Reference, fromPack = false) {
   };
 }
 
-export type Progress = {
-  index: number;
+export type Progress = JourneyCursor & {
   atCourt: boolean;
   playing: boolean;
   answers: Record<string, string>;
   focus: number;
 };
-export function begin(): Progress {
-  return { index: 0, atCourt: false, playing: false, answers: {}, focus: 0 };
+export function begin(mode: JourneyMode = "208", index = 0): Progress {
+  return { mode, index, atCourt: false, playing: false, answers: {}, focus: 0 };
 }
 export function scene(state: Progress) {
-  const stop = stops[state.index];
-  const id = state.atCourt ? court.id : stop.id;
-  const decision: Decision | null = state.atCourt ? sunDecision : stop.decision;
+  const stop = itinerary(state.mode).stops[state.index];
+  const seat = viewpoints.get(stop.seq);
+  const perspective = state.atCourt ? seat : undefined;
+  const id = perspective?.id ?? stop.id;
+  const decision: Decision | null = perspective?.decision ?? stop.decision;
   const answer = state.answers[id];
   const waiting = Boolean(decision && !answer);
-  return { stop, id, decision, answer, waiting };
+  return { stop, id, decision, answer, waiting, seat, perspective };
 }
 export function visit(state: Progress, index: number, atCourt = false): Progress {
-  return { ...state, index, atCourt: atCourt && index === xiakou, playing: false, focus: state.focus + 1 };
+  const stop = itinerary(state.mode).stops[index];
+  return { ...state, index, atCourt: atCourt && viewpoints.has(stop.seq), playing: false, focus: state.focus + 1 };
+}
+
+// Keep shared choices across routes. Every detour returns to the stop where
+// the reader left the main route, even if the chapter was read to the end.
+export function switchRoute(state: Progress, returnIndex?: number): Progress {
+  const current = scene(state).stop;
+  const mode = state.mode === "208" ? "core" : "208";
+  const match = itinerary(mode).stops.findIndex(s => s.id === current.id);
+  const index = mode === "core" && returnIndex != null ? returnIndex : Math.max(0, match);
+  return visit({ ...state, mode }, index);
 }
 export function answerAt(state: Progress, label: string): Progress {
   const { id } = scene(state);
@@ -73,31 +120,33 @@ export function answerAt(state: Progress, label: string): Progress {
 // A manual next step is always available. Automatic playback stops to let the
 // reader choose or skip a decision and to offer the optional change of viewpoint.
 export function advance(state: Progress): Progress {
-  const end = stops.length - 1;
+  const end = itinerary(state.mode).stops.length - 1;
   if (state.index >= end) return { ...state, playing: false };
   const next = visit(state, state.index + 1);
-  next.playing = state.playing && !scene(next).waiting && next.index !== xiakou && next.index < end;
+  const { waiting, seat } = scene(next);
+  next.playing = state.playing && !waiting && !seat && next.index < end;
   return next;
 }
 
 type Project = (lon: number, lat: number) => [number, number];
-export function routeThrough(index: number, project: Project) {
-  return stops.slice(0, index + 1).flatMap(({ place, id }, i) => {
+export function routeThrough(index: number, project: Project, mode: JourneyMode = "208") {
+  return itinerary(mode).stops.slice(0, index + 1).flatMap(({ place, id, seq }, i) => {
     const point = place.point;
-    return point ? [{ id, index: i, xy: project(point.lon, point.lat) }] : [];
+    return point ? [{ id, seq, index: i, xy: project(point.lon, point.lat) }] : [];
   });
 }
 
 // These are camera frames, never marker coordinates. Unlocated scenes show
 // the river corridor or commandery, without interpolating a site on the map.
 export function camera(state: Progress, project: Project) {
-  const { place, seq } = stops[state.index];
+  const { place, seq } = itinerary(state.mode).stops[state.index];
+  const chaisang = state.atCourt && seq === 36;
   const point = place.point;
-  const [x, y] = state.atCourt ? project(115.1, 30.1)
+  const [x, y] = chaisang ? project(115.1, 30.1)
     : point ? project(point.lon, point.lat)
     : seq === 35 ? project(113, 30.95)
     : seq === 38 ? project(113.55, 30.1)
     : project(112.08, 30.36);
-  const width = state.atCourt ? 10 : !point ? 12 : 8.5;
+  const width = chaisang ? 10 : !point ? 12 : 8.5;
   return [x - width / 2, y - width * .4, width, width * .8];
 }

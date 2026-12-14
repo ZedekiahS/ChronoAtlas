@@ -107,7 +107,7 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
         </div>
         <div className="atlas-featured">
           <button type="button" className="atlas-year-story" onClick={onJourney}>
-            <Route size={16} />{zh ? "208 年 · 跟着刘备走" : "Liu Bei’s journey · 208 CE"}<ArrowRight size={15} />
+            <Route size={16} />{zh ? "刘备行迹 · 涿郡到白帝城" : "Liu Bei’s journey · 184–223 CE"}<ArrowRight size={15} />
           </button>
           {featured && <button type="button" className="atlas-year-story" onClick={() => onOpenReading(featured.link)}>
             <BookOpen size={16} />{bookLabel}<ArrowRight size={15} />

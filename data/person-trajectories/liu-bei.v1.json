@@ -546,18 +546,27 @@
       "timeLabel": "184 年",
       "timePrecision": "year",
       "timeBasis": "《先主传》“灵帝末，黄巾起”。黄巾起事在中平元年（184）。",
-      "orderNote": "上动态地图的第一站。",
+      "orderNote": "刘备在涿郡聚集部众，随后出征。",
       "place": {
         "name": "涿郡（起兵处）",
         "modern": "今河北涿州一带",
         "kind": "area",
         "adminThen": "涿郡",
-        "adminNote": "地块名范阳郡是后来的名称，见第一站。",
+        "adminNote": "当时这里叫涿郡，魏文帝时才改名范阳郡。",
         "point": {
           "lon": 115.97,
           "lat": 39.49,
           "source": "approx"
-        }
+        },
+        "adminRefs": [
+          {
+            "sourceId": "zztj107",
+            "locator": "太元十六年（391）",
+            "layer": "胡注",
+            "excerpt": "魏文帝改涿郡為范陽郡",
+            "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-108:0009"
+          }
+        ]
       },
       "block": "范阳郡",
       "locationConfidence": "approximate",
@@ -565,7 +574,7 @@
       "locationNote": "史文只说在涿郡聚合部众、随邹靖出征，没有说在哪里作战。点位借用涿县。",
       "onMap": true,
       "office": "没有官职，带着自己募集的部众，跟随校尉邹靖",
-      "situation": "黄巾起事，州郡各举义兵。中山的马商张世平、苏双在涿郡贩马，出钱资助他，他才有了第一批部众，随校尉邹靖讨黄巾。",
+      "situation": "中山商人张世平、苏双到涿郡贩马，出钱资助刘备，他得以招集一批部众。黄巾起事，州郡纷纷招募义兵，刘备率众跟随校尉邹靖出征。",
       "decision": null,
       "sourceRefs": [
         {
@@ -854,9 +863,9 @@
       "tier": "core",
       "year": 191,
       "yearEnd": 192,
-      "timeLabel": "191 年冬起",
-      "timePrecision": "season",
-      "timeBasis": "《资治通鉴》卷六十把他投公孙瓒、任平原相追叙在初平二年（191）冬十月之后。",
+      "timeLabel": "约 191 年起",
+      "timePrecision": "range",
+      "timeBasis": "《资治通鉴》卷六十在初平二年（191）冬追叙刘备投奔公孙瓒、出任平原相的经过，未记到任的确切月份。",
       "timeRef": {
         "sourceId": "zztj60",
         "locator": "初平二年（191）",
@@ -883,9 +892,23 @@
       "locationNote": "史文点名平原。今地为大致位置。",
       "onMap": true,
       "office": "别部司马，试守平原令，后领平原相（公孙瓒所署）",
-      "situation": "公孙瓒派他跟青州刺史田楷一起对抗袁绍。他在平原“外御寇难，内丰财施”，和士人同席而坐、同簋而食。有人派刺客来杀他，刺客不忍下手，把实情告诉他就走了。赵云也是这时候结识的。",
+      "situation": "刘备做高唐令时兵败，转投公孙瓒。公孙瓒派刘备与青州刺史田楷一起抵御袁绍。刘备后来领平原相，抵御外敌，周济百姓，与地位低微的士人同席吃饭。有人派刺客来杀他，刺客不忍下手，告知实情便走了。刘备和赵云也是在同投公孙瓒时相识的。",
       "decision": null,
       "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "后为高唐尉，迁为令",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0001"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "为贼所破，往奔中郎将公孙瓒",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0001"
+        },
         {
           "sourceId": "sgz32",
           "locator": "先主传",
@@ -1038,7 +1061,7 @@
         "excerpt": "備遂領徐州",
         "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-062:0003"
       },
-      "orderNote": "陶谦死后，州人到小沛来迎。接下徐州之后才迁往州治。",
+      "orderNote": "陶谦死后，麋竺带徐州人来到小沛。",
       "place": {
         "name": "小沛（州人来迎）",
         "modern": "今江苏沛县",
@@ -1055,8 +1078,8 @@
       "locationConfidenceLabel": "确切地点",
       "locationNote": "《麋竺传》写明是到小沛来迎。",
       "onMap": true,
-      "office": "豫州刺史；接受之后自领徐州，未经朝廷任命",
-      "situation": "陶谦病重时对别驾麋竺说“非刘备不能安此州也”。陶谦一死，麋竺带着州人到小沛来迎，他不敢接。",
+      "office": "豫州刺史",
+      "situation": "曹操攻徐州时，刘备随田楷赶来救援，随后转投陶谦，驻在小沛。陶谦病重时嘱咐麋竺，“非刘备不能安此州也”。陶谦死后，麋竺带着徐州人来到小沛，请刘备主持州事。袁术就在不远的寿春，出身四世五公的名门。",
       "decision": {
         "question": "陶谦死了，州人来迎。接不接徐州？",
         "options": [
@@ -1096,7 +1119,7 @@
             ]
           }
         ],
-        "outcome": "“先主遂领徐州。”陈登等人随即派人向袁绍通报，袁绍回话表示赞成。一年多以后，袁术果然来争徐州。",
+        "outcome": "刘备听从陈登、孔融等人的劝说，领了徐州。陈登等人派人向袁绍通报，袁绍表示赞成。",
         "outcomeRefs": [
           {
             "sourceId": "sgz32",
@@ -1117,6 +1140,20 @@
         "note": "两个选项都见于《先主传》正文。刘备说要让给袁术，是真心还是谦辞，史文没有判断。"
       },
       "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "曹公征徐州，徐州牧陶谦遣使告急於田楷，楷与先主俱救之",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0001"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "时先主自有兵千馀人及幽州乌丸杂胡骑，又略得饥民数千人。既到，谦以丹杨兵四千益先主，先主遂去楷归谦。谦表先主为豫州刺史，屯小沛",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0001"
+        },
         {
           "sourceId": "sgz32",
           "locator": "先主传",
@@ -1652,7 +1689,7 @@
         "excerpt": "備方食，失匕箸",
         "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-064:0004"
       },
-      "orderNote": "从下邳随曹操回许后，参与董承的密谋，又听曹操论英雄，后来奉命离许截击袁术。",
+      "orderNote": "刘备随曹操回许，席间听曹操论英雄，随后参与董承的密谋，又奉命出发截击袁术。",
       "place": {
         "name": "许",
         "modern": "今河南许昌东",
@@ -1670,7 +1707,7 @@
       "locationNote": "史文写明“从曹公还许”。",
       "onMap": true,
       "office": "左将军（曹操所表），豫州牧，宜城亭侯",
-      "situation": "曹操对他“出则同舆，坐则同席”。车骑将军董承说受了献帝的衣带密诏要诛曹操，他参与了密谋。曹操在席间说“今天下英雄，唯使君与操耳”，他惊得掉了筷子。恰好袁术想经徐州北投袁绍，曹操派他带朱灵、路招去截击，他趁机离开。",
+      "situation": "吕布趁刘备与袁术相持，袭取了下邳。刘备兵败投奔曹操，后来两人合围下邳，擒住吕布，一同返回许。曹操待刘备格外优厚。董承声称受了献帝的衣带密诏，要诛曹操。席间曹操说“今天下英雄，唯使君与操耳”，刘备惊得掉了匙筷。此后刘备加入董承等人的密谋，恰逢曹操派他率朱灵、路招截击袁术，便奉命离许。",
       "decision": null,
       "variants": [
         {
@@ -1723,7 +1760,35 @@
           "sourceId": "sgz32",
           "locator": "先主传",
           "layer": "正文",
+          "excerpt": "先主与术相持经月，吕布乘虚袭下邳",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0001"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主败走归曹公",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "助先主围布於下邳，生禽布。先主复得妻子，从曹公还许",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
           "excerpt": "表先主为左将军，礼之愈重，出则同舆，坐则同席",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "辞受帝衣带中密诏，当诛曹公。先主未发",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
         },
         {
@@ -1757,7 +1822,7 @@
           "sourceId": "sgz32",
           "locator": "先主传",
           "layer": "正文",
-          "excerpt": "未至，术病死",
+          "excerpt": "袁术欲经徐州北就袁绍，曹公遣先主督朱灵、路招要击术。未至，术病死",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
         }
       ],
@@ -2081,7 +2146,7 @@
         "modern": "今河北临漳西南",
         "kind": "area",
         "adminThen": "魏郡邺县",
-        "adminNote": "邺当时属魏郡，行迹沿用官渡阅读包的归属。城市图层的邺城坐标落在广平郡的图形内，保留原点位，不据图形改写当时的郡属。",
+        "adminNote": "邺当时属魏郡。图中邺城的标记落在后来的广平郡轮廓内。",
         "point": {
           "lon": 114.35,
           "lat": 36.33,
@@ -2095,9 +2160,30 @@
       "locationNote": "本传只说袁绍出邺二百里相迎，没有说他住在哪里。《云别传》说赵云“见於邺”。点位借用邺城。",
       "onMap": true,
       "office": "左将军（客居袁绍处）",
-      "situation": "袁绍派将领沿路迎接，自己出邺二百里来见，父子都很敬重他。他住了一个多月，失散的士卒陆续找来。《云别传》说赵云在邺来见，替他暗中募到几百人，都称是刘左将军的部曲，袁绍不知道。",
+      "situation": "离许后，刘备杀了徐州刺史车胄，留下关羽守下邳，自己回到小沛。曹操亲自东征，刘备兵败，经平原投奔袁绍。袁绍派将领沿路迎接，自己也出邺二百里相迎。刘备在这一带住了一个多月，失散的士卒陆续归队。《云别传》还记载，赵云在邺与刘备相见，暗中替他招募了几百人，袁绍并不知情。",
       "decision": null,
       "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主据下邳。灵等还，先主乃杀徐州刺史车胄，留关羽守下邳，而身还小沛",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "五年，曹公东征先主，先主败绩",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主走青州。青州刺史袁谭，先主故茂才也，将步骑迎先主。先主随谭到平原，谭驰使白绍",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
         {
           "sourceId": "sgz32",
           "locator": "先主传",
@@ -2297,9 +2383,9 @@
       "tier": "core",
       "year": 201,
       "yearEnd": 207,
-      "timeLabel": "201 年秋冬起，前后约七年",
+      "timeLabel": "201 年秋冬，投奔刘表",
       "timePrecision": "range",
-      "timeBasis": "《武帝纪》建安六年（201）九月之后曹操南征。《资治通鉴》卷六十四系于建安六年秋九月之后。",
+      "timeBasis": "《武帝纪》和《资治通鉴》卷六十四都把曹操南征、刘备投刘表记在建安六年（201）九月以后。201 至 207 年概括刘备依附刘表的时期，无法据此推定他一直在新野。",
       "timeRef": {
         "sourceId": "zztj64",
         "locator": "建安六年（201）",
@@ -2307,7 +2393,7 @@
         "excerpt": "使屯新野",
         "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-065:0001"
       },
-      "orderNote": "投奔刘表后的驻地。此后七年一直在荆州北部。",
+      "orderNote": "刘备从汝南转投荆州的刘表，受命屯驻新野。",
       "place": {
         "name": "新野",
         "modern": "今河南新野",
@@ -2317,7 +2403,8 @@
           "lon": 112.36,
           "lat": 32.52,
           "source": "approx"
-        }
+        },
+        "adminNote": "新野在南阳郡南部。地图按整郡推定曹操的势力范围，新野却有刘表派来的刘备驻守。"
       },
       "block": "南阳郡",
       "locationConfidence": "exact",
@@ -2326,9 +2413,30 @@
       "onMap": true,
       "mapNote": "《先主传》记刘表增兵，令刘备屯新野。地图按整郡显示势力范围，不能据此判断新野的驻军，也不能从新野一处反推南阳全郡的归属。",
       "office": "左将军（刘表客将）",
-      "situation": "刘表亲自到郊外迎接，待以上宾之礼，添了兵让他驻新野，替荆州守北门。荆州豪杰来投的越来越多，刘表起了疑心，暗中防着他。《九州春秋》记他在刘表席上感叹大腿上长了肉，“老将至矣，而功业不建”。",
+      "situation": "刘备想离开袁绍，借联络荆州的机会再次去了汝南。听说曹操亲自南下，他转而投奔刘表。刘表亲自到郊外迎接刘备，待以上宾之礼，还给他增兵，派他驻守新野。荆州豪杰来投的越来越多，刘表渐渐起了疑心。《九州春秋》记刘备在刘表席上感叹，久不骑马，大腿上又长了肉，“老将至矣，而功业不建”。",
       "decision": null,
       "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主还绍军，阴欲离绍，乃说绍南连荆州牧刘表",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "绍遣先主将本兵复至汝南，与贼龚都等合，众数千人。曹公遣蔡阳击之，为先主所杀",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "公南征备。备闻公自行，走奔刘表，都等皆散",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0007"
+        },
         {
           "sourceId": "sgz32",
           "locator": "先主传",
@@ -2454,7 +2562,7 @@
       "locationNote": "《汉晋春秋》给出了所属县和到襄阳的里数。今地为大致位置。",
       "onMap": true,
       "office": "左将军（刘表客将）",
-      "situation": "曹操北征乌桓，他劝刘表趁虚袭击许都，刘表没有采纳，事后后悔。徐庶向他推荐诸葛亮，说这个人只能去见、不能召来。他去了三次才见到。",
+      "situation": "曹操北征乌桓，刘备劝刘表趁机袭许。这一年，徐庶向刘备推荐了诸葛亮，说这个人只能亲自去见，不能召来。刘备三次登门，才在隆中见到诸葛亮。诸葛亮为他描绘了一条出路。先占据荆州、益州，与孙权结好，治理好自己的地盘。",
       "decision": null,
       "sourceRefs": [
         {
@@ -2476,14 +2584,28 @@
           "sourceId": "sgz32",
           "locator": "先主传",
           "layer": "正文",
-          "excerpt": "十二年，曹公北征乌丸，先主说表袭许，表不能用",
+          "excerpt": "十二年，曹公北征乌丸，先主说表袭许",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0003"
         },
         {
           "sourceId": "sgz35",
           "locator": "诸葛亮传",
           "layer": "正文",
+          "excerpt": "时先主屯新野。徐庶见先主，先主器之，谓先主曰：\"诸葛孔明者，卧龙也，将军岂愿见之乎？\"",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-034:0001"
+        },
+        {
+          "sourceId": "sgz35",
+          "locator": "诸葛亮传",
+          "layer": "正文",
           "excerpt": "此人可就见，不可屈致也",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-034:0001"
+        },
+        {
+          "sourceId": "sgz35",
+          "locator": "诸葛亮传",
+          "layer": "正文",
+          "excerpt": "若跨有荆、益，保其岩阻，西和诸戎，南抚夷越，外结好孙权，内脩政理",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-034:0001"
         }
       ],
@@ -2731,7 +2853,7 @@
       "locationNote": "史文说“比到当阳”，是在路上。点位借用今当阳。",
       "onMap": true,
       "office": "左将军",
-      "situation": "跟着他走的有十几万人，辎重几千辆，一天只能走十几里。他已经另派关羽带几百艘船走水路去江陵会合。曹操怕他占了江陵的军资，丢下辎重，亲率五千精骑追来。",
+      "situation": "刘琮向曹操投降。曹军已到宛城，刘备才得到消息，带着部众离开樊城。跟着他走的有十几万人，辎重几千辆，一天只能走十几里。他已经另派关羽带几百艘船走水路去江陵会合。曹操怕他占了江陵的军资，丢下辎重，亲率五千精骑追来。",
       "decision": {
         "question": "曹军在后面追。要不要丢下百姓，轻装先去守江陵？",
         "options": [
@@ -2777,6 +2899,21 @@
         "note": "两个选项都见于《先主传》正文。习凿齿称赞这个决定，裴注有引。"
       },
       "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主屯樊，不知曹公卒至，至宛乃闻之，遂将其众去",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0003"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "裴注",
+          "citedWork": "汉魏春秋",
+          "excerpt": "刘琮乞降，不敢告备。备亦不知，久之乃觉，遣所亲问琮。琮令宋忠诣备宣旨",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0003"
+        },
         {
           "sourceId": "sgz32",
           "locator": "先主传",
@@ -2998,7 +3135,7 @@
       "locationNote": "史文点名夏口。",
       "onMap": true,
       "office": "左将军",
-      "situation": "刘备与刘琦一同抵达夏口。诸葛亮请命去见孙权，向他陈述联军兵力。刘备收拢的士卒和关羽的水军合计约一万人，刘琦的江夏兵也不下一万人。诸葛亮去了柴桑，刘备本人没有去。",
+      "situation": "长坂失散后，刘备在汉津遇到关羽的船队，渡水后又遇到刘琦，两人一同抵达夏口。诸葛亮请命去见孙权，向他陈述联军兵力。刘备收拢的士卒和关羽的水军合计约一万人，刘琦的江夏兵也不下一万人。诸葛亮去了柴桑，刘备本人没有去。",
       "decision": null,
       "variants": [
         {
@@ -3367,13 +3504,13 @@
         "excerpt": "備立營於油口，改名公安",
         "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-067:0001"
       },
-      "orderNote": "赤壁之后第一次有了自己的地盘。",
+      "orderNote": "赤壁战后，刘备在油江口立营，改名公安。",
       "place": {
         "name": "油江口，改名公安",
         "modern": "今湖北公安",
         "kind": "city",
         "adminThen": "武陵郡孱陵县",
-        "adminNote": "点位落在南郡地块（地块按 262 年前后的吴国政区）。东汉时这里是武陵郡孱陵县，《郡国志》孱陵条下的注正好记了改名公安这件事。",
+        "adminNote": "公安当时属武陵郡孱陵县，标记落在后来南郡的轮廓内。",
         "adminRefs": [
           {
             "sourceId": "hhsz22",
@@ -3394,7 +3531,7 @@
       "locationNote": "史文点名公安（油江口）。",
       "onMap": true,
       "office": "左将军，领荆州牧（部下推举）",
-      "situation": "他表刘琦为荆州刺史，向南收取武陵、长沙、桂阳、零陵四郡，四郡太守都降了。他本人是否到了各郡，史文没有说。周瑜分江南岸的地给他，他在油江口立营，改名公安。刘琦病死，部下推他做荆州牧。孙权把妹妹嫁给他。",
+      "situation": "刘备上表推荐刘琦做荆州刺史，又南征武陵、长沙、桂阳、零陵，四郡太守都投降了。史书没说刘备本人是否走遍四郡。周瑜分出长江南岸的土地给刘备，刘备在油江口立营，改名公安。刘琦病死后，部下推刘备为荆州牧。孙权把妹妹嫁给了他。",
       "decision": null,
       "sourceRefs": [
         {
@@ -3445,7 +3582,7 @@
         "excerpt": "乃自詣京見孫權",
         "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-067:0002"
       },
-      "orderNote": "史料里他唯一一次到孙权的驻地。",
+      "orderNote": "刘备想向孙权争取更多土地，安置来投的吏士。",
       "place": {
         "name": "京（京口）",
         "modern": "今江苏镇江",
@@ -3479,7 +3616,7 @@
       "locationNote": "史文点名京。",
       "onMap": true,
       "office": "左将军，领荆州牧",
-      "situation": "周瑜给的地太少，容不下来投的刘表旧部，他亲自到京去见孙权，要求都督荆州。周瑜上疏劝孙权把他留在吴，孙权没有采纳。《山阳公载记》说他回来后对左右说孙权“其难为下，吾不可以再见之”，日夜兼程赶回。",
+      "situation": "刘表的旧部纷纷来投，周瑜分给刘备的土地已经不够安置他们。刘备想请求孙权让自己督领荆州。亲自面谈或许更有把握，可一旦到了江东，能否脱身就难说了。",
       "decision": {
         "question": "要不要亲自去京口见孙权？",
         "options": [
@@ -3522,48 +3659,26 @@
             ]
           }
         ],
-        "outcome": "见到了孙权。周瑜确实上疏劝孙权扣下他，孙权考虑到北面的曹操，没有照办。他平安回到公安。",
+        "outcome": "刘备亲赴京口，向孙权请求督领荆州。他判断曹操在北，孙权还需要自己这个盟友。",
         "outcomeRefs": [
           {
-            "sourceId": "sgz54",
-            "locator": "周瑜传",
+            "sourceId": "sgz32",
+            "locator": "先主传",
             "layer": "正文",
-            "excerpt": "愚谓大计宜徙备置吴，盛为筑宫室，多其美女玩好，以娱其耳目",
-            "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+            "excerpt": "先主至京见权，绸缪恩纪",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0004"
           },
           {
             "sourceId": "sgz54",
-            "locator": "周瑜传",
+            "locator": "鲁肃传",
             "layer": "正文",
-            "excerpt": "权以曹公在北方，当广揽英雄，又恐备难卒制，故不纳",
-            "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+            "excerpt": "后备诣京见权，求都督荆州，惟肃劝权借之，共拒曹公",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0005"
           }
         ],
-        "note": "这段话是他后来对庞统的追述，只见于裴注引《江表传》。孙权那一边的争论见“换座位”部分。"
+        "note": "诸葛亮曾劝阻此行，见裴注引《江表传》所载刘备后来对庞统的追述。"
       },
       "sourceRefs": [
-        {
-          "sourceId": "sgz32",
-          "locator": "先主传",
-          "layer": "正文",
-          "excerpt": "先主至京见权，绸缪恩纪",
-          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0004"
-        },
-        {
-          "sourceId": "sgz54",
-          "locator": "鲁肃传",
-          "layer": "正文",
-          "excerpt": "后备诣京见权，求都督荆州，惟肃劝权借之，共拒曹公",
-          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0005"
-        },
-        {
-          "sourceId": "sgz32",
-          "locator": "先主传",
-          "layer": "裴注",
-          "citedWork": "山阳公载记",
-          "excerpt": "孙车骑长上短下，其难为下，吾不可以再见之",
-          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0004"
-        },
         {
           "sourceId": "sgz32",
           "locator": "先主传",
@@ -3920,8 +4035,8 @@
       "locationConfidenceLabel": "确切地点",
       "locationNote": "史文点名涪。",
       "onMap": true,
-      "office": "左将军，领荆州牧；刘璋推他行大司马，领司隶校尉",
-      "situation": "刘璋带着三万多步骑亲自来迎，两军将士往来欢饮了一百多天。刘璋给他添兵，让他去打张鲁，还把白水关的驻军交给他节制。",
+      "office": "左将军，领荆州牧",
+      "situation": "益州牧刘璋担心曹操进取汉中，派法正率四千人迎刘备入蜀。刘璋带着三万多步骑到涪相迎，宾主相见甚欢。张松托法正传话，庞统也劝刘备抓住这次会面的机会。",
       "decision": {
         "question": "刘璋就在眼前。要不要在会上动手？",
         "options": [
@@ -3968,7 +4083,7 @@
             ]
           }
         ],
-        "outcome": "刘璋回了成都，他带着三万多人北上葭萌。一年之后两家翻脸，又打了一年半才拿下成都。",
+        "outcome": "刘备说自己初入益州，还没有取信于人，拒绝动手。两军将士往来欢饮百余日。刘璋推刘备行大司马、领司隶校尉，又给他增兵，让他统领白水军，北上讨张鲁。",
         "outcomeRefs": [
           {
             "sourceId": "sgz32",
@@ -3981,6 +4096,20 @@
         "note": "两个选项都见于正文。《先主传》和《庞统传》记下的回答措辞不同，意思一致。"
       },
       "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "十六年，益州牧刘璋遥闻曹公将遣锺繇等向汉中讨张鲁，内怀恐惧",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0004"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "璋然之，遣法正将四千人迎先主，前后赂遗以巨亿计",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0004"
+        },
         {
           "sourceId": "sgz32",
           "locator": "先主传",
@@ -4029,7 +4158,7 @@
         "excerpt": "備北到葭萌",
         "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-067:0006"
       },
-      "orderNote": "名义上是去打张鲁，实际驻了一年。和刘璋的决裂发生在这里。",
+      "orderNote": "211 年末，刘备北到葭萌。次年冬天，庞统献上三计。",
       "place": {
         "name": "葭萌",
         "modern": "今四川广元昭化",
@@ -4063,9 +4192,9 @@
       "locationNote": "史文点名葭萌。",
       "onMap": true,
       "office": "左将军，领荆州牧；行大司马，领司隶校尉",
-      "situation": "他没有马上去打张鲁，而是“厚树恩德，以收众心”。212 年曹操征孙权，孙权来求救，他借这个由头向刘璋要一万兵和军资，说要回救荆州，刘璋只给四千，其余减半。张松写信劝他别走，被哥哥告发，刘璋杀了张松，下令各关不再放他通行。",
+      "situation": "刘备奉命北上讨伐张鲁，到了葭萌却没有立即进兵，而是先施恩争取民心。一年过去，庞统提醒刘备，再犹豫下去恐怕要陷入困境。",
       "decision": {
-        "question": "和刘璋翻脸在即。下一步怎么走？",
+        "question": "庞统献了上、中、下三计。你会选哪一计？",
         "options": [
           {
             "label": "上计：挑精兵日夜兼程，直袭成都",
@@ -4110,7 +4239,7 @@
             ]
           }
         ],
-        "outcome": "刘备采纳中计，实际动手时斩了杨怀、高沛，接收白水军，回师向成都进发。",
+        "outcome": "刘备采纳中计。曹操进攻孙权，孙权来求援，刘备向刘璋要一万兵及军资，刘璋只答应给四千兵，其余减半。张松的谋划泄露，刘璋杀了张松，命各关断绝往来。刘备斩了杨怀、高沛，接收白水军，转向成都。",
         "outcomeRefs": [
           {
             "sourceId": "sgz37",
@@ -4123,11 +4252,18 @@
             "sourceId": "zztj66",
             "locator": "建安十七年（212）",
             "layer": "正文",
+            "excerpt": "備然其中計。及曹操攻孫權，權呼備自救",
+            "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-067:0008"
+          },
+          {
+            "sourceId": "zztj66",
+            "locator": "建安十七年（212）",
+            "layer": "正文",
             "excerpt": "備大怒，召璋白水軍督楊懷、高沛，責以無禮，斬之",
             "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-067:0008"
           }
         ],
-        "note": "《庞统传》所载中计说的是“执之”，即扣押二人。斩杀二人是下文记载的结果。"
+        "note": "《资治通鉴》把献策记在孙权求援之前。《庞统传》所载中计说的是“执之”，即扣押二人，实际执行时才有斩杀二人的记载。"
       },
       "sourceRefs": [
         {
@@ -4136,6 +4272,13 @@
           "layer": "正文",
           "excerpt": "是岁，璋还成都。先主北到葭萌，未即讨鲁，厚树恩德，以收众心",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0004"
+        },
+        {
+          "sourceId": "zztj66",
+          "locator": "建安十七年（212）",
+          "layer": "正文",
+          "excerpt": "將致大困，不可久矣。",
+          "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-067:0008"
         },
         {
           "sourceId": "sgz32",
@@ -4398,7 +4541,7 @@
       "locationNote": "史文点名成都。",
       "onMap": true,
       "office": "左将军，领益州牧，仍领荆州牧",
-      "situation": "雒城破后进围成都，围了几十天，刘璋出降。他大摆酒宴犒赏士卒，把城里的金银分给将士，谷帛还给百姓。刘璋的旧部、姻亲，连同他从前忌恨的刘巴，都安排了显要的位置。",
+      "situation": "刘备围攻雒城将近一年。庞统率军攻城时中箭身亡。雒城陷落后，刘备进围成都。几十天后，刘璋出降。刘备设宴犒赏士卒，把城中的金银分给将士。刘璋的旧部、姻亲，连同刘备从前忌恨的刘巴，都得到了重用。",
       "decision": {
         "question": "成都的房屋和城外的田地，要不要分给诸将？",
         "options": [
@@ -4441,7 +4584,7 @@
             ]
           }
         ],
-        "outcome": "“先主即从之。”",
+        "outcome": "刘备听从赵云的劝告，把田宅还给百姓，让他们安居复业。",
         "outcomeRefs": [
           {
             "sourceId": "sgz36",
@@ -4455,6 +4598,20 @@
         "note": "只见于裴注引《云别传》。"
       },
       "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主进军围雒；时璋子循守城，被攻且一年",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0004"
+        },
+        {
+          "sourceId": "sgz37",
+          "locator": "庞统传",
+          "layer": "正文",
+          "excerpt": "进围雒县，统率众攻城，为流矢所中，卒，时年三十六。先主痛惜，言则流涕",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-036:0002"
+        },
         {
           "sourceId": "sgz32",
           "locator": "先主传",
@@ -4840,7 +4997,7 @@
       "locationNote": "史文点名定军山。“兴势”二字各本不同，见异说。今地为大致位置。",
       "onMap": true,
       "office": "左将军，领司隶校尉，豫、荆、益三州牧",
-      "situation": "南渡沔水，沿山推进，在定军山扎营。夏侯渊来争，他命黄忠居高临下擂鼓进攻，斩了夏侯渊。曹操从长安亲自赶来，他说“曹公虽来，无能为也”，收拢兵力守住险要，始终不交战。曹操攻了几个月攻不下，逃兵越来越多，夏天撤走。",
+      "situation": "218 年，刘备领兵进取汉中，在阳平关与夏侯渊、张郃相持。次年春，刘备南渡沔水，沿山推进，在定军山扎营。夏侯渊来争，他命黄忠居高临下擂鼓进攻，斩了夏侯渊。曹操从长安亲自赶来，他说“曹公虽来，无能为也”，收拢兵力守住险要，始终不交战。曹操攻了几个月攻不下，逃兵越来越多，夏天撤走。",
       "decision": null,
       "variants": [
         {
@@ -4908,6 +5065,13 @@
         }
       ],
       "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "二十三年，先主率诸将进兵汉中。分遣将军吴兰、雷铜等入武都，皆为曹公军所没。先主次于阳平关，与渊、郃等相拒",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0005"
+        },
         {
           "sourceId": "sgz32",
           "locator": "先主传",
@@ -4980,7 +5144,7 @@
       "locationNote": "史文点名沔阳。今地为大致位置。",
       "onMap": true,
       "office": "称王前为左将军，领司隶校尉，豫、荆、益三州牧，宜城亭侯；自此为汉中王、大司马",
-      "situation": "部下一百二十人联名上表汉帝，推他为汉中王。在沔阳设坛，陈兵列众，读完表文，给他戴上王冠。他把左将军、宜城亭侯的印绶交还朝廷，提拔魏延镇守汉中，自己回成都。这年冬天，关羽败死，荆州丢了，那时他不在场。",
+      "situation": "部下一百二十人联名上表汉帝，推刘备为汉中王。众人在沔阳设坛，读完表文，给刘备戴上王冠。刘备交还左将军、宜城亭侯的印绶，任命魏延镇守汉中，自己回到成都。这年冬天，孙权派兵袭取荆州，关羽败死，刘备失去了在荆州的辖地。",
       "decision": null,
       "sourceRefs": [
         {
@@ -5008,7 +5172,7 @@
           "sourceId": "sgz32",
           "locator": "先主传",
           "layer": "正文",
-          "excerpt": "於是还治成都。拔魏延为都督，镇汉中",
+          "excerpt": "谨拜章因驿上还所假左将军、宜城亭侯印绶。\"於是还治成都。拔魏延为都督，镇汉中",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0006"
         },
         {
@@ -5017,6 +5181,20 @@
           "layer": "正文",
           "excerpt": "兴业将军臣李严等一百二十人上言",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0005"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "时关羽攻曹公将曹仁，禽于禁於樊。俄而孙权袭杀羽，取荆州",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0006"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "十二月，璋司马马忠获羽及其子平、都督赵累等於章乡，遂定荆州",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
         }
       ],
       "links": {
@@ -5110,7 +5288,7 @@
         "excerpt": "漢中王即皇帝位於武擔之南",
         "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-070:0004"
       },
-      "orderNote": "称帝。",
+      "orderNote": "曹丕代汉后，群臣纷纷上书劝进。",
       "place": {
         "name": "成都武担之南",
         "modern": "今四川成都",
@@ -5128,8 +5306,8 @@
       "locationConfidenceLabel": "确切地点",
       "locationNote": "史文点名成都武担之南。",
       "onMap": true,
-      "office": "汉中王；自此为皇帝，改元章武",
-      "situation": "上一年曹丕称帝，成都传言汉献帝遇害，他已经为献帝发丧。此后各地纷纷上报祥瑞，群臣前后八百多人上书劝进。",
+      "office": "汉中王",
+      "situation": "上一年曹丕称帝。成都传言汉献帝遇害，刘备为献帝发了丧。群臣前后八百多人上书，列举各地祥瑞，劝刘备继承汉朝皇位。费诗却担心大敌尚在，此时称帝会引起人心疑惑。",
       "decision": {
         "question": "要不要称帝？",
         "options": [
@@ -5169,7 +5347,7 @@
             ]
           }
         ],
-        "outcome": "四月丙午在成都武担之南即皇帝位。费诗因为这道上疏被贬为永昌从事。",
+        "outcome": "刘备起初没有答应，经诸葛亮劝说，于四月丙午在成都武担之南即皇帝位。费诗因上疏反对，被贬为永昌从事。",
         "outcomeRefs": [
           {
             "sourceId": "sgz32",
@@ -5186,7 +5364,7 @@
             "passageId": "ctext:sgz:sanguozhi-guoxue123-040:0004"
           }
         ],
-        "note": "《诸葛亮传》说他起初“未许”，是诸葛亮劝成的。习凿齿认为费诗该贬，裴松之赞同习凿齿。"
+        "note": "《诸葛亮传》记载了诸葛亮劝进的经过，《费诗传》保留了反对的意见。"
       },
       "sourceRefs": [
         {
@@ -5579,9 +5757,16 @@
       "locationNote": "史文点名夷道猇亭。今地为大致位置。",
       "onMap": true,
       "office": "皇帝（章武二年）",
-      "situation": "沿山越岭推进到夷道猇亭扎营，从佷山打通去武陵的路，派马良去联络五溪部族。黄权督江北诸军。从巫峡到夷陵连营数十屯，和陆逊相持。入夏以后陆逊反攻，冯习、张南等战死，全军溃败。",
+      "situation": "关羽之死让刘备决意东征。221 年秋，他亲自领兵伐吴。次年二月，刘备从秭归出发，沿山越岭推进到夷道猇亭扎营，从佷山打通去武陵的路，派马良去联络五溪部族。黄权督江北诸军。从巫峡到夷陵连营数十屯，和陆逊相持。入夏以后陆逊反攻，冯习、张南等战死，全军溃败。",
       "decision": null,
       "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "初，先主忿孙权之袭关羽，将东征，秋七月，遂帅诸军伐吴",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0007"
+        },
         {
           "sourceId": "sgz32",
           "locator": "先主传",
@@ -5796,7 +5981,7 @@
         "excerpt": "諸葛亮至永安",
         "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-071:0001"
       },
-      "orderNote": "最后一站。",
+      "orderNote": "刘备在猇亭战败后退至白帝城，次年病逝于永安宫。",
       "place": {
         "name": "永安宫",
         "modern": "今重庆奉节东",
@@ -5811,12 +5996,33 @@
       "block": "巴东郡",
       "locationConfidence": "exact",
       "locationConfidenceLabel": "确切地点",
-      "locationNote": "史文点名永安宫。",
+      "locationNote": "《资治通鉴》记刘备退入白帝城，《先主传》记他去世于永安宫。地图以白帝城标示这一站。",
       "onMap": true,
       "office": "皇帝（章武三年）",
-      "situation": "二月，诸葛亮从成都赶到永安。他病重，把太子托付给诸葛亮，以李严为副。四月癸巳去世，六十三岁。五月灵柩回成都，八月葬惠陵。",
+      "situation": "222 年，刘备从猇亭退到秭归，收拢散兵，弃船走陆路回到鱼复，进了白帝城。他把鱼复县改名永安。223 年二月，诸葛亮从成都赶来。刘备病重，把太子托付给诸葛亮，以李严为副。四月癸巳，刘备在永安宫去世，时年六十三岁。",
       "decision": null,
       "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主自猇亭还秭归，收合离散兵，遂弃船舫，由步道还鱼复",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0007"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "由步道还鱼复，改鱼复县曰永安",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0007"
+        },
+        {
+          "sourceId": "zztj69",
+          "locator": "黃初三年（222）",
+          "layer": "正文",
+          "excerpt": "僅得入白帝城",
+          "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-070:0010"
+        },
         {
           "sourceId": "sgz32",
           "locator": "先主传",
@@ -6111,7 +6317,16 @@
         }
       ],
       "outcome": "曹操后悔，派人去追，没有追上。刘备到下邳杀了车胄。",
-      "note": "《武帝纪》和《程昱传》都把程昱、郭嘉的劝谏记在派遣刘备之后。《董昭传》另记曹操回答董昭说他已答应了刘备。"
+      "note": "《武帝纪》和《程昱传》都把程昱、郭嘉的劝谏记在派遣刘备之后。《董昭传》另记曹操回答董昭说他已答应了刘备。",
+      "noteRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "备之未东也，阴与董承等谋反，至下邳，遂杀徐州刺史车胄，举兵屯沛",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0006"
+        }
+      ]
     },
     {
       "id": "liu-bei-seat-caocao-200",
@@ -6283,7 +6498,7 @@
       "seat": "孙权",
       "where": "京口",
       "relatedStopId": "liu-bei-stop-jingkou-210",
-      "question": "刘备亲自上门来要荆州。扣下他，还是借给他？",
+      "question": "刘备亲自到京口，请求督领荆州。要不要把他扣下？",
       "voices": [
         {
           "who": "周瑜",
@@ -6327,7 +6542,7 @@
           ]
         }
       ],
-      "outcome": "孙权没有扣人。",
+      "outcome": "孙权没有扣留刘备。北方的曹操仍是大敌，孙权想多结交英杰，也担心仓促间难以制住刘备。",
       "noteRefs": [
         {
           "sourceId": "sgz54",
@@ -6335,6 +6550,21 @@
           "layer": "正文",
           "excerpt": "权以曹公在北方，当广揽英雄，又恐备难卒制，故不纳",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "鲁肃传",
+          "layer": "正文",
+          "excerpt": "曹公闻权以土地业备，方作书，落笔於地",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0005"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "裴注",
+          "citedWork": "山阳公载记",
+          "excerpt": "孙车骑长上短下，其难为下，吾不可以再见之",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0004"
         }
       ]
     },

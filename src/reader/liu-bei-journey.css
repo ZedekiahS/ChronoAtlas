@@ -31,6 +31,8 @@
 }
 .journey-bar {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   color: var(--journey-ink);
   gap: 9px;
   background: var(--atlas-paper);
@@ -65,7 +67,21 @@
 .journey-actions .journey-primary:hover:enabled { background: var(--journey-play-hover); }
 .journey-actions button:disabled, .journey-story button:disabled { opacity: .55; cursor: default; }
 .journey-bar svg, .journey-story svg { width: 16px; height: 16px; flex: none; }
-.journey-bar nav { display: grid; grid-template-columns: repeat(9, 1fr); padding-top: 2px; }
+.journey-bar nav {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(9, minmax(37px, 1fr));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--journey-border) transparent;
+  padding-top: 3px;
+}
+.journey-bar nav.journey-core { grid-template-columns: repeat(20, minmax(42px, 1fr)); }
+.journey-bar nav.journey-core button { flex-direction: column; gap: 0; font-size: 13px; white-space: nowrap; }
+.journey-bar nav small { font: 13px/1.3 Georgia, serif; font-variant-numeric: tabular-nums; }
+.journey-bar nav button:focus-visible { outline-offset: -2px; }
+.journey-actions .journey-branch { border-color: transparent; color: var(--journey-seal); }
 .journey-bar nav button {
   font-size: 14px;
   position: relative;
@@ -91,6 +107,12 @@
 .journey-sign text { font-family: var(--journey-song); stroke: none; }
 .journey-leg path { vector-effect: non-scaling-stroke; stroke-linecap: round; fill: none; }
 /* The flag replaces the coincident city name without changing its hit area. */
+#china-commandery-map:has([data-journey-stop="20"]) [data-place-id="xu"] text,
+#china-commandery-map:has([data-journey-stop="24"]) [data-place-id="ye"] text,
+#china-commandery-map:has([data-journey-stop="40"]) [data-place-id="gongan"] text,
+#china-commandery-map:has([data-journey-stop="41"]) [data-place-id="jingkou"] text,
+#china-commandery-map:has([data-journey-stop="50"], [data-journey-stop="58"]) [data-place-id="chengdu"] text,
+#china-commandery-map:has([data-journey-stop="65"]) [data-place-id="baidi"] text,
 #china-commandery-map:has([data-journey-stop="32"]) [data-place-id="xiangyang"] text,
 #china-commandery-map:has([data-journey-stop="36"]) [data-place-id="xiakou"] text { opacity: 0; }
 #china-commandery-map:has([data-journey-stop="39"]) .cmd[data-block-id="南郡"] {
@@ -104,6 +126,7 @@
 @keyframes show-arrival { from { opacity: 0; } }
 
 .journey-story { display: grid; gap: 18px; line-height: 1.8; }
+.journey-dateline span:last-child { flex: none; }
 .journey-dateline { font-size: 13px; color: var(--journey-dim); }
 .journey-dateline span:first-child { color: var(--journey-seal); font-weight: 600; }
 .journey-panel .journey-story header h2 {
@@ -167,10 +190,15 @@
   }
   .journey-story { width: 100%; max-width: 700px; margin-inline: auto; gap: 12px; }
 }
+@media (max-width: 880px) {
+  .journey-bar nav.journey-core { grid-template-columns: repeat(20, 53px); }
+}
 @media (max-width: 600px) {
   .journey-row h2 { font-size: 19px; gap: 5px; }
   .journey-row h2 span { font-size: 13px; }
-  .journey-actions { gap: 5px; }
+  .journey-actions { gap: 3px; }
+  .journey-actions svg { display: none; }
+  .journey-bar nav { scrollbar-width: none; }
   .journey-actions button { padding-inline: 7px; gap: 3px; font-size: 13px; }
   .journey-bar nav button { font-size: 13px; }
   .journey-bar { gap: 5px; }
@@ -179,7 +207,8 @@
   .journey-story p { font-size: 15px; }
   .journey-turn button { min-height: 39px; }
 }
-@media (max-width: 375px) {
-  .journey-actions svg { display: none; }
+@media (max-width: 396px) {
+  .journey-actions button { padding-inline: 4px; }
+  .journey-row { gap: 2px; }
   .journey-row h2 { font-size: 16px; }
 }
