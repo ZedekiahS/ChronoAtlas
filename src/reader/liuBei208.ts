@@ -117,6 +117,20 @@ export function answerAt(state: Progress, label: string): Progress {
   const { id } = scene(state);
   return { ...state, playing: false, answers: { ...state.answers, [id]: label } };
 }
+
+// The reader is considering a trip to Jingkou. Keep the last known position
+// until the historical outcome is revealed, regardless of the reader's choice.
+export function mapPosition(state: Progress) {
+  const { stop, waiting } = scene(state);
+  const beforeVisit = stop.seq === 41 && !state.atCourt && waiting;
+  const index = beforeVisit ? state.index - 1 : state.index;
+  const shown = itinerary(state.mode).stops[index];
+  return {
+    index, mode: state.mode, atCourt: state.atCourt,
+    flag: !state.atCourt && shown.place.point ? shown.seq : undefined,
+  };
+}
+
 // A manual next step is always available. Automatic playback stops to let the
 // reader choose or skip a decision and to offer the optional change of viewpoint.
 export function advance(state: Progress): Progress {
@@ -138,7 +152,7 @@ export function routeThrough(index: number, project: Project, mode: JourneyMode 
 
 // These are camera frames, never marker coordinates. Unlocated scenes show
 // the river corridor or commandery, without interpolating a site on the map.
-export function camera(state: Progress, project: Project) {
+export function camera(state: JourneyCursor & { atCourt: boolean }, project: Project) {
   const { place, seq } = itinerary(state.mode).stops[state.index];
   const chaisang = state.atCourt && seq === 36;
   const point = place.point;

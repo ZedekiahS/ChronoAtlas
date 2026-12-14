@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, LocateFixed, Pause, Play, Repeat2, X } from "lucide-react";
-import { advance, answerAt, begin, camera, citation, court, itinerary, routeThrough, scene, switchRoute, visit,
+import { advance, answerAt, begin, camera, citation, court, itinerary, mapPosition, routeThrough, scene, switchRoute, visit,
   type Progress, type Reference } from "./liuBei208";
 import { journeyYear, type JourneyCursor } from "./liuBeiItinerary";
 import { normalizeMapView } from "./navigation";
@@ -76,13 +76,12 @@ function fly(svg: SVGSVGElement, to: number[], commit: Props["onView"]) {
   };
 }
 
-function Route({ state, project }: { state: Progress; project: Props["project"] }) {
+function Route({ state, project }: { state: ReturnType<typeof mapPosition>; project: Props["project"] }) {
   const { stops, names } = itinerary(state.mode);
   const points = routeThrough(state.index, project, state.mode);
   const flagWidth = 26 + names[state.index].length * 16;
   // At Zhuo the neighboring city of Ji lies directly under a right-facing flag.
   const faceLeft = stops[state.index].seq === 3;
-  const current = points.find(p => p.index === state.index);
   return <g data-journey-stop={stops[state.index].seq}>
     {points.map(({ id, seq, xy: [x, y], index }, i) => {
       const prev = points[i - 1];
@@ -102,10 +101,10 @@ function Route({ state, project }: { state: Progress; project: Props["project"] 
         {!hidden && <g transform={`translate(${x} ${y})`}>
           <g className={line ? "journey-sign arrival" : "journey-sign"}>
             <circle r="4.5" stroke="#412b1a" strokeWidth="2" fill="#ffdf85" />
-            {current?.id === id && !state.atCourt && <>
+            {state.flag === seq && <>
               <circle r="10" fill="none" stroke="#ffe7a4" strokeWidth="2" />
               <path transform={faceLeft ? "scale(-1 1)" : undefined} d={`M0-6 V-48 H${flagWidth} L${flagWidth - 7}-35 L${flagWidth}-22 H0`} fill="#8e3020" stroke="#ffebba" strokeWidth="1.6" />
-              <text x={(faceLeft ? -1 : 1) * (flagWidth / 2 - 4)} y="-30" textAnchor="middle" fill="#fff6d8" fontSize="15" fontWeight="bold">{names[index]}</text>
+              <text data-journey-flag={seq} x={(faceLeft ? -1 : 1) * (flagWidth / 2 - 4)} y="-30" textAnchor="middle" fill="#fff6d8" fontSize="15" fontWeight="bold">{names[index]}</text>
             </>}
           </g>
         </g>}
@@ -117,7 +116,7 @@ function Route({ state, project }: { state: Progress; project: Props["project"] 
 const coreHeadings = [
   "马商相助", "刺客不忍下手", "徐州来迎", "席间论英雄", "投奔袁绍",
   "荆州北门", "三顾茅庐", "十万人同行", "请命东行", "联军破曹",
-  "立营油江口", "地少人多", "宾主相会", "庞统献三计", "城破之后",
+  "立营油江口", "地少人多", "宾主相会", "庞统献三计", "刘璋出降",
   "争夺汉中", "登坛称王", "群臣劝进", "夷陵兵败", "永安托孤",
 ];
 const coreNotes: Record<number, string> = {
@@ -145,6 +144,7 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
   const { index, mode, atCourt, playing, focus } = state;
   const { stops, names } = itinerary(mode);
   const { stop, id, decision, answer, waiting, seat, perspective } = scene(state);
+  const position = mapPosition(state);
   const last = index === stops.length - 1;
   const core = mode === "core";
   const chaisang = perspective?.id === court.id;
@@ -174,8 +174,8 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
 
   useLayoutEffect(() => {
     if (!layer?.ownerSVGElement || inspecting) return;
-    return fly(layer.ownerSVGElement, camera(state, project), onView);
-  }, [layer, mode, index, atCourt, focus, inspecting, project, onView]);
+    return fly(layer.ownerSVGElement, camera(position, project), onView);
+  }, [layer, mode, position.index, atCourt, focus, inspecting, project, onView]);
   useEffect(() => {
     if (!panel || inspecting) return;
     panel.scrollTop = 0;
@@ -204,7 +204,7 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
     move(visit(state, to, seat));
     if (bar.current && bar.current.getBoundingClientRect().top < 0) bar.current.scrollIntoView({ block: "start" });
   }
-  const name = perspective?.where ?? names[index];
+  const name = perspective?.where ?? names[position.index];
   const author = perspective?.author ?? "刘备";
   const historical = decision?.options.find(option => option.chosen);
   const sameAdvisor = decision && decision.options.every(option => option.advocates === decision.options[0].advocates);
@@ -234,7 +234,7 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
       </nav>
     </div>
 
-    {layer && createPortal(<Route state={state} project={project} />, layer)}
+    {layer && createPortal(<Route state={position} project={project} />, layer)}
     {panel && !inspecting && createPortal(<article className="journey-story" key={id}>
       <header aria-live="polite">
         <div className="journey-dateline"><span>{chaisang ? court.timeLabel : atCourt ? journeyYear(state) + " 年" : stop.timeLabel}</span>
@@ -285,7 +285,7 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
         {!atCourt && <><p>{stop.timeBasis}</p>{stop.timeRef && <Evidence refs={[stop.timeRef]} />}</>}
       </details>}
       <footer>
-        <strong>{chaisang ? "柴桑 · 今江西九江西南" : [stop.place.adminThen, stop.place.modern].filter(Boolean).join(" · ")}</strong>
+        <strong>{position.index !== index && "目的地 · 京口 · "}{chaisang ? "柴桑 · 今江西九江西南" : [stop.place.adminThen, stop.place.modern].filter(Boolean).join(" · ")}</strong>
         {chaisang ? <p>出使的是诸葛亮。图上只保留刘备走过的站点。</p>
           : atCourt ? <p>这里只切换叙述视角，地图仍显示刘备的行迹。</p>
           : note ? <p>{note}</p> : stop.place.point?.source === "approx" && <p>旗帜标示大致位置。</p>}

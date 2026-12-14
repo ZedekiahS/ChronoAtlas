@@ -5051,6 +5051,18 @@ const compassRose = <svg className="cmd-compass" aria-hidden="true" viewBox="-36
   <circle r="2.5" fill="#173e44" />
 </svg>;
 
+function JourneyLegendToggle() {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <button type="button" className="journey-legend-toggle" aria-expanded={expanded}
+      onClick={() => setExpanded(open => !open)}>
+      <Layers size={15} aria-hidden="true" />
+      {expanded ? "收起图例" : "展开图例"}
+      <ChevronRight size={14} aria-hidden="true" />
+    </button>
+  );
+}
+
 function ChinaCommanderyPuzzleMap({
   atlas,
   journeyLayer,
@@ -5641,6 +5653,7 @@ function ChinaCommanderyPuzzleMap({
         <button type="button" aria-pressed={layers.places} title="都城、治所；放大后显示城邑与关隘" onClick={() => toggleLayer("places")}><Castle size={16} />城市</button>
       </div>
       <div className="cmd-legend" role="group" aria-label={colorMode === "province" ? "州属分布" : "势力范围"}>
+        {journeyLayer && <JourneyLegendToggle />}
         {showChanges && <div className="map-year-change-key" aria-label="年度变化图例">
           <span className="handover">当地有据易手</span>
           {comparisonMode === "all" && <><span className="inferred">推定归属变化</span><span className="basis">依据或状态变化</span></>}

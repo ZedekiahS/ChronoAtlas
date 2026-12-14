@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { advance, answerAt, begin, camera, citation, coreNames, coreStops, court, names, routeThrough, scene,
-  stops, switchRoute, visit } from "../src/reader/liuBei208.ts";
+  mapPosition, stops, switchRoute, visit } from "../src/reader/liuBei208.ts";
 import { coreYears, journeyQuery, journeyYear, readJourney } from "../src/reader/liuBeiItinerary.ts";
 import { DEFAULT_MAP_VIEW, normalizeMapView, readChinaMapLocation } from "../src/reader/navigation.ts";
 
@@ -62,6 +62,55 @@ test("automatic playback pauses for seven choices, four optional perspectives an
   assert.equal(advance({ ...state, playing: true }).playing, false);
   assert.equal(advance(state).index, 19);
   assert.equal(Object.keys(state.answers).length, 7);
+});
+
+test("Xiangyang distinguishes the earlier council and both routes defer Cao Cao's pursuit until the outcome", () => {
+  const xiangyang = scene(begin("208", 1)).decision;
+  const earlier = xiangyang.options[0].sourceRefs.find(ref => ref.citedWork === "汉魏春秋");
+  assert.match(earlier.excerpt, /^遣忠去，乃呼部曲议/);
+  assert.match(xiangyang.note, /南撤之前/);
+  for (const state of [begin("core", 7), begin("208", 2)]) {
+    const { stop, decision, waiting } = scene(state);
+    assert.ok(waiting);
+    assert.match(stop.situation, /刘琮向曹操投降/);
+    assert.ok(stop.sourceRefs.some(ref => ref.excerpt.includes("刘琮乞降")));
+    assert.doesNotMatch(stop.situation + decision.question, /五千|精骑|在后面追|急追|长坂/);
+    assert.match(decision.outcome, /五千精骑.*长坂/);
+    assert.ok(decision.outcomeRefs.some(ref => ref.excerpt.includes("江陵有军实")));
+  }
+});
+
+test("the Jingkou decision stays in 210 at Gong'an until either answer or the reveal", () => {
+  const state = begin("core", 11);
+  const pending = mapPosition(state);
+  const end = position => routeThrough(position.index, project, position.mode).at(-1).seq;
+  assert.equal(journeyYear(state), 210);
+  assert.equal(scene(state).stop.seq, 41);
+  assert.equal(end(pending), 40);
+  assert.equal(pending.flag, 40);
+  assert.deepEqual(camera(pending, project), camera(begin("core", 10), project));
+  for (const label of ["去", "不去", "skip"]) {
+    const answered = answerAt(state, label);
+    const position = mapPosition(answered);
+    assert.equal(position.flag, 41);
+    assert.equal(end(position), 41);
+    assert.deepEqual(camera(position, project), camera(state, project));
+    assert.equal(mapPosition(visit(advance(answered), 11)).flag, 41);
+    assert.equal(journeyYear(answered), 210);
+  }
+});
+
+test("alternate viewpoints release the map's city labels without extending Liu Bei's trail", () => {
+  for (const [index, seq] of [[3, 20], [6, 30], [8, 36], [11, 41]]) {
+    const state = begin("core", index);
+    const main = scene(state).waiting ? answerAt(state, "skip") : state;
+    const other = visit(main, index, true);
+    assert.equal(mapPosition(main).flag, seq);
+    assert.equal(mapPosition(other).flag, undefined);
+    assert.equal(mapPosition(other).index, index);
+    assert.equal(mapPosition(visit(other, index)).flag, seq);
+  }
+  assert.equal(mapPosition(visit(begin(), 5, true)).flag, undefined);
 });
 
 test("the two sides at Jingkou have independent answers and historical evidence", () => {

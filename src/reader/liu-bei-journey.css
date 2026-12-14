@@ -107,14 +107,14 @@
 .journey-sign text { font-family: var(--journey-song); stroke: none; }
 .journey-leg path { vector-effect: non-scaling-stroke; stroke-linecap: round; fill: none; }
 /* The flag replaces the coincident city name without changing its hit area. */
-#china-commandery-map:has([data-journey-stop="20"]) [data-place-id="xu"] text,
-#china-commandery-map:has([data-journey-stop="24"]) [data-place-id="ye"] text,
-#china-commandery-map:has([data-journey-stop="40"]) [data-place-id="gongan"] text,
-#china-commandery-map:has([data-journey-stop="41"]) [data-place-id="jingkou"] text,
-#china-commandery-map:has([data-journey-stop="50"], [data-journey-stop="58"]) [data-place-id="chengdu"] text,
-#china-commandery-map:has([data-journey-stop="65"]) [data-place-id="baidi"] text,
-#china-commandery-map:has([data-journey-stop="32"]) [data-place-id="xiangyang"] text,
-#china-commandery-map:has([data-journey-stop="36"]) [data-place-id="xiakou"] text { opacity: 0; }
+#china-commandery-map:has([data-journey-flag="20"]) [data-place-id="xu"] text,
+#china-commandery-map:has([data-journey-flag="24"]) [data-place-id="ye"] text,
+#china-commandery-map:has([data-journey-flag="40"]) [data-place-id="gongan"] text,
+#china-commandery-map:has([data-journey-flag="41"]) [data-place-id="jingkou"] text,
+#china-commandery-map:has([data-journey-flag="50"], [data-journey-flag="58"]) [data-place-id="chengdu"] text,
+#china-commandery-map:has([data-journey-flag="65"]) [data-place-id="baidi"] text,
+#china-commandery-map:has([data-journey-flag="32"]) [data-place-id="xiangyang"] text,
+#china-commandery-map:has([data-journey-flag="36"]) [data-place-id="xiakou"] text { opacity: 0; }
 #china-commandery-map:has([data-journey-stop="39"]) .cmd[data-block-id="南郡"] {
   stroke: #ffe29c; stroke-width: 2.5px; stroke-opacity: 1;
 }
@@ -181,6 +181,7 @@
 .journey-story footer { color: var(--journey-dim); font-size: 14px; }
 .journey-story footer p { margin: 4px 0; color: inherit; font-size: 14px; }
 
+.cmd-legend .journey-legend-toggle { display: none; }
 @media (max-width: 1180px) {
   .app-shell[data-page="china"][data-presentation-mode]:has(.journey-bar) .map-stage {
     height: clamp(315px, 46dvh, 480px); min-height: 0; flex: none;
@@ -189,6 +190,35 @@
     height: auto; overflow: visible; padding-block: 14px 36px;
   }
   .journey-story { width: 100%; max-width: 700px; margin-inline: auto; gap: 12px; }
+
+  /* Reserve the whole map for the journey. Expanding the legend pushes
+     the story down instead of covering the flag and the current route. */
+  .app-shell[data-page="china"][data-presentation-mode="collector"]:has(.journey-bar) {
+    & .map-stage { height: auto; grid-template-columns: minmax(0, 1fr); }
+    & .map-frame.map-mode-commandery { min-height: 0; padding: 0; }
+    & .commandery-puzzle-svg { height: clamp(310px, 42dvh, 438px); }
+    & .cmd-legend {
+      position: static;
+      max-width: none;
+      background: var(--han-panel-raised);
+      border-top: 1px solid var(--journey-line);
+      padding: 2px 8px;
+    }
+    & .cmd-legend .journey-legend-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      color: var(--journey-ink);
+      font-size: 14px;
+    }
+    & .journey-legend-toggle svg:last-child { transform: rotate(90deg); }
+    & .journey-legend-toggle[aria-expanded="true"] svg:last-child { transform: rotate(-90deg); }
+    & .journey-legend-toggle[aria-expanded="false"] ~ * { display: none; }
+    & .cmd-legend .map-state-keys { flex-wrap: nowrap; overflow-x: auto; }
+    & .cmd-legend .map-state-keys > * { flex: none; white-space: nowrap; }
+  }
 }
 @media (max-width: 880px) {
   .journey-bar nav.journey-core { grid-template-columns: repeat(20, 53px); }
