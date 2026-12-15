@@ -183,6 +183,10 @@
 
 .cmd-legend .journey-legend-toggle { display: none; }
 @media (max-width: 1180px) {
+  /* Keep the story next to the map by giving the last row any spare height. */
+  .app-shell[data-page="china"]:has(.journey-bar) {
+    grid-template-rows: auto auto 1fr;
+  }
   .app-shell[data-page="china"][data-presentation-mode]:has(.journey-bar) .map-stage {
     height: clamp(315px, 46dvh, 480px); min-height: 0; flex: none;
   }
@@ -194,6 +198,7 @@
   /* Reserve the whole map for the journey. Expanding the legend pushes
      the story down instead of covering the flag and the current route. */
   .app-shell[data-page="china"][data-presentation-mode="collector"]:has(.journey-bar) {
+    & > .map-workspace { min-height: auto; }
     & .map-stage { height: auto; grid-template-columns: minmax(0, 1fr); }
     & .map-frame.map-mode-commandery { min-height: 0; padding: 0; }
     & .commandery-puzzle-svg { height: clamp(310px, 42dvh, 438px); }
