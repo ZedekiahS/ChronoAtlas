@@ -1,0 +1,100 @@
+/* Keep the dated plate visible behind the register and its open biography. */
+.app-shell[data-page="people"][data-presentation-mode="collector"] {
+  background: var(--collector-canvas);
+
+  & > :is(.map-workspace, .detail-panel) {
+    --note-ink: color-mix(in srgb, var(--collector-muted) 60%, var(--collector-text));
+    color: var(--collector-text);
+    background: color-mix(in srgb, var(--collector-canvas) 72%, transparent);
+    border-color: var(--collector-line);
+    scrollbar-color: var(--collector-line) var(--collector-canvas);
+  }
+
+  & :is(.person-index-card, .person-index-search-panel,
+        .context-scope-bar, .empty-state, .person-detail-section, .person-annual-panel,
+        .person-stats div, .person-life-event, .person-event-item, .relationship-item,
+        .source-mention-card, .evidence-field) {
+    border-color: var(--collector-line);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--collector-surface) 90%, transparent);
+    color: var(--collector-text);
+  }
+  & :is(.person-index-summary, .region-detail) {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--collector-line);
+    padding-inline: 0;
+    padding-bottom: 16px;
+  }
+  & :is(.person-index-summary h2, .detail-panel h2) {
+    color: var(--collector-foil-bright);
+    font: 500 32px/1.3 "STXingkai", "KaiTi", var(--atlas-type);
+    letter-spacing: .08em;
+  }
+  & .person-index-metrics div {
+    background: transparent;
+    border: 0;
+    border-left: 1px solid var(--collector-line);
+    border-radius: 0;
+  }
+  & .person-index-metrics strong { color: var(--collector-foil-bright); font-family: Georgia, serif; }
+  & :is(.person-index-metrics span, .region-toolbar span, .person-index-life,
+        .person-index-name small, .person-period-relevance, .person-stats span,
+        .person-event-item small, .person-event-context-label, .life-event-excerpt > span,
+        .relationship-item small, .relationship-counterpart-meta, .evidence-field span) {
+    color: var(--note-ink);
+  }
+  & :is(.person-index-name strong, .person-card-header h4, .source-mention-card blockquote) {
+    font-family: var(--atlas-type);
+    color: var(--collector-foil-bright);
+  }
+  & :is(.person-index-search-panel input, .context-scope-bar strong, .person-index-summary-text,
+        .detail-summary, .person-card p, .person-card strong, .relationship-summary,
+        .source-excerpt blockquote) { color: var(--collector-text); }
+  & .person-index-search-panel input::placeholder { color: var(--note-ink); }
+  & :is(.kicker, .detail-eyebrow > *, .person-annual-row > span, .person-card-header span,
+        .person-event-heading span, .relation-heading span, .relationship-title span,
+        .person-event-item > span:first-child, .source-mention-head span, .life-event-year span,
+        .source-title-link, .source-excerpt summary),
+  & .source-title-link::after { color: var(--collector-foil); }
+
+  & :is(.region-toolbar button, .person-filter-button, .person-index-search-panel button,
+        .context-scope-bar button, .person-index-polity, .person-card-actions button,
+        .person-meta span, .source-list.compact > *, .evidence-chip-list > *) {
+    border-color: var(--collector-line);
+    border-radius: 3px;
+    color: var(--collector-foil-bright);
+    background: var(--collector-surface-deep);
+  }
+  & :is(.person-filter-button small, .person-index-card-stats span, .person-annual-source-label,
+        .source-mention-tags span, .life-event-year small, .life-event-meta > *) {
+    color: var(--note-ink);
+    background: var(--collector-surface-raised);
+    border-radius: 2px;
+  }
+  & .person-annual-row {
+    color: var(--collector-text);
+    border: 0;
+    border-bottom: 1px solid var(--collector-line);
+    background: transparent;
+    border-radius: 0;
+  }
+  & .person-annual-row.inferred { background: var(--collector-surface-deep); }
+  & :is(.person-annual-row.unknown, .person-event-item.context) { opacity: .9; }
+  & :is(.person-index-card, .person-filter-button, .region-toolbar button, .person-card-actions button,
+        .context-scope-bar button, .person-life-event.clickable, .person-event-item, .relationship-item):hover,
+  & :is(.person-index-search-panel:focus-within, .person-life-event.selected, .person-event-item.selected) {
+    border-color: var(--collector-foil);
+    background: var(--collector-surface-raised);
+  }
+  & .person-filter-button.selected {
+    border-color: var(--collector-foil);
+    background: color-mix(in srgb, var(--collector-mark) 80%, var(--collector-canvas));
+    color: #fff4d9;
+  }
+  & .person-index-card.selected {
+    border-color: var(--collector-foil);
+    box-shadow: inset 4px 0 var(--collector-mark);
+    background: var(--collector-surface-raised);
+  }
+}

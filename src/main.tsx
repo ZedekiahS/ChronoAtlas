@@ -73,6 +73,9 @@ import "./reader/atlas-shell.css";
 import "./reader/atlas-maps.css";
 import "./reader/commandery-atlas.css";
 import "./reader/atlas-library.css";
+import "./reader/collector.css";
+import "./reader/collector-rome.css";
+import "./reader/collector-people.css";
 
 // The overview keeps the clickable outlines and dates, not the two annual atlases.
 const mapPlaybackRange = timelineRange(chinaMapTimelinePeriods);
@@ -10196,11 +10199,13 @@ function App() {
     (page === "home" || page === "world" || page === "governance" || page === "compare" || page === "coverage") && presentationMode === "collector"
       ? worldUnityTheme
       : entityHistoricalTheme;
-  const chinaArchiveEra = year < 190
+  // The topic has its own year rail, independent of the open map.
+  const archiveYear = presentationMode === "collector" && page === "home" && !allPeriodsOpen ? focusEntryYear : year;
+  const chinaArchiveEra = archiveYear < 190
     ? "late-han"
-    : year < 220
+    : archiveYear < 220
       ? "warlords"
-      : year < 263
+      : archiveYear < 263
         ? "three-kingdoms"
         : "jin-unification";
   const chinaArchiveEraLabel = locale === "zh"
@@ -10502,6 +10507,8 @@ function App() {
     >
       <AtlasHeader zh={locale === "zh"} home={page === "home" && allPeriodsOpen} topic={page === "home" && !allPeriodsOpen}
         collector={presentationMode === "collector"}
+        editionLabel={page === "china" || (page === "home" && !allPeriodsOpen)
+          ? chinaArchiveEraLabel : locale === "zh" ? shellHistoricalTheme.labelZh : shellHistoricalTheme.labelEn}
         onHome={() => openHome(true)} onTopic={() => openHome(false)}
         onStyle={() => setPresentationMode(presentationMode === "simple" ? "collector" : "simple")}
         onLanguage={() => setLocale(locale === "zh" ? "en" : "zh")}

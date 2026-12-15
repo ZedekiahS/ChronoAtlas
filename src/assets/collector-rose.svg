@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -64 128 128" fill="none" stroke="#e6bf78">
+  <defs>
+    <g id="point" stroke-width="1.2">
+      <path fill="#fae09b" d="M0-60 8-8 0 0Z"/>
+      <path fill="#403523" d="M0-60-8-8 0 0Z"/>
+    </g>
+    <g id="quarter">
+      <use href="#point" transform="rotate(45) scale(.72)"/>
+      <path d="M-18-44 0 0 18-44M-28-28 28 28" opacity=".65"/>
+    </g>
+  </defs>
+  <circle r="50" stroke-width=".7"/>
+  <circle r="47" stroke-dasharray="1.1 5.052" stroke-width="4"/>
+  <circle r="43" stroke-width="1.3"/>
+  <circle r="37" stroke-width=".7"/>
+  <use href="#quarter"/>
+  <use href="#quarter" transform="rotate(90)"/>
+  <use href="#quarter" transform="rotate(180)"/>
+  <use href="#quarter" transform="rotate(270)"/>
+  <use href="#point"/>
+  <use href="#point" transform="rotate(90)"/>
+  <use href="#point" transform="rotate(180)"/>
+  <use href="#point" transform="rotate(270)"/>
+  <circle r="10" stroke-width="2" fill="#251e1b"/>
+  <circle r="6" fill="#a84430"/>
+</svg>

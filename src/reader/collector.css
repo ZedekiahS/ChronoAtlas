@@ -1,0 +1,408 @@
+/* The collector edition uses the same navigation and map geometry. */
+.app-shell[data-presentation-mode="collector"] {
+  --atlas-paper: #151719;
+  --atlas-ink: #f6e6c4;
+  --atlas-accent: #efbd72;
+  --atlas-rule: #62513a;
+  --atlas-muted: #d1c3a9;
+  --gilt: #e3bf7f;
+  --seal: #943828;
+  --brush: "STXingkai", "STKaiti", KaiTi, "Kaiti SC", var(--atlas-type);
+  --binding: #131a21;
+  &[data-history-theme="han-cinnabar"], &:has(.period-focus) { --binding: #1e1816; }
+  &[data-page="rome"] { --binding: #271925; --seal: #762940; }
+
+  & > .atlas-header {
+    color: #f4e3c1;
+    background: linear-gradient(90deg, var(--binding), transparent 130%),
+      url("../assets/han-lacquer-texture.webp") center / cover, var(--binding);
+    border-color: #9e7a43;
+    box-shadow: inset 0 -3px #100e0a, inset 0 -4px #a8834459;
+  }
+  & .atlas-brand {
+    color: #f2d396;
+    font-size: 23px;
+    letter-spacing: -.4px;
+    & > span {
+      border-radius: 3px;
+      background: var(--seal);
+      color: #ffe5ae;
+      box-shadow: inset 0 0 0 2px var(--seal), inset 0 0 0 3px #e0ab77, 0 0 0 1px #a65b40;
+    }
+    & b { display: grid; text-align: left; gap: 5px; }
+    & small {
+      font: 500 12px/1.15 var(--atlas-type);
+      letter-spacing: .14em;
+      color: var(--gilt);
+      width: 0;
+      min-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+  & .atlas-nav > button, & .atlas-nav-item > button {
+    font-family: var(--atlas-type);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  & .atlas-nav button:is([data-active="true"], [aria-current])::after {
+    height: 9px;
+    bottom: 0;
+    background: linear-gradient(to right, transparent, #dba651 30% 70%, transparent);
+    clip-path: polygon(0 42%, 42% 42%, 50% 0, 58% 42%, 100% 42%, 100% 58%, 58% 58%, 50% 100%, 42% 58%, 0 58%);
+  }
+  & .atlas-header .atlas-edition {
+    gap: 8px;
+    color: #ded0b4;
+    font: 600 14px var(--atlas-type);
+    & b {
+      padding: 4px 7px;
+      color: #ffe5ae;
+      border: 1px solid #c88c56;
+      background: var(--seal);
+      border-radius: 2px;
+    }
+    & svg { width: 14px; color: var(--gilt); }
+    &:hover { color: #fff3da; }
+  }
+  & .atlas-subnav { border-top-color: var(--gilt); background: var(--binding); }
+  & :is(.atlas-header,.world-home,.period-focus) :focus-visible { outline: 2px solid #ffcf79; outline-offset: 3px; }
+  @media (max-width: 1390px) {
+    & .atlas-mast { gap: 24px; }
+    & .atlas-nav { gap: 16px; }
+    & .atlas-nav > button, & .atlas-nav-item > button { font-size: 15px; }
+  }
+  @media (min-width: 661px) {
+    & .atlas-header .atlas-edition span { display: block; }
+  }
+  @media (max-width: 660px) {
+    & .atlas-mast { gap: 6px; }
+    & .atlas-brand { font-size: 19px; gap: 7px; }
+    & .atlas-brand small { font-size: 11px; letter-spacing: 0; }
+    & .atlas-header .atlas-edition { gap: 3px; font-size: 13px; }
+    & .atlas-header .atlas-edition b { padding: 4px 5px; }
+    & .atlas-header .atlas-edition svg { display: none; }
+    & .atlas-preferences { gap: 8px; }
+  }
+  @media (max-width: 395px) {
+    & .atlas-brand { font-size: 17px; }
+    & .atlas-brand > span { display: none; }
+  }
+  @media (max-width: 480px) {
+    & .atlas-header:lang(en) .atlas-brand small { display: none; }
+    & .atlas-header:lang(en) .atlas-quick-switch { font-size: 11px; }
+    & .world-home:lang(en) .atlas-milestones b { white-space: normal; max-width: 4ch; }
+    & .world-home:lang(en) .atlas-milestones { height: 47px; }
+  }
+  @media (max-width: 346px) {
+    & .atlas-header:lang(en) .atlas-mast { width: calc(100% - 16px); }
+    & .atlas-header:lang(en) .atlas-preferences { gap: 4px; }
+    & .atlas-header:lang(en) .atlas-brand { font-size: 15px; }
+  }
+}
+
+/* A gilded plate over the same projected world and clickable outlines. */
+.app-shell[data-page="home"][data-presentation-mode="collector"] {
+  & :is(.world-home, .period-focus) {
+    background: linear-gradient(#11161af0, #11161ad9), url("../assets/han-lacquer-texture.webp") center / cover;
+  }
+  & .world-banner {
+    background: radial-gradient(ellipse at 66% 45%, #21343d, #111d26 64%, #0c1117);
+  }
+  & .world-banner::before {
+    mix-blend-mode: screen;
+    background-size: 100% 100%;
+    opacity: .8;
+  }
+  & .world-intro { text-shadow: 0 2px 6px #0a1016; }
+  & .world-dates, & .atlas-era { color: var(--gilt); }
+  & .world-intro h2, & .period-focus-entry h2 {
+    color: #fce2a2;
+    text-shadow: 0 2px 1px #573e22, 0 4px 15px #050607ad;
+    letter-spacing: .055em;
+  }
+  & .world-home:lang(zh) .world-intro h2::after, & .period-focus-entry h2 span {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    vertical-align: middle;
+    font: 500 clamp(14px, 1.32vw, 22px)/1.16 KaiTi, var(--atlas-type);
+    background: #963323;
+    border: 1px solid #e99b67;
+    box-shadow: inset 0 0 0 2px #862c1d, inset 0 0 0 3px #f3c0829c;
+    border-radius: 3px;
+    text-shadow: none;
+    letter-spacing: .1em;
+    padding: 6px 3px;
+    color: #ffeac3;
+    transform: rotate(4deg);
+  }
+  & .world-home:lang(zh) .world-intro h2::after { content: "寰宇"; margin-left: .5em; }
+  & .world-chapter span { background: #10171ebf; border-radius: 1px; }
+  & .world-intro p, & .period-focus-entry p { color: #f0e5cc; font-family: var(--atlas-type); }
+  & .world-actions button:first-child, & .atlas-entrances .atlas-primary {
+    color: #fff0cc;
+    background: linear-gradient(115deg,#a53d28,#752618);
+    border: 1px solid #d99f62;
+    box-shadow: inset 0 0 0 2px #832d20, inset 0 0 0 3px #e7b47963, 0 3px 10px #0004;
+    border-radius: 3px;
+    letter-spacing: .055em;
+    font-family: var(--atlas-type);
+    &:hover { background: #ad472d; }
+  }
+  & .world-plate::before {
+    content: "";
+    width: 12%;
+    aspect-ratio: 1;
+    background: url("../assets/collector-rose.svg") center / contain no-repeat;
+    position: absolute;
+    left: -1%;
+    bottom: 0;
+    pointer-events: none;
+  }
+  & :is(.world-plate, .period-focus-map) .overview-base-map {
+    & .sphere { fill: #10232b; stroke: #e9c988; stroke-width: 1.8; }
+    & .country { fill: #b49865; stroke: #b49865; stroke-width: .66; }
+    & .graticule { stroke: #c4b69077; stroke-width: .65; }
+  }
+  & .world-plate .overview-base-map { filter: drop-shadow(0 6px 13px #07090cb3); }
+  & .world-plate::after {
+    background: url("../assets/han-lacquer-texture.webp") center / cover;
+    mix-blend-mode: soft-light;
+    opacity: .77;
+  }
+  & .world-plate .world-pin {
+    border-radius: 2px;
+    font-family: var(--atlas-type);
+    border: 1px solid #ffdd97;
+    box-shadow: 0 2px 7px #0008, inset 0 0 0 2px #0003;
+  }
+  & .world-pin::after { background: #ffdb96; box-shadow: 0 0 2px #040609; }
+  & .world-map-hint { color: #ebd8b3; font-family: var(--atlas-type); }
+  & :is(.world-ruler, .atlas-rail-band) {
+    background: linear-gradient(90deg, #171617e6, #25211ed6, #171617e6), url("../assets/han-lacquer-texture.webp") center / cover;
+    border-color: #886938;
+    box-shadow: inset 0 3px #13110f, inset 0 4px #70583685, inset 0 -3px #13110f, inset 0 -4px #70583685;
+  }
+  & .atlas-rail-date button { border-color: #a68550; color: var(--gilt); }
+  & .atlas-ruler-progress { background: linear-gradient(90deg, #ab452b, #f1be71); }
+  & .atlas-ruler input::-webkit-slider-thumb {
+    border-radius: 1px; border: 2px solid #402116;
+    background: #db8c40; box-shadow: 0 0 0 1px #f0c886, inset 0 0 0 3px #9d3920;
+    transform: rotate(45deg) scale(.8);
+  }
+  & :is(.world-desk h2, .atlas-section-title h2, .world-notes h2) { color: #f4d398; }
+  & .world-rows button[aria-pressed="true"] span::before {
+    content: ""; width: 6px; height: 6px; display: inline-block;
+    transform: rotate(45deg); background: #c35938; margin: 0 8px 2px 0;
+  }
+  & .world-topic, & .atlas-covers .atlas-cover, & .period-focus-map {
+    border-radius: 2px;
+    outline: 1px solid #b5945f;
+    outline-offset: -1px;
+    box-shadow: inset 0 0 0 4px #0d101180, inset 0 0 0 5px #e8b97099;
+  }
+  & .world-home .world-topic {
+    color: #ffe2aa;
+    background: linear-gradient(90deg, #100e0bf2, #17120d9c 35%, transparent 76%),
+      url("../assets/archive-yellow-turban-v2.webp") center 60% / cover;
+    & span { color: #f4d9a6; }
+  }
+  & .world-topic:hover, & .atlas-covers .atlas-cover:hover { outline-color: #ffe8a9; }
+  & .world-selector, & .world-snapshots button { border-radius: 2px; }
+  & .world-selector select { background: var(--atlas-paper); color: var(--atlas-ink); }
+
+  /* Rebind the frontispiece when the reader crosses a period boundary. */
+  &[data-archive-era="warlords"] {
+    --scene-plate: url("../assets/archive-warlords-v1.webp");
+    --panorama: url("../assets/yangtze-fleet.webp");
+    --wash: #bd8956;
+  }
+  &[data-archive-era="three-kingdoms"] {
+    --panorama: url("../assets/han-three-kingdoms-archive-bg-v1.webp");
+  }
+  &[data-archive-era="jin-unification"] {
+    --panorama: url("../assets/archive-jin-unification-v1.webp");
+    --binding: #111d1c;
+  }
+  & .atlas-panorama {
+    background: var(--binding);
+    isolation: isolate;
+  }
+  & .atlas-panorama::before, & .atlas-panorama::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+  & .atlas-panorama::before {
+    background: var(--panorama) center 55% / cover no-repeat var(--wash, transparent);
+    background-blend-mode: multiply;
+    mask-image: linear-gradient(90deg, transparent, #0003 30%, black 65%);
+  }
+  & .atlas-panorama::after {
+    background: linear-gradient(90deg, #0d0c0aed 0%, #110f0ac7 30%, #16131000 65%),
+      linear-gradient(#140b054d, transparent 40%, #09070980), var(--scene-plate, none) left 56% / cover;
+    background-blend-mode: normal, normal, soft-light;
+    mask-image: linear-gradient(90deg, #000a, #0008 22%, transparent 68%);
+  }
+  & .period-focus-entry { text-shadow: 0 2px 5px #110b05; }
+  & .atlas-entrances button:not(.atlas-primary), & .period-focus-pin {
+    background: #181716db;
+    color: #ffe4b0;
+    border: 1px solid #b48b52;
+    border-radius: 2px;
+    font-family: var(--atlas-type);
+    &:hover { background: #473524; }
+  }
+  & .period-focus .atlas-year-story { color: #f5d494; }
+  & .period-focus .atlas-year-story:hover { color: #fff3d9; }
+  & .period-focus-map { background: #10232b; }
+  & .atlas-cover::after {
+    background: linear-gradient(0deg, #100b08ed, #180f0c57 42%, transparent 75%);
+    box-shadow: inset 0 0 0 4px #1009068a, inset 0 0 0 5px #ffe6a887;
+  }
+  & .atlas-cover strong { color: #ffe8b8; font: 500 clamp(23px, 2.15vw, 35px)/1.24 var(--brush); }
+  & .atlas-cover-year { color: #ffe5b8; }
+  @media (max-width: 860px) {
+    & .world-banner::before { background-size: cover; opacity: .52; }
+    & .atlas-panorama::before { background-position: 72% center; mask-image: linear-gradient(90deg, #0001, #0004 50%, black); }
+  }
+  @media (max-width: 590px) {
+    & .world-home:lang(zh) .world-intro h2::after, & .period-focus-entry h2 span { font-size: 12px; padding: 4px 2px; }
+    & .world-banner { background-color: #0e1922; }
+    & .world-plate::before { width: 14%; bottom: -4%; }
+    & .atlas-cover strong { font: bold 19px/1.3 var(--atlas-type); letter-spacing: 0; }
+    & .atlas-cover-year { font-size: 13px; }
+    & .atlas-cover svg { right: 10px; bottom: 16px; width: 14px; }
+    & .period-focus .atlas-year-story { background: #16110ed9; }
+  }
+  @media (max-width: 560px) {
+    & .atlas-panorama::before {
+      background-position: 85% bottom;
+      background-size: auto 64%;
+      mask-image: linear-gradient(transparent 36%, black 74%);
+    }
+    & .atlas-panorama::after { mask-image: linear-gradient(#0008 10%, transparent 75%); }
+  }
+}
+
+/* Leave every geographical layer, selection and faction swatch untouched. */
+.app-shell[data-page="china"][data-presentation-mode="collector"][data-history-theme="han-cinnabar"] {
+  --han-line: #71542f;
+  --han-gold: #ebc685;
+  --han-gold-muted: #c8ac7d;
+  --han-paper: #f3e7d2;
+  --atlas-paper: #191410;
+  & > .map-workspace {
+    background: linear-gradient(#110d09a8, #110d09de 340px);
+  }
+  & > .detail-panel {
+    background: linear-gradient(#19140ed9, #120f0ced 48%);
+    border-color: #87633c;
+    box-shadow: inset 4px 0 #100e0ba6, inset 5px 0 #ab814547;
+  }
+  & .region-toolbar .china-region-copy > span { color: #f29a70; }
+  & .china-region-copy strong, & .journey-row h2 {
+    font: 500 27px/1.15 var(--brush);
+    color: #ffe3a3;
+  }
+  & .map-mode-button { color: #d8c6a5; }
+  & .map-mode-button.active { color: #211811; }
+  & .region-toolbar button span { color: inherit; }
+  & .main-map-location-search { color: #e7cc9d; }
+  & :is(.main-map-location-search input, .main-map-year-select, .main-map-location-search > button,
+    .map-more-filters > summary, .region-toolbar .back-button, .main-map-tools button, .main-map-color-switch) {
+    background-color: #191511f5;
+    border-color: #8b6d43;
+    border-radius: 2px;
+    color: #f6dfb7;
+  }
+  & .main-map-location-search input::placeholder { color: #c6b59c; }
+  & .main-map-location-search input:focus { outline: 1px solid var(--gilt); }
+  & .main-map-location-search > button, & .journey-actions button { font-family: var(--atlas-type); }
+  & :is(.main-map-location-search > .map-playback, .journey-actions .journey-primary, .timeline-period-switch .active) {
+    background: var(--seal);
+    color: #ffedc7;
+    border-color: #b27f4d;
+    border-radius: 2px;
+  }
+  & :is(.main-map-location-search > button, .map-more-filters > summary, .main-map-tools button,
+    .region-toolbar .back-button, .reader-place-switch button, .journey-question button[aria-pressed]):hover {
+    color: #fff3d2;
+    background: #553627;
+    border-color: var(--gilt);
+  }
+  & .timeline-dock, & .journey-bar {
+    color-scheme: dark;
+    background: linear-gradient(90deg, #211712f2, #161311ba), url("../assets/han-lacquer-texture.webp") center / cover;
+    box-shadow: 0 1px #987748, 0 -1px #987748;
+  }
+  & .timeline-dock input[type="range"] { accent-color: #deb169; }
+  & .timeline-period-switch button { border-radius: 2px; }
+  & .timeline-key-years button.active { color: #ffe3a3; }
+  & .map-stage {
+    border-color: var(--gilt);
+    box-shadow: 0 0 0 3px #1a130e, 0 0 0 4px #8b6e43, 0 8px 24px #0005;
+  }
+  & .main-map-tools button[aria-pressed="true"], & .main-map-color-switch button[aria-pressed="true"] {
+    background: #5e3826;
+    border-color: #efbf72;
+    color: #ffebbf;
+  }
+  & .main-map-tools button[aria-pressed="false"] { color: #cdbfa6; }
+  & .cmd-legend { border-radius: 1px; box-shadow: inset 0 0 0 1px #d7ab6759; }
+  & .map-reading-panel {
+    --reader-muted: #d4c4a6;
+    --reader-line: #795e3d;
+  }
+  & .detail-panel :is(.reader-panel-body, .journey-story header) h2 {
+    color: #f4d293;
+    font-family: var(--brush);
+    font-size: 32px;
+    font-weight: 500;
+  }
+  & .detail-panel :is(.reader-intro, .journey-story > p) {
+    font-family: var(--atlas-type);
+    letter-spacing: .02em;
+    color: #f1e1c4;
+  }
+  & .reader-place-switch, & .journey-question { display: grid; gap: 8px; }
+  & :is(.reader-place-switch button, .journey-question button[aria-pressed]) {
+    border-radius: 2px;
+    border-color: #957343;
+    background-color: #30251e8a;
+    color: #f4ddac;
+  }
+  & .journey-question button[aria-pressed="true"] { background-color: #64271c; border-color: #edbf75; }
+  & .journey-bar { padding-inline: 8px; }
+  & .journey-bar nav button::before { background: #ad935e; }
+  & .journey-bar nav .passed::after { background: #ebcd88; border-color: #ebcd88; }
+  & .journey-bar nav button[aria-current]::after { background: #c64e32; border-color: #3e1910; }
+  & .journey-dateline span:first-child {
+    background: var(--seal);
+    color: #ffeac0;
+    padding: 1px 8px;
+    box-shadow: inset 0 0 0 1px #e7b67980;
+  }
+  @media (max-width: 660px) {
+    & .journey-bar { padding-inline: 0; }
+    & .journey-row h2 { font-size: 19px; }
+    & .detail-panel :is(.reader-panel-body, .journey-story header) h2 { font-size: 26px; }
+    & > .detail-panel { box-shadow: none; }
+    & .timeline-dock { gap: 6px; padding-inline: 7px; }
+    & .year-control { column-gap: 5px; }
+    & .year-readout { gap: 3px; }
+    & .year-readout svg { display: none; }
+    & .timeline-period-switch button { padding-inline: 6px; font-size: 12px; }
+  }
+  @media (max-width: 396px) {
+    & .journey-row h2 { font-size: 16px; }
+    & .journey-actions button { padding-inline: 3px; }
+  }
+  @media (max-width: 370px) {
+    & .year-readout small { display: none; }
+    & .journey-row h2 { flex-direction: column; gap: 1px; }
+    & .journey-actions button { white-space: nowrap; padding-inline: 2px; font-size: 12px; }
+  }
+}

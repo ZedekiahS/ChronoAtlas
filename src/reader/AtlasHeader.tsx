@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, Globe2, Menu, Moon, MountainSnow, Sun, X } from "lucide-react";
+import { ArrowLeftRight, ChevronDown, Globe2, Menu, Moon, MountainSnow, X } from "lucide-react";
 
 type Section = {
   title: string;
@@ -13,6 +13,7 @@ type HeaderProps = {
   topic: boolean;
   onTopic: () => void;
   collector: boolean;
+  editionLabel: string;
   sections: Section[];
   onHome: () => void;
   onLanguage: () => void;
@@ -20,7 +21,7 @@ type HeaderProps = {
   children?: ReactNode;
 };
 
-export default function AtlasHeader({ zh, home, topic, onTopic, collector, sections, onHome, onLanguage, onStyle, children }: HeaderProps) {
+export default function AtlasHeader({ zh, home, topic, onTopic, collector, editionLabel, sections, onHome, onLanguage, onStyle, children }: HeaderProps) {
   const [menu, setMenu] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -53,10 +54,11 @@ export default function AtlasHeader({ zh, home, topic, onTopic, collector, secti
 
   const goHome = () => { close(); onHome(); };
   const styleName = collector ? (zh ? "简约" : "Simple") : (zh ? "典藏" : "Collector");
-  return <header ref={header} className="atlas-header" aria-label={zh ? "站点工具栏" : "Site toolbar"}>
+  return <header ref={header} className="atlas-header" lang={zh ? "zh-CN" : "en"} aria-label={zh ? "站点工具栏" : "Site toolbar"}>
     <div className="atlas-mast">
       <button type="button" className="atlas-brand" onClick={goHome} aria-label={zh ? "ChronoAtlas 首页" : "ChronoAtlas home"}>
-        <span><MountainSnow aria-hidden="true" strokeWidth={1.55} size={26} /></span>ChronoAtlas
+        <span><MountainSnow aria-hidden="true" strokeWidth={1.55} size={26} /></span>
+        {collector ? <b>ChronoAtlas<small>{editionLabel}</small></b> : "ChronoAtlas"}
       </button>
       <nav className="atlas-nav" aria-label={zh ? "主导航" : "Main navigation"} data-expanded={mobile} id="atlas-nav">
         <button type="button" onClick={goHome} aria-current={home ? "page" : undefined}>{zh ? "世界总览" : "World overview"}</button>
@@ -76,7 +78,7 @@ export default function AtlasHeader({ zh, home, topic, onTopic, collector, secti
         {children}
         <button type="button" className="atlas-edition" onClick={() => { close(); onStyle(); }}
           aria-label={zh ? "切换到" + styleName + "模式" : "Switch to " + styleName} title={styleName}>
-          {collector ? <Sun /> : <Moon />}<span>{styleName}</span>
+          {collector ? <><b>{zh ? "典藏" : "Collector"}</b><ArrowLeftRight aria-hidden="true" /></> : <Moon />}<span>{styleName}</span>
         </button>
         <button type="button" className="atlas-lang" onClick={() => { close(); onLanguage(); }} aria-label={zh ? "Switch to English" : "切换到中文"}>
           <Globe2 />{zh ? "EN" : "中文"}

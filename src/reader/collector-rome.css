@@ -1,0 +1,96 @@
+/* A porphyry surround and paired laurels. Province fills stay tied to the annual record. */
+.app-shell[data-page="rome"][data-presentation-mode="collector"] {
+  & > :is(.map-workspace, .detail-panel) {
+    --collector-canvas-soft: #19141b;
+    --collector-surface: #29202b;
+    --collector-surface-deep: #211922;
+    --collector-surface-raised: #432839;
+    --collector-line: #745b46;
+    --collector-foil: #d9b47c;
+    --collector-foil-bright: #f5d9a3;
+    --collector-muted: #cbbdb3;
+    --collector-mark: #d99c65;
+    --atlas-accent: var(--collector-foil-bright);
+    --atlas-rule: var(--collector-line);
+    --atlas-paper: var(--collector-surface-deep);
+    background-image: radial-gradient(ellipse at 50% 0, #53263988, transparent 580px);
+  }
+
+  & .region-toolbar .back-button > span { color: inherit; }
+  & .china-region-copy {
+    position: relative;
+    text-align: center;
+  }
+  & .china-region-copy > span { color: var(--collector-foil); text-align: center; }
+  & .china-region-copy strong, & .rome-atlas-card h3, & .rome-atlas-bar strong {
+    color: var(--collector-foil-bright);
+    font-family: Georgia, var(--atlas-type);
+  }
+  @media (min-width: 760px) {
+    & .china-region-copy::before, & .china-region-copy::after {
+      content: "";
+      position: absolute;
+      inset: 50% calc(100% + 7px) auto auto;
+      width: 25px;
+      height: 42px;
+      transform: translateY(-50%);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 42' fill='%23d9b47c'%3E%3Cpath fill='none' stroke='%23d9b47c' d='M23 40Q2 27 8 9'/%3E%3Cpath d='M8 11Q7 4 14 1Q13 8 8 11M7 18Q1 15 3 6Q8 11 7 18M7 21Q9 13 16 11Q14 18 7 21M9 26Q2 25 0 17Q8 20 9 26M12 30Q9 24 16 19Q16 26 12 30M15 34Q7 35 3 27Q11 28 15 34M19 37Q14 31 20 26Q22 32 19 37M22 39Q16 43 9 36Q16 36 22 39'/%3E%3C/svg%3E") center / contain no-repeat;
+      pointer-events: none;
+    }
+    & .china-region-copy::after { inset-inline: calc(100% + 7px) auto; transform: translateY(-50%) scaleX(-1); }
+  }
+
+  & .rome-atlas {
+    background: linear-gradient(165deg, #442536, var(--collector-surface-deep) 45%);
+    color: var(--collector-text);
+  }
+  & .rome-atlas-map { outline: 1px solid var(--collector-line); }
+  & .rome-atlas-card {
+    border-color: var(--collector-line);
+    border-top-color: var(--collector-foil);
+    border-radius: 2px;
+    background: var(--collector-canvas-soft);
+  }
+  & :is(.rome-atlas-bar, .rome-atlas-card) button,
+  & :is(.event-filter-note, .event-list-overflow-note) button {
+    background: var(--collector-surface-deep);
+    color: var(--collector-foil-bright);
+    border-color: var(--collector-line);
+  }
+  & .rome-atlas button:is(:hover, [aria-pressed="true"]), & .event-detail-tabs .event-detail-tab.selected {
+    border-color: var(--collector-foil);
+    background: var(--collector-surface-raised);
+  }
+  & .rome-atlas-bar button:first-of-type { background: var(--collector-foil-bright); color: #341e27; }
+  & .rome-atlas-card summary { cursor: pointer; }
+  & :is(.rome-atlas-bar span, .rome-atlas-card small, .rome-atlas-meta, .rome-atlas-hint, .rome-atlas-about,
+         .detail-subtitle, .event-list-overflow-note, .event-stack-note, .event-detail-result-strip strong) {
+    color: var(--collector-muted);
+  }
+
+  & .detail-panel :is(.detail-eyebrow > *, .event-filter-note > span, .event-filter-note strong, .text-action,
+       .event-detail-heading span, .event-detail-flow-card span, .event-detail-overview-card > span) {
+    color: var(--collector-foil);
+  }
+  & .detail-panel :is(.ai-event-answer-panel, .person-detail-section, .event-deep-detail, .event-detail-grid article,
+      .event-list-overflow-note, .ai-citation-list article) {
+    border-color: var(--collector-line);
+    background: var(--collector-surface);
+  }
+  & .person-detail-section {
+    & :is(.person-chip, .person-meta span, .person-stats div, .person-life-event, .person-event-item,
+          .relationship-graph, .relationship-item, .graph-node, .source-mention-card, .detail-loading) {
+      background: var(--collector-surface-deep);
+      border-color: var(--collector-line);
+      color: var(--collector-text);
+    }
+    & :is(.person-chip, .person-life-event.clickable, .person-event-item, .relationship-item, .graph-node):is(:hover, .selected) {
+      border-color: var(--collector-foil);
+      background: var(--collector-surface-raised);
+    }
+    & :is(strong, .person-card-actions button, .person-card-header span, .life-event-year span,
+          .relation-heading span, .person-event-heading span) { color: var(--collector-foil-bright); }
+    & :is(small, .person-stats span, .life-event-meta > *, .person-event-item span, .relationship-item span,
+          .source-mention-card span, .source-mention-card blockquote) { color: var(--collector-muted); }
+  }
+}
