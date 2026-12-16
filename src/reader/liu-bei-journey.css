@@ -46,6 +46,18 @@
 }
 .journey-row h2 { font: 700 24px/1.3 var(--journey-song); margin: 0; color: inherit; }
 .journey-row h2 span { color: var(--journey-seal); font: 600 16px Georgia, var(--journey-song); }
+.journey-person {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 2px;
+}
+.journey-person select {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  font-size: 16px; cursor: pointer; opacity: 0;
+}
+.journey-person:focus-within { outline: 2px solid var(--journey-seal); outline-offset: 2px; }
 .journey-bar button, .journey-story button, .journey-story summary {
   display: inline-flex;
   align-items: center;
@@ -77,8 +89,8 @@
   scrollbar-color: var(--journey-border) transparent;
   padding-top: 3px;
 }
-.journey-bar nav.journey-core { grid-template-columns: repeat(20, minmax(42px, 1fr)); }
-.journey-bar nav.journey-core button { flex-direction: column; gap: 0; font-size: 13px; white-space: nowrap; }
+.journey-bar nav.journey-core { grid-template-columns: repeat(20, minmax(max-content, 1fr)); }
+.journey-bar nav.journey-core button { flex-direction: column; gap: 0; font-size: 13px; white-space: nowrap; padding-inline: 5px; }
 .journey-bar nav small { font: 13px/1.3 Georgia, serif; font-variant-numeric: tabular-nums; }
 .journey-bar nav button:focus-visible { outline-offset: -2px; }
 .journey-actions .journey-branch { border-color: transparent; color: var(--journey-seal); }
@@ -106,16 +118,7 @@
 .journey-sign { transform: scale(var(--journey-unit)); }
 .journey-sign text { font-family: var(--journey-song); stroke: none; }
 .journey-leg path { vector-effect: non-scaling-stroke; stroke-linecap: round; fill: none; }
-/* The flag replaces the coincident city name without changing its hit area. */
-#china-commandery-map:has([data-journey-flag="20"]) [data-place-id="xu"] text,
-#china-commandery-map:has([data-journey-flag="24"]) [data-place-id="ye"] text,
-#china-commandery-map:has([data-journey-flag="40"]) [data-place-id="gongan"] text,
-#china-commandery-map:has([data-journey-flag="41"]) [data-place-id="jingkou"] text,
-#china-commandery-map:has([data-journey-flag="50"], [data-journey-flag="58"]) [data-place-id="chengdu"] text,
-#china-commandery-map:has([data-journey-flag="65"]) [data-place-id="baidi"] text,
-#china-commandery-map:has([data-journey-flag="32"]) [data-place-id="xiangyang"] text,
-#china-commandery-map:has([data-journey-flag="36"]) [data-place-id="xiakou"] text { opacity: 0; }
-#china-commandery-map:has([data-journey-stop="39"]) .cmd[data-block-id="南郡"] {
+#china-commandery-map:has([data-journey-mode="208"][data-journey-stop="39"]) .cmd[data-block-id="南郡"] {
   stroke: #ffe29c; stroke-width: 2.5px; stroke-opacity: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -147,6 +150,7 @@
 .journey-turn button { font-size: 14px; padding-inline: 4px; }
 .journey-turn button:nth-child(2) { color: var(--journey-dim); font-size: 13px; }
 .journey-turn button:last-child { color: var(--journey-seal); font-weight: 600; }
+.journey-story button.journey-return { justify-self: start; color: var(--journey-seal); padding: 0; font-size: 14px; margin-block: -5px; }
 .journey-story :is(p, figure, h3, h4, blockquote) { margin: 0; }
 .journey-story p { font-size: 16px; color: var(--journey-body); }
 .journey-story h3 { font: 700 19px/1.55 var(--journey-song); color: var(--journey-ink); }
@@ -226,7 +230,7 @@
   }
 }
 @media (max-width: 880px) {
-  .journey-bar nav.journey-core { grid-template-columns: repeat(20, 53px); }
+  .journey-bar nav.journey-core { grid-template-columns: repeat(20, minmax(53px, max-content)); }
 }
 @media (max-width: 600px) {
   .journey-row h2 { font-size: 19px; gap: 5px; }
@@ -246,4 +250,9 @@
   .journey-actions button { padding-inline: 4px; }
   .journey-row { gap: 2px; }
   .journey-row h2 { font-size: 16px; }
+  .journey-person svg { width: 12px; }
+}
+@media (max-width: 375px) {
+  .journey-row h2 { flex-direction: column; gap: 1px; }
+  .journey-actions button { white-space: nowrap; font-size: 12px; padding-inline: 3px; }
 }

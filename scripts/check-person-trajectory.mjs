@@ -32,7 +32,7 @@ if (!fs.existsSync(dbPath)) {
   process.exit(2);
 }
 const db = new DatabaseSync(dbPath, { readOnly: true });
-const sourceRow = db.prepare('select url from sources where id = ?');
+const sourceRow = db.prepare('select title, url from sources where id = ?');
 const passageRows = db.prepare('select id, text from source_passages where source_id = ? order by sequence');
 
 const NOTE_MARKS = { 三国志: ['【', '】'], 资治通鉴: ['〔', '〕'] };
@@ -123,20 +123,28 @@ if (findIn) {
   process.exit(0);
 }
 
+// Cao Cao and Sun Quan reuse the bibliography of the first walk. Resolve only
+// the shared volumes actually quoted, even when checking just one file.
+const shared = JSON.parse(fs.readFileSync(path.join(directory, 'liu-bei.v1.json'), 'utf8')).sources;
 let failed = false;
 for (const file of files) {
   const trajectory = JSON.parse(fs.readFileSync(file, 'utf8'));
   const problems = [];
   const sources = new Map();
-  for (const source of trajectory.sources) {
+  const all = quotations({ stops: trajectory.stops, offstage: trajectory.offstage, otherSeats: trajectory.otherSeats });
+  const cited = new Set(all.map(([, quotation]) => quotation.sourceId));
+  const inherited = ['cao-cao', 'sun-quan'].includes(trajectory.personId) ? shared.filter(source => cited.has(source.id)) : [];
+  for (const source of [...inherited, ...trajectory.sources]) {
+    if (sources.has(source.id)) problems.push(`source ${source.id}: duplicate volume`);
     const row = sourceRow.get(source.libraryId);
     if (!row) problems.push(`source ${source.id}: ${source.libraryId} is not in the library`);
+    else if (!row.title.startsWith(source.title + '·')) problems.push(`source ${source.id}: library title is ${row.title}`);
     else if (row.url !== source.libraryUrl) problems.push(`source ${source.id}: library URL is ${row.url}`);
     sources.set(source.id, { ...source, library: loadSource(source.libraryId) });
   }
   const layers = {};
-  const all = quotations({ stops: trajectory.stops, offstage: trajectory.offstage, otherSeats: trajectory.otherSeats });
   for (const [where, quotation] of all) {
+    if (!quotation.excerpt?.trim()) { problems.push(`${where}: empty quotation`); continue; }
     const source = sources.get(quotation.sourceId);
     const say = message => problems.push(`${where}: “${quotation.excerpt.slice(0, 24)}” ${message}`);
     if (!source) { say(`cites unknown source ${quotation.sourceId}`); continue; }

@@ -1,0 +1,1672 @@
+{
+  "personId": "sun-quan",
+  "sources": [
+    {
+      "id": "sgz48",
+      "title": "三国志",
+      "locator": "卷四十八·吴书三·三嗣主传",
+      "libraryId": "sanguozhi-guoxue123-047",
+      "libraryUrl": "http://www.guoxue123.com/shibu/0101/00sgz/047.htm",
+      "edition": "项目史料库所收简体标点本，含裴松之注（注文在【】内）"
+    },
+    {
+      "id": "sgz59",
+      "title": "三国志",
+      "locator": "卷五十九·吴书十四·吴主五子传",
+      "libraryId": "sanguozhi-guoxue123-058",
+      "libraryUrl": "http://www.guoxue123.com/shibu/0101/00sgz/058.htm",
+      "edition": "项目史料库所收简体标点本，含裴松之注（注文在【】内）"
+    }
+  ],
+  "stops": [
+    {
+      "id": "sun-quan-stop-wu-200",
+      "seq": 1,
+      "tier": "core",
+      "year": 200,
+      "shortName": "吴县",
+      "heading": "披上军服",
+      "timeLabel": "200 年",
+      "timeBasis": "《吴主传》把接掌部众和屯吴都记在建安五年。",
+      "place": {
+        "name": "吴县",
+        "modern": "今江苏苏州",
+        "kind": "city",
+        "adminThen": "吴郡吴县",
+        "point": {
+          "lon": 120.62,
+          "lat": 31.3,
+          "source": "approx"
+        }
+      },
+      "block": "吴郡",
+      "locationConfidence": "approximate",
+      "locationNote": "旗帜标示孙权接掌江东后的驻地。书中未说换衣上马发生在哪里。",
+      "onMap": true,
+      "office": "讨虏将军，领会稽太守",
+      "situation": "哥哥孙策刚死，孙权还在哭。张昭赶来替他换下丧服，扶他上马，让将士们亲眼看看新主帅。孙氏手上虽有五郡，险远的地方还没归服，外来的宾客也在看风向。孙权驻在吴县，鲁肃、诸葛瑾陆续来到他身边。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "五年，策薨，以事授权，权哭未及息",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "乃改易权服，扶令上马，使出巡军",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "是时惟有会稽、吴郡、丹杨、豫章、庐陵，然深险之地犹未尽从",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "宾旅寄寓之士以安危去就为意，未有君臣之固",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "曹公表权为讨虏将军，领会稽太守，屯吴",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "招延俊秀，聘求名士，鲁肃、诸葛瑾等始为宾客",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+        }
+      ]
+    },
+    {
+      "id": "sun-quan-stop-yuzhang-203",
+      "seq": 2,
+      "tier": "core",
+      "year": 203,
+      "shortName": "豫章",
+      "heading": "回程分兵",
+      "timeLabel": "203 年",
+      "timeBasis": "《吴主传》建安八年条。这是孙权接掌江东后首次西征黄祖的记载。",
+      "place": {
+        "name": "豫章郡",
+        "modern": "今江西北部一带",
+        "kind": "area",
+        "adminThen": "豫章郡",
+        "point": null
+      },
+      "block": "豫章郡",
+      "locationConfidence": "approximate",
+      "locationNote": "只知道他回程经过豫章郡，无法落实到县，地图只展示这一带。",
+      "onMap": false,
+      "office": "讨虏将军，领会稽太守",
+      "situation": "孙权向西攻打黄祖，打败了对方的水军，却没能攻下城。后方山地又起变乱。回程经过豫章时，他把将领分派到各地，让吕范去鄱阳，太史慈管海昏，韩当、周泰、吕蒙等人直接去做难治之县的长官。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "八年，权西伐黄祖，破其舟军，惟城未克，而山寇复动。还过豫章，使吕范平鄱阳",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "太史慈领海昏，韩当、周泰、吕蒙等为剧县令长",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+        }
+      ],
+      "frame": [
+        116.05,
+        28.95
+      ]
+    },
+    {
+      "id": "sun-quan-stop-chaisang-208",
+      "seq": 3,
+      "tier": "core",
+      "year": 208,
+      "shortName": "柴桑",
+      "heading": "隔江来使",
+      "timeLabel": "208 年秋冬之交（约）",
+      "timeBasis": "《周瑜传》记建安十三年九月曹操入荆州。《诸葛亮传》记刘备至夏口后派诸葛亮前往柴桑。",
+      "place": {
+        "name": "柴桑",
+        "modern": "今江西九江西南",
+        "kind": "city",
+        "adminThen": "豫章郡柴桑县",
+        "point": {
+          "lon": 115.89,
+          "lat": 29.6,
+          "source": "approx"
+        },
+        "adminNote": "柴桑当时属豫章郡，地图按后来郡界画在江夏郡地块。",
+        "adminRefs": [
+          {
+            "sourceId": "hhsz22",
+            "locator": "豫章郡条",
+            "excerpt": "彭泽彭蠡泽在西。柴桑",
+            "passageId": "guoxue123:hhs:houhanshu-guoxue123-121:0006"
+          }
+        ]
+      },
+      "block": "江夏郡",
+      "locationConfidence": "approximate",
+      "locationNote": "孙权在柴桑，来见他的是诸葛亮。刘备留在江夏。",
+      "onMap": true,
+      "office": "讨虏将军，领会稽太守",
+      "situation": "这一年春天，孙权终于打败了黄祖。到了秋天，江上换了一个更强的对手。刘琮投降，荆州的战船落入曹操手里。孙权在柴桑见到刘备派来的诸葛亮。原本能挡住北军的长江，现在两家都能走船了。",
+      "decision": {
+        "question": "曹操顺江而来，江东该怎么应对？",
+        "options": [
+          {
+            "label": "迎曹操，不战",
+            "advocates": "主张迎曹的群臣",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz54",
+                "locator": "周瑜传",
+                "layer": "正文",
+                "excerpt": "而势力众寡，又不可论。愚谓大计不如迎之",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0001"
+              }
+            ]
+          },
+          {
+            "label": "与刘备合兵迎战",
+            "advocates": "鲁肃、周瑜",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz54",
+                "locator": "鲁肃传",
+                "layer": "正文",
+                "excerpt": "劝备与权并力",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0004"
+              },
+              {
+                "sourceId": "sgz54",
+                "locator": "鲁肃传",
+                "layer": "正文",
+                "excerpt": "今肃可迎操耳，如将军，不可也",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0004"
+              },
+              {
+                "sourceId": "sgz54",
+                "locator": "周瑜传",
+                "layer": "正文",
+                "excerpt": "瑜请得精兵三万人，进住夏口，保为将军破之",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+              }
+            ]
+          }
+        ],
+        "outcome": "鲁肃提醒孙权，自己归顺后还有官可做，孙权又能去哪里？孙权派周瑜、程普领兵与刘备会合。赤壁破曹，出现在战场的是两位主将和刘备。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz54",
+            "locator": "鲁肃传",
+            "layer": "正文",
+            "excerpt": "将军迎操，欲安所归？",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0004"
+          },
+          {
+            "sourceId": "sgz47",
+            "locator": "吴主传",
+            "layer": "正文",
+            "excerpt": "惟瑜、肃执拒之议，意与权同",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+          },
+          {
+            "sourceId": "sgz47",
+            "locator": "吴主传",
+            "layer": "正文",
+            "excerpt": "权遣周瑜、程普等行",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+          },
+          {
+            "sourceId": "sgz47",
+            "locator": "吴主传",
+            "layer": "正文",
+            "excerpt": "瑜、普为左右督，各领万人，与备俱进，遇於赤壁，大破曹公军",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+          }
+        ]
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "十三年春，权复征黄祖",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "祖挺身亡走，骑士冯则追枭其首",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传",
+          "layer": "正文",
+          "excerpt": "其年九月，曹公入荆州，刘琮举众降，曹公得其水军",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0001"
+        },
+        {
+          "sourceId": "sgz35",
+          "locator": "诸葛亮传",
+          "layer": "正文",
+          "excerpt": "事急矣，请奉命求救於孙将军",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-034:0002"
+        },
+        {
+          "sourceId": "sgz35",
+          "locator": "诸葛亮传",
+          "layer": "正文",
+          "excerpt": "时权拥军在柴桑，观望成败，亮说权曰",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-034:0002"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传",
+          "layer": "正文",
+          "excerpt": "水陆俱下，此为长江之险，已与我共之矣",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0001"
+        }
+      ]
+    },
+    {
+      "id": "sun-quan-stop-hefei-208",
+      "seq": 4,
+      "tier": "core",
+      "year": 208,
+      "shortName": "合肥",
+      "heading": "江北那座城",
+      "timeLabel": "208 年冬至次年春",
+      "timeBasis": "《资治通鉴》把围城记在建安十三年十二月，把撤军记入次年春。地图停在出发这一年。",
+      "place": {
+        "name": "合肥",
+        "modern": "今安徽合肥",
+        "kind": "city",
+        "adminThen": "九江郡合肥县",
+        "point": {
+          "lon": 117.27,
+          "lat": 31.86,
+          "source": "approx"
+        }
+      },
+      "block": "淮南郡",
+      "locationConfidence": "approximate",
+      "locationNote": "旗帜标在旧合肥城一带。后来魏另建的新城在它的西北。",
+      "onMap": true,
+      "office": "讨虏将军，领会稽太守",
+      "situation": "周瑜和刘备追到南郡，孙权自己转向江北，围住了合肥。一个多月过去，城还没拿下。曹操派张喜前来救援，张喜还在路上，孙权已经撤走。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "备、瑜等复追至南郡",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "权自率众围合肥",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "权攻城逾月不能下。曹公自荆州还，遣张喜将骑赴合肥。未至，权退",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "zztj65",
+          "locator": "建安十三年（208）",
+          "layer": "正文",
+          "excerpt": "十二月，孫權自將圍合肥",
+          "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-066:0010"
+        },
+        {
+          "sourceId": "zztj66",
+          "locator": "建安十四年（209）",
+          "layer": "正文",
+          "excerpt": "權信之，遽燒圍走",
+          "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-067:0001"
+        }
+      ],
+      "yearEnd": 209
+    },
+    {
+      "id": "sun-quan-stop-jingkou-210",
+      "seq": 5,
+      "tier": "core",
+      "year": 210,
+      "shortName": "京口",
+      "heading": "来客要借地",
+      "timeLabel": "210 年",
+      "timeBasis": "《资治通鉴》把刘备到京口面见孙权系在建安十五年。",
+      "place": {
+        "name": "京口",
+        "modern": "今江苏镇江",
+        "kind": "city",
+        "adminThen": "吴郡丹徒县",
+        "point": {
+          "lon": 119.45,
+          "lat": 32.2,
+          "source": "approx"
+        },
+        "adminNote": "点位落在毗陵典农校尉地块，那是后来吴国设的屯田区。当时这里是吴郡丹徒县，孙权驻在京城。",
+        "adminRefs": [
+          {
+            "sourceId": "hhsz22",
+            "locator": "吴郡条",
+            "excerpt": "丹徒《春秋》曰朱方",
+            "passageId": "guoxue123:hhs:houhanshu-guoxue123-121:0005"
+          },
+          {
+            "sourceId": "zztj66",
+            "locator": "建安十五年（210）",
+            "layer": "胡注",
+            "excerpt": "京，京口城也",
+            "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-067:0002"
+          }
+        ]
+      },
+      "block": "毗陵典农校尉",
+      "locationConfidence": "approximate",
+      "locationNote": "史书里的“京”指这里的京口。",
+      "onMap": true,
+      "office": "行车骑将军，领徐州牧",
+      "situation": "这一次，刘备亲自来见孙权，开口便要求督领荆州。关羽、张飞都在他手下。眼前这位能牵制曹操的盟友，一旦有了立足之地，江东还约束得住他吗？",
+      "decision": {
+        "question": "刘备来访，要不要趁机把他留下？",
+        "options": [
+          {
+            "label": "把刘备留在吴地",
+            "advocates": "周瑜、吕范",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz54",
+                "locator": "周瑜传",
+                "layer": "正文",
+                "excerpt": "愚谓大计宜徙备置吴，盛为筑宫室，多其美女玩好",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+              },
+              {
+                "sourceId": "sgz54",
+                "locator": "鲁肃传",
+                "layer": "裴注",
+                "citedWork": "汉晋春秋",
+                "excerpt": "吕范劝留备",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0005"
+              }
+            ]
+          },
+          {
+            "label": "不扣留，继续联手",
+            "advocates": "鲁肃",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz54",
+                "locator": "鲁肃传",
+                "layer": "正文",
+                "excerpt": "惟肃劝权借之，共拒曹公",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0005"
+              }
+            ]
+          }
+        ],
+        "outcome": "孙权没有扣下刘备。曹操仍在北方，江东需要盟友。孙权也担心，即便把刘备留下，一时也未必能控制住他。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz54",
+            "locator": "周瑜传",
+            "layer": "正文",
+            "excerpt": "权以曹公在北方，当广揽英雄，又恐备难卒制，故不纳",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+          }
+        ],
+        "note": "《鲁肃传》记有借地之议，不能由此推作孙权已把荆州全境交给刘备。"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz54",
+          "locator": "鲁肃传",
+          "layer": "正文",
+          "excerpt": "后备诣京见权，求都督荆州",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0005"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传",
+          "layer": "正文",
+          "excerpt": "刘备以枭雄之姿，而有关羽、张飞熊虎之将，必非久屈为人用者",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+        }
+      ],
+      "timeRef": {
+        "sourceId": "zztj66",
+        "locator": "建安十五年（210）",
+        "layer": "正文",
+        "excerpt": "乃自詣京見孫權",
+        "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-067:0002"
+      }
+    },
+    {
+      "id": "sun-quan-stop-moling-211",
+      "seq": 6,
+      "tier": "core",
+      "year": 211,
+      "shortName": "秣陵",
+      "heading": "把治所移到江边",
+      "timeLabel": "211 年至次年",
+      "timeBasis": "《吴主传》分两年记事，建安十六年徙治，次年改名。地图取迁治之年。",
+      "place": {
+        "name": "秣陵",
+        "modern": "今江苏南京",
+        "kind": "city",
+        "adminThen": "丹阳郡秣陵县",
+        "point": {
+          "lon": 118.78,
+          "lat": 32.05,
+          "source": "approx"
+        }
+      },
+      "block": "丹阳郡",
+      "locationConfidence": "approximate",
+      "locationNote": "沿用建业的城市点，示意治所所在地区。",
+      "onMap": true,
+      "office": "行车骑将军，领徐州牧",
+      "situation": "张纮看中了秣陵的山川形势，刘备路过时也劝孙权住在这里。孙权把治所迁来，次年修筑石头城，把秣陵改名建业。再往上游，他还得为曹军来袭准备一道屏障。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "zztj66",
+          "locator": "建安十七年（212）",
+          "layer": "正文",
+          "excerpt": "張紘以秣陵山川形勝，勸孫權以為治所",
+          "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-067:0006"
+        },
+        {
+          "sourceId": "zztj66",
+          "locator": "建安十七年（212）",
+          "layer": "正文",
+          "excerpt": "及劉備東過秣陵，亦勸權居之",
+          "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-067:0006"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "十六年，权徙治秣陵。明年，城石头，改秣陵为建业。闻曹公将来侵，作濡须坞",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        }
+      ],
+      "yearEnd": 212
+    },
+    {
+      "id": "sun-quan-stop-ruxu-213",
+      "seq": 7,
+      "tier": "core",
+      "year": 213,
+      "shortName": "濡须",
+      "heading": "江上看军容",
+      "timeLabel": "213 年正月起",
+      "timeBasis": "《吴主传》记建安十八年正月曹操进攻濡须。",
+      "place": {
+        "name": "濡须口",
+        "modern": "今安徽无为、含山之间",
+        "kind": "pass",
+        "adminThen": "濡须水沿岸",
+        "point": {
+          "lon": 117.85,
+          "lat": 31.42,
+          "source": "approx"
+        }
+      },
+      "block": "庐江郡",
+      "locationConfidence": "approximate",
+      "locationNote": "旗帜借濡须口表示对峙一带，不复原双方船只的航线。",
+      "onMap": true,
+      "office": "行车骑将军，领徐州牧",
+      "situation": "曹操兵临濡须，孙权守在水口，两军对峙一个多月。《吴主传》说，曹操望见孙权部队整齐严肃，赞叹后退兵。至于孙权怎样乘船看曹营，裴松之留下了两个讲法。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "十八年正月，曹公攻濡须，权与相拒月馀。曹公望权军，叹其齐肃，乃退",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传",
+          "layer": "正文",
+          "excerpt": "后从权拒曹公於濡须，数进奇计，又劝权夹水口立坞",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0006"
+        }
+      ],
+      "variants": [
+        {
+          "point": "曹军放箭了吗？",
+          "versions": [
+            {
+              "says": "《吴历》说，孙权乘轻船来，曹操吩咐手下不得随意放箭。",
+              "sourceRefs": [
+                {
+                  "sourceId": "sgz47",
+                  "locator": "吴主传",
+                  "layer": "裴注",
+                  "citedWork": "吴历",
+                  "excerpt": "权乃自来，乘轻船",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+                },
+                {
+                  "sourceId": "sgz47",
+                  "locator": "吴主传",
+                  "layer": "裴注",
+                  "citedWork": "吴历",
+                  "excerpt": "敕军中皆精严，弓弩不得妄发",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+                }
+              ]
+            },
+            {
+              "says": "《魏略》说，孙权坐大船，一侧中箭过重，只好调转船身，让另一面也受箭。",
+              "sourceRefs": [
+                {
+                  "sourceId": "sgz47",
+                  "locator": "吴主传",
+                  "layer": "裴注",
+                  "citedWork": "魏略",
+                  "excerpt": "权乘大船来观军，公使弓弩乱发，箭著其船，船偏重将覆，权因回船，复以一面受箭，箭均船平，乃还",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sun-quan-stop-wan-214",
+      "seq": 8,
+      "tier": "core",
+      "year": 214,
+      "shortName": "皖城",
+      "heading": "皖城下的水位",
+      "timeLabel": "214 年五月至闰月",
+      "timeBasis": "《吴主传》记建安十九年五月出征，闰月克城。",
+      "place": {
+        "name": "皖城",
+        "modern": "今安徽潜山一带",
+        "kind": "city",
+        "adminThen": "庐江郡皖县",
+        "point": {
+          "lon": 116.57,
+          "lat": 30.63,
+          "source": "approx"
+        }
+      },
+      "block": "庐江郡",
+      "locationConfidence": "approximate",
+      "locationNote": "只标皖城一地，整郡归属还要另看其他城邑。",
+      "onMap": true,
+      "office": "行车骑将军，领徐州牧",
+      "situation": "朱光奉曹操之命驻守皖城，在城外广开稻田。吕蒙担心，等这批稻子收了，守军就能扩充。孙权趁雨水上涨来到城下，召集诸将议事。水位能让船队进来，也会决定它能否顺利回去。",
+      "decision": {
+        "question": "准备齐全再打，还是趁水位高时尽快拿下城池？",
+        "options": [
+          {
+            "label": "趁水未退，立即攻城",
+            "advocates": "吕蒙",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz54",
+                "locator": "吕蒙传",
+                "layer": "裴注",
+                "citedWork": "吴书",
+                "excerpt": "今观此城，不能甚固，以三军锐气，四面并攻，不移时可拔，及水以归，全胜之道也",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0006"
+              }
+            ]
+          },
+          {
+            "label": "堆筑土山，添置攻城器具",
+            "advocates": "诸将",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz54",
+                "locator": "吕蒙传",
+                "layer": "裴注",
+                "citedWork": "吴书",
+                "excerpt": "诸将皆劝作土山，添攻具",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0006"
+              }
+            ]
+          }
+        ],
+        "outcome": "孙权采纳了吕蒙的意见。甘宁在前，吕蒙率兵跟上，天刚亮发起进攻，到早饭时便已破城。张辽赶到夹石，听说城池已失，只得退回。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz47",
+            "locator": "吴主传",
+            "layer": "正文",
+            "excerpt": "十九年五月，权征皖城。闰月，克之",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+          },
+          {
+            "sourceId": "sgz54",
+            "locator": "吕蒙传",
+            "layer": "裴注",
+            "citedWork": "吴书",
+            "excerpt": "及水以归，全胜之道也。\"权从之",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0006"
+          },
+          {
+            "sourceId": "sgz54",
+            "locator": "吕蒙传",
+            "layer": "正文",
+            "excerpt": "蒙乃荐甘宁为升城督，督攻在前，蒙以精锐继之",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0006"
+          },
+          {
+            "sourceId": "sgz54",
+            "locator": "吕蒙传",
+            "layer": "正文",
+            "excerpt": "侵晨进攻，蒙手执枹鼓，士卒皆腾踊自升，食时破之。既而张辽至夹石，闻城已拔，乃退",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0006"
+          }
+        ],
+        "note": "具体议论见裴松之注引《吴书》。"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传",
+          "layer": "正文",
+          "excerpt": "曹公遣朱光为庐江太守，屯皖，大开稻田",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0006"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传",
+          "layer": "正文",
+          "excerpt": "皖田肥美，若一收孰，彼众必增",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0006"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传",
+          "layer": "正文",
+          "excerpt": "於是权亲征皖，引见诸将，问以计策",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0006"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "吕蒙传",
+          "layer": "裴注",
+          "citedWork": "吴书",
+          "excerpt": "且乘雨水以入，若留经日，水必向尽，还道艰难",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0006"
+        }
+      ]
+    },
+    {
+      "id": "sun-quan-stop-lukou-215",
+      "seq": 9,
+      "tier": "core",
+      "year": 215,
+      "shortName": "陆口",
+      "heading": "荆州怎么分",
+      "timeLabel": "215 年",
+      "timeBasis": "《吴主传》接着刘备得蜀叙述争郡经过，具体年份据《资治通鉴》建安二十年条。",
+      "place": {
+        "name": "陆口",
+        "modern": "今湖北赤壁西北一带",
+        "kind": "area",
+        "adminThen": "陆水入江处",
+        "point": {
+          "lon": 113.73,
+          "lat": 29.9,
+          "source": "approx"
+        }
+      },
+      "block": "长沙郡",
+      "locationConfidence": "approximate",
+      "locationNote": "以陆水入江一带示意孙权驻地。与关羽在益阳相持的是鲁肃等人。",
+      "onMap": true,
+      "office": "行车骑将军，领徐州牧",
+      "situation": "刘备拿下益州后，孙权向他索要荆州诸郡。孙权派去的官员被关羽逐走，双方都动了兵。孙权驻陆口调度，刘备赶到公安。曹操进军汉中的消息传来，两家重谈盟约，长沙、江夏、桂阳归孙权一方，南郡、零陵、武陵归刘备一方。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "权以备已得益州，令诸葛瑾从求荆州诸郡",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "遂置南三郡长吏，关羽尽逐之",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "权住陆口，为诸军节度",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "会备到公安，使关羽将三万兵至益阳",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "未战，会曹公入汉中，备惧失益州，使使求和",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "权令诸葛瑾报，更寻盟好，遂分荆州长沙、江夏、桂阳以东属权，南郡、零陵、武陵以西属备",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        }
+      ],
+      "timeRef": {
+        "sourceId": "zztj67",
+        "locator": "建安二十年（215）",
+        "layer": "正文",
+        "excerpt": "孫權進住陸口，為諸軍節度",
+        "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-068:0005"
+      }
+    },
+    {
+      "id": "sun-quan-stop-hefei-215",
+      "seq": 10,
+      "tier": "core",
+      "year": 215,
+      "shortName": "合肥",
+      "heading": "断桥脱险",
+      "timeLabel": "215 年八月起",
+      "timeBasis": "《资治通鉴》建安二十年八月条记孙权围城。《吴主传》把这次出征放在陆口归来之后。",
+      "place": {
+        "name": "合肥",
+        "modern": "今安徽合肥",
+        "kind": "city",
+        "adminThen": "九江郡合肥县",
+        "point": {
+          "lon": 117.27,
+          "lat": 31.86,
+          "source": "approx"
+        }
+      },
+      "block": "淮南郡",
+      "locationConfidence": "approximate",
+      "locationNote": "以合肥城示意这次围城，未单独定位渡口和桥。",
+      "onMap": true,
+      "office": "行车骑将军，领徐州牧",
+      "situation": "从陆口回来，孙权再围合肥，又未能攻下。撤军时，大队已经上路，孙权和凌统、甘宁等人还在渡口北边。张辽突然杀到，凌统等人拼死掩护。按《江表传》的说法，桥南缺了一段桥板，谷利在后面给了一鞭，马载着孙权跃过了缺口。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "权反自陆口，遂征合肥。合肥未下，彻军还",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "兵皆就路，权与凌统、甘宁等在津北为魏将张辽所袭，统等以死扞权，权乘骏马越津桥得去",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "裴注",
+          "citedWork": "江表传",
+          "excerpt": "桥南已见彻，丈馀无版。谷利在马后，使权持鞍缓控，利於后著鞭，以助马势，遂得超度",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        }
+      ],
+      "timeRef": {
+        "sourceId": "zztj67",
+        "locator": "建安二十年（215）",
+        "layer": "正文",
+        "excerpt": "八月，孫權率眾十萬圍合肥",
+        "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-068:0006"
+      }
+    },
+    {
+      "id": "sun-quan-stop-jiangling-219",
+      "seq": 11,
+      "tier": "core",
+      "year": 219,
+      "shortName": "江陵",
+      "heading": "不肯起身的人",
+      "timeLabel": "219 年冬",
+      "timeBasis": "《吴主传》建安二十四年条记袭取荆州，《资治通鉴》记吕蒙入城后孙权抵达江陵。",
+      "place": {
+        "name": "江陵",
+        "modern": "今湖北荆州",
+        "kind": "city",
+        "adminThen": "南郡江陵县",
+        "point": {
+          "lon": 112.19,
+          "lat": 30.35,
+          "source": "approx"
+        }
+      },
+      "block": "南郡",
+      "locationConfidence": "approximate",
+      "locationNote": "孙权到江陵时，吕蒙已经进城。攻取公安、江陵的先锋行程不计入孙权路线。",
+      "onMap": true,
+      "office": "行车骑将军，荆州战后曹操上表荐为骠骑将军",
+      "situation": "关羽在北面围攻曹仁，孙权派吕蒙袭取公安，继而占领江陵。孙权到来，荆州官吏纷纷归附，潘濬却称病不见。孙权让人连床把他抬来。潘濬伏在床上哭，孙权叫着他的字安慰他，又让人替他擦泪。潘濬终于起身拜谢，孙权仍让他做治中，荆州军务都向他请教。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "二十四年，关羽围曹仁",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "闰月，权征羽，先遣吕蒙袭公安",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "蒙据江陵，抚其老弱，释于禁之囚",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "zztj68",
+          "locator": "建安二十四年（219）",
+          "layer": "正文",
+          "excerpt": "會權至江陵，荊州將吏悉皆歸附",
+          "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-069:0008"
+        },
+        {
+          "sourceId": "zztj68",
+          "locator": "建安二十四年（219）",
+          "layer": "正文",
+          "excerpt": "獨治中從事武陵潘濬稱疾不見，權遺人以牀就家輿致之，濬伏面著牀席不起，涕泣交橫",
+          "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-069:0008"
+        },
+        {
+          "sourceId": "zztj68",
+          "locator": "建安二十四年（219）",
+          "layer": "正文",
+          "excerpt": "權呼其字與語",
+          "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-069:0008"
+        },
+        {
+          "sourceId": "zztj68",
+          "locator": "建安二十四年（219）",
+          "layer": "正文",
+          "excerpt": "慰諭懇惻，使親近以手巾拭其面。濬起，下地拜謝，即以為治中，荊州軍事，一以諮之",
+          "passageId": "guoxue123:zztj:zizhi-tongjian-guoxue123-069:0008"
+        }
+      ]
+    },
+    {
+      "id": "sun-quan-stop-wuchang-221",
+      "seq": 12,
+      "tier": "core",
+      "year": 221,
+      "shortName": "武昌",
+      "heading": "魏使带来的王印",
+      "timeLabel": "221 年，十一月议封",
+      "timeBasis": "《吴主传》记黄初二年从公安迁到鄂县，十一月记魏国册命。",
+      "place": {
+        "name": "武昌",
+        "modern": "今湖北鄂州",
+        "kind": "city",
+        "adminThen": "武昌郡武昌县",
+        "point": {
+          "lon": 114.88,
+          "lat": 30.38,
+          "source": "approx"
+        }
+      },
+      "block": "江夏郡",
+      "locationConfidence": "approximate",
+      "locationNote": "旗帜标示迁入的治所。史书未详议封的具体地点。",
+      "onMap": true,
+      "office": "骠骑将军，领荆州牧",
+      "situation": "孙权从公安迁到鄂县，把这里改名武昌。西面，刘备率军来攻，孙权把抵御蜀军的重任交给陆逊。北面，曹丕派使者送来册书和玺绶，打算封孙权为吴王。堂上有人另提了一个名号。",
+      "decision": {
+        "question": "要接受曹丕册封的吴王之号吗？",
+        "options": [
+          {
+            "label": "自称上将军、九州伯，拒绝魏封",
+            "advocates": "群臣",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz47",
+                "locator": "吴主传",
+                "layer": "裴注",
+                "citedWork": "江表传",
+                "excerpt": "权群臣议，以为宜称上将军九州伯，不应受魏封",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0003"
+              }
+            ]
+          },
+          {
+            "label": "权衡眼下的形势，接受册封",
+            "advocates": "孙权",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz47",
+                "locator": "吴主传",
+                "layer": "裴注",
+                "citedWork": "江表传",
+                "excerpt": "昔沛公亦受项羽拜为汉王，此盖时宜耳，复何损邪？",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0003"
+              }
+            ]
+          }
+        ],
+        "outcome": "孙权接受了册封。他举了刘邦的例子。刘邦也曾接受项羽所封的汉王之号，眼下受封，何损于将来？",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz47",
+            "locator": "吴主传",
+            "layer": "裴注",
+            "citedWork": "江表传",
+            "excerpt": "此盖时宜耳，复何损邪？\"遂受之",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0003"
+          }
+        ],
+        "note": "君臣议论据裴松之注引《江表传》。"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "权自公安都鄂，改名武昌，以武昌、下雉、寻阳、阳新、柴桑、沙羡六县为武昌郡",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0003"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "是岁，刘备帅军来伐，至巫山、秭归",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0003"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "权以陆逊为督，督朱然、潘璋等以拒之",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0003"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "今封君为吴王，使使持节太常高平侯贞，授君玺绶策书",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0003"
+        }
+      ]
+    },
+    {
+      "id": "sun-quan-stop-yiling-222",
+      "seq": 13,
+      "tier": "core",
+      "year": 222,
+      "shortName": "武昌",
+      "heading": "追到白帝吗",
+      "timeLabel": "222 年，夷陵战后",
+      "timeBasis": "《吴主传》黄武元年条记蜀军败退。《陆逊传》记刘备退至白帝后的追击之议。",
+      "place": {
+        "name": "武昌（议事地未详）",
+        "modern": "今湖北鄂州",
+        "kind": "area",
+        "adminThen": "吴都武昌",
+        "point": null
+      },
+      "block": "江夏郡",
+      "locationConfidence": "inferred",
+      "locationNote": "孙权当时以武昌为都，史书未记收到奏报时他身在何处。镜头停在都城一带，不把他移到夷陵。",
+      "onMap": false,
+      "office": "吴王",
+      "situation": "陆逊在夷陵一带打败蜀军，刘备趁夜逃回白帝城，船只、器械和军需几乎丢尽。徐盛、潘璋、宋谦等人争着上书请战，认为这次一定能擒住刘备。孙权又向陆逊征询意见。",
+      "decision": {
+        "question": "刘备已经退到白帝城，还要继续追打吗？",
+        "outcomeLabel": "陆逊等人的答复",
+        "options": [
+          {
+            "label": "收兵回防，警惕魏军",
+            "advocates": "陆逊、朱然、骆统",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz58",
+                "locator": "陆逊传",
+                "layer": "正文",
+                "excerpt": "曹丕大合士众，外讬助国讨备，内实有奸心，谨决计辄还",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-057:0002"
+              }
+            ]
+          },
+          {
+            "label": "乘胜进攻，争取捉住刘备",
+            "advocates": "徐盛、潘璋、宋谦等",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz58",
+                "locator": "陆逊传",
+                "layer": "正文",
+                "excerpt": "徐盛、潘璋、宋谦等各竞表言备必可禽，乞复攻之",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-057:0002"
+              }
+            ]
+          }
+        ],
+        "outcome": "陆逊、朱然和骆统都担心曹丕表面上帮吴国讨伐刘备，暗中却在集结兵力。吴军决定回师。不久，魏军果然分三路来攻。到了十二月，孙权派郑泉到白帝城见刘备，两家重新通使。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz58",
+            "locator": "陆逊传",
+            "layer": "正文",
+            "excerpt": "谨决计辄还。无几，魏军果出，三方受敌也",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-057:0002"
+          },
+          {
+            "sourceId": "sgz47",
+            "locator": "吴主传",
+            "layer": "正文",
+            "excerpt": "十二月，权使太中大夫郑泉聘刘备于白帝，始复通也",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0005"
+          }
+        ],
+        "note": "《陆逊传》记下陆逊等人主张回师的答复，未载孙权下令的原话。"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "权自公安都鄂，改名武昌",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0003"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "黄武元年春正月，陆逊部将军宋谦等攻蜀五屯",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0004"
+        },
+        {
+          "sourceId": "sgz58",
+          "locator": "陆逊传",
+          "layer": "正文",
+          "excerpt": "备因夜遁，驿人自担烧铙铠断后，仅得入白帝城。其舟船器械，水步军资，一时略尽",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-057:0002"
+        },
+        {
+          "sourceId": "sgz58",
+          "locator": "陆逊传",
+          "layer": "正文",
+          "excerpt": "权以问逊，逊与朱然、骆统以为曹丕大合士众",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-057:0002"
+        }
+      ],
+      "frame": [
+        114.88,
+        30.38
+      ]
+    },
+    {
+      "id": "sun-quan-stop-wankou-228",
+      "seq": 14,
+      "tier": "core",
+      "year": 228,
+      "shortName": "皖口",
+      "heading": "等候石亭战报",
+      "timeLabel": "228 年八月",
+      "timeBasis": "《吴主传》黄武七年条记五月诈降，八月孙权抵达皖口。",
+      "place": {
+        "name": "皖口",
+        "modern": "今安徽安庆西南一带",
+        "kind": "area",
+        "adminThen": "皖水入江处",
+        "point": {
+          "lon": 116.98,
+          "lat": 30.48,
+          "source": "approx"
+        }
+      },
+      "block": "庐江郡",
+      "locationConfidence": "approximate",
+      "locationNote": "皖口是水口，和十四年前攻下的皖城相隔一段水路。旗帜只示意河口一带。",
+      "onMap": true,
+      "office": "吴王",
+      "situation": "鄱阳太守周鲂假装叛吴，要把魏将曹休引来。到了八月，孙权亲自赶到皖口，把前线交给陆逊。石亭一战，陆逊大败曹休。得胜的队伍经过武昌时，孙权让随从把自己用的伞盖撑在陆逊头顶，送他进出殿门。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "夏五月，鄱阳太守周鲂伪叛，诱魏将曹休。秋八月，权至皖口，使将军陆逊督诸将大破休於石亭",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0007"
+        },
+        {
+          "sourceId": "sgz58",
+          "locator": "陆逊传",
+          "layer": "正文",
+          "excerpt": "诸军振旅过武昌，权令左右以御盖覆逊，入出殿门",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-057:0002"
+        }
+      ]
+    },
+    {
+      "id": "sun-quan-stop-wuchang-229",
+      "seq": 15,
+      "tier": "core",
+      "year": 229,
+      "shortName": "武昌",
+      "heading": "在南郊称帝",
+      "timeLabel": "229 年四月",
+      "timeBasis": "《吴主传》记黄龙元年四月丙申即位，迁都建业在同年九月。",
+      "place": {
+        "name": "武昌南郊",
+        "modern": "今湖北鄂州",
+        "kind": "city",
+        "adminThen": "武昌",
+        "point": {
+          "lon": 114.88,
+          "lat": 30.38,
+          "source": "approx"
+        }
+      },
+      "block": "江夏郡",
+      "locationConfidence": "approximate",
+      "locationNote": "沿用武昌城的位置，未另标南郊祭坛。",
+      "onMap": true,
+      "office": "由吴王称帝",
+      "situation": "群臣早在六年前就请孙权称帝，那时他没答应。这一年春天，百官再度劝进。四月，孙权在武昌南郊即皇帝位，大赦改元。两个月后，蜀汉使者陈震前来道贺，两国重新结盟，相约一同对魏。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "夏四月，权群臣劝即尊号，权不许",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0006"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "黄龙元年春，公卿百司皆劝权正尊号",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0007"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "丙申，南郊即皇帝位",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0007"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "是日大赦，改年。追尊父破虏将军坚为武烈皇帝",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0007"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "六月，蜀遣卫尉陈震庆权践位",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0008"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "自今日汉、吴既盟之后，戮力一心，同讨魏贼",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0008"
+        }
+      ]
+    },
+    {
+      "id": "sun-quan-stop-jianye-229",
+      "seq": 16,
+      "tier": "core",
+      "year": 229,
+      "shortName": "建业",
+      "heading": "一座新都，两处重心",
+      "timeLabel": "229 年九月",
+      "timeBasis": "《吴主传》在黄龙元年秋九月记迁都，《陆逊传》补述了留守安排。",
+      "place": {
+        "name": "建业",
+        "modern": "今江苏南京",
+        "kind": "city",
+        "adminThen": "丹阳郡建业县",
+        "point": {
+          "lon": 118.78,
+          "lat": 32.05,
+          "source": "approx"
+        }
+      },
+      "block": "丹阳郡",
+      "locationConfidence": "approximate",
+      "locationNote": "旗帜落在当年的都城，未定位孙权旧府。",
+      "onMap": true,
+      "office": "吴帝",
+      "situation": "孙权沿江东下，又回到十八年前迁来设治的地方。如今建业成了帝都，他仍沿用旧府。西边的武昌怎么办？孙权把太子孙登留在那里，召来陆逊辅佐他，荆州的军政也交给陆逊照管。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "十六年，权徙治秣陵。明年，城石头，改秣陵为建业",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "秋九月，权迁都建业，因故府不改馆，徵上大将军陆逊辅太子登，掌武昌留事",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0008"
+        },
+        {
+          "sourceId": "sgz58",
+          "locator": "陆逊传",
+          "layer": "正文",
+          "excerpt": "权东巡建业，留太子、皇子及尚书九官，徵逊辅太子，并掌荆州及豫章三郡事",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-057:0002"
+        }
+      ]
+    },
+    {
+      "id": "sun-quan-stop-liaodong-233",
+      "seq": 17,
+      "tier": "core",
+      "year": 233,
+      "shortName": "建业",
+      "heading": "海那边的盟友",
+      "timeLabel": "233 年三月",
+      "timeBasis": "《吴主传》记嘉禾元年冬辽东遣使，次年三月吴国遣使回访。",
+      "place": {
+        "name": "建业（议事地未详）",
+        "modern": "今江苏南京",
+        "kind": "area",
+        "adminThen": "吴都建业",
+        "point": null
+      },
+      "block": "丹阳郡",
+      "locationConfidence": "inferred",
+      "locationNote": "以都城一带展示朝议。史书未明言议事地点，渡海去辽东的是使团。",
+      "onMap": false,
+      "office": "吴帝",
+      "situation": "辽东太守公孙渊派人越海而来，奉上貂皮和马匹，表示愿意向吴国称臣。使者要返程了。孙权有望在魏国背后添一个盟友。可隔着大海，公孙渊的承诺有几分可信？",
+      "decision": {
+        "question": "送辽东使者回去，要派多大的队伍？",
+        "options": [
+          {
+            "label": "只派数百人护送，先看公孙渊的诚意",
+            "advocates": "丞相顾雍等",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz47",
+                "locator": "吴主传",
+                "layer": "正文",
+                "excerpt": "举朝大臣，自丞相雍已下皆谏，以为渊未可信，而宠待太厚，但可遣吏兵数百护送舒、综",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0009"
+              }
+            ]
+          },
+          {
+            "label": "派万人渡海，带重礼授予封赏",
+            "advocates": "孙权",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz47",
+                "locator": "吴主传",
+                "layer": "正文",
+                "excerpt": "使太常张弥、执金吾许晏、将军贺达等将兵万人，金宝珍货，九锡备物，乘海授渊",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0009"
+              }
+            ]
+          }
+        ],
+        "outcome": "孙权坚持派出万人，带着珍宝和象征最高礼遇的九锡渡海。公孙渊却杀了张弥等人，把首级送到魏国，扣下了吴军的人马物资。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz47",
+            "locator": "吴主传",
+            "layer": "正文",
+            "excerpt": "但可遣吏兵数百护送舒、综，权终不听",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0009"
+          },
+          {
+            "sourceId": "sgz47",
+            "locator": "吴主传",
+            "layer": "正文",
+            "excerpt": "渊果斩弥等，送其首于魏，没其兵资",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0009"
+          }
+        ]
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "冬十月，魏辽东太守公孙渊遣校尉宿舒、阆中令孙综称藩於权，并献貂马。权大悦，加渊爵位",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0008"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "秋九月，权迁都建业",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0008"
+        }
+      ],
+      "frame": [
+        118.78,
+        32.05
+      ]
+    },
+    {
+      "id": "sun-quan-stop-xincheng-234",
+      "seq": 18,
+      "tier": "core",
+      "year": 234,
+      "shortName": "合肥新城",
+      "heading": "两线牵制",
+      "timeLabel": "234 年五月起",
+      "timeBasis": "《吴主传》嘉禾三年条记五月亲围合肥新城。",
+      "place": {
+        "name": "合肥新城",
+        "modern": "今安徽合肥市区西北",
+        "kind": "city",
+        "adminThen": "淮南郡合肥县",
+        "point": {
+          "lon": 117.16,
+          "lat": 31.94,
+          "source": "approx"
+        }
+      },
+      "block": "淮南郡",
+      "locationConfidence": "approximate",
+      "locationNote": "旗帜示意合肥西北的新城一带，与早年两次围攻的合肥旧城分开标示。",
+      "onMap": true,
+      "office": "吴帝",
+      "situation": "西边传来消息，诸葛亮出兵武功。孙权估计魏明帝曹叡分不开身，便亲率大军围攻合肥新城。曹叡却把援军派给西线的司马懿，自己率水军东来。还没到寿春，孙权已经撤兵。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "二年春正月，魏作合肥新城",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0008"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "夏五月，权遣陆逊、诸葛瑾等屯江夏、沔口，孙韶、张承等向广陵、淮阳，权率大众围合肥新城",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0010"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "是时蜀相诸葛亮出武功，权谓魏明帝不能远出，而帝遣兵助司马宣王拒亮，自率水军东征。未至寿春，权退还",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0010"
+        }
+      ]
+    },
+    {
+      "id": "sun-quan-stop-succession-250",
+      "seq": 19,
+      "tier": "core",
+      "year": 250,
+      "shortName": "建业",
+      "heading": "宫门外的请愿",
+      "timeLabel": "250 年",
+      "timeBasis": "据《吴主传》赤乌十三年条。宫门前进谏的经过见《孙和传》。",
+      "place": {
+        "name": "建业",
+        "modern": "今江苏南京",
+        "kind": "city",
+        "adminThen": "丹阳郡建业县",
+        "point": {
+          "lon": 118.78,
+          "lat": 32.05,
+          "source": "approx"
+        }
+      },
+      "block": "丹阳郡",
+      "locationConfidence": "approximate",
+      "locationNote": "孙权登白爵观看见群臣请愿。旗帜只标都城，不定位宫门和楼观。",
+      "onMap": true,
+      "office": "吴帝",
+      "situation": "太子孙登去世后，孙权立孙和为太子，却给了鲁王孙霸同样的宠爱。兄弟失和，孙和被幽禁。孙权登上白爵观，看见朱据、屈晃带着官员们，头上涂泥、反绑双手，一连几天在宫门前为孙和求情。",
+      "decision": {
+        "question": "群臣在宫门外苦谏，太子还要换吗？",
+        "options": [
+          {
+            "label": "废孙和，改立孙亮",
+            "advocates": "孙权",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz59",
+                "locator": "孙和传",
+                "layer": "正文",
+                "excerpt": "权欲废和立亮",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-058:0003"
+              }
+            ]
+          },
+          {
+            "label": "保留孙和的太子之位",
+            "advocates": "朱据、屈晃等",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz59",
+                "locator": "孙和传",
+                "layer": "正文",
+                "excerpt": "又据、晃固谏不止",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-058:0003"
+              },
+              {
+                "sourceId": "sgz59",
+                "locator": "孙和传",
+                "layer": "裴注",
+                "citedWork": "吴历",
+                "excerpt": "今三方鼎跱，实不宜摇动太子，以生众心",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-058:0003"
+              }
+            ]
+          }
+        ],
+        "outcome": "孙权没有采纳谏言。孙和被废，孙霸也被赐死。到了十一月，太子的位置落在了幼子孙亮身上。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz47",
+            "locator": "吴主传",
+            "layer": "正文",
+            "excerpt": "废太子和，处故鄣。鲁王霸赐死",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0012"
+          },
+          {
+            "sourceId": "sgz47",
+            "locator": "吴主传",
+            "layer": "正文",
+            "excerpt": "十一月，立子亮为太子",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0012"
+          },
+          {
+            "sourceId": "sgz48",
+            "locator": "孙亮传",
+            "layer": "正文",
+            "excerpt": "孙亮字子明，权少子也",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-047:0001"
+          }
+        ]
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "五月，太子登卒",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0011"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "五年春正月，立子和为太子",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0011"
+        },
+        {
+          "sourceId": "sgz59",
+          "locator": "孙霸传",
+          "layer": "正文",
+          "excerpt": "和为太子。霸为鲁王，宠爱崇特，与和无殊。顷之，和、霸不穆之声闻於权耳",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-058:0003"
+        },
+        {
+          "sourceId": "sgz59",
+          "locator": "孙和传",
+          "layer": "正文",
+          "excerpt": "后遂幽闭和。於是骠骑将军朱据、尚书仆射屈晃率诸将吏泥头自缚，连日诣阙请和。权登白爵观见",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-058:0003"
+        }
+      ]
+    },
+    {
+      "id": "sun-quan-stop-last-252",
+      "seq": 20,
+      "tier": "core",
+      "year": 252,
+      "shortName": "建业",
+      "heading": "又一次交接",
+      "timeLabel": "252 年四月",
+      "timeBasis": "《吴主传》记神凤元年四月孙权去世。《孙亮传》追述前一年冬天的辅政安排。",
+      "place": {
+        "name": "建业（吴宫）",
+        "modern": "今江苏南京",
+        "kind": "area",
+        "adminThen": "吴都建业",
+        "point": null
+      },
+      "block": "丹阳郡",
+      "locationConfidence": "inferred",
+      "locationNote": "按吴都建业展示，所引两传未记孙权去世的具体宫殿。",
+      "onMap": false,
+      "office": "吴帝",
+      "situation": "当年张昭扶孙权上马，让他出巡军营。五十多年过去，轮到孙权把江东交给年少的儿子。前一年冬天，他病倒后召来诸葛恪、滕胤，命他们辅佐太子。四月，孙权去世，孙亮即位。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "乃改易权服，扶令上马，使出巡军",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0001"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "权祭南郊还，寝疾",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0012"
+        },
+        {
+          "sourceId": "sgz48",
+          "locator": "孙亮传",
+          "layer": "正文",
+          "excerpt": "冬，权寝疾，徵大将军诸葛恪为太子太傅，会稽太守滕胤为太常，并受诏辅太子",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-047:0001"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "夏四月，权薨，时年七十一，谥曰大皇帝",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0012"
+        },
+        {
+          "sourceId": "sgz48",
+          "locator": "孙亮传",
+          "layer": "正文",
+          "excerpt": "明年四月，权薨，太子即尊号",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-047:0001"
+        }
+      ],
+      "frame": [
+        118.78,
+        32.05
+      ]
+    }
+  ]
+}

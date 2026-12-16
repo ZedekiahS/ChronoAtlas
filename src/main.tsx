@@ -62,7 +62,7 @@ import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yello
 import type { DisplayedControl, MapControlStatus } from "./reader/publishedMapControl";
 import type { MapYearChange } from "./reader/mapControlAnnual";
 import type { MapColorMode } from "./reader/provinces";
-import { coreYears, journeyQuery, journeyYear, readJourney, type JourneyCursor } from "./reader/liuBeiItinerary";
+import { journeyEntry, journeyQuery, journeys, journeyYear, mainRoutes, readJourney, type JourneyCursor, type MainRoute } from "./reader/liuBeiItinerary";
 import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timelineRange, timelineTickOffset } from "./reader/timelinePeriods";
 import "./styles.css";
 import "./archive-context-pages.css";
@@ -79,8 +79,8 @@ import "./reader/collector-people.css";
 
 // The overview keeps the clickable outlines and dates, not the two annual atlases.
 const mapPlaybackRange = timelineRange(chinaMapTimelinePeriods);
-const LiuBeiJourney = lazy(() => import("./reader/LiuBeiJourney").catch(error => {
-  console.error("Could not load the Liu Bei journey", error);
+const PersonJourney = lazy(() => import("./reader/LiuBeiJourney").catch(error => {
+  console.error("Could not load the journey", error);
   return { default: ({ onExit }: { onExit: () => void }) =>
     <div role="alert">行迹加载失败，请刷新后重试。<button type="button" onClick={onExit}>退出行迹</button></div> };
 }));
@@ -6122,7 +6122,7 @@ function App() {
     setYear(journeyYear({ mode, index }));
     setJourney({ mode, index });
   }
-  function startJourney() {
+  function startJourney(mode: MainRoute) {
     const fromMap = page === "china";
     if (fromMap && mapLocationRef.current) {
       journeyOrigin.current = { location: mapLocationRef.current, comparison: comparisonMode, period: detailPeriodContext };
@@ -6139,8 +6139,7 @@ function App() {
     setChinaMapProvince("");
     setChinaMapColorMode("faction");
     setComparisonMode("off");
-    travelTo(fromMap && year === 208 ? { mode: "208", index: 0 }
-      : { mode: "core", index: fromMap ? Math.max(0, coreYears.indexOf(year)) : 0 });
+    travelTo(journeyEntry(mode, fromMap ? year : undefined));
     window.scrollTo(0, 0);
   }
   function exitJourney() {
@@ -10583,8 +10582,8 @@ function App() {
         )}
 
         {inJourney ? (
-          <Suspense fallback={<div role="status">正在读取刘备行迹…</div>}>
-            <LiuBeiJourney cursor={journey} onTravel={travelTo} layer={journeyLayer} panel={journeyPanel} project={cmdProject}
+          <Suspense fallback={<div role="status">正在读取{journeys[journey.mode].name}行迹…</div>}>
+            <PersonJourney cursor={journey} onTravel={travelTo} layer={journeyLayer} panel={journeyPanel} project={cmdProject}
               inspecting={Boolean(selectedChinaBlockId)} onView={setChinaMapView}
               onResume={() => setSelectedChinaBlockId(null)} onExit={exitJourney} />
           </Suspense>
@@ -10627,7 +10626,16 @@ function App() {
               if (next < yearMin || next > yearMax) syncDetailPeriodToRegion("china", next);
               else setYear(next);
             }} />
-            {year >= coreYears[0] && year <= coreYears[coreYears.length - 1] && <button type="button" className="journey-start" onClick={startJourney}>刘备行迹</button>}
+            {year >= journeys.core.years[0] && year <= journeys["sun-quan"].years.at(-1)! &&
+              <select className="journey-start" aria-label="人物行迹" value="" onFocus={() => setMapPlaying(false)}
+                onChange={event => startJourney(event.currentTarget.value as MainRoute)}>
+                <option value="" disabled hidden>人物行迹</option>
+                {mainRoutes.map(mode => {
+                  const entry = journeyEntry(mode, year);
+                  const start = journeyYear(entry);
+                  return <option key={mode} value={mode}>{journeys[mode].name}行迹 · {start} 年{start === year ? "" : "起"}</option>;
+                })}
+              </select>}
             {canPlayMap && <button type="button" className="map-playback" disabled={!mapPlaying && chinaControlDbStatus !== "ready"}
               onClick={toggleMapPlayback}>{mapPlaying ? "暂停播放" : year === playbackEnd ? `从 ${playbackStart} 年重播` : "逐年播放"}</button>}
             {(readingRoutes.length > 0 || ((chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220)) && (
@@ -14699,7 +14707,7 @@ function App() {
       </section>
 
       {showDetailPanel && (inJourney && !selectedChinaBlockId ? (
-        <aside className="detail-panel journey-panel" aria-label="刘备行迹" ref={setJourneyPanel} />
+        <aside className="detail-panel journey-panel" aria-label={journeys[journey.mode].name + "行迹"} ref={setJourneyPanel} />
       ) : page === "china" && isPublishedMapSelection ? (
         <aside className="detail-panel map-reading-detail" aria-label="区域与事件详情" onClickCapture={mapPlaying ? pauseForMapSource : undefined}>
           {selectedChinaAffiliation && <ProvinceAffiliation affiliation={selectedChinaAffiliation} year={year} showProvince={chinaMapColorMode === "province"} />}

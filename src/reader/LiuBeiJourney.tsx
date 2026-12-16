@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, LocateFixed, Pause, Play, Repeat2, X } from "lucide-react";
-import { advance, answerAt, begin, camera, citation, court, itinerary, mapPosition, routeThrough, scene, switchRoute, visit,
+import { advance, answerAt, begin, camera, citation, companions, court, follow, isLiu, itinerary, mapPosition, resumeJourney, routeThrough, scene, switchRoute, visit,
   type Progress, type Reference } from "./liuBei208";
-import { journeyYear, type JourneyCursor } from "./liuBeiItinerary";
+import { journeys, journeyYear, mainRoutes, type JourneyCursor } from "./liuBeiItinerary";
+import { mapPlaces } from "./mapLayers";
 import { normalizeMapView } from "./navigation";
 import "./liu-bei-journey.css";
 
@@ -81,8 +82,14 @@ function Route({ state, project }: { state: ReturnType<typeof mapPosition>; proj
   const points = routeThrough(state.index, project, state.mode);
   const flagWidth = 26 + names[state.index].length * 16;
   // At Zhuo the neighboring city of Ji lies directly under a right-facing flag.
-  const faceLeft = stops[state.index].seq === 3;
-  return <g data-journey-stop={stops[state.index].seq}>
+  const faceLeft = state.mode === "core" && stops[state.index].seq === 3;
+  // Hide only the coincident place label while this flag is visible.
+  // Sequence numbers repeat across the three chronicles.
+  const point = state.flag ? stops[state.index].place.point : null;
+  const city = point && mapPlaces.find(p => p.lon === point.lon && p.lat === point.lat);
+  const color = state.mode === "cao-cao" ? "#293c6b" : state.mode === "sun-quan" ? "#14574d" : "#8e3020";
+  return <g data-journey-stop={stops[state.index].seq} data-journey-mode={state.mode}>
+    {city && <style>{`#china-commandery-map .map-place[data-place-id="${city.id}"] text { opacity: 0; }`}</style>}
     {points.map(({ id, seq, xy: [x, y], index }, i) => {
       const prev = points[i - 1];
       const line = prev && (prev.xy[0] !== x || prev.xy[1] !== y);
@@ -93,7 +100,7 @@ function Route({ state, project }: { state: ReturnType<typeof mapPosition>; proj
           <circle className="journey-reveal-line" cx={prev.xy[0]} cy={prev.xy[1]}
             r={Math.hypot(x - prev.xy[0], y - prev.xy[1]) + .25} />
         </clipPath>}
-        {line && <g className="journey-leg" opacity={state.mode === "core" && index < state.index - 1 ? .38 : 1} clipPath={"url(#" + id + "-reveal)"}>
+        {line && <g className="journey-leg" opacity={state.mode !== "208" && index < state.index - 1 ? .38 : 1} clipPath={"url(#" + id + "-reveal)"}>
           <path d={`M${prev.xy} L${x},${y}`} stroke="#412b1a" strokeWidth="5" />
           <path d={`M${prev.xy} L${x},${y}`} stroke="#ffdf85" strokeWidth="2.6"
             strokeDasharray={seq > prev.seq + 1 ? "5 5" : undefined} />
@@ -103,7 +110,7 @@ function Route({ state, project }: { state: ReturnType<typeof mapPosition>; proj
             <circle r="4.5" stroke="#412b1a" strokeWidth="2" fill="#ffdf85" />
             {state.flag === seq && <>
               <circle r="10" fill="none" stroke="#ffe7a4" strokeWidth="2" />
-              <path transform={faceLeft ? "scale(-1 1)" : undefined} d={`M0-6 V-48 H${flagWidth} L${flagWidth - 7}-35 L${flagWidth}-22 H0`} fill="#8e3020" stroke="#ffebba" strokeWidth="1.6" />
+              <path transform={faceLeft ? "scale(-1 1)" : undefined} d={`M0-6 V-48 H${flagWidth} L${flagWidth - 7}-35 L${flagWidth}-22 H0`} fill={color} stroke="#ffebba" strokeWidth="1.6" />
               <text data-journey-flag={seq} x={(faceLeft ? -1 : 1) * (flagWidth / 2 - 4)} y="-30" textAnchor="middle" fill="#fff6d8" fontSize="15" fontWeight="bold">{names[index]}</text>
             </>}
           </g>
@@ -138,15 +145,17 @@ const mapNotes = [
   "史书记至南郡，未指明城邑。地图仍显示 208 年。"
 ];
 
-export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecting, project, onView, onResume, onExit }: Props) {
+export default function PersonJourney({ cursor, onTravel, layer, panel, inspecting, project, onView, onResume, onExit }: Props) {
   const [progress, setState] = useState(() => begin(cursor.mode, cursor.index));
   const state = { ...progress, ...cursor };
-  const { index, mode, atCourt, playing, focus } = state;
+  const { index, mode, atCourt, playing, focus, returnTo } = state;
   const { stops, names } = itinerary(mode);
   const { stop, id, decision, answer, waiting, seat, perspective } = scene(state);
   const position = mapPosition(state);
   const last = index === stops.length - 1;
-  const core = mode === "core";
+  const core = mode !== "208";
+  const owner = journeys[mode].name;
+  const links = companions(state);
   const chaisang = perspective?.id === court.id;
   const rail = useRef<HTMLElement>(null);
   const returnIndex = useRef<number | undefined>(undefined);
@@ -158,6 +167,11 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
     if (inspecting) onResume();
     if (core) returnIndex.current = index;
     move(switchRoute(state, returnIndex.current));
+  }
+  function navigate(next: Progress) {
+    if (inspecting) onResume();
+    move(next);
+    if (bar.current && bar.current.getBoundingClientRect().top < 0) bar.current.scrollIntoView({ block: "start" });
   }
   useLayoutEffect(() => {
     const track = rail.current;
@@ -200,25 +214,37 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
   }, [playing, mode, id, inspecting, panel, layer, pause]);
 
   function go(to: number, seat = false) {
-    if (inspecting) onResume();
-    move(visit(state, to, seat));
-    if (bar.current && bar.current.getBoundingClientRect().top < 0) bar.current.scrollIntoView({ block: "start" });
+    navigate(visit(state, to, seat));
   }
   const name = perspective?.where ?? names[position.index];
-  const author = perspective?.author ?? "刘备";
+  const author = perspective?.author ?? owner;
   const historical = decision?.options.find(option => option.chosen);
   const sameAdvisor = decision && decision.options.every(option => option.advocates === decision.options[0].advocates);
-  const togglePlay = () => move(last ? { ...begin(mode), playing: true } : { ...state, playing: !playing });
-  const note = core ? coreNotes[stop.seq] : mapNotes[index];
+  const togglePlay = () => move(last ? { ...begin(mode), returnTo, playing: !stops[0].decision } : { ...state, playing: !playing });
+  const note = mode === "core" ? coreNotes[stop.seq] : mode === "208" ? mapNotes[index] : stop.locationNote;
 
   return <>
     <div ref={bar} className="journey-bar">
       <div className="journey-row">
-        <h2><span>{journeyYear(state)} 年</span>刘备行迹</h2>
+        <h2><span>{journeyYear(state)} 年</span>
+          <label className="journey-person">{owner}行迹<ChevronDown />
+            <select aria-label="切换人物行迹" value={mode === "208" ? "core" : mode} onFocus={pause}
+              onChange={e => {
+                const to = mainRoutes.find(key => key === e.currentTarget.value)!;
+                navigate(follow(state, links.find(link => link.mode === to) ?? { mode: to, index: 0 }));
+              }}>
+              {mainRoutes.map(key => {
+                const link = links.find(item => item.mode === key);
+                const place = owner === journeys[key].name ? names[index] : link?.place ?? itinerary(key).names[0];
+                return <option key={key} value={key}>{journeys[key].name}行迹 · {place}</option>;
+              })}
+            </select>
+          </label>
+        </h2>
         <div className="journey-actions">
-          <button type="button" onClick={changeRoute} className="journey-branch">
+          {isLiu(mode) && <button type="button" onClick={changeRoute} className="journey-branch">
             <Repeat2 />{core ? "208 年九站" : returnIndex.current == null ? "全程二十站" : "返回主线"}
-          </button>
+          </button>}
           {inspecting ? <button type="button" className="journey-primary" onClick={() => go(index, atCourt)}>返回行迹</button>
             : <button type="button" className="journey-primary" onClick={togglePlay}
                 disabled={!layer || !panel || waiting} title={waiting ? "选择一项或直接看史实后继续" : "每站停留八秒，遇到抉择自动暂停"}>
@@ -226,7 +252,7 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
           <button type="button" onClick={onExit}><X />退出行迹</button>
         </div>
       </div>
-      <nav ref={rail} aria-label={core ? "刘备行迹二十站" : "刘备行迹九站"} className={core ? "journey-core" : undefined}>
+      <nav ref={rail} aria-label={owner + (core ? "行迹二十站" : "行迹九站")} className={core ? "journey-core" : undefined}>
         {names.map((label, i) => <button type="button" key={stops[i].id} onClick={() => go(i)}
           aria-current={i === index ? "step" : undefined} className={i < index ? "passed" : ""}>
           {label}{core && <small>{journeyYear({ mode, index: i })}</small>}
@@ -239,7 +265,8 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
       <header aria-live="polite">
         <div className="journey-dateline"><span>{chaisang ? court.timeLabel : atCourt ? journeyYear(state) + " 年" : stop.timeLabel}</span>
           <span>{atCourt ? author + "视角" : `第 ${index + 1} 站 / 共 ${stops.length} 站`}</span></div>
-        <h2>{name}<span>{perspective?.heading ?? (core ? coreHeadings[index] : headings[index])}</span></h2>
+        <h2>{name}<span>{perspective?.heading ?? stop.heading ?? (core ? coreHeadings[index] : headings[index])}</span></h2>
+        {!atCourt && !stop.place.point && <small>仅示相关区域，未标个人位置</small>}
       </header>
       <div className="journey-turn">
         <button type="button" disabled={!index} onClick={() => go(atCourt ? index : index - 1)}>
@@ -248,6 +275,11 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
         <button type="button" onClick={() => !last ? go(index + 1) : !core && returnIndex.current != null ? changeRoute() : onExit()}>
           {last ? (!core && returnIndex.current != null ? "返回主线" : "结束行迹") : "下一站"}<ArrowRight /></button>
       </div>
+      {returnTo && <button type="button" className="journey-return" onClick={() => navigate(resumeJourney(state))}>
+        <ArrowLeft />回到{journeys[returnTo.mode].name}行迹 · {returnTo.atCourt
+          ? scene({ ...state, ...returnTo }).perspective?.heading
+          : itinerary(returnTo.mode).names[returnTo.index]}
+      </button>}
       <p>{perspective?.situation ?? stop.situation}</p>
 
       {decision && <section className="journey-question">
@@ -257,7 +289,7 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
           <span>{option.label}</span>{answer === option.label && <Check />}</button>)}
         {!answer ? <button className="journey-reveal" type="button" onClick={() => setState(answerAt(state, "skip"))}>直接看史实</button> :
           <div className="journey-outcome" aria-live="polite">
-            <strong>{author}的选择 · {historical?.label.split("：")[0]}</strong>
+            <strong>{decision.outcomeLabel ?? author + "的选择"} · {historical?.label.split("：")[0]}</strong>
             <p>{decision.outcome}</p>
             {!sameAdvisor && decision.options.map(option =>
               <small key={option.label}>{option.label} · {option.advocates}</small>)}
@@ -268,6 +300,21 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
         <Repeat2 /><span>{seat.id === court.id ? "随诸葛亮去柴桑" : "换到" + seat.author + "视角"}
           <small>{seat.id === court.id ? "换到孙权视角，听江东议战" : seat.decision.question}</small></span><ArrowRight />
       </button>}
+      {!waiting && links.map(link => {
+        const target = journeys[link.mode].name;
+        // Keep the existing guest decision first. After answering it, offer
+        // the full walk instead of repeating the question.
+        if (seat?.author === target && !atCourt) return null;
+        if (perspective && perspective.author !== target) return null;
+        if (returnTo && journeys[returnTo.mode].name === target &&
+            itinerary(returnTo.mode).stops[returnTo.index].seq === itinerary(link.mode).stops[link.index].seq) return null;
+        return <button key={link.mode} type="button" className="journey-seat journey-cross"
+          onClick={() => navigate(follow(state, link))}>
+          <Repeat2 /><span>{perspective?.author === target ? "继续" : "转到"}{target}行迹 · {link.place}
+            <small>{link.title} · {itinerary(link.mode).stops[link.index].heading ?? coreHeadings[link.index]}</small>
+          </span><ArrowRight />
+        </button>;
+      })}
       {!waiting && <details onToggle={e => { if (e.currentTarget.open) pause(); }}>
         <summary><BookOpen />史料与异说<ChevronDown /></summary>
         {!atCourt && <Evidence refs={stop.sourceRefs} />}
@@ -293,7 +340,7 @@ export default function LiuBeiJourney({ cursor, onTravel, layer, panel, inspecti
           ? "樊城当时在南阳郡邓县境内，地图沿用后来的襄阳郡边界。"
           : stop.place.adminNote}</p>}
         {!atCourt && stop.place.adminRefs && <Evidence refs={stop.place.adminRefs} />}
-        <small>{core ? "虚线略去中途停留，连线只示先后。地块颜色表示当年势力范围。" : "连线示意先后顺序。"}郡界参照约 262 年。</small>
+        <small>{core ? "连线只示先后，虚线略去中途停留。地块颜色表示当年势力范围。" : "连线示意先后顺序。"}郡界参照约 262 年。</small>
       </footer>
     </article>, panel)}
   </>;

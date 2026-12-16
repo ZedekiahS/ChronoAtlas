@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Map as MapIcon, Route, ScrollText } from "lucide-react";
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
+import { journeys, mainRoutes, type MainRoute } from "./liuBeiItinerary";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
 import AtlasOutlines, { type AtlasOutlinesData } from "./AtlasOutlines";
 import "./three-kingdoms-home.css";
@@ -14,7 +15,7 @@ type Props = {
   readingLinks: readonly ReaderMapLink[] | null;
   onOpenReading: (link: ReaderMapLink) => void;
   onOpen: (region: FocusRegion, year: number) => void;
-  onJourney: () => void;
+  onJourney: (mode: MainRoute) => void;
   onBrowseAll: (year: number) => void;
   onYearChange: (year: number) => void;
 };
@@ -106,9 +107,14 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
           <button type="button" aria-label={rome} onClick={() => onOpen("rome", year)}><Landmark />{zh ? "同期罗马" : "Explore Rome"}</button>
         </div>
         <div className="atlas-featured">
-          <button type="button" className="atlas-year-story" onClick={onJourney}>
-            <Route size={16} />{zh ? "刘备行迹 · 涿郡到白帝城" : "Liu Bei’s journey · 184–223 CE"}<ArrowRight size={15} />
-          </button>
+          <div className="atlas-walks" role="group" aria-label={zh ? "人物行迹" : "Journeys"}>
+            {mainRoutes.map(mode => <button type="button" key={mode} className="atlas-year-story" onClick={() => onJourney(mode)}
+              title={zh ? { core: "涿郡到白帝城", "cao-cao": "己吾到洛阳", "sun-quan": "吴县到建业" }[mode]
+                : journeys[mode].years[0] + "–" + journeys[mode].years.at(-1) + " CE"}>
+              {mode === "core" && <Route size={16} />}
+              {zh ? journeys[mode].name + "行迹" : { core: "Liu Bei", "cao-cao": "Cao Cao", "sun-quan": "Sun Quan" }[mode]}
+            </button>)}
+          </div>
           {featured && <button type="button" className="atlas-year-story" onClick={() => onOpenReading(featured.link)}>
             <BookOpen size={16} />{bookLabel}<ArrowRight size={15} />
           </button>}

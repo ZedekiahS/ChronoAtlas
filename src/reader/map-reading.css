@@ -123,6 +123,20 @@
 .main-map-matches { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
 .main-map-matches button { color:inherit; border:1px solid currentColor; background:transparent; padding:5px 9px; cursor:pointer; }
 .main-map-year-select { width:92px; }
+.main-map-location-search select.journey-start {
+  width: 6.7em; max-width: 100%; min-height: 36px; cursor: pointer;
+  font: inherit; color: inherit; border: 1px solid currentColor; border-radius: 4px;
+  padding: 5px 6px;
+}
+[data-presentation-mode="collector"] select.journey-start {
+  color-scheme: dark; background: #191511; color: #f6dfb7; border-color: #8b6d43;
+}
+@media (max-width: 480px) {
+  [data-presentation-mode="collector"] .main-map-location-search:has(.journey-start) {
+    & :is(select.journey-start, .map-playback, .map-more-filters > summary) { padding-inline: 5px; font-size: 13px; }
+    & input[type="search"] { flex: 1 1 40%; }
+  }
+}
 .main-map-location-search:has(.map-activity-picker) { flex-wrap:wrap; }
 .map-activity-picker { display:inline-flex; align-items:center; gap:6px; }
 .map-activity-picker select { max-width:13em; padding:5px 6px; color:inherit; background:var(--collector-surface,var(--han-panel,#242627)); border:1px solid currentColor; border-radius:4px; font:inherit; }

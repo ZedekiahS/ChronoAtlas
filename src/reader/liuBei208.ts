@@ -1,5 +1,7 @@
-import type { JourneyCursor, JourneyMode } from "./liuBeiItinerary";
+import { journeys, type JourneyCursor, type JourneyMode, type MainRoute } from "./liuBeiItinerary.ts";
 import draft from "../../data/person-trajectories/liu-bei.v1.json" with { type: "json" };
+import cao from "../../data/person-trajectories/cao-cao.v1.json" with { type: "json" };
+import sun from "../../data/person-trajectories/sun-quan.v1.json" with { type: "json" };
 import cliffs from "../../data/reader-releases/red-cliffs-208-209.v3.json" with { type: "json" };
 
 export type Reference = {
@@ -13,6 +15,7 @@ export type Decision = {
   question: string;
   options: { label: string; advocates: string; chosen: boolean; sourceRefs: Reference[] }[];
   outcome: string;
+  outcomeLabel?: string;
   outcomeRefs: Reference[];
   note?: string;
 };
@@ -24,8 +27,51 @@ export const coreStops = draft.stops.filter(stop => stop.tier === "core");
 export const coreNames = ["涿郡", "平原", "小沛", "许", "邺", "新野", "隆中", "当阳", "夏口", "赤壁",
   "公安", "京口", "涪", "葭萌", "成都", "定军山", "沔阳", "成都", "猇亭", "白帝城"];
 
-export function itinerary(mode: JourneyMode) {
-  return mode === "core" ? { stops: coreStops, names: coreNames } : { stops, names };
+type JourneyStop = {
+  id: string; seq: number; year: number; timeLabel: string; timeBasis: string; timeRef?: Reference;
+  heading?: string; situation: string; decision: Decision | null; sourceRefs: Reference[];
+  locationNote: string; frame?: number[];
+  place: {
+    point: { lon: number; lat: number; source: string } | null;
+    adminThen: string | null; modern: string | null; adminNote?: string; adminRefs?: Reference[];
+  };
+  variants?: { point: string; versions: { says: string; sourceRefs: Reference[] }[] }[];
+};
+
+const routes: Record<JourneyMode, { stops: JourneyStop[]; names: string[] }> = {
+  core: { stops: coreStops, names: coreNames },
+  "208": { stops, names },
+  "cao-cao": { stops: cao.stops, names: cao.stops.map(stop => stop.shortName) },
+  "sun-quan": { stops: sun.stops, names: sun.stops.map(stop => stop.shortName) },
+};
+export function itinerary(mode: JourneyMode) { return routes[mode]; }
+
+// Deliberate narrative links, keyed by the source sequence within each
+// biography. Being in the same year does not imply a meeting or a shared site.
+const crossings: { title: string; seq: Partial<Record<MainRoute, number>> }[] = [
+  { title: "徐州之争", seq: { core: 11, "cao-cao": 4 } },
+  { title: "刘备离许", seq: { core: 20, "cao-cao": 8 } },
+  { title: "官渡前后", seq: { core: 24, "cao-cao": 9 } },
+  { title: "北征与袭许之议", seq: { core: 30, "cao-cao": 11 } },
+  { title: "曹军南下", seq: { core: 33, "cao-cao": 12 } },
+  { title: "江东议战", seq: { core: 36, "cao-cao": 13, "sun-quan": 3 } },
+  { title: "赤壁交锋", seq: { core: 38, "cao-cao": 14 } },
+  { title: "京口相会", seq: { core: 41, "sun-quan": 5 } },
+  { title: "濡须相持", seq: { "cao-cao": 16, "sun-quan": 7 } },
+  { title: "汉中战事与荆州议和", seq: { "cao-cao": 17, "sun-quan": 9 } },
+  { title: "汉中之争", seq: { core: 55, "cao-cao": 19 } },
+  { title: "夷陵之后", seq: { core: 62, "sun-quan": 13 } },
+];
+
+export function companions({ mode, index }: JourneyCursor) {
+  const from = mode === "208" ? "core" : mode;
+  const seq = routes[mode].stops[index].seq;
+  const link = crossings.find(row => row.seq[from] === seq);
+  if (!link) return [];
+  return (Object.keys(link.seq) as MainRoute[]).filter(key => key !== from).map(key => {
+    const target = routes[key].stops.findIndex(stop => stop.seq === link.seq[key]);
+    return { mode: key, index: target, title: link.title, place: routes[key].names[target] };
+  });
 }
 
 export const court = draft.offstage.find(scene => scene.id === "liu-bei-offstage-chaisang-208")!;
@@ -70,8 +116,9 @@ const viewpoints = new Map([
   [41, viewpoint(41, "江东的客人", "刘备到了京口。周瑜担心他不会久居人下，鲁肃却看重与他联手牵制曹操的机会。", ["把刘备留在吴地", "不扣留，继续联手"], 1)],
 ]);
 
+const bibliography = [...draft.sources, ...cao.sources, ...sun.sources];
 export function citation(ref: Reference, fromPack = false) {
-  const source = (fromPack ? cliffs.sources : draft.sources).find(item => item.id === ref.sourceId)!;
+  const source = (fromPack ? cliffs.sources : bibliography).find(item => item.id === ref.sourceId)!;
   const layer = ref.layer && ref.layer !== "正文" ? " · " + ref.layer : "";
   const work = ref.citedWork ? " · " + ref.citedWork : "";
   return {
@@ -85,23 +132,41 @@ export type Progress = JourneyCursor & {
   playing: boolean;
   answers: Record<string, string>;
   focus: number;
+  returnTo?: JourneyCursor & { atCourt: boolean };
 };
 export function begin(mode: JourneyMode = "208", index = 0): Progress {
   return { mode, index, atCourt: false, playing: false, answers: {}, focus: 0 };
 }
+export const isLiu = (mode: JourneyMode) => mode === "core" || mode === "208";
+
 export function scene(state: Progress) {
   const stop = itinerary(state.mode).stops[state.index];
-  const seat = viewpoints.get(stop.seq);
+  const seat = isLiu(state.mode) ? viewpoints.get(stop.seq) : undefined;
   const perspective = state.atCourt ? seat : undefined;
   const id = perspective?.id ?? stop.id;
   const decision: Decision | null = perspective?.decision ?? stop.decision;
-  const answer = state.answers[id];
+  // Xu, Chaisang and Jingkou share choices with the guest's own walk.
+  const guest = perspective && companions(state).find(link => journeys[link.mode].name === perspective.author);
+  const choiceId = guest ? routes[guest.mode].stops[guest.index].id : id;
+  const answer = state.answers[choiceId];
   const waiting = Boolean(decision && !answer);
-  return { stop, id, decision, answer, waiting, seat, perspective };
+  return { stop, id, choiceId, decision, answer, waiting, seat, perspective };
 }
 export function visit(state: Progress, index: number, atCourt = false): Progress {
   const stop = itinerary(state.mode).stops[index];
-  return { ...state, index, atCourt: atCourt && viewpoints.has(stop.seq), playing: false, focus: state.focus + 1 };
+  return { ...state, index, atCourt: atCourt && isLiu(state.mode) && viewpoints.has(stop.seq), playing: false, focus: state.focus + 1 };
+}
+
+// Save the exact stop, including a chapter or a guest seat. Only the
+// destination's trail is drawn, even if both parties were in the same city.
+export function follow(state: Progress, to: JourneyCursor): Progress {
+  const { mode, index, atCourt } = state;
+  return visit({ ...state, mode: to.mode, returnTo: { mode, index, atCourt } }, to.index);
+}
+export function resumeJourney(state: Progress): Progress {
+  const to = state.returnTo;
+  if (!to) return state;
+  return visit({ ...state, mode: to.mode, returnTo: undefined }, to.index, to.atCourt);
 }
 
 // Keep shared choices across routes. Every detour returns to the stop where
@@ -114,15 +179,15 @@ export function switchRoute(state: Progress, returnIndex?: number): Progress {
   return visit({ ...state, mode }, index);
 }
 export function answerAt(state: Progress, label: string): Progress {
-  const { id } = scene(state);
-  return { ...state, playing: false, answers: { ...state.answers, [id]: label } };
+  const { choiceId } = scene(state);
+  return { ...state, playing: false, answers: { ...state.answers, [choiceId]: label } };
 }
 
 // The reader is considering a trip to Jingkou. Keep the last known position
 // until the historical outcome is revealed, regardless of the reader's choice.
 export function mapPosition(state: Progress) {
   const { stop, waiting } = scene(state);
-  const beforeVisit = stop.seq === 41 && !state.atCourt && waiting;
+  const beforeVisit = state.mode === "core" && stop.seq === 41 && !state.atCourt && waiting;
   const index = beforeVisit ? state.index - 1 : state.index;
   const shown = itinerary(state.mode).stops[index];
   return {
@@ -153,11 +218,12 @@ export function routeThrough(index: number, project: Project, mode: JourneyMode 
 // These are camera frames, never marker coordinates. Unlocated scenes show
 // the river corridor or commandery, without interpolating a site on the map.
 export function camera(state: JourneyCursor & { atCourt: boolean }, project: Project) {
-  const { place, seq } = itinerary(state.mode).stops[state.index];
+  const { place, seq, frame } = itinerary(state.mode).stops[state.index];
   const chaisang = state.atCourt && seq === 36;
   const point = place.point;
   const [x, y] = chaisang ? project(115.1, 30.1)
     : point ? project(point.lon, point.lat)
+    : frame ? project(frame[0], frame[1])
     : seq === 35 ? project(113, 30.95)
     : seq === 38 ? project(113.55, 30.1)
     : project(112.08, 30.36);

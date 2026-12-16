@@ -1,0 +1,1801 @@
+{
+  "personId": "cao-cao",
+  "sources": [
+    {
+      "id": "sgz10",
+      "title": "三国志",
+      "locator": "卷十·魏书十·荀彧荀攸贾诩传",
+      "libraryId": "sanguozhi-guoxue123-009",
+      "libraryUrl": "http://www.guoxue123.com/shibu/0101/00sgz/009.htm",
+      "edition": "项目史料库所收简体标点本，含裴松之注（注文在【】内）"
+    }
+  ],
+  "stops": [
+    {
+      "id": "cao-cao-stop-jiwu-189",
+      "seq": 1,
+      "tier": "core",
+      "shortName": "己吾",
+      "heading": "散家财，举义兵",
+      "year": 189,
+      "timeLabel": "189 年冬十二月",
+      "timePrecision": "month",
+      "timeBasis": "《武帝纪》把己吾起兵系于中平六年十二月。",
+      "place": {
+        "name": "己吾",
+        "modern": "今河南宁陵西南",
+        "kind": "city",
+        "adminThen": "陈留郡己吾县",
+        "point": {
+          "lon": 115.18,
+          "lat": 34.31,
+          "source": "approx"
+        }
+      },
+      "block": "陈留国",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "旗帜借陈留郡己吾县故城标示起兵地区。",
+      "onMap": true,
+      "office": "离开洛阳的典军校尉",
+      "situation": "董卓废立皇帝，想让曹操留下来一起谋事。曹操改了姓名，抄小路向东走。经过中牟时，他被亭长抓住，幸亏县里有人认出他，替他求情。到了陈留，他散出家财，招兵讨董。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "卓到，废帝为弘农王而立献帝，京都大乱",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0002"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "卓表太祖为骁骑校尉，欲与计事。太祖乃变易姓名，间行东归。",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0002"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "出关，过中牟，为亭长所疑，执诣县，邑中或窃识之，为请得解",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0002"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "太祖至陈留，散家财，合义兵，将以诛卓。冬十二月，始起兵於己吾",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0002"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "是岁中平六年也",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0002"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-xingyang-190",
+      "seq": 2,
+      "tier": "core",
+      "shortName": "荥阳",
+      "heading": "一匹马脱身",
+      "year": 190,
+      "timeLabel": "190 年",
+      "timePrecision": "year",
+      "timeBasis": "《武帝纪》在初平元年二月董卓迁都之后叙述这场交战。",
+      "place": {
+        "name": "荥阳汴水",
+        "modern": "今河南郑州西北古荥一带",
+        "kind": "area",
+        "adminThen": "河南尹荥阳县",
+        "point": {
+          "lon": 113.49,
+          "lat": 34.88,
+          "source": "approx"
+        }
+      },
+      "block": "河南尹",
+      "locationConfidence": "approximate",
+      "locationConfidenceLabel": "大致范围",
+      "locationNote": "借荥阳故城标示汴水沿岸，交战处未详。",
+      "onMap": true,
+      "office": "行奋武将军",
+      "situation": "联军推袁绍为盟主。董卓挟天子西迁，焚毁洛阳宫室，各路人马却都不敢先动。曹操带兵西进，在汴水遇上徐荣。士兵死伤惨重，曹操中了箭，马也受了伤。堂弟曹洪让出自己的马，他才趁夜脱身。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "同时俱起兵，众各数万，推绍为盟主。太祖行奋武将军",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0003"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "二月，卓闻兵起，乃徙天子都长安。卓留屯洛阳，遂焚宫室",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0003"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "卓兵强，绍等莫敢先进",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0003"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "遂引兵西，将据成皋。邈遣将卫兹分兵随太祖。到荥阳汴水，遇卓将徐荣，与战不利，士卒死伤甚多。太祖为流矢所中，所乘马被创，从弟洪以马与太祖，得夜遁去",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0003"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-jibei-192",
+      "seq": 3,
+      "tier": "core",
+      "shortName": "济北",
+      "heading": "青州兵从哪里来",
+      "year": 192,
+      "timeLabel": "192 年冬",
+      "timePrecision": "season",
+      "timeBasis": "《武帝纪》初平三年记刘岱战死、曹操领兖州牧，冬天受降。",
+      "place": {
+        "name": "济北一带",
+        "modern": "今山东济南长清一带",
+        "kind": "area",
+        "adminThen": "济北国",
+        "point": null
+      },
+      "block": "济北国",
+      "frame": [
+        116.73,
+        36.51
+      ],
+      "locationConfidence": "approximate",
+      "locationConfidenceLabel": "大致范围",
+      "locationNote": "史书只说追到济北，未记具体受降地点。地图展示济北一带。",
+      "onMap": true,
+      "office": "领兖州牧",
+      "situation": "兖州刺史刘岱与青州黄巾交战身亡。鲍信等人迎来曹操主持兖州，鲍信自己却战死在寿张。曹操追到济北，对方请降。随军而来的还有大批家眷。曹操从降卒中选出精锐，这就是后来所说的青州兵。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "青州黄巾众百万入兖州",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0003"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "岱不从，遂与战，果为所杀",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0003"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "信乃与州吏万潜等至东郡迎太祖领兖州牧。遂进兵击黄巾于寿张东。信力战斗死，仅而破之",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0003"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "追黄巾至济北。乞降。冬，受降卒三十馀万，男女百馀万口，收其精锐者，号为青州兵",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0004"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-juancheng-194",
+      "seq": 4,
+      "tier": "core",
+      "shortName": "鄄城",
+      "heading": "三城与一家人",
+      "year": 194,
+      "timeLabel": "194 年秋九月",
+      "timePrecision": "month",
+      "timeBasis": "《武帝纪》记兴平元年九月回鄄城，随后记袁绍派来的使者。程昱进谏的具体日期未详。",
+      "place": {
+        "name": "鄄城",
+        "modern": "今山东鄄城北旧城一带",
+        "kind": "city",
+        "adminThen": "济阴郡鄄城县",
+        "point": {
+          "lon": 115.5,
+          "lat": 35.64,
+          "source": "approx",
+          "fallsInBlock": "东郡"
+        }
+      },
+      "block": "济阴郡",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "鄄城当时属济阴，按后来的郡界，城址落在东郡。旗帜标回军之处。",
+      "onMap": true,
+      "office": "领兖州牧",
+      "situation": "曹操再征徐州，在郯东击败曹豹和刘备，沿途多有杀戮。后方的张邈、陈宫却迎来了吕布，兖州只剩三座城还守得住。曹操回师，苦战百余日，又闹蝗灾。回到鄄城时，军粮已经用尽，袁绍派人来谈结盟。",
+      "decision": {
+        "question": "袁绍要你把家眷迁到邺城，答应吗？",
+        "options": [
+          {
+            "label": "答应，与袁绍结盟",
+            "advocates": "袁绍使者、曹操最初的打算",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz14",
+                "locator": "程昱传",
+                "layer": "正文",
+                "excerpt": "於是袁绍使人说太祖连和，欲使太祖迁家居邺。太祖新失兖州，军食尽，将许之",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0001"
+              }
+            ]
+          },
+          {
+            "label": "留下家眷，靠三座城支撑",
+            "advocates": "程昱",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz14",
+                "locator": "程昱传",
+                "layer": "正文",
+                "excerpt": "将军自度能为之下乎？",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0001"
+              },
+              {
+                "sourceId": "sgz14",
+                "locator": "程昱传",
+                "layer": "正文",
+                "excerpt": "今兖州虽残，尚有三城。能战之士，不下万人",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0001"
+              }
+            ]
+          }
+        ],
+        "outcome": "程昱问曹操，真能甘心居于袁绍之下吗？曹操打消了迁家的念头。第二年，他夺下定陶，收复诸县。吕布东奔刘备。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "於是绍使人说太祖，欲连和。太祖新失兖州，军食尽，将许之。程昱止太祖，太祖从之",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0004"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "太祖复攻，拔定陶，分兵平诸县。布东奔刘备",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0004"
+          }
+        ]
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "复征陶谦，拔五城，遂略地至东海。还过郯，谦将曹豹与刘备屯郯东，要太祖。太祖击破之，遂攻拔襄贲，所过多所残戮",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0004"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "会张邈与陈宫叛迎吕布，郡县皆应。荀彧、程昱保鄄城，范、东阿二县固守，太祖乃引军还",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0004"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "与布相守百馀日。蝗虫起，百姓大饿，布粮食亦尽，各引去。秋九月，太祖还鄄城",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0004"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-luoyang-196",
+      "seq": 5,
+      "tier": "core",
+      "shortName": "洛阳",
+      "heading": "天子回到残城",
+      "year": 196,
+      "timeLabel": "196 年秋",
+      "timePrecision": "season",
+      "timeBasis": "《武帝纪》建安元年七月记天子还洛阳，九月车驾东行。《董昭传》写明了迁往许县。",
+      "place": {
+        "name": "洛阳",
+        "modern": "今河南洛阳东",
+        "kind": "city",
+        "adminThen": "河南尹雒阳县",
+        "point": {
+          "lon": 112.62,
+          "lat": 34.72,
+          "source": "places-layer:luoyang"
+        }
+      },
+      "block": "河南尹",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "以汉魏洛阳城标示，未细分宫城和官署。",
+      "onMap": true,
+      "office": "镇东将军，录尚书事",
+      "situation": "汉献帝终于回到洛阳。曹操赶来护卫京都，受命参与处理朝廷政务。眼前的都城还满目疮痍，董昭等人劝他把朝廷迁到许县。九月，天子的车驾穿过轘辕关向东而去。往后，诸侯要与汉廷打交道，就绕不开许县和曹操了。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "夏六月，迁镇东将军，封费亭侯。秋七月，杨奉、韩暹以天子还洛阳",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0004"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "太祖遂至洛阳，卫京都，暹遁走。天子假太祖节钺，录尚书事",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0004"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "洛阳残破，董昭等劝太祖都许。九月，车驾出轘辕而东",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0004"
+        },
+        {
+          "sourceId": "sgz14",
+          "locator": "董昭传",
+          "layer": "正文",
+          "excerpt": "徙大驾至许",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0005"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-wan-197",
+      "seq": 6,
+      "tier": "core",
+      "shortName": "宛城",
+      "heading": "受降之后",
+      "year": 197,
+      "timeLabel": "197 年春正月",
+      "timePrecision": "month",
+      "timeBasis": "《武帝纪》建安二年正月记曹操抵达宛城。",
+      "place": {
+        "name": "宛",
+        "modern": "今河南南阳",
+        "kind": "city",
+        "adminThen": "南阳郡宛县",
+        "point": {
+          "lon": 112.53,
+          "lat": 33,
+          "source": "places-layer:wan"
+        }
+      },
+      "block": "南阳郡",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "旗帜标示宛城。曹操退到舞阴后的谈话一并记在这里。",
+      "onMap": true,
+      "office": "司空",
+      "situation": "张绣刚刚归降，又反了。曹军大败，曹操中箭，长子曹昂和侄子曹安民都死在这一役。退到舞阴后，曹操当着诸将的面，把失败归咎于自己受降时没及时索取人质。至于曹昂最后做了什么，另一部书还留下一个细节。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "二年春正月，公到宛。张绣降，既而悔之，复反。公与战，军败，为流矢所中，长子昂、弟子安民遇害",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0005"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "公乃引兵还舞阴",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0005"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "吾降张绣等，失不便取其质，以至於此。吾知所以败",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0005"
+        }
+      ],
+      "variants": [
+        {
+          "point": "曹昂让马的故事出自哪里？",
+          "versions": [
+            {
+              "says": "《武帝纪》正文记下曹昂遇害，没有交代让马的细节。",
+              "sourceRefs": [
+                {
+                  "sourceId": "sgz01",
+                  "locator": "武帝纪",
+                  "layer": "正文",
+                  "excerpt": "长子昂、弟子安民遇害",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0005"
+                }
+              ]
+            },
+            {
+              "says": "裴松之注引《世语》说，曹昂把马让给了父亲，曹操才得以脱身。",
+              "sourceRefs": [
+                {
+                  "sourceId": "sgz01",
+                  "locator": "武帝纪",
+                  "layer": "裴注",
+                  "citedWork": "世语",
+                  "excerpt": "昂不能骑，进马于公，公故免，而昂遇害",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0005"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-xiapi-198",
+      "seq": 7,
+      "tier": "core",
+      "shortName": "下邳",
+      "heading": "久攻不下",
+      "year": 198,
+      "timeLabel": "198 年冬",
+      "timePrecision": "season",
+      "timeBasis": "《武帝纪》建安三年冬十月记攻彭城，随后进至下邳。围攻持续月余。",
+      "place": {
+        "name": "下邳",
+        "modern": "今江苏睢宁西北古邳",
+        "kind": "city",
+        "adminThen": "下邳国下邳县",
+        "point": {
+          "lon": 117.95,
+          "lat": 34.32,
+          "source": "places-layer:xiapi"
+        }
+      },
+      "block": "下邳郡",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "地图标下邳城，围城的曹军驻在城外。",
+      "onMap": true,
+      "office": "司空",
+      "situation": "吕布派高顺击败了刘备。曹操亲自东征，追到下邳城下。吕布一度想投降，陈宫等人劝他再战。几次交手下来，吕布退守城中，曹军也疲惫不堪。",
+      "decision": {
+        "question": "士卒疲惫，下邳还要继续围吗？",
+        "options": [
+          {
+            "label": "趁吕布气衰，继续攻城",
+            "advocates": "荀攸、郭嘉",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz14",
+                "locator": "郭嘉传",
+                "layer": "正文",
+                "excerpt": "嘉说太祖急攻之，遂禽布",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0003"
+              },
+              {
+                "sourceId": "sgz01",
+                "locator": "武帝纪",
+                "layer": "正文",
+                "excerpt": "用荀攸、郭嘉计，遂决泗、沂水以灌城",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0005"
+              }
+            ]
+          },
+          {
+            "label": "撤军休整",
+            "advocates": "曹操原意",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz01",
+                "locator": "武帝纪",
+                "layer": "正文",
+                "excerpt": "时公连战，士卒罢，欲还",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0005"
+              }
+            ]
+          }
+        ],
+        "outcome": "曹操听从荀攸、郭嘉的建议，引泗水、沂水灌城。一个多月后，吕布部下执陈宫投降。吕布和陈宫都被处死，刘备跟随曹操回许。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "遂决泗、沂水以灌城。月馀，布将宋宪、魏续等执陈宫，举城降，生禽布、宫，皆杀之",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0005"
+          },
+          {
+            "sourceId": "sgz32",
+            "locator": "先主传",
+            "layer": "正文",
+            "excerpt": "先主复得妻子，从曹公还许",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+          }
+        ]
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "吕布复为袁术使高顺攻刘备，公遣夏侯惇救之，不利。备为顺所败。九月，公东征布",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0005"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "进至下邳，布自将骑逆击。大破之",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0005"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "追至城下，布恐，欲降。陈宫等沮其计，求救于术，劝布出战，战又败，乃还固守，攻之不下",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0005"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-xu-199",
+      "seq": 8,
+      "tier": "core",
+      "shortName": "许",
+      "heading": "军令已出",
+      "year": 199,
+      "timeLabel": "199 年上半年",
+      "timePrecision": "range",
+      "timeBasis": "《武帝纪》在建安四年末追叙派遣刘备。《先主传》说刘备出发时袁术尚在，《献帝纪》系袁术之死于六月。",
+      "place": {
+        "name": "许",
+        "modern": "今河南许昌东",
+        "kind": "city",
+        "adminThen": "颍川郡许县",
+        "point": {
+          "lon": 113.88,
+          "lat": 34.06,
+          "source": "places-layer:xu"
+        }
+      },
+      "block": "颍川郡",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "《先主传》记刘备跟曹操回许。旗帜标二人相处的城邑，劝谏地点未详。",
+      "onMap": true,
+      "office": "司空",
+      "situation": "在许县，曹操出门与刘备同车，落座与他同席。袁术打算穿过徐州去投奔袁绍，曹操就让刘备带兵截击。程昱和郭嘉听到消息，赶来劝阻。董昭也提醒他，刘备既有大志，又有关羽、张飞相助。",
+      "decision": {
+        "question": "军令已经下了，要不要追回刘备？",
+        "options": [
+          {
+            "label": "派人追回刘备",
+            "advocates": "程昱、郭嘉劝阻放行",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz01",
+                "locator": "武帝纪",
+                "layer": "正文",
+                "excerpt": "程昱、郭嘉闻公遣备，言於公曰：\"刘备不可纵。\"",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0006"
+              },
+              {
+                "sourceId": "sgz14",
+                "locator": "程昱传",
+                "layer": "正文",
+                "excerpt": "今借之以兵，必有异心",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0002"
+              }
+            ]
+          },
+          {
+            "label": "照原命放行",
+            "advocates": "曹操答董昭时的说法",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz14",
+                "locator": "董昭传",
+                "layer": "正文",
+                "excerpt": "太祖曰：\"吾已许之矣。\"",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0005"
+              }
+            ]
+          }
+        ],
+        "outcome": "曹操后悔了，派人追赶，已经来不及。袁术在刘备赶到前病死，刘备却在下邳杀了徐州刺史车胄，举兵反曹。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "公悔，追之不及",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0006"
+          },
+          {
+            "sourceId": "sgz14",
+            "locator": "程昱传",
+            "layer": "正文",
+            "excerpt": "会术病死，备至徐州，遂杀车胄，举兵背太祖",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0002"
+          }
+        ],
+        "note": "《董昭传》和《程昱传》分别记下了劝谏，不能断定三人在同一场合进言。"
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主复得妻子，从曹公还许。表先主为左将军，礼之愈重，出则同舆，坐则同席",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "袁术欲经徐州北就袁绍，曹公遣先主督朱灵、路招要击术。未至，术病死",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0002"
+        },
+        {
+          "sourceId": "sgz14",
+          "locator": "董昭传",
+          "layer": "正文",
+          "excerpt": "备勇而志大，关羽、张飞为之羽翼，恐备之心未可得论也",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0005"
+        }
+      ],
+      "timeRef": {
+        "sourceId": "hhs09",
+        "locator": "建安四年（199）",
+        "excerpt": "夏六月，袁术死",
+        "passageId": "guoxue123:hhs:houhanshu-guoxue123-010:0003"
+      }
+    },
+    {
+      "id": "cao-cao-stop-guandu-200",
+      "seq": 9,
+      "tier": "core",
+      "shortName": "官渡",
+      "heading": "谁会先动",
+      "year": 200,
+      "timeLabel": "200 年春正月",
+      "timePrecision": "month",
+      "timeBasis": "《武帝纪》记上年十二月驻军官渡，建安五年正月议东征。本站接着讲到当年十月的决战。",
+      "place": {
+        "name": "官渡",
+        "modern": "今河南中牟一带",
+        "kind": "area",
+        "adminThen": "河南尹中牟县",
+        "point": {
+          "lon": 114.05,
+          "lat": 34.75,
+          "source": "approx"
+        }
+      },
+      "block": "河南尹",
+      "locationConfidence": "approximate",
+      "locationConfidenceLabel": "大致范围",
+      "locationNote": "旗帜标示曹操出征前和回师后的官渡一带。出兵商议的具体地点未详。",
+      "onMap": true,
+      "office": "司空",
+      "situation": "曹操驻军官渡，要挡住从河北南下的袁绍。东面，刘备已经在徐州举兵，派去讨伐他的两员将领又无功而返。曹操若亲自东去，袁绍会在他回来之前动手吗？",
+      "decision": {
+        "question": "先亲征刘备，还是留下来防袁绍？",
+        "options": [
+          {
+            "label": "留守，防袁绍乘虚而入",
+            "advocates": "曹军诸将",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz01",
+                "locator": "武帝纪",
+                "layer": "正文",
+                "excerpt": "与公争天下者，袁绍也。今绍方来而弃之东，绍乘人后，若何？",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0006"
+              }
+            ]
+          },
+          {
+            "label": "先往东，趁袁绍犹豫时击破刘备",
+            "advocates": "曹操、郭嘉",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz01",
+                "locator": "武帝纪",
+                "layer": "正文",
+                "excerpt": "夫刘备，人杰也，今不击，必为后患",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0006"
+              },
+              {
+                "sourceId": "sgz01",
+                "locator": "武帝纪",
+                "layer": "正文",
+                "excerpt": "袁绍虽有大志，而见事迟，必不动也。\"郭嘉亦劝公",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0006"
+              }
+            ]
+          }
+        ],
+        "outcome": "刘备战败投向袁绍。曹操回到官渡时，袁绍果然还没出兵。等到两军真正对峙，曹军却一度缺粮到想退回许县。十月，曹操亲自夜袭袁军运粮部队，袁绍大败。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "遂东击备，破之，生禽其将夏侯博。备走奔绍",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0006"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "公还官渡，绍卒不出",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0006"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "时公粮少，与荀彧书，议欲还许",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0007"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "冬十月，绍遣车运谷，使淳于琼等五人将兵万馀人送之",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0007"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "公乃留曹洪守，自将步骑五千人夜往，会明至",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0007"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "郃等闻琼破，遂来降。绍众大溃，绍及谭弃军走，渡河",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0007"
+          }
+        ]
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "九月，公还许，分兵守官渡。冬十一月，张绣率众降，封列侯。十二月，公军官渡",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0006"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "至下邳，遂杀徐州刺史车胄，举兵屯沛。遣刘岱、王忠击之，不克",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0006"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-ye-204",
+      "seq": 10,
+      "tier": "core",
+      "shortName": "邺",
+      "heading": "援军走哪条路",
+      "year": 204,
+      "timeLabel": "204 年秋七月",
+      "timePrecision": "month",
+      "timeBasis": "《武帝纪》记建安九年七月袁尚回军救邺，八月曹军入城。",
+      "place": {
+        "name": "邺",
+        "modern": "今河北临漳西南",
+        "kind": "city",
+        "adminThen": "魏郡邺县",
+        "point": {
+          "lon": 114.35,
+          "lat": 36.33,
+          "source": "places-layer:ye",
+          "fallsInBlock": "广平郡"
+        }
+      },
+      "block": "魏郡",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "邺属魏郡，地图上邺城的点位落在后来的广平郡轮廓内。",
+      "onMap": true,
+      "office": "司空",
+      "situation": "官渡战后，袁绍又收拢了散兵。他病死后，儿子袁谭、袁尚争夺冀州。官渡一战过去四年，曹操还在为邺城苦战。围城数月，漳水灌入城中，《武帝纪》说城里饿死的人过了半数。此时，袁尚赶来救援。",
+      "decision": {
+        "question": "袁尚带兵回救邺城，要先避开他的锋芒吗？",
+        "options": [
+          {
+            "label": "看行军路线，若沿西山来就迎击",
+            "advocates": "曹操",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz01",
+                "locator": "武帝纪",
+                "layer": "正文",
+                "excerpt": "尚从大道来，当避之；若循西山来者，此成禽耳",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0008"
+              }
+            ]
+          },
+          {
+            "label": "先避开回救家乡的兵锋",
+            "advocates": "曹军诸将",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz01",
+                "locator": "武帝纪",
+                "layer": "正文",
+                "excerpt": "此归师，人自为战，不如避之",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0008"
+              }
+            ]
+          }
+        ],
+        "outcome": "袁尚沿西山而来，在滏水边扎营。他夜里试图冲开包围，遭曹操迎击，部众溃散。八月，守将审配的侄子打开城门。入城后，曹操去了袁绍墓前，哭着祭奠这位旧相识。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "尚果循西山来，临滏水为营",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0008"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "夜遣兵犯围，公逆击破走之，遂围其营",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0008"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "众大溃，尚走中山",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0008"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "八月，审配兄子荣夜开所守城东门内兵。配逆战，败，生禽配，斩之，邺定。公临祀绍墓，哭之流涕",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0008"
+          }
+        ]
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "绍归，复收散卒，攻定诸叛郡县",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0007"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "绍自军破后，发病欧血，夏五月死",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0008"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "谭、尚争冀州，谭为尚所败，走保平原",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0008"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "既至，攻邺，为土山、地道",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0008"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "五月，毁土山、地道，作围堑，决漳水灌城；城中饿死者过半。秋七月，尚还救邺",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0008"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-liucheng-207",
+      "seq": 11,
+      "tier": "core",
+      "shortName": "柳城",
+      "heading": "追到哪里为止",
+      "year": 207,
+      "timeLabel": "207 年秋",
+      "timePrecision": "season",
+      "timeBasis": "《武帝纪》建安十二年八月记白狼山之战，九月从柳城回军。",
+      "place": {
+        "name": "柳城",
+        "modern": "今辽宁朝阳一带",
+        "kind": "city",
+        "adminThen": "辽西郡柳城一带",
+        "point": {
+          "lon": 120.41,
+          "lat": 41.5,
+          "source": "approx",
+          "fallsInBlock": "昌黎郡"
+        }
+      },
+      "block": "辽西郡",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "柳城当时属辽西，按图上较晚的郡界落在昌黎。旗帜标示柳城一带。",
+      "onMap": true,
+      "office": "司空",
+      "situation": "出兵北上前，诸将担心刘备会劝刘表袭击许县。郭嘉料定刘表不会听。曹操翻山出塞，在白狼山打败乌桓。袁尚、袁熙带着剩下的人马又逃到了辽东，那里由公孙康把持。",
+      "decision": {
+        "question": "要不要继续追进辽东？",
+        "options": [
+          {
+            "label": "继续追击，一举擒获袁氏兄弟",
+            "advocates": "军中有人提议",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz01",
+                "locator": "武帝纪",
+                "layer": "正文",
+                "excerpt": "及公破乌丸，或说公遂征之，尚兄弟可禽也",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+              }
+            ]
+          },
+          {
+            "label": "撤军，等公孙康自己动手",
+            "advocates": "曹操",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz01",
+                "locator": "武帝纪",
+                "layer": "正文",
+                "excerpt": "吾方使康斩送尚、熙首，不烦兵矣",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+              }
+            ]
+          }
+        ],
+        "outcome": "曹操从柳城撤军。公孙康杀死袁尚、袁熙，把首级送来。曹操向诸将解释，公孙康本就忌惮这两兄弟，逼得太紧，反而促成他们联手。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "九月，公引兵自柳城还",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "康即斩尚、熙及速仆丸等，传其首",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "彼素畏尚等，吾急之则并力，缓之则自相图，其势然也",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+          }
+        ]
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "今深入征之，刘备必说刘表以袭许。万一为变，事不可悔",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0009"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "惟郭嘉策表必不能任备，劝公行",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0009"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "引军出卢龙塞，塞外道绝不通，乃堑山堙谷五百馀里",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0009"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "八月，登白狼山，卒与虏遇",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "使张辽为先锋，虏众大崩，斩蹋顿及名王已下",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "与尚、熙奔辽东，众尚有数千骑",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-xinye-208",
+      "seq": 12,
+      "tier": "core",
+      "shortName": "新野",
+      "heading": "抢在刘备前面",
+      "year": 208,
+      "timeLabel": "208 年九月",
+      "timePrecision": "month",
+      "timeBasis": "《武帝纪》建安十三年九月记曹操到新野。《先主传》补出轻骑追至长坂的经过。",
+      "place": {
+        "name": "新野",
+        "modern": "今河南新野",
+        "kind": "city",
+        "adminThen": "南阳郡新野县",
+        "point": {
+          "lon": 112.36,
+          "lat": 32.52,
+          "source": "approx"
+        }
+      },
+      "block": "南阳郡",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "旗帜标示曹操抵达的新野，长坂在更南面的当阳。",
+      "onMap": true,
+      "office": "丞相",
+      "situation": "曹操南征时，荆州牧刘表病死。曹操到新野，继位的刘琮就降了。刘备却带人往南走。江陵存有军需，曹操怕刘备抢先占住，便丢下辎重赶到襄阳，又率轻骑追到当阳长坂。刘备脱身，辎重和大批随行的人却落入曹军手中。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "夏六月，以公为丞相",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "秋七月，公南征刘表。八月，表卒，其子琮代，屯襄阳，刘备屯樊。九月，公到新野，琮遂降，备走夏口",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "曹公以江陵有军实，恐先主据之，乃释辎重，轻军到襄阳。闻先主已过，曹公将精骑五千急追之，一日一夜行三百馀里，及於当阳之长坂",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0003"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "先主弃妻子，与诸葛亮、张飞、赵云等数十骑走，曹公大获其人众辎重",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0003"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-jiangling-208",
+      "seq": 13,
+      "tier": "core",
+      "shortName": "江陵",
+      "heading": "得荆州之后",
+      "year": 208,
+      "timeLabel": "208 年秋",
+      "timePrecision": "season",
+      "timeBasis": "《武帝纪》记曹操受降后进至江陵。《贾诩传》将劝谏系于建安十三年破荆州之后，未详月日。",
+      "place": {
+        "name": "江陵",
+        "modern": "今湖北荆州",
+        "kind": "city",
+        "adminThen": "南郡江陵县",
+        "point": {
+          "lon": 112.19,
+          "lat": 30.35,
+          "source": "places-layer:jiangling"
+        }
+      },
+      "block": "南郡",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "曹操进军江陵有明文，贾诩在哪里进谏则未记载。",
+      "onMap": true,
+      "office": "丞相",
+      "situation": "江陵到手了，刘备却已逃往夏口。曹操宣布荆州吏民可以重新开始，任命刘表旧将文聘为江夏太守，仍带原来的兵。新收的州郡还在交接，向东顺流而下，就是孙权的地盘。",
+      "decision": {
+        "question": "趁势东下，还是留在荆州安顿军民？",
+        "options": [
+          {
+            "label": "顺江东下，继续进兵",
+            "advocates": "曹操",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz10",
+                "locator": "贾诩传",
+                "layer": "正文",
+                "excerpt": "建安十三年，太祖破荆州，欲顺江东下",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-009:0009"
+              }
+            ]
+          },
+          {
+            "label": "先让将士休息，安顿百姓",
+            "advocates": "贾诩",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz10",
+                "locator": "贾诩传",
+                "layer": "正文",
+                "excerpt": "若乘旧楚之饶，以飨吏士，抚安百姓，使安土乐业，则可不劳众而江东稽服矣",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-009:0009"
+              }
+            ]
+          }
+        ],
+        "outcome": "曹操没有采纳贾诩的意见，从江陵出兵追击刘备。贾诩指望江东日后不战而服，裴松之对此存疑。孙权和刘备都想争荆州，关中也还不安定，曹操能坐等多久？",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz10",
+            "locator": "贾诩传",
+            "layer": "正文",
+            "excerpt": "太祖不从，军遂无利",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-009:0009"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "公自江陵征备，至巴丘",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+          },
+          {
+            "sourceId": "sgz10",
+            "locator": "贾诩传",
+            "layer": "裴注",
+            "citedWork": "裴松之案语",
+            "excerpt": "臣松之以为诩之此谋，未合当时之宜。于时韩、马之徒尚狼顾关右，魏武不得安坐郢都以威怀吴会，亦已明矣。彼荆州者，孙、刘之所必争也",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-009:0009"
+          }
+        ]
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "备走夏口。公进军江陵，下令荆州吏民，与之更始",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "以刘表大将文聘为江夏太守，使统本兵，引用荆州名士韩嵩、邓义等",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-chibi-208",
+      "seq": 14,
+      "tier": "core",
+      "shortName": "赤壁",
+      "heading": "江面上的火",
+      "year": 208,
+      "timeLabel": "208 年冬",
+      "timePrecision": "season",
+      "timeBasis": "《武帝纪》在建安十三年十二月一段记赤壁之战。《周瑜传》补出交战前后的先后次序。",
+      "place": {
+        "name": "赤壁一带",
+        "modern": "今湖北长江中游",
+        "kind": "area",
+        "adminThen": null,
+        "point": null
+      },
+      "block": null,
+      "frame": [
+        113.55,
+        30.1
+      ],
+      "locationConfidence": "disputed",
+      "locationConfidenceLabel": "位置有争议",
+      "locationNote": "战场位置有争议，地图只展示长江中游，和刘备线采用同一视野。",
+      "onMap": true,
+      "office": "丞相",
+      "situation": "迎面而来的有刘备，还有孙权派出的周瑜、程普。按《周瑜传》，曹军初战失利，退到江北。船上将士伸长脖子，以为黄盖要来投降。火却从来船上燃起，借着大风烧到岸上的营地。曹军又有疫病，曹操引军退走。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传",
+          "layer": "正文",
+          "excerpt": "权遂遣瑜及程普等与备并力逆曹公，遇於赤壁。时曹公军众已有疾病，初一交战，公军败退，引次江北",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传",
+          "layer": "正文",
+          "excerpt": "先书报曹公，欺以欲降",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "公至赤壁，与备战，不利。於是大疫，吏士多死者，乃引军还",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+        }
+      ],
+      "variants": [
+        {
+          "point": "火是谁放的？",
+          "versions": [
+            {
+              "says": "《周瑜传》写黄盖纵火，火势蔓延到曹军岸上营地。",
+              "sourceRefs": [
+                {
+                  "sourceId": "sgz54",
+                  "locator": "周瑜传",
+                  "layer": "正文",
+                  "excerpt": "曹公军吏士皆延颈观望，指言盖降。盖放诸船，同时发火。时风盛猛，悉延烧岸上营落",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+                }
+              ]
+            },
+            {
+              "says": "裴注引《江表传》还记下另一种说法。曹操后来写信给孙权，自称因病烧船撤退。这封信没有交代黄盖的火攻。",
+              "sourceRefs": [
+                {
+                  "sourceId": "sgz54",
+                  "locator": "周瑜传",
+                  "layer": "裴注",
+                  "citedWork": "江表传",
+                  "excerpt": "后书与权曰：\"赤壁之役，值有疾病，孤烧船自退，横使周瑜虚获此名。\"",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0003"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-tongguan-211",
+      "seq": 15,
+      "tier": "core",
+      "shortName": "潼关",
+      "heading": "只谈旧事",
+      "year": 211,
+      "timeLabel": "211 年秋",
+      "timePrecision": "season",
+      "timeBasis": "《武帝纪》建安十六年七月记曹操西征，九月渡渭，随后记与韩遂会面。",
+      "place": {
+        "name": "潼关",
+        "modern": "今陕西潼关一带",
+        "kind": "pass",
+        "adminThen": "潼关一带",
+        "point": {
+          "lon": 110.25,
+          "lat": 34.57,
+          "source": "places-layer:tongguan"
+        }
+      },
+      "block": "弘农郡",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "旗帜标示曹操北渡前所在的潼关，和韩遂会面在后来渡渭之后。",
+      "onMap": true,
+      "office": "丞相",
+      "situation": "曹操西征，与马超等人隔着潼关扎营。后来两军移到渭水一带，韩遂来约见。曹操和他谈笑了很久，只叙旧，不谈军务。等马超问起，韩遂说什么也没谈，反倒惹人猜疑。曹操又给韩遂一封涂改得像是收信人自己改过的信。猜忌越来越深，等到决战，马超和韩遂败走凉州。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "超等屯潼关",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0011"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "秋七月，公西征",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0011"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "与超等夹关而军",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0011"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "公自潼关北渡",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0011"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "九月，进军渡渭",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0012"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "韩遂请与公相见，公与遂父同岁孝廉，又与遂同时侪辈，於是交马语移时，不及军事，但说京都旧故，拊手欢笑。既罢，超等问遂：\"公何言？\"遂曰：\"无所言也。\"超等疑之",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0012"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "他日，公又与遂书，多所点窜，如遂改定者；超等愈疑遂",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0012"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "遂、超等走凉州，杨秋奔安定，关中平",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0012"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-ruxu-213",
+      "seq": 16,
+      "tier": "core",
+      "shortName": "濡须",
+      "heading": "濡须两军相望",
+      "year": 213,
+      "timeLabel": "213 年春正月",
+      "timePrecision": "month",
+      "timeBasis": "《武帝纪》记建安十七年冬出征，十八年正月到濡须口。《吴主传》同记十八年正月。",
+      "place": {
+        "name": "濡须口",
+        "modern": "今安徽巢湖通往长江的水道沿岸",
+        "kind": "area",
+        "adminThen": "濡须水沿岸",
+        "point": {
+          "lon": 117.85,
+          "lat": 31.42,
+          "source": "places-layer:ruxu"
+        }
+      },
+      "block": "庐江郡",
+      "locationConfidence": "approximate",
+      "locationConfidenceLabel": "大致范围",
+      "locationNote": "用地图上的濡须口标示两军相持的区域，不能据此分辨营垒或哪一岸归谁。",
+      "onMap": true,
+      "office": "丞相",
+      "situation": "赤壁之后，曹操和孙权又在濡须口相持了一个多月。同一场交锋，《武帝纪》写曹操攻破一座营垒，俘获了守将。《吴主传》写曹操远望孙权的军队，感叹军容整齐。两边都记下了曹操退兵。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "冬十月，公征孙权。十八年春正月，进军濡须口，攻破权江西营，获权都督公孙阳，乃引军还",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0012"
+        },
+        {
+          "sourceId": "sgz47",
+          "locator": "吴主传",
+          "layer": "正文",
+          "excerpt": "十八年正月，曹公攻濡须，权与相拒月馀。曹公望权军，叹其齐肃，乃退",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-nanzheng-215",
+      "seq": 17,
+      "tier": "core",
+      "shortName": "南郑",
+      "heading": "再往南一步",
+      "year": 215,
+      "timeLabel": "215 年秋至冬",
+      "timePrecision": "range",
+      "timeBasis": "《武帝纪》建安二十年七月记进攻阳平，十二月记从南郑班师。刘晔进言只知在攻下汉中之后。",
+      "place": {
+        "name": "南郑",
+        "modern": "今陕西汉中",
+        "kind": "city",
+        "adminThen": "汉中郡南郑县",
+        "point": {
+          "lon": 107.02,
+          "lat": 33.07,
+          "source": "places-layer:nanzheng"
+        }
+      },
+      "block": "汉中郡",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "旗帜标示曹军进入的南郑。刘晔进言的具体地点未详。",
+      "onMap": true,
+      "office": "魏公、丞相",
+      "situation": "张鲁逃往巴中，曹军进了南郑。刘备刚拿下益州不久，刘晔提醒曹操，蜀人还没有完全信服新主人。可要把刚刚打完一仗的部队再带进山里，机会有多大？",
+      "decision": {
+        "question": "拿下汉中，要不要趁势进取益州？",
+        "options": [
+          {
+            "label": "趁蜀中人心未定，立即进军",
+            "advocates": "刘晔",
+            "chosen": false,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz14",
+                "locator": "刘晔传",
+                "layer": "正文",
+                "excerpt": "今举汉中，蜀人望风，破胆失守，推此而前，蜀可传檄而定",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0007"
+              },
+              {
+                "sourceId": "sgz14",
+                "locator": "刘晔传",
+                "layer": "正文",
+                "excerpt": "蜀民既定，据险守要，则不可犯矣。今不取，必为后忧",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0007"
+              }
+            ]
+          },
+          {
+            "label": "不继续进军，留将守汉中",
+            "advocates": "曹操",
+            "chosen": true,
+            "sourceRefs": [
+              {
+                "sourceId": "sgz14",
+                "locator": "刘晔传",
+                "layer": "正文",
+                "excerpt": "今不取，必为后忧。\"太祖不从",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0007"
+              },
+              {
+                "sourceId": "sgz01",
+                "locator": "武帝纪",
+                "layer": "正文",
+                "excerpt": "十二月，公自南郑还，留夏侯渊屯汉中",
+                "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0015"
+              }
+            ]
+          }
+        ],
+        "outcome": "曹操没有采纳刘晔的建议。张鲁后来率余部投降。十二月，曹操从南郑回军，留下夏侯渊驻守汉中。裴注所引《傅子》还说，七天后曹操追问能否再打，刘晔自己也觉得时机已过。",
+        "outcomeRefs": [
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "十一月，鲁自巴中将其馀众降",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0015"
+          },
+          {
+            "sourceId": "sgz01",
+            "locator": "武帝纪",
+            "layer": "正文",
+            "excerpt": "十二月，公自南郑还，留夏侯渊屯汉中",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0015"
+          },
+          {
+            "sourceId": "sgz14",
+            "locator": "刘晔传",
+            "layer": "裴注",
+            "citedWork": "傅子",
+            "excerpt": "居七日，蜀降者说：\"蜀中一日数十惊，备虽斩之而不能安也。\"太祖延问晔曰：\"今尚可击不？\"晔曰：\"今已小定，未可击也。\"",
+            "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0007"
+          }
+        ]
+      },
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "秋七月，公至阳平。张鲁使弟卫与将杨昂等据阳平关",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0015"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "鲁溃奔巴中。公军入南郑，尽得鲁府库珍宝",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0015"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "复汉宁郡为汉中",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0015"
+        },
+        {
+          "sourceId": "sgz14",
+          "locator": "刘晔传",
+          "layer": "正文",
+          "excerpt": "刘备，人杰也，有度而迟，得蜀日浅，蜀人未恃也",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-013:0007"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-ye-216",
+      "seq": 18,
+      "tier": "core",
+      "shortName": "邺",
+      "heading": "从魏公到魏王",
+      "year": 216,
+      "timeLabel": "216 年春至夏",
+      "timePrecision": "range",
+      "timeBasis": "《武帝纪》建安二十一年二月记还邺，五月记进爵魏王。封魏公在建安十八年。",
+      "place": {
+        "name": "邺",
+        "modern": "今河北临漳西南",
+        "kind": "city",
+        "adminThen": "魏郡邺县",
+        "point": {
+          "lon": 114.35,
+          "lat": 36.33,
+          "source": "places-layer:ye",
+          "fallsInBlock": "广平郡"
+        }
+      },
+      "block": "魏郡",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "邺属魏郡，地图上邺城的点位落在后来的广平郡轮廓内。",
+      "onMap": true,
+      "office": "丞相，由魏公进爵魏王",
+      "situation": "从汉中回到邺，曹操已经是魏公。三年前，汉献帝把包括魏郡在内的十个郡封给他。这年五月，献帝又把他的爵位提升到魏王。看地图时可以分开来看，曹操掌握的地盘远大于最初的魏国封地，而他此时仍以汉朝丞相的身份执政。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "今以冀州之河东、河内、魏郡、赵国、中山、常山、钜鹿、安平、甘陵、平原凡十郡，封君为魏公",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0013"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "其以丞相领冀州牧如故",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0013"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "二十一年春二月，公还邺",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0016"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "夏五月，天子进公爵为魏王",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0016"
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-yangping-219",
+      "seq": 19,
+      "tier": "core",
+      "shortName": "汉中",
+      "heading": "刘备不来交锋",
+      "year": 219,
+      "timeLabel": "219 年三月至五月",
+      "timePrecision": "range",
+      "timeBasis": "《武帝纪》建安二十四年三月记进军阳平，五月撤回长安。《先主传》亦记夏季撤军。",
+      "place": {
+        "name": "阳平",
+        "modern": "今陕西勉县西",
+        "kind": "area",
+        "adminThen": "汉中郡沔阳县境",
+        "point": {
+          "lon": 106.62,
+          "lat": 33.17,
+          "source": "places-layer:yangpingguan"
+        }
+      },
+      "block": "汉中郡",
+      "locationConfidence": "approximate",
+      "locationConfidenceLabel": "大致范围",
+      "locationNote": "借阳平关标示曹操到达的阳平一带。定军山之战发生在他抵达之前。",
+      "onMap": true,
+      "office": "魏王、丞相",
+      "situation": "留在汉中的夏侯渊战死，曹操亲自从长安出斜谷，赶到阳平。刘备收拢军队守住险要，始终不肯与曹操正面交锋。按《先主传》的记述，曹军迟迟攻不下来，逃亡的人日渐增多。五月，曹操引军回长安。四年前拿下的汉中，落到了刘备手里。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "夏侯渊与刘备战於阳平，为备所杀。三月，王自长安出斜谷，军遮要以临汉中，遂至阳平。备因险拒守",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0017"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "夏五月，引军还长安",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0017"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "於定军兴势作营。渊将兵来争其地。先主命黄忠乘高鼓噪攻之，大破渊军，斩渊及曹公所署益州刺史赵颙等。曹公自长安举众南征",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0005"
+        },
+        {
+          "sourceId": "sgz32",
+          "locator": "先主传",
+          "layer": "正文",
+          "excerpt": "及曹公至，先主敛众拒险，终不交锋，积月不拔，亡者日多。夏，曹公果引军还，先主遂有汉中",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-031:0005"
+        }
+      ],
+      "variants": [
+        {
+          "point": "“鸡肋”的故事在哪里？",
+          "versions": [
+            {
+              "says": "《武帝纪》只记曹操抵达阳平，刘备据险拒守，五月撤军。",
+              "sourceRefs": [
+                {
+                  "sourceId": "sgz01",
+                  "locator": "武帝纪",
+                  "layer": "正文",
+                  "excerpt": "遂至阳平。备因险拒守",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0017"
+                },
+                {
+                  "sourceId": "sgz01",
+                  "locator": "武帝纪",
+                  "layer": "正文",
+                  "excerpt": "夏五月，引军还长安",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0017"
+                }
+              ]
+            },
+            {
+              "says": "裴注引《九州春秋》才有“鸡肋”这道口令。书中解释口令的人是主簿杨修。",
+              "sourceRefs": [
+                {
+                  "sourceId": "sgz01",
+                  "locator": "武帝纪",
+                  "layer": "裴注",
+                  "citedWork": "九州春秋",
+                  "excerpt": "时王欲还，出令曰\"鸡肋\"，官属不知所谓。主簿杨脩便自严装",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0017"
+                },
+                {
+                  "sourceId": "sgz01",
+                  "locator": "武帝纪",
+                  "layer": "裴注",
+                  "citedWork": "九州春秋",
+                  "excerpt": "夫鸡肋，弃之如可惜，食之无所得，以比汉中，知王欲还也",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0017"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cao-cao-stop-luoyang-220",
+      "seq": 20,
+      "tier": "core",
+      "shortName": "洛阳",
+      "heading": "最后一道命令",
+      "year": 220,
+      "timeLabel": "220 年春正月",
+      "timePrecision": "month",
+      "timeBasis": "《武帝纪》记建安二十五年正月庚子曹操在洛阳去世。",
+      "place": {
+        "name": "洛阳",
+        "modern": "今河南洛阳东",
+        "kind": "city",
+        "adminThen": "河南尹雒阳县",
+        "point": {
+          "lon": 112.62,
+          "lat": 34.72,
+          "source": "places-layer:luoyang"
+        }
+      },
+      "block": "河南尹",
+      "locationConfidence": "exact",
+      "locationConfidenceLabel": "确切地点",
+      "locationNote": "以汉魏洛阳城标示，未细分宫城和官署。",
+      "onMap": true,
+      "office": "魏王、丞相",
+      "situation": "己吾起兵三十年后，曹操再次回到洛阳，正月庚子日去世，史书记他享年六十六。遗令开头先说“天下尚未安定”。他要领兵在外的将士留守驻地，官吏各司其职。等到入殓，穿平常的衣服就好，金玉珍宝不要放进墓里。",
+      "decision": null,
+      "sourceRefs": [
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "二十五年春正月，至洛阳。权击斩羽，传其首。庚子，王崩于洛阳，年六十六",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0018"
+        },
+        {
+          "sourceId": "sgz01",
+          "locator": "武帝纪",
+          "layer": "正文",
+          "excerpt": "遗令曰：\"天下尚未安定，未得遵古也。葬毕，皆除服。其将兵屯戍者，皆不得离屯部。有司各率乃职。敛以时服，无藏金玉珍宝。\"谥曰武王",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0018"
+        }
+      ]
+    }
+  ]
+}
