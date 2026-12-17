@@ -11,6 +11,12 @@ export const mainRoutes = ["core", "cao-cao", "sun-quan"] as const;
 export type MainRoute = typeof mainRoutes[number];
 export type JourneyMode = MainRoute | "208";
 export type JourneyCursor = { mode: JourneyMode; index: number };
+export const battleYears = [208, 208, 208, 208, 208, 209];
+export const sides = ["liu", "cao", "sun"] as const;
+export type BattleSide = typeof sides[number];
+export type BattleCursor = { mode: "red-cliffs"; index: number; side: BattleSide };
+export type MapJourney = JourneyCursor | BattleCursor;
+export type JourneyEntry = MainRoute | "red-cliffs";
 
 export const journeys = {
   core: { name: "刘备", slug: "liu-bei-core", years: coreYears },
@@ -32,21 +38,32 @@ export function journeyEntry(mode: MainRoute, year?: number): JourneyCursor {
   return { mode, index: year == null ? 0 : Math.max(0, journeys[mode].years.indexOf(year)) };
 }
 
-export function journeyYear({ mode, index }: JourneyCursor) {
-  return journeys[mode].years[index];
+export function journeyYear({ mode, index }: MapJourney) {
+  return (mode === "red-cliffs" ? battleYears : journeys[mode].years)[index];
 }
 
-export function readJourney(params: URLSearchParams, location: ChinaMapLocation | null): JourneyCursor | null {
+export function journeyTitle({ mode }: MapJourney) {
+  return mode === "red-cliffs" ? "赤壁三方推演" : journeys[mode].name + "行迹";
+}
+
+export function readJourney(params: URLSearchParams, location: ChinaMapLocation | null): MapJourney | null {
   if (!location || location.mapMode) return null;
   const journey = params.get("journey");
+  const index = Number(params.get("stop") ?? 1) - 1;
+  if (!Number.isInteger(index) || index < 0) return null;
+  if (journey === "red-cliffs") {
+    const side = sides.find(key => key === (params.get("side") ?? "liu"));
+    return side && battleYears[index] === location.year ? { mode: journey, index, side } : null;
+  }
   const mode = journey === "liu-bei" ? "208" : mainRoutes.find(key => journeys[key].slug === journey);
   if (!mode) return null;
-  const index = Number(params.get("stop") ?? 1) - 1;
-  if (!Number.isInteger(index) || index < 0 || index >= journeys[mode].years.length) return null;
+  if (index >= journeys[mode].years.length) return null;
   return journeyYear({ mode, index }) === location.year ? { mode, index } : null;
 }
 
-export function journeyQuery({ mode, index }: JourneyCursor) {
+export function journeyQuery(cursor: MapJourney) {
+  if (cursor.mode === "red-cliffs") return "&journey=red-cliffs&stop=" + (cursor.index + 1) + "&side=" + cursor.side;
+  const { mode, index } = cursor;
   if (mode === "208" && !index) return "&journey=liu-bei";
   return "&journey=" + journeys[mode].slug + "&stop=" + (index + 1);
 }

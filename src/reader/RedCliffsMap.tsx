@@ -1,0 +1,92 @@
+import { useLayoutEffect, useRef } from "react";
+import type { BattleCursor, BattleSide } from "./liuBeiItinerary";
+import { parties, places, routesFor, type Movement } from "./redCliffs";
+import type { JourneyProps } from "./journeyShared";
+
+type Project = JourneyProps["project"];
+type Place = keyof typeof places;
+
+function Arrow({ move, project, active }: { move: Movement; project: Project; active: boolean }) {
+  const [x, y] = project(...places[move.from]);
+  const [u, v] = project(...places[move.to]);
+  const len = Math.hypot(u - x, v - y);
+  const cx = (u + x) / 2 - (v - y) * move.bend / len;
+  const cy = (v + y) / 2 + (u - x) * move.bend / len;
+  const path = `M${x} ${y} Q${cx} ${cy} ${u} ${v}`;
+  const tilt = Math.atan2(v - cy, u - cx) * 180 / Math.PI;
+  const color = parties[move.party].color;
+  const width = (active ? 4 : 2.8) - (move.envoy ? .6 : 0);
+  const runner = useRef<SVGAnimateMotionElement>(null);
+  useLayoutEffect(() => {
+    // The parent SVG's clock started when the user opened the map.
+    runner.current?.beginElement();
+  }, [active]);
+  return <g data-party={move.party} data-envoy={move.envoy || undefined} opacity={active ? 1 : .82}>
+    <g fill="none" strokeLinecap="round" strokeDasharray={move.envoy ? "4 7" : undefined}>
+      {active && <path d={path} vectorEffect="non-scaling-stroke" stroke={color} strokeWidth={width + 10} opacity={.32} />}
+      <path d={path} vectorEffect="non-scaling-stroke" stroke="#211f19" strokeWidth={width + 3} />
+      <path d={path} vectorEffect="non-scaling-stroke" stroke={color} strokeWidth={width} />
+    </g>
+    <g transform={`translate(${u} ${v}) rotate(${tilt})`}>
+      <g className="journey-sign">
+        <path d="M-6 0 -21 -7 -18 0 -21 7Z" fill={color} stroke="#211f19" strokeLinejoin="round" strokeWidth={1.4} />
+      </g>
+    </g>
+    <g className="battle-runner" key={String(active)}>
+      <animateMotion ref={runner} path={path} dur="1.35s" begin="indefinite" />
+      <g className="journey-sign"><circle r="4" fill="#fffce4" stroke="#352820" strokeWidth="1.5" /></g>
+    </g>
+  </g>;
+}
+
+function Sign({ at, label, party, project, dock }: {
+  at: Place; label: string; party?: BattleSide; project: Project; dock: "left" | "right" | "top" | "bottom";
+}) {
+  const [x, y] = project(...places[at]);
+  const color = party ? parties[party].color : "#fff1ce";
+  const w = 16 + label.length * 13;
+  const dx = dock === "left" ? -12 - w / 2 : dock === "right" ? 12 + w / 2 : 0;
+  const dy = dock === "top" ? -25 : dock === "bottom" ? 25 : 0;
+  return <g transform={`translate(${x} ${y})`} data-battle-place={at}>
+    {at === "reach" && <ellipse rx={.48} ry={.31} fill="#f5c05b33" stroke={color}
+      strokeDasharray="5 3" vectorEffect="non-scaling-stroke" strokeWidth="1.8" />}
+    <g className="journey-sign">
+      {at !== "reach" && <circle r={5} fill={color} stroke="#211f19" strokeWidth={2} />}
+      <g transform={`translate(${dx} ${dy})`}>
+        <rect x={-w / 2} y={-12} width={w} height={24} rx="3" fill="#191b16" stroke={color} />
+        <text y={.5} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="700" fill={color}>{label}</text>
+      </g>
+    </g>
+  </g>;
+}
+
+export default function RedCliffsMap({ cursor: { index, side }, project, revealed }: {
+  cursor: BattleCursor; project: Project; revealed: boolean;
+}) {
+  const east = index > 2 || (index === 2 && revealed);
+  const moves = routesFor(index, revealed);
+  return <g className="battle-map" data-stage={index + 1}>
+    <mask id="battle-label-space" maskUnits="userSpaceOnUse" x="-100" y="-100" width="300" height="300">
+      <rect x="-100" y="-100" width="300" height="300" fill="white" />
+      {Object.values(places).map((point, i) => <g key={i} transform={`translate(${project(...point)})`}>
+        <rect className="journey-sign" x="-77" y="-49" width="154" height="98" fill="black" />
+      </g>)}
+      {moves.map((m, i) => <path key={i} d={`M${project(...places[m.from])}L${project(...places[m.to])}`}
+        stroke="black" strokeWidth={1.25} />)}
+    </mask>
+    {moves.map((move, i) => <Arrow key={i} move={move} project={project} active={side === move.party} />)}
+    {index === 0 && <Sign at="xinye" party="cao" label="新野" project={project} dock="right" />}
+    {index <= 1 && <Sign at="xiangyang" party="cao" label="襄阳" project={project} dock="left" />}
+    {index <= 2 && <Sign at="dangyang" party={index ? undefined : "liu"}
+      label={index ? "长坂" : "当阳"} project={project} dock={index === 2 ? "top" : "left"} />}
+    <Sign at="jiangling" project={project} dock={index >= 4 ? "top" : "bottom"}
+      party={index < 2 ? undefined : index === 5 ? "sun" : "cao"}
+      label={index === 5 ? "江陵 · 周瑜" : index === 4 ? "江陵 · 曹仁" : "江陵"} />
+    {index === 5 && <Sign at="gongan" party="liu" label="公安 · 刘备" project={project} dock="bottom" />}
+    {index <= 3 && <Sign at="xiakou" project={project} dock="top" party={index === 0 ? "sun" : index >= 2 ? "liu" : undefined}
+      label={index === 0 ? "夏口 · 鲁肃" : "夏口"} />}
+    {index >= 3 && index < 5 && <Sign at="fankou" project={project} dock="right" party="liu" label="樊口" />}
+    {index >= 1 && index < 5 && <Sign at="chaisang" party="sun" label="柴桑" project={project} dock="bottom" />}
+    {east && <Sign at="reach" label={index >= 4 ? "赤壁一带" : "长江中游"} project={project} dock={index === 5 ? "right" : "bottom"} />}
+  </g>;
+}

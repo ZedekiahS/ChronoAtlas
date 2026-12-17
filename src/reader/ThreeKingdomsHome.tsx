@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Map as MapIcon, Route, ScrollText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Map as MapIcon, Route, ScrollText, Swords } from "lucide-react";
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
-import { journeys, mainRoutes, type MainRoute } from "./liuBeiItinerary";
+import { journeys, mainRoutes, type JourneyEntry } from "./liuBeiItinerary";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
 import AtlasOutlines, { type AtlasOutlinesData } from "./AtlasOutlines";
 import "./three-kingdoms-home.css";
@@ -15,7 +15,7 @@ type Props = {
   readingLinks: readonly ReaderMapLink[] | null;
   onOpenReading: (link: ReaderMapLink) => void;
   onOpen: (region: FocusRegion, year: number) => void;
-  onJourney: (mode: MainRoute) => void;
+  onJourney: (mode: JourneyEntry) => void;
   onBrowseAll: (year: number) => void;
   onYearChange: (year: number) => void;
 };
@@ -115,6 +115,9 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
               {zh ? journeys[mode].name + "行迹" : { core: "Liu Bei", "cao-cao": "Cao Cao", "sun-quan": "Sun Quan" }[mode]}
             </button>)}
           </div>
+          <button type="button" className="atlas-year-story" onClick={() => onJourney("red-cliffs")}>
+            <Swords size={16} />{zh ? "赤壁 · 三方推演" : "Red Cliffs · Three perspectives"}
+          </button>
           {featured && <button type="button" className="atlas-year-story" onClick={() => onOpenReading(featured.link)}>
             <BookOpen size={16} />{bookLabel}<ArrowRight size={15} />
           </button>}

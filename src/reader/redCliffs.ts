@@ -1,0 +1,125 @@
+import { begin, itinerary, scene, type Progress, type Reference } from "./liuBei208.ts";
+import type { BattleCursor, BattleSide, JourneyMode } from "./liuBeiItinerary.ts";
+import { redCliffsStory } from "./redCliffsStory.ts";
+import pack from "../../data/reader-releases/red-cliffs-208-209.v3.json" with { type: "json" };
+
+export const parties = {
+  liu: { name: "刘备", color: "#ffcf60", mode: "208" },
+  cao: { name: "曹操", color: "#ff896a", mode: "cao-cao" },
+  sun: { name: "孙权", color: "#59ebcd", mode: "sun-quan" },
+} as const;
+
+// The personal journeys are the authority for questions, answers and source IDs.
+// Neither the selected viewpoint nor the stop in the URL carries a user's answer.
+const entries: Record<BattleSide, Record<number, number>> = {
+  liu: { 31: 0, 32: 0, 33: 0, 34: 1, 35: 1, 36: 3, 37: 3, 38: 4, 39: 5, 40: 5 },
+  cao: { 12: 0, 13: 2, 14: 4 },
+  sun: { 3: 3, 4: 5 },
+};
+
+export function battleEntry(state: Progress): BattleCursor | null {
+  const { mode, index } = state;
+  const side = mode === "cao-cao" ? "cao" : mode === "sun-quan" ? "sun" : "liu";
+  const stage = entries[side][itinerary(mode).stops[index].seq];
+  if (stage == null) return null;
+  return { mode: "red-cliffs", index: stage, side: state.atCourt ? "sun" : side };
+}
+
+function station(mode: JourneyMode, seq: number) {
+  if (mode === "208" && seq === 40) mode = "core"; // 公安 belongs to the 209 main route.
+  const index = itinerary(mode).stops.findIndex(stop => stop.seq === seq);
+  return scene(begin(mode, index));
+}
+
+function choice(side: BattleSide, seq: number) {
+  const { choiceId, decision } = station(parties[side].mode, seq);
+  return { side, choiceId, decision: decision! };
+}
+const choices = [choice("liu", 33), choice("liu", 34), choice("cao", 13), choice("sun", 3)];
+export const stages = redCliffsStory.map((story, index) => ({
+  ...story, choice: index < choices.length ? choices[index] : null,
+}));
+
+export function evidenceFor(index: number, side: BattleSide) {
+  return stages[index].sides[side].refs.flatMap<{ ref: Reference; fromPack: boolean }>(source => {
+    if (typeof source === "string") {
+      return pack.events.find(event => event.id === source)!.sourceRefs.map(ref => ({ ref, fromPack: true }));
+    }
+    const { stop, decision } = station(parties[source.side].mode, source.seq);
+    const evidence = [
+      ...stop.sourceRefs,
+      ...(decision?.options.flatMap(o => o.sourceRefs) ?? []),
+      ...(decision?.outcomeRefs ?? []),
+      ...(stop.variants?.flatMap(v => v.versions.flatMap(version => version.sourceRefs)) ?? []),
+    ];
+    return source.starts.map(start => {
+      const matches = evidence.filter(r => r.excerpt?.startsWith(start));
+      if (matches.length !== 1) throw new Error(`Expected one passage in ${stop.id} starting with ${start}`);
+      return { ref: matches[0], fromPack: false };
+    });
+  });
+}
+
+// Reuse the point estimates from the walks. The encounter is an area,
+// not a city or a claim that a particular modern site was the battlefield.
+function point(side: BattleSide, seq: number): [number, number] {
+  const { lon, lat } = station(parties[side].mode, seq).stop.place.point!;
+  return [lon, lat];
+}
+export const places = {
+  xinye: point("cao", 12), xiangyang: point("liu", 32), dangyang: point("liu", 33),
+  jiangling: point("cao", 13), xiakou: point("liu", 36), chaisang: point("sun", 3),
+  fankou: point("liu", 37), gongan: point("liu", 40), reach: [113.65, 29.88],
+} satisfies Record<string, [number, number]>;
+type Place = keyof typeof places;
+export type Movement = {
+  party: BattleSide; from: Place; to: Place; bend: number; envoy?: boolean;
+  after?: boolean;
+};
+const advanceEast: Movement = { party: "cao", from: "jiangling", to: "reach", bend: .55 };
+const embassy: Movement = { party: "liu", from: "xiakou", to: "chaisang", bend: -.33, envoy: true };
+const relief: Movement = { party: "sun", from: "chaisang", to: "fankou", bend: .32 };
+const movements: Movement[][] = [
+  [
+    { party: "liu", from: "xiangyang", to: "dangyang", bend: .35 },
+    { party: "cao", from: "xinye", to: "xiangyang", bend: -.18 },
+    { party: "sun", from: "xiakou", to: "dangyang", bend: .6, envoy: true, after: true },
+    { party: "cao", from: "xiangyang", to: "dangyang", bend: -.38, after: true },
+  ],
+  [
+    { party: "cao", from: "xiangyang", to: "dangyang", bend: -.38 },
+    { party: "sun", from: "xiakou", to: "dangyang", bend: .58, envoy: true },
+    { party: "liu", from: "dangyang", to: "xiakou", bend: .6, after: true },
+  ],
+  [
+    { party: "cao", from: "dangyang", to: "jiangling", bend: .11 },
+    { party: "liu", from: "dangyang", to: "xiakou", bend: .6 },
+    embassy, { ...advanceEast, after: true },
+  ],
+  [advanceEast, embassy, { ...relief, after: true }],
+  [
+    advanceEast, relief,
+    { party: "liu", from: "fankou", to: "reach", bend: .23 },
+    { party: "sun", from: "fankou", to: "reach", bend: -.4 },
+  ],
+  [
+    { party: "cao", from: "reach", to: "jiangling", bend: .34 },
+    { party: "sun", from: "reach", to: "jiangling", bend: -.36 },
+  ],
+];
+
+export function routesFor(index: number, revealed: boolean) {
+  return movements[index].filter(m => !m.after || revealed);
+}
+
+export function directionFor(index: number, side: BattleSide, revealed: boolean) {
+  const lines = [
+    { liu: "刘备出襄阳，向南撤至当阳", cao: revealed ? "曹操轻骑追至长坂" : "曹军自新野南下襄阳", sun: revealed ? "鲁肃从夏口西迎刘备" : "鲁肃奉命西行，探问荆州" },
+    { liu: revealed ? "刘备转向汉津，会军至夏口" : "长坂兵败，去向未定", cao: "曹军从襄阳追至长坂", sun: "鲁肃从夏口西迎刘备" },
+    { liu: "诸葛亮东赴柴桑，刘备留在江夏", cao: revealed ? "曹军从江陵顺江东下" : "曹操进占江陵，去留未定", sun: "孙权在柴桑，面对上游来军" },
+    { liu: "诸葛亮出使，刘备在樊口候船", cao: "曹军从江陵向东进兵", sun: revealed ? "周瑜、程普领水军西迎" : "孙权在柴桑听取战和两议" },
+    { liu: "刘备与吴军并进，西迎曹军", cao: "曹军东下，初战后退至北岸", sun: "周瑜、程普率军西进，孙权未亲征赤壁" },
+    { liu: "刘备追到南郡，后在公安立营", cao: "曹军退保南郡，曹仁留守江陵", sun: "周瑜向西攻江陵，孙权另围合肥" },
+  ];
+  return lines[index][side];
+}

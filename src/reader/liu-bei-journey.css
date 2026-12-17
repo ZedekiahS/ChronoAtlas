@@ -155,7 +155,7 @@
 .journey-story p { font-size: 16px; color: var(--journey-body); }
 .journey-story h3 { font: 700 19px/1.55 var(--journey-song); color: var(--journey-ink); }
 .journey-question, .journey-outcome { display: grid; gap: 9px; }
-.journey-question button, .journey-story .journey-seat {
+.journey-question button, .journey-story :is(.journey-seat, .battle-link) {
   width: 100%;
   padding: 10px 13px;
   justify-content: space-between;
@@ -168,9 +168,9 @@
 .journey-outcome { padding-top: 6px; }
 .journey-outcome strong { color: var(--journey-seal); }
 .journey-story small { color: var(--journey-dim); font-size: 13px; }
-.journey-story .journey-seat { background: var(--journey-seat); font-weight: 600; justify-content: start; gap: 10px; }
-.journey-seat svg:last-child { margin-left: auto; }
-.journey-seat small { display: block; font-weight: normal; }
+.journey-story :is(.journey-seat, .battle-link) { background: var(--journey-seat); font-weight: 600; justify-content: start; gap: 10px; }
+:is(.journey-seat, .battle-link) svg:last-child { margin-left: auto; }
+:is(.journey-seat, .battle-link) small { display: block; font-weight: normal; }
 .journey-story details { border-block: 1px solid var(--journey-line); padding: 3px 0; }
 .journey-story summary { width: 100%; justify-content: flex-start; padding-inline: 0; font-size: 15px; }
 .journey-story summary svg:last-child { margin-left: auto; }

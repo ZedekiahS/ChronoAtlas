@@ -1,81 +1,14 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, LocateFixed, Pause, Play, Repeat2, X } from "lucide-react";
-import { advance, answerAt, begin, camera, citation, companions, court, follow, isLiu, itinerary, mapPosition, resumeJourney, routeThrough, scene, switchRoute, visit,
-  type Progress, type Reference } from "./liuBei208";
-import { journeys, journeyYear, mainRoutes, type JourneyCursor } from "./liuBeiItinerary";
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, LocateFixed, Pause, Play, Repeat2, Swords, X } from "lucide-react";
+import { advance, answerAt, begin, camera, companions, court, follow, isLiu, itinerary, mapPosition, resumeJourney, routeThrough, scene, switchRoute, visit,
+  type Progress } from "./liuBei208";
+import { journeys, journeyYear, mainRoutes } from "./liuBeiItinerary";
 import { mapPlaces } from "./mapLayers";
-import { normalizeMapView } from "./navigation";
+import { Evidence, fly, useJourneyClock, type JourneyProps as Props } from "./journeyShared";
+import { battleEntry } from "./redCliffs";
+import RedCliffsBattle from "./RedCliffsBattle";
 import "./liu-bei-journey.css";
-
-type Props = {
-  cursor: JourneyCursor;
-  onTravel: (cursor: JourneyCursor) => void;
-  layer: SVGGElement | null;
-  panel: HTMLElement | null;
-  inspecting: boolean;
-  project: (lon: number, lat: number) => [number, number];
-  onView: (view: string) => void;
-  onResume: () => void;
-  onExit: () => void;
-};
-
-function Evidence({ refs, pack = false }: { refs: Reference[]; pack?: boolean }) {
-  return refs.map((ref, i) => {
-    const source = citation(ref, pack);
-    return <figure key={i}>
-      {ref.excerpt && <blockquote>{ref.excerpt}</blockquote>}
-      <figcaption><a href={source.url} target="_blank" rel="noreferrer">{source.name}</a>
-        {ref.locator && !source.name.includes(ref.locator) && <span>{ref.locator}</span>}
-      </figcaption>
-    </figure>;
-  });
-}
-
-// Only the SVG moves during a flight. As in mapPan, commit a single view to
-// React and the URL, and yield ownership if another control changes the view.
-function fly(svg: SVGSVGElement, to: number[], commit: Props["onView"]) {
-  const initial = svg.getAttribute("viewBox")!;
-  const from = initial.split(" ").map(Number);
-  const target = normalizeMapView(to.join(" "));
-  if (target === initial) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || from[2] > 22 ||
-      Math.hypot(to[0] - from[0], to[1] - from[1]) > to[2] * 2) {
-    commit(target);
-    return;
-  }
-  let painted = initial;
-  let frame: number;
-  const start = performance.now();
-  const controls = svg.parentElement!;
-  function stop() {
-    cancelAnimationFrame(frame);
-    controls.removeEventListener("pointerdown", interrupt, true);
-    controls.removeEventListener("wheel", interrupt, true);
-    controls.removeEventListener("keydown", interrupt, true);
-  }
-  function interrupt() {
-    stop();
-    if (svg.getAttribute("viewBox") === painted) commit(normalizeMapView(painted));
-  }
-  function draw(now: number) {
-    if (svg.getAttribute("viewBox") !== painted) return stop();
-    const t = Math.min(1, Math.max(0, (now - start) / 680));
-    const ease = t * t * (3 - 2 * t);
-    painted = t === 1 ? target : from.map((v, i) => v + (to[i] - v) * ease).join(" ");
-    svg.setAttribute("viewBox", painted);
-    if (t < 1) frame = requestAnimationFrame(draw);
-    else { stop(); commit(target); }
-  }
-  controls.addEventListener("pointerdown", interrupt, true);
-  controls.addEventListener("wheel", interrupt, true);
-  controls.addEventListener("keydown", interrupt, true);
-  frame = requestAnimationFrame(draw);
-  return () => {
-    stop();
-    if (painted !== target && svg.getAttribute("viewBox") === painted) svg.setAttribute("viewBox", initial);
-  };
-}
 
 function Route({ state, project }: { state: ReturnType<typeof mapPosition>; project: Props["project"] }) {
   const { stops, names } = itinerary(state.mode);
@@ -145,9 +78,31 @@ const mapNotes = [
   "史书记至南郡，未指明城邑。地图仍显示 208 年。"
 ];
 
-export default function PersonJourney({ cursor, onTravel, layer, panel, inspecting, project, onView, onResume, onExit }: Props) {
-  const [progress, setState] = useState(() => begin(cursor.mode, cursor.index));
-  const state = { ...progress, ...cursor };
+export default function PersonJourney(props: Props) {
+  const { cursor, onTravel } = props;
+  const [progress, setState] = useState(() => cursor.mode === "red-cliffs" ? begin() : begin(cursor.mode, cursor.index));
+  const returnIndex = useRef<number | undefined>(undefined);
+  const fromWalk = useRef(false);
+  if (cursor.mode === "red-cliffs") {
+    return <RedCliffsBattle {...props} cursor={cursor} answers={progress.answers}
+      onAnswer={(id, answer) => setState(prev => ({ ...prev, answers: { ...prev.answers, [id]: answer } }))}
+      onReturn={fromWalk.current ? () => onTravel(progress) : undefined} />;
+  }
+  return <Walk {...props} state={{ ...progress, ...cursor }} setState={setState} returnIndex={returnIndex}
+    onBattle={state => {
+      fromWalk.current = true;
+      setState({ ...state, playing: false });
+      onTravel(battleEntry(state)!);
+    }} />;
+}
+
+function Walk(props: Props & {
+  state: Progress;
+  setState: React.Dispatch<React.SetStateAction<Progress>>;
+  returnIndex: React.RefObject<number | undefined>;
+  onBattle: (state: Progress) => void;
+}) {
+  const { state, setState, returnIndex, onTravel, layer, panel, inspecting, project, onView, onResume, onExit } = props;
   const { index, mode, atCourt, playing, focus, returnTo } = state;
   const { stops, names } = itinerary(mode);
   const { stop, id, decision, answer, waiting, seat, perspective } = scene(state);
@@ -158,7 +113,6 @@ export default function PersonJourney({ cursor, onTravel, layer, panel, inspecti
   const links = companions(state);
   const chaisang = perspective?.id === court.id;
   const rail = useRef<HTMLElement>(null);
-  const returnIndex = useRef<number | undefined>(undefined);
   function move(next: Progress) {
     setState(next);
     if (next.index !== index || next.mode !== mode) onTravel(next);
@@ -194,24 +148,7 @@ export default function PersonJourney({ cursor, onTravel, layer, panel, inspecti
     if (!panel || inspecting) return;
     panel.scrollTop = 0;
   }, [panel, id, inspecting]);
-  useEffect(() => {
-    if (!playing) return;
-    if (inspecting || !layer || !panel) { pause(); return; }
-    const map = layer.ownerSVGElement!.parentElement!;
-    const timer = window.setTimeout(() => move(advance(state)), 8000);
-    const hide = () => { if (document.hidden) pause(); };
-    document.addEventListener("visibilitychange", hide);
-    map.addEventListener("pointerdown", pause, true);
-    map.addEventListener("wheel", pause, true);
-    map.addEventListener("keydown", pause, true);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener("visibilitychange", hide);
-      map.removeEventListener("pointerdown", pause, true);
-      map.removeEventListener("wheel", pause, true);
-      map.removeEventListener("keydown", pause, true);
-    };
-  }, [playing, mode, id, inspecting, panel, layer, pause]);
+  useJourneyClock(props, playing, id, pause, () => move(advance(state)));
 
   function go(to: number, seat = false) {
     navigate(visit(state, to, seat));
@@ -281,6 +218,9 @@ export default function PersonJourney({ cursor, onTravel, layer, panel, inspecti
           : itinerary(returnTo.mode).names[returnTo.index]}
       </button>}
       <p>{perspective?.situation ?? stop.situation}</p>
+      {battleEntry(state) && <button type="button" className="battle-link" onClick={() => props.onBattle(state)}>
+        <Swords /><span>赤壁 · 三方推演<small>同一幕，换到刘备、曹操或孙权一方</small></span><ArrowRight />
+      </button>}
 
       {decision && <section className="journey-question">
         <h3>{decision.question}</h3>

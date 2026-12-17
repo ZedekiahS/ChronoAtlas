@@ -62,7 +62,7 @@ import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yello
 import type { DisplayedControl, MapControlStatus } from "./reader/publishedMapControl";
 import type { MapYearChange } from "./reader/mapControlAnnual";
 import type { MapColorMode } from "./reader/provinces";
-import { journeyEntry, journeyQuery, journeys, journeyYear, mainRoutes, readJourney, type JourneyCursor, type MainRoute } from "./reader/liuBeiItinerary";
+import { battleYears, journeyEntry, journeyQuery, journeys, journeyTitle, journeyYear, mainRoutes, readJourney, type JourneyEntry, type MapJourney } from "./reader/liuBeiItinerary";
 import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timelineRange, timelineTickOffset } from "./reader/timelinePeriods";
 import "./styles.css";
 import "./archive-context-pages.css";
@@ -6118,11 +6118,11 @@ function App() {
       journeyOrigin.current = null;
     }
   }, [inJourney]);
-  function travelTo({ mode, index }: JourneyCursor) {
-    setYear(journeyYear({ mode, index }));
-    setJourney({ mode, index });
+  function travelTo(cursor: MapJourney) {
+    setYear(journeyYear(cursor));
+    setJourney(cursor.mode === "red-cliffs" ? cursor : { mode: cursor.mode, index: cursor.index });
   }
-  function startJourney(mode: MainRoute) {
+  function startJourney(mode: JourneyEntry) {
     const fromMap = page === "china";
     if (fromMap && mapLocationRef.current) {
       journeyOrigin.current = { location: mapLocationRef.current, comparison: comparisonMode, period: detailPeriodContext };
@@ -6139,7 +6139,9 @@ function App() {
     setChinaMapProvince("");
     setChinaMapColorMode("faction");
     setComparisonMode("off");
-    travelTo(journeyEntry(mode, fromMap ? year : undefined));
+    travelTo(mode === "red-cliffs"
+      ? { mode, index: fromMap ? Math.max(0, battleYears.indexOf(year)) : 0, side: "liu" }
+      : journeyEntry(mode, fromMap ? year : undefined));
     window.scrollTo(0, 0);
   }
   function exitJourney() {
@@ -8724,7 +8726,7 @@ function App() {
       nextUrl.searchParams.set("page", "governance");
       nextUrl.searchParams.delete("person");
     } else if (nextUrl.searchParams.get("page") === "china") {
-      for (const key of ["page", "year", "block", "mapView", "mapMode", "read", "people", "faction", "colorBy", "province", "journey", "stop"]) nextUrl.searchParams.delete(key);
+      for (const key of ["page", "year", "block", "mapView", "mapMode", "read", "people", "faction", "colorBy", "province", "journey", "stop", "side"]) nextUrl.searchParams.delete(key);
     } else if (["person-detail", "governance"].includes(nextUrl.searchParams.get("page") ?? "")) {
       nextUrl.searchParams.delete("page");
       nextUrl.searchParams.delete("person");
@@ -10582,7 +10584,7 @@ function App() {
         )}
 
         {inJourney ? (
-          <Suspense fallback={<div role="status">正在读取{journeys[journey.mode].name}行迹…</div>}>
+          <Suspense fallback={<div role="status">正在读取{journeyTitle(journey)}…</div>}>
             <PersonJourney cursor={journey} onTravel={travelTo} layer={journeyLayer} panel={journeyPanel} project={cmdProject}
               inspecting={Boolean(selectedChinaBlockId)} onView={setChinaMapView}
               onResume={() => setSelectedChinaBlockId(null)} onExit={exitJourney} />
@@ -10628,8 +10630,9 @@ function App() {
             }} />
             {year >= journeys.core.years[0] && year <= journeys["sun-quan"].years.at(-1)! &&
               <select className="journey-start" aria-label="人物行迹" value="" onFocus={() => setMapPlaying(false)}
-                onChange={event => startJourney(event.currentTarget.value as MainRoute)}>
+                onChange={event => startJourney(event.currentTarget.value as JourneyEntry)}>
                 <option value="" disabled hidden>人物行迹</option>
+                {battleYears.includes(year) && <option value="red-cliffs">赤壁 · 三方推演</option>}
                 {mainRoutes.map(mode => {
                   const entry = journeyEntry(mode, year);
                   const start = journeyYear(entry);
@@ -14707,7 +14710,7 @@ function App() {
       </section>
 
       {showDetailPanel && (inJourney && !selectedChinaBlockId ? (
-        <aside className="detail-panel journey-panel" aria-label={journeys[journey.mode].name + "行迹"} ref={setJourneyPanel} />
+        <aside className="detail-panel journey-panel" aria-label={journeyTitle(journey)} ref={setJourneyPanel} />
       ) : page === "china" && isPublishedMapSelection ? (
         <aside className="detail-panel map-reading-detail" aria-label="区域与事件详情" onClickCapture={mapPlaying ? pauseForMapSource : undefined}>
           {selectedChinaAffiliation && <ProvinceAffiliation affiliation={selectedChinaAffiliation} year={year} showProvince={chinaMapColorMode === "province"} />}
