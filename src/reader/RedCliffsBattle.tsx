@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, LocateFixed, Pause, Play, Repeat2, X } from "lucide-react";
 import { journeyYear, sides, type BattleCursor, type BattleSide } from "./liuBeiItinerary";
 import { Evidence, fly, useJourneyClock, type JourneyProps } from "./journeyShared";
-import { directionFor, evidenceFor, parties, stages } from "./redCliffs";
+import { decisionResult, directionFor, evidenceFor, parties, stages } from "./redCliffs";
 import RedCliffsMap from "./RedCliffsMap";
 import "./red-cliffs.css";
 
@@ -24,8 +24,8 @@ export default function RedCliffsBattle(props: Props) {
   const stage = stages[index];
   const { choice } = stage;
   const view = stage.sides[side];
-  const answer = choice && answers[choice.choiceId];
-  const waiting = Boolean(choice && !answer);
+  const result = decisionResult(index, answers);
+  const waiting = Boolean(choice && !result);
   const last = index === stages.length - 1;
   const [playing, setPlaying] = useState(false);
   const [focus, setFocus] = useState(0);
@@ -101,9 +101,9 @@ export default function RedCliffsBattle(props: Props) {
         {choice.side === side ? <>
           <h3>{choice.decision.question}</h3>
           {choice.decision.options.map(option =>
-            <button type="button" key={option.label} aria-pressed={answer === option.label}
+            <button type="button" key={option.label} aria-pressed={result?.picked === option.label}
               onClick={() => { pause(); onAnswer(choice.choiceId, option.label); }}>
-              {option.label}{answer === option.label && <Check />}
+              {option.label}{result?.picked === option.label && <Check />}
             </button>)}
         </> : <button type="button" className="journey-seat" onClick={() => switchSide(choice.side)}>
           <Repeat2 />换到{parties[choice.side].name}，{waiting ? "作出抉择" : "回看抉择"}<ArrowRight />
@@ -112,7 +112,10 @@ export default function RedCliffsBattle(props: Props) {
       </section>}
       {!waiting && <section className="battle-effects" aria-live="polite">
         <h3>{choice ? "史实与三方得失" : "三方各自的结果"}</h3>
-        {choice && <strong>{parties[choice.side].name}选择了「{choice.decision.options.find(o => o.chosen)?.label}」</strong>}
+        {result && <dl className="battle-result">
+          {result.picked && <><dt>你的选择</dt><dd>{result.picked}</dd></>}
+          <dt>史实 · {result.name}</dt><dd>{result.historical}</dd>
+        </dl>}
         {sides.map(key => <div key={key}>
           <b><Party side={key} /></b><p>{stage.sides[key].effect}</p>
         </div>)}
@@ -123,7 +126,7 @@ export default function RedCliffsBattle(props: Props) {
       </details>}
       <footer>
         {index === 4 && <p>赤壁战场的位置仍有争议，圈内只示交战江段。</p>}
-        {last && <p>208 年曹仁守江陵，209 年周瑜进驻，不能据此判定全郡归属。</p>}
+        {last && <p>刘备的追击箭头只指向南郡一带，公安是后来立营的地点。赤壁战后曹仁、徐晃守江陵，209 年曹仁撤出后周瑜进驻。城防变化不代表全郡易手。</p>}
         <small>实线示军队行进，虚线示使者往来。箭头只示方向，地块沿用逐年势力图。选择后按史实展开。</small>
       </footer>
     </article>, panel)}

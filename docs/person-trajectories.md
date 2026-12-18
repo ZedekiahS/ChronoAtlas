@@ -6,7 +6,7 @@
 | --- | --- | ---: | ---: | ---: |
 | [刘备](http://127.0.0.1:5173/?page=china&year=184&journey=liu-bei-core&stop=1) | 184 涿郡至 223 白帝城 | 20 | 7 | 433（含九站、客席和未开放资料） |
 | [曹操](http://127.0.0.1:5173/?page=china&year=189&journey=cao-cao&stop=1) | 189 己吾至 220 洛阳 | 20 | 8 | 131 |
-| [孙权](http://127.0.0.1:5173/?page=china&year=200&journey=sun-quan&stop=1) | 200 吴县至 252 建业 | 20 | 7 | 123 |
+| [孙权](http://127.0.0.1:5173/?page=china&year=200&journey=sun-quan&stop=1) | 200 吴县至 252 建业 | 20 | 7 | 125 |
 
 ## 赤壁三方推演
 
@@ -16,7 +16,11 @@
 
 实线示军队行进，虚线示出使。图中以地方和交战江段示意方向，不据此推算精确路线或个人位置。[《三国志》卷五十四](https://zh.wikisource.org/wiki/三國志/卷54)分记鲁肃西迎、周瑜出战与江陵驻守。[卷四十七](https://zh.wikisource.org/wiki/三國志/卷47)将曹仁弃城系于建安十四年，城防变化不直接改写南郡整郡的年度归属。
 
-白话叙述与取景仍待人工审读。引文来自三条人物行迹和赤壁 v3 阅读包，回归测试检查各视角的引文和链接能否定位，不代替史实审读。
+第四幕把[诸葛亮论北军远来疲惫、不习水战](https://zh.wikisource.org/wiki/三國志/卷35)与周瑜对舟战、水土的判断分开。刘备嫌兵少据《江表传》，[孙盛质疑的是刘备留兵观望的说法](https://zh.wikisource.org/wiki/三國志/卷32)。
+
+第六幕依《吴主传》先赤壁后围合肥。[《武帝纪》及裴注引孙盛《异同评》](https://zh.wikisource.org/wiki/三國志/卷01)保留了另一种次序及孙盛的取舍。刘备的追击箭头仅指向南郡一带，公安是后来立营的地点。
+
+选过的答案会跟随视角切换保留在结果区。“直接看史实”只显示史实。白话叙述与取景仍待人工审读。引文来自三条人物行迹和赤壁 v3 阅读包，回归测试检查各视角的引文和链接能否定位，不代替史实审读。
 
 ## 从一个人转到另一个人
 
@@ -53,7 +57,7 @@
 
 ```powershell
 node --no-warnings scripts/check-person-trajectory.mjs
-node --no-warnings --test scripts/rival-trajectories.test.mjs scripts/journey-crossings.test.mjs scripts/liu-bei-journey.test.mjs scripts/liu-bei-208.test.mjs scripts/person-trajectory.test.mjs
+node --no-warnings --test scripts/rival-trajectories.test.mjs scripts/journey-crossings.test.mjs scripts/liu-bei-journey.test.mjs scripts/liu-bei-208.test.mjs scripts/person-trajectory.test.mjs scripts/red-cliffs-battle.test.mjs scripts/reader-release.test.mjs
 ```
 
 引文按引用次数统计。脚本核对原文片段、卷次、正文与注文、所引书目和《资治通鉴》的年份。选站、白话概括、抉择措辞与坐标仍待人工审读。

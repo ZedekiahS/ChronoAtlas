@@ -40,6 +40,18 @@ export const stages = redCliffsStory.map((story, index) => ({
   ...story, choice: index < choices.length ? choices[index] : null,
 }));
 
+// A choice belongs to the decision maker even when another side is selected.
+export function decisionResult(index: number, answers: Progress["answers"]) {
+  const choice = stages[index].choice;
+  if (!choice || !answers[choice.choiceId]) return null;
+  const answer = answers[choice.choiceId];
+  return {
+    name: parties[choice.side].name,
+    picked: answer === "skip" ? null : answer,
+    historical: choice.decision.options.find(option => option.chosen)!.label,
+  };
+}
+
 export function evidenceFor(index: number, side: BattleSide) {
   return stages[index].sides[side].refs.flatMap<{ ref: Reference; fromPack: boolean }>(source => {
     if (typeof source === "string") {
@@ -60,8 +72,8 @@ export function evidenceFor(index: number, side: BattleSide) {
   });
 }
 
-// Reuse the point estimates from the walks. The encounter is an area,
-// not a city or a claim that a particular modern site was the battlefield.
+// Reuse the point estimates from the walks. The river reach and commandery
+// are area symbols only. Neither is a stop in a personal itinerary.
 function point(side: BattleSide, seq: number): [number, number] {
   const { lon, lat } = station(parties[side].mode, seq).stop.place.point!;
   return [lon, lat];
@@ -70,6 +82,7 @@ export const places = {
   xinye: point("cao", 12), xiangyang: point("liu", 32), dangyang: point("liu", 33),
   jiangling: point("cao", 13), xiakou: point("liu", 36), chaisang: point("sun", 3),
   fankou: point("liu", 37), gongan: point("liu", 40), reach: [113.65, 29.88],
+  nanjun: [112.94, 29.78],
 } satisfies Record<string, [number, number]>;
 type Place = keyof typeof places;
 export type Movement = {
@@ -105,6 +118,8 @@ const movements: Movement[][] = [
   [
     { party: "cao", from: "reach", to: "jiangling", bend: .34 },
     { party: "sun", from: "reach", to: "jiangling", bend: -.36 },
+    // 《先主传》只记追至南郡。另立公安营在后，不能用它代替追击终点。
+    { party: "liu", from: "reach", to: "nanjun", bend: -.47 },
   ],
 ];
 
@@ -119,7 +134,7 @@ export function directionFor(index: number, side: BattleSide, revealed: boolean)
     { liu: "诸葛亮东赴柴桑，刘备留在江夏", cao: revealed ? "曹军从江陵顺江东下" : "曹操进占江陵，去留未定", sun: "孙权在柴桑，面对上游来军" },
     { liu: "诸葛亮出使，刘备在樊口候船", cao: "曹军从江陵向东进兵", sun: revealed ? "周瑜、程普领水军西迎" : "孙权在柴桑听取战和两议" },
     { liu: "刘备与吴军并进，西迎曹军", cao: "曹军东下，初战后退至北岸", sun: "周瑜、程普率军西进，孙权未亲征赤壁" },
-    { liu: "刘备追到南郡，后在公安立营", cao: "曹军退保南郡，曹仁留守江陵", sun: "周瑜向西攻江陵，孙权另围合肥" },
+    { liu: "刘备追到南郡，后在公安立营", cao: "曹仁先守江陵，撤出后周瑜进驻", sun: "周瑜向西攻江陵，孙权另围合肥" },
   ];
   return lines[index][side];
 }

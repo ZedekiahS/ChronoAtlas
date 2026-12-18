@@ -318,23 +318,55 @@
       "locationNote": "旗帜标在旧合肥城一带。后来魏另建的新城在它的西北。",
       "onMap": true,
       "office": "讨虏将军，领会稽太守",
-      "situation": "周瑜和刘备追到南郡，孙权自己转向江北，围住了合肥。一个多月过去，城还没拿下。曹操派张喜前来救援，张喜还在路上，孙权已经撤走。",
+      "situation": "按《吴主传》的记载，赤壁战后，周瑜和刘备追到南郡，孙权亲自带兵围住合肥。一个多月过去，城还没拿下。曹操派张喜前来救援，张喜还在路上，孙权已经撤走。",
       "decision": null,
+      "variants": [
+        {
+          "point": "先战赤壁，还是先围合肥？",
+          "versions": [
+            {
+              "says": "《吴主传》先记赤壁获胜、刘备与周瑜追到南郡，再记孙权围合肥。行迹采用这个次序。",
+              "sourceRefs": [
+                {
+                  "sourceId": "sgz47",
+                  "locator": "吴主传",
+                  "layer": "正文",
+                  "excerpt": "备、瑜等复追至南郡",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+                },
+                {
+                  "sourceId": "sgz47",
+                  "locator": "吴主传",
+                  "layer": "正文",
+                  "excerpt": "权自率众围合肥",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
+                }
+              ]
+            },
+            {
+              "says": "《武帝纪》把围合肥写在赤壁交战之前。裴松之注引孙盛《异同评》，孙盛比较两书记载后，采信吴书的次序。",
+              "sourceRefs": [
+                {
+                  "sourceId": "sgz01",
+                  "locator": "武帝纪",
+                  "layer": "正文",
+                  "excerpt": "十二月，孙权为备攻合肥。公自江陵征备，至巴丘，遣张憙救合肥。权闻憙至，乃走。公至赤壁，与备战，不利",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+                },
+                {
+                  "sourceId": "sgz01",
+                  "locator": "武帝纪",
+                  "layer": "裴注",
+                  "citedWork": "孙盛异同评",
+                  "excerpt": "按吴志，刘备先破公军，然后权攻合肥，而此记云权先攻合肥，后有赤壁之事。二者不同，吴志为是。",
+                  "passageId": "ctext:sgz:sanguozhi-guoxue123-000:0010"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "sourceRefs": [
-        {
-          "sourceId": "sgz47",
-          "locator": "吴主传",
-          "layer": "正文",
-          "excerpt": "备、瑜等复追至南郡",
-          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
-        },
-        {
-          "sourceId": "sgz47",
-          "locator": "吴主传",
-          "layer": "正文",
-          "excerpt": "权自率众围合肥",
-          "passageId": "ctext:sgz:sanguozhi-guoxue123-046:0002"
-        },
         {
           "sourceId": "sgz47",
           "locator": "吴主传",

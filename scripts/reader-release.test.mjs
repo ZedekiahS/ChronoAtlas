@@ -120,6 +120,18 @@ test("the Red Cliffs revision connects Changban and Chaisang with the battle and
   assert.deepEqual(revised.events.filter(e => e.regionId === 'rome'), old.events.filter(e => e.regionId === 'rome'));
 });
 
+test("Red Cliffs v3 identifies Zhuge Liang's and Zhou Yu's arguments with the correct source passages", () => {
+  const release = loadReaderReleases(directory).get("red-cliffs-208-209.v3").data;
+  const council = release.events.find(event => event.id === "china-208-sun-liu-alliance-formed");
+  assert.match(council.summary, /诸葛亮[^。]*远来疲惫[^。]*不习水战/);
+  assert.match(council.summary, /周瑜[^。]*鞍马[^。]*水土/);
+  const quotes = source => council.sourceRefs.filter(ref => ref.sourceId === source).map(ref => ref.excerpt);
+  assert.ok(quotes("sgz35").includes("曹操之眾，遠來疲弊"));
+  assert.ok(quotes("sgz35").includes("且北方之人，不習水戰"));
+  assert.ok(quotes("sgz54").includes("與吳越爭衡，本非中國所長"));
+  assert.ok(quotes("sgz54").includes("不習水土，必生疾病"));
+});
+
 test("a fixed version is immutable in memory and changed bytes fail on reload", t => {
   const dir = fixture(t);
   const catalog = loadReaderReleases(dir);

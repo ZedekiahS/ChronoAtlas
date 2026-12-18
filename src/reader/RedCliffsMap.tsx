@@ -21,7 +21,7 @@ function Arrow({ move, project, active }: { move: Movement; project: Project; ac
     // The parent SVG's clock started when the user opened the map.
     runner.current?.beginElement();
   }, [active]);
-  return <g data-party={move.party} data-envoy={move.envoy || undefined} opacity={active ? 1 : .82}>
+  return <g data-party={move.party} data-to={move.to} data-envoy={move.envoy || undefined} opacity={active ? 1 : .82}>
     <g fill="none" strokeLinecap="round" strokeDasharray={move.envoy ? "4 7" : undefined}>
       {active && <path d={path} vectorEffect="non-scaling-stroke" stroke={color} strokeWidth={width + 10} opacity={.32} />}
       <path d={path} vectorEffect="non-scaling-stroke" stroke="#211f19" strokeWidth={width + 3} />
@@ -43,15 +43,19 @@ function Sign({ at, label, party, project, dock }: {
   at: Place; label: string; party?: BattleSide; project: Project; dock: "left" | "right" | "top" | "bottom";
 }) {
   const [x, y] = project(...places[at]);
+  const area = at === "reach" || at === "nanjun";
   const color = party ? parties[party].color : "#fff1ce";
   const w = 16 + label.length * 13;
-  const dx = dock === "left" ? -12 - w / 2 : dock === "right" ? 12 + w / 2 : 0;
-  const dy = dock === "top" ? -25 : dock === "bottom" ? 25 : 0;
+  // Stagger the two labels along the south bank so neither covers the
+  // pursuit arrow on a narrow screen.
+  const dx = dock === "left" ? -12 - w / 2 : dock === "right" ? 12 + w / 2
+    : at === "nanjun" ? w / 2 : at === "gongan" ? -14 : 0;
+  const dy = dock === "top" ? -25 : at === "nanjun" ? 44 : dock === "bottom" ? 25 : 0;
   return <g transform={`translate(${x} ${y})`} data-battle-place={at}>
-    {at === "reach" && <ellipse rx={.48} ry={.31} fill="#f5c05b33" stroke={color}
+    {area && <ellipse rx={.48} ry={.31} fill="#f5c05b33" stroke={color}
       strokeDasharray="5 3" vectorEffect="non-scaling-stroke" strokeWidth="1.8" />}
     <g className="journey-sign">
-      {at !== "reach" && <circle r={5} fill={color} stroke="#211f19" strokeWidth={2} />}
+      {!area && <circle r={5} fill={color} stroke="#211f19" strokeWidth={2} />}
       <g transform={`translate(${dx} ${dy})`}>
         <rect x={-w / 2} y={-12} width={w} height={24} rx="3" fill="#191b16" stroke={color} />
         <text y={.5} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="700" fill={color}>{label}</text>
@@ -80,8 +84,9 @@ export default function RedCliffsMap({ cursor: { index, side }, project, reveale
     {index <= 2 && <Sign at="dangyang" party={index ? undefined : "liu"}
       label={index ? "长坂" : "当阳"} project={project} dock={index === 2 ? "top" : "left"} />}
     <Sign at="jiangling" project={project} dock={index >= 4 ? "top" : "bottom"}
-      party={index < 2 ? undefined : index === 5 ? "sun" : "cao"}
-      label={index === 5 ? "江陵 · 周瑜" : index === 4 ? "江陵 · 曹仁" : "江陵"} />
+      party={index >= 2 && index < 5 ? "cao" : undefined}
+      label={index === 5 ? "江陵 曹仁→周瑜" : index === 4 ? "江陵 · 曹军" : "江陵"} />
+    {index === 5 && <Sign at="nanjun" party="liu" label="南郡一带" project={project} dock="bottom" />}
     {index === 5 && <Sign at="gongan" party="liu" label="公安 · 刘备" project={project} dock="bottom" />}
     {index <= 3 && <Sign at="xiakou" project={project} dock="top" party={index === 0 ? "sun" : index >= 2 ? "liu" : undefined}
       label={index === 0 ? "夏口 · 鲁肃" : "夏口"} />}

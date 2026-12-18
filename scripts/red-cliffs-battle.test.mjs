@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { answerAt, begin, citation, scene, visit } from "../src/reader/liuBei208.ts";
 import { battleYears, journeyQuery, journeyYear, readJourney, sides } from "../src/reader/liuBeiItinerary.ts";
 import { readChinaMapLocation } from "../src/reader/navigation.ts";
-import { battleEntry, directionFor, evidenceFor, places, routesFor, stages } from "../src/reader/redCliffs.ts";
+import { battleEntry, decisionResult, directionFor, evidenceFor, places, routesFor, stages } from "../src/reader/redCliffs.ts";
 
 const read = search => readJourney(new URLSearchParams(search), readChinaMapLocation(search));
 
@@ -48,6 +48,24 @@ test("all four decisions use the walk's actual answers, including the Chaisang g
   assert.equal(stages[5].choice, null);
 });
 
+test("the result preserves the reader's choice separately from history across viewpoints", () => {
+  for (const [index, { choice }] of stages.entries()) {
+    assert.equal(decisionResult(index, {}), null);
+    if (!choice) continue;
+    const { choiceId, decision } = choice;
+    const historical = decision.options.find(option => option.chosen).label;
+    const name = ["刘备", "刘备", "曹操", "孙权"][index];
+    for (const { label } of decision.options) {
+      assert.deepEqual(decisionResult(index, { [choiceId]: label }), { name, picked: label, historical });
+    }
+    assert.deepEqual(decisionResult(index, { [choiceId]: "skip" }), { name, picked: null, historical });
+  }
+  const guest = visit(begin("208"), 5, true);
+  const { answers } = answerAt(guest, "迎曹操，不战");
+  assert.deepEqual(decisionResult(3, answers), { name: "孙权", picked: "迎曹操，不战", historical: "与刘备合兵迎战" });
+  assert.equal(decisionResult(2, answers), null);
+});
+
 test("the map withholds future movements and distinguishes envoys from field armies", () => {
   const later = [
     ["cao", "xiangyang", "dangyang"], ["liu", "dangyang", "xiakou"],
@@ -69,6 +87,36 @@ test("the map withholds future movements and distinguishes envoys from field arm
     assert.ok(!routesFor(index, true).some(m => m.party === "liu" && m.to === "jiangling"));
   }
   assert.match(stages[5].sides.sun.effect, /江陵.*南郡.*待考/);
+});
+
+test("Liu Bei pursues to the region of Nanjun, without claiming a visit to Jiangling or a direct march to Gongan", () => {
+  const pursuit = routesFor(5, true).filter(m => m.party === "liu");
+  assert.deepEqual(pursuit.map(m => [m.from, m.to]), [["reach", "nanjun"]]);
+  assert.ok(places.nanjun[0] < places.reach[0]);
+  assert.notDeepEqual(places.nanjun, places.gongan);
+  assert.notDeepEqual(places.nanjun, places.jiangling);
+  assert.match(directionFor(5, "cao", true), /曹仁.*撤出.*周瑜/);
+  assert.match(directionFor(5, "liu", true), /南郡.*后.*公安/);
+});
+
+test("Chaisang separates the two advisers, the Jiangbiao account and Sun Sheng's objection", () => {
+  const { sun, liu } = stages[3].sides;
+  assert.match(sun.brief, /诸葛亮[^。]*远来疲惫[^。]*不习水战/);
+  assert.match(sun.brief, /周瑜[^。]*鞍马[^。]*水土/);
+  assert.match(liu.effect, /据《江表传》.*三万.*少/);
+  assert.match(stages[4].sides.liu.brief, /孙盛.*观望/);
+  assert.ok(evidenceFor(3, "liu").some(({ ref }) => ref.citedWork === "江表传" && ref.excerpt.includes("恨少")));
+  const guest = scene(visit(begin("208"), 5, true)).decision;
+  assert.match(guest.outcome, /诸葛亮[^。]*不习水战。周瑜[^。]*水土/);
+  assert.ok(guest.outcomeRefs.some(ref => ref.sourceId === "sgz35" && ref.excerpt?.includes("不習水戰")));
+});
+
+test("Hefei shows the differing chronologies and attributes the preference to Sun Sheng", () => {
+  assert.match(stages[5].sides.sun.brief, /吴主传.*赤壁战后.*合肥.*武帝纪.*赤壁之前.*孙盛/);
+  const refs = evidenceFor(5, "sun").map(({ ref }) => ref);
+  assert.ok(refs.some(r => r.sourceId === "sgz47" && r.excerpt?.includes("权自率众围合肥")));
+  assert.ok(refs.some(r => r.sourceId === "sgz01" && r.layer === "正文" && /攻合肥.*至赤壁/.test(r.excerpt)));
+  assert.ok(refs.some(r => r.sourceId === "sgz01" && r.layer === "裴注" && r.citedWork === "孙盛异同评" && r.excerpt.includes("吴志为是")));
 });
 
 test("all 18 perspectives link to published evidence including competing fire accounts", () => {

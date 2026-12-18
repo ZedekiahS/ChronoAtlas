@@ -103,7 +103,12 @@ function viewpoint(seq: number, heading: string, situation: string, labels: [str
         sourceRefs: group.flatMap(voice => voice.sourceRefs),
       })),
       outcome: seq === 36 ? council.summary : seat.outcome,
-      outcomeRefs: seq === 36 ? council.sourceRefs.filter(ref => ref.sourceId === "sgz47") : seat.noteRefs ?? [],
+      // The guest's voices already cite Zhou Yu and Lu Su. Keep the dispatch
+      // first, then show the two arguments Zhuge Liang made to Sun Quan.
+      outcomeRefs: seq === 36 ? [
+        ...council.sourceRefs.filter(ref => ref.sourceId === "sgz47"),
+        ...council.sourceRefs.filter(ref => ref.sourceId === "sgz35"),
+      ] : seat.noteRefs ?? [],
       note: seq === 30 ? "郭嘉在曹操一方预判刘表不会出兵，并非当面劝谏刘表。刘表事后悔恨一说见裴注引《汉晋春秋》。" : seat.note,
     },
   };

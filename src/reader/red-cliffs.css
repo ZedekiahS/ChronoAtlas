@@ -39,7 +39,17 @@
   transform: rotate(45deg);
 }
 .battle-effects { display: grid; gap: 10px; }
-.battle-effects > strong { color: var(--journey-seal); font-size: 15px; }
+.battle-result {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 12px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.battle-result dt { font-weight: 600; }
+.battle-result dd { margin: 0; }
+.battle-result :is(dt:last-of-type, dd:last-of-type) { color: var(--journey-seal); font-weight: 600; }
 .battle-effects > div {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -51,7 +61,10 @@
 .battle-effects b { display: inline-flex; align-items: center; gap: 7px; align-self: start; color: var(--journey-ink); }
 .battle-effects p { font-size: inherit; }
 @media (max-width: 600px) {
-  .journey-bar.battle-bar nav button { font-size: clamp(11px, 3.2vw, 14px); }
+  .journey-bar.battle-bar nav button { font-size: clamp(11px, 3.2vw, 14px); border-inline: 0; }
   .battle-story { gap: 10px; }
   .battle-bar .journey-row h2 { font-size: 16px; }
+}
+@media (max-width: 335px) {
+  .journey-bar.battle-bar nav button { letter-spacing: -.5px; }
 }
