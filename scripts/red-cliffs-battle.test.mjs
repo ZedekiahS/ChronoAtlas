@@ -9,6 +9,7 @@ const read = search => readJourney(new URLSearchParams(search), readChinaMapLoca
 
 test("six acts open from every side, with only Jiangling framed in 209", () => {
   assert.deepEqual(battleYears, [208, 208, 208, 208, 208, 209]);
+  assert.equal(stages[5].time, "208 年冬—209 年");
   assert.equal(stages.length, battleYears.length);
   for (const [index, year] of battleYears.entries()) {
     for (const side of sides) {
@@ -87,6 +88,18 @@ test("the map withholds future movements and distinguishes envoys from field arm
     assert.ok(!routesFor(index, true).some(m => m.party === "liu" && m.to === "jiangling"));
   }
   assert.match(stages[5].sides.sun.effect, /江陵.*南郡.*待考/);
+});
+
+test("Sun Quan learns of the eastward advance only after the Jiangling decision", () => {
+  assert.match(directionFor(2, "sun", false), /柴桑.*荆州局势/);
+  assert.doesNotMatch(directionFor(2, "sun", false), /来军|东下/);
+  assert.match(directionFor(2, "sun", true), /曹军.*东下/);
+});
+
+test("Cao Cao's letter to Sun Quan belongs to the aftermath, not the battle briefing", () => {
+  const { brief, effect } = stages[4].sides.cao;
+  assert.doesNotMatch(brief, /写信|致信|烧船|江表传/);
+  assert.match(effect, /江表传.*战后.*孙权.*自称.*烧船.*未提.*黄盖/);
 });
 
 test("Liu Bei pursues to the region of Nanjun, without claiming a visit to Jiangling or a direct march to Gongan", () => {
