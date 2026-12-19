@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { answerAt, begin, citation, scene, visit } from "../src/reader/liuBei208.ts";
 import { battleYears, journeyQuery, journeyYear, readJourney, sides } from "../src/reader/liuBeiItinerary.ts";
 import { readChinaMapLocation } from "../src/reader/navigation.ts";
-import { battleEntry, decisionResult, directionFor, evidenceFor, places, routesFor, stages } from "../src/reader/redCliffs.ts";
+import { battleEntry, choiceReason, decisionResult, directionFor, evidenceFor, parties, places, recapDecisions, routesFor, stages } from "../src/reader/redCliffs.ts";
 
 const read = search => readJourney(new URLSearchParams(search), readChinaMapLocation(search));
 
@@ -65,6 +65,66 @@ test("the result preserves the reader's choice separately from history across vi
   const { answers } = answerAt(guest, "迎曹操，不战");
   assert.deepEqual(decisionResult(3, answers), { name: "孙权", picked: "迎曹操，不战", historical: "与刘备合兵迎战" });
   assert.equal(decisionResult(2, answers), null);
+});
+
+test("the recap distinguishes a picked answer, a reveal and an unvisited decision without leaking the answer", () => {
+  const first = stages[0].choice;
+  const original = { [first.choiceId]: "丢下大队，速行保江陵", [stages[2].choice.choiceId]: "skip" };
+  const rows = recapDecisions(original);
+  assert.deepEqual(rows.map(({ index, side }) => [index, parties[side].name]),
+    [[0, "刘备"], [1, "刘备"], [2, "曹操"], [3, "孙权"]]);
+  assert.equal(rows[0].result.picked, original[first.choiceId]);
+  assert.equal(rows[0].result.historical, "不丢下跟来的人");
+  assert.equal(rows[1].result, null);
+  assert.equal(rows[2].result.picked, null);
+  assert.equal(rows[2].result.historical, "顺江东下，继续进兵");
+  assert.equal(rows[3].result, null);
+  assert.ok(recapDecisions({}).every(row => row.result === null));
+});
+
+test("choice explanations respond to either answer, stay neutral on skip and disappear on restart", () => {
+  const answers = {};
+  for (const [index, { choice }] of stages.entries()) {
+    assert.equal(choiceReason(index, answers), null);
+    if (!choice) continue;
+    const { choiceId, decision } = choice;
+    const texts = new Set();
+    for (const { label } of decision.options) {
+      answers[choiceId] = label;
+      const { text } = choiceReason(index, answers);
+      assert.match(text, /你/);
+      assert.doesNotMatch(text, /大破|火攻|赤壁兵败/);
+      texts.add(text);
+    }
+    answers[choiceId] = "skip";
+    const skipped = choiceReason(index, answers);
+    assert.doesNotMatch(skipped.text, /你/);
+    texts.add(skipped.text);
+    assert.equal(texts.size, 3);
+    assert.equal(choiceReason(index, {}), null);
+  }
+});
+
+test("each reason quotes the decision maker's evidence and distinguishes advice from hindsight", () => {
+  const reasons = stages.slice(0, 4).map(({ choice }, index) => {
+    const reason = choiceReason(index, { [choice.choiceId]: "skip" });
+    const evidence = evidenceFor(index, choice.side);
+    assert.ok(reason.quotes.length);
+    for (const { ref, excerpt } of reason.quotes) {
+      assert.ok(evidence.some(item => !item.fromPack && item.ref.sourceId === ref.sourceId && item.ref.excerpt === ref.excerpt));
+      assert.ok(ref.excerpt.includes(excerpt));
+      assert.match(citation(ref).url, /^https?:\/\//);
+    }
+    return reason;
+  });
+  assert.deepEqual(reasons[0].quotes.map(q => q.excerpt), ["若曹公兵至，何以拒之？", "今人归吾，吾何忍弃去！"]);
+  assert.equal(reasons[1].quotes[0].ref.citedWork, "江表传");
+  assert.match(reasons[2].quotes[0].speaker, /裴松之.*后评/);
+  assert.equal(reasons[2].quotes[0].ref.citedWork, "裴松之案语");
+  const guest = visit(begin("208"), 5, true);
+  const chaisang = choiceReason(3, answerAt(guest, "迎曹操，不战").answers);
+  assert.match(chaisang.text, /你选了迎曹.*鲁肃/);
+  assert.equal(chaisang.quotes[0].ref.locator, "鲁肃传");
 });
 
 test("the map withholds future movements and distinguishes envoys from field armies", () => {

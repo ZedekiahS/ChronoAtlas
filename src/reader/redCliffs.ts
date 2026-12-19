@@ -52,6 +52,31 @@ export function decisionResult(index: number, answers: Progress["answers"]) {
   };
 }
 
+// A link into 209 can reach the ending without any decisions. Only show
+// history for an answered or explicitly revealed question.
+export function recapDecisions(answers: Progress["answers"]) {
+  return stages.flatMap(({ title, choice }, index) => choice
+    ? [{ index, title, side: choice.side, result: decisionResult(index, answers) }]
+    : []);
+}
+
+export function choiceReason(index: number, answers: Progress["answers"]) {
+  const { choice, reason } = stages[index];
+  const result = decisionResult(index, answers);
+  if (!choice || !reason || !result) return null;
+  const text = result.picked === null ? reason.skipped
+    : result.picked === result.historical ? reason.historical : reason.alternative;
+  // A short quote must occur in the decision maker's published evidence,
+  // even after the reader switches viewpoints.
+  const evidence = evidenceFor(index, choice.side);
+  const quotes = reason.quotes.map(({ speaker, excerpt }) => {
+    const matches = evidence.filter(({ ref, fromPack }) => !fromPack && ref.excerpt?.includes(excerpt));
+    if (matches.length !== 1) throw new Error(`Expected one passage for ${choice.choiceId}: ${excerpt}`);
+    return { speaker, excerpt, ref: matches[0].ref };
+  });
+  return { text, quotes };
+}
+
 export function evidenceFor(index: number, side: BattleSide) {
   return stages[index].sides[side].refs.flatMap<{ ref: Reference; fromPack: boolean }>(source => {
     if (typeof source === "string") {

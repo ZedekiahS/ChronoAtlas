@@ -1,0 +1,71 @@
+/* The existing legend toggle also restores the unmuted territorial map.
+   Keep the annual fills intact and reduce only the contrast of their patterns. */
+#china-commandery-map:has(.battle-map):has(~ .cmd-legend .journey-legend-toggle[aria-expanded="false"]) {
+  & pattern[id^="china-handover-"] rect:not(:first-child),
+  & pattern[id^="china-influence-"] circle { opacity: .35; }
+  & .map-hillshade { opacity: .52; }
+}
+#china-commandery-map:has(~ .cmd-legend .journey-legend-toggle[aria-expanded="true"]) .battle-wash {
+  display: none;
+}
+
+/* In both editions the key sits below the SVG, clear of the southern routes. */
+@media (min-width: 1181px) {
+  .app-shell[data-presentation-mode="collector"] .map-mode-commandery:has(.battle-map) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
+#china-commandery-map ~ .cmd-legend:has(> .battle-key) {
+  position: static;
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 3px 10px;
+  border-top: 1px solid #cfbe9166;
+  & > :not(.battle-key, .journey-legend-toggle) { grid-column: 1 / -1; }
+  & .journey-legend-toggle {
+    grid-area: 1 / 2;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 34px;
+    padding-inline: 3px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  & .journey-legend-toggle svg:last-child { transform: rotate(90deg); }
+  & .journey-legend-toggle[aria-expanded="true"] svg:last-child { transform: rotate(-90deg); }
+  & .journey-legend-toggle[aria-expanded="false"] ~ :is(.map-state-keys, .map-range-keys) { display: none; }
+  & .battle-key {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    padding: 4px 2px;
+    font-size: 13px;
+  }
+  & .battle-key div { display: flex; gap: 16px; }
+  & .battle-key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    color: #dfdfd2;
+  }
+  & .battle-key [aria-current] { color: #fff9e6; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  & .battle-key i { width: 9px; height: 9px; margin: 0; transform: rotate(45deg); }
+  & :is(.battle-army, .battle-envoy)::before { content: ""; width: 24px; border-top: 2px solid; }
+  & .battle-envoy::before { border-top-style: dashed; }
+  @media (max-width: 480px) {
+    padding-inline: 7px;
+    & .battle-key { font-size: 12px; column-gap: 12px; }
+    & .battle-key div { gap: 8px; }
+    & .battle-key span { gap: 4px; }
+    & :is(.battle-army, .battle-envoy)::before { width: 18px; }
+  }
+}

@@ -1,10 +1,21 @@
 import { useLayoutEffect, useRef } from "react";
-import type { BattleCursor, BattleSide } from "./liuBeiItinerary";
+import { createPortal } from "react-dom";
+import { sides, type BattleCursor, type BattleSide } from "./liuBeiItinerary";
 import { parties, places, routesFor, type Movement } from "./redCliffs";
 import type { JourneyProps } from "./journeyShared";
+import "./red-cliffs-map.css";
 
 type Project = JourneyProps["project"];
 type Place = keyof typeof places;
+
+function BattleKey({ side }: { side: BattleSide }) {
+  return <div className="battle-key" role="group" aria-label="战局路线">
+    <div>{sides.map(id => <span key={id} aria-current={side === id ? "true" : undefined}>
+      <i style={{ background: parties[id].color }} />{parties[id].name}
+    </span>)}</div>
+    <div><span className="battle-army">军队</span><span className="battle-envoy">使者</span></div>
+  </div>;
+}
 
 function Arrow({ move, project, active }: { move: Movement; project: Project; active: boolean }) {
   const [x, y] = project(...places[move.from]);
@@ -15,13 +26,13 @@ function Arrow({ move, project, active }: { move: Movement; project: Project; ac
   const path = `M${x} ${y} Q${cx} ${cy} ${u} ${v}`;
   const tilt = Math.atan2(v - cy, u - cx) * 180 / Math.PI;
   const color = parties[move.party].color;
-  const width = (active ? 4 : 2.8) - (move.envoy ? .6 : 0);
+  const width = (active ? 4.8 : 2.8) - (move.envoy ? .6 : 0);
   const runner = useRef<SVGAnimateMotionElement>(null);
   useLayoutEffect(() => {
     // The parent SVG's clock started when the user opened the map.
     runner.current?.beginElement();
   }, [active]);
-  return <g data-party={move.party} data-to={move.to} data-envoy={move.envoy || undefined} opacity={active ? 1 : .82}>
+  return <g data-party={move.party} data-to={move.to} data-envoy={move.envoy || undefined} opacity={active ? 1 : .78}>
     <g fill="none" strokeLinecap="round" strokeDasharray={move.envoy ? "4 7" : undefined}>
       {active && <path d={path} vectorEffect="non-scaling-stroke" stroke={color} strokeWidth={width + 10} opacity={.32} />}
       <path d={path} vectorEffect="non-scaling-stroke" stroke="#211f19" strokeWidth={width + 3} />
@@ -64,12 +75,16 @@ function Sign({ at, label, party, project, dock }: {
   </g>;
 }
 
-export default function RedCliffsMap({ cursor: { index, side }, project, revealed }: {
-  cursor: BattleCursor; project: Project; revealed: boolean;
+export default function RedCliffsMap({ cursor: { index, side }, project, revealed, layer }: {
+  cursor: BattleCursor; project: Project; revealed: boolean; layer: SVGGElement;
 }) {
+  const legend = layer.ownerSVGElement?.parentElement?.querySelector(".cmd-legend");
   const east = index > 2 || (index === 2 && revealed);
-  const moves = routesFor(index, revealed);
+  // Draw the chosen party last where routes meet, notably at Jiangling.
+  const moves = routesFor(index, revealed).sort((a, b) => Number(a.party === side) - Number(b.party === side));
   return <g className="battle-map" data-stage={index + 1}>
+    {legend && createPortal(<BattleKey side={side} />, legend)}
+    <rect className="battle-wash" x="-100" y="-100" width="300" height="300" fill="#162627" opacity=".28" />
     <mask id="battle-label-space" maskUnits="userSpaceOnUse" x="-100" y="-100" width="300" height="300">
       <rect x="-100" y="-100" width="300" height="300" fill="white" />
       {Object.values(places).map((point, i) => <g key={i} transform={`translate(${project(...point)})`}>
@@ -78,7 +93,7 @@ export default function RedCliffsMap({ cursor: { index, side }, project, reveale
       {moves.map((m, i) => <path key={i} d={`M${project(...places[m.from])}L${project(...places[m.to])}`}
         stroke="black" strokeWidth={1.25} />)}
     </mask>
-    {moves.map((move, i) => <Arrow key={i} move={move} project={project} active={side === move.party} />)}
+    {moves.map(move => <Arrow key={`${move.party}-${move.from}-${move.to}`} move={move} project={project} active={side === move.party} />)}
     {index === 0 && <Sign at="xinye" party="cao" label="新野" project={project} dock="right" />}
     {index <= 1 && <Sign at="xiangyang" party="cao" label="襄阳" project={project} dock="left" />}
     {index <= 2 && <Sign at="dangyang" party={index ? undefined : "liu"}

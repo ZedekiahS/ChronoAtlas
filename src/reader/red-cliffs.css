@@ -50,7 +50,7 @@
 .battle-result dt { font-weight: 600; }
 .battle-result dd { margin: 0; }
 .battle-result :is(dt:last-of-type, dd:last-of-type) { color: var(--journey-seal); font-weight: 600; }
-.battle-effects > div {
+.battle-effects > div:not(.battle-feedback) {
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: 12px;
@@ -58,8 +58,74 @@
   padding-top: 9px;
   font-size: 15px;
 }
-.battle-effects b { display: inline-flex; align-items: center; gap: 7px; align-self: start; color: var(--journey-ink); }
+.battle-effects b, .battle-destinations b, .battle-review-row strong span {
+  display: inline-flex; align-items: center; gap: 7px; align-self: start; color: var(--journey-ink);
+}
 .battle-effects p { font-size: inherit; }
+.battle-feedback {
+  display: grid;
+  gap: 8px;
+  padding-block: 10px 16px;
+  border-block: 1px solid var(--journey-line);
+  scroll-margin-block: 12px;
+}
+.battle-story .battle-reason p { font-size: 15px; margin-bottom: 8px; }
+.battle-reason blockquote {
+  border-left: 2px solid var(--journey-border);
+  padding: 2px 0 2px 10px;
+  color: var(--journey-ink);
+}
+.battle-reason a { font: 600 14px/1.65 var(--journey-song); }
+.battle-story button.battle-next {
+  min-height: 44px;
+  color: var(--journey-play-text);
+  background: var(--journey-ink);
+  font-weight: 600;
+  gap: 10px;
+}
+.battle-story button.battle-next:hover:enabled { background: var(--journey-play-hover); }
+.battle-recap section { display: grid; gap: 6px; }
+.battle-recap .battle-destinations { display: grid; gap: 2px; }
+.battle-recap .battle-destinations button {
+  display: grid;
+  grid-template-columns: max-content 1fr auto;
+  gap: 8px;
+  padding: 8px 9px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--journey-body);
+}
+.battle-destinations svg { color: var(--journey-dim); }
+.battle-destinations button[aria-pressed=true] {
+  background: var(--journey-choice);
+  border-color: var(--journey-border);
+}
+.battle-recap button.battle-review-row {
+  display: grid;
+  gap: 2px;
+  justify-content: stretch;
+  text-align: left;
+  border-top: 1px solid var(--journey-line);
+  border-radius: 0;
+  padding: 9px 5px;
+  color: var(--journey-body);
+  font-size: 14px;
+}
+.battle-review-row strong {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--journey-ink);
+  font: 700 17px/1.5 var(--journey-song);
+}
+.battle-review-row strong span { font-size: 14px; font-weight: 500; align-self: center; }
+.battle-review-row strong svg { margin-left: auto; }
+.battle-review-row > span:last-child { color: var(--journey-seal); }
+.battle-recap .battle-walks { grid-template-columns: repeat(3, 1fr); }
+.battle-walks h3 { grid-column: 1 / -1; }
+.battle-walks button { border-color: var(--journey-border); font-size: 14px; }
+.battle-story :is(button, a, summary):focus-visible { outline: 2px solid var(--journey-seal); outline-offset: 2px; }
 @media (max-width: 600px) {
   .journey-bar.battle-bar nav button { font-size: clamp(11px, 3.2vw, 14px); border-inline: 0; }
   .battle-story { gap: 10px; }
