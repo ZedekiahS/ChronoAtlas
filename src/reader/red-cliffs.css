@@ -76,6 +76,20 @@
   color: var(--journey-ink);
 }
 .battle-reason a { font: 600 14px/1.65 var(--journey-song); }
+.battle-letter .battle-direction { display: flex; justify-content: space-between; margin: 0; }
+.battle-letter .battle-reason {
+  padding: 10px 12px;
+  background: var(--journey-seat);
+  color: var(--journey-ink);
+  font: 500 16px/1.75 var(--journey-song);
+}
+.battle-letter .battle-reason a { display: block; }
+.battle-letter-review .battle-reason + .battle-reason {
+  border-top: 1px solid var(--journey-line);
+  padding-top: 12px;
+}
+.battle-letter-review h4 { margin-bottom: 6px; font: 700 17px/1.5 var(--journey-song); }
+.battle-letter-review strong { color: var(--journey-seal); }
 .battle-story button.battle-next {
   min-height: 44px;
   color: var(--journey-play-text);

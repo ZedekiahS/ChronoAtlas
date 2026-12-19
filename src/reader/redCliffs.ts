@@ -9,7 +9,7 @@ export const parties = {
   sun: { name: "孙权", color: "#59ebcd", mode: "sun-quan" },
 } as const;
 
-// The personal journeys are the authority for questions, answers and source IDs.
+// The first four questions and answers are shared with the personal journeys.
 // Neither the selected viewpoint nor the stop in the URL carries a user's answer.
 const entries: Record<BattleSide, Record<number, number>> = {
   liu: { 31: 0, 32: 0, 33: 0, 34: 1, 35: 1, 36: 3, 37: 3, 38: 4, 39: 5, 40: 5 },
@@ -40,6 +40,11 @@ export const stages = redCliffsStory.map((story, index) => ({
   ...story, choice: index < choices.length ? choices[index] : null,
 }));
 
+export function waitingForDecision(index: number, answers: Progress["answers"]) {
+  const { choice, seats } = stages[index];
+  return choice ? !answers[choice.choiceId] : Boolean(seats?.some(seat => !answers[seat.id]));
+}
+
 // A choice belongs to the decision maker even when another side is selected.
 export function decisionResult(index: number, answers: Progress["answers"]) {
   const choice = stages[index].choice;
@@ -52,12 +57,28 @@ export function decisionResult(index: number, answers: Progress["answers"]) {
   };
 }
 
-// A link into 209 can reach the ending without any decisions. Only show
-// history for an answered or explicitly revealed question.
+// A link into 209 can reach the ending without any decisions. Keep both
+// banks' evidence sealed even when only one of the two decisions is pending.
 export function recapDecisions(answers: Progress["answers"]) {
-  return stages.flatMap(({ title, choice }, index) => choice
-    ? [{ index, title, side: choice.side, result: decisionResult(index, answers) }]
-    : []);
+  return stages.flatMap<{
+    index: number; title: string; side: BattleSide; name: string;
+    result: { name: string; picked: string | null; historical: string | null } | null;
+  }>(({ title, choice, seats }, index) => {
+    if (choice) return [{ index, title, side: choice.side, name: parties[choice.side].name, result: decisionResult(index, answers) }];
+    return (seats ?? []).map(({ id, name, side, title, historical }) => ({
+      index, title, side, name,
+      result: answers[id] ? {
+        name, picked: answers[id] === "skip" ? null : answers[id],
+        historical: waitingForDecision(index, answers) ? null : historical,
+      } : null,
+    }));
+  });
+}
+
+export function quoteSource(index: number, side: BattleSide, excerpt: string) {
+  const matches = evidenceFor(index, side).filter(({ ref, fromPack }) => !fromPack && ref.excerpt?.includes(excerpt));
+  if (matches.length !== 1) throw new Error(`Expected one passage for act ${index + 1}, ${side}: ${excerpt}`);
+  return matches[0].ref;
 }
 
 export function choiceReason(index: number, answers: Progress["answers"]) {
@@ -68,12 +89,8 @@ export function choiceReason(index: number, answers: Progress["answers"]) {
     : result.picked === result.historical ? reason.historical : reason.alternative;
   // A short quote must occur in the decision maker's published evidence,
   // even after the reader switches viewpoints.
-  const evidence = evidenceFor(index, choice.side);
-  const quotes = reason.quotes.map(({ speaker, excerpt }) => {
-    const matches = evidence.filter(({ ref, fromPack }) => !fromPack && ref.excerpt?.includes(excerpt));
-    if (matches.length !== 1) throw new Error(`Expected one passage for ${choice.choiceId}: ${excerpt}`);
-    return { speaker, excerpt, ref: matches[0].ref };
-  });
+  const quotes = reason.quotes.map(({ speaker, excerpt }) =>
+    ({ speaker, excerpt, ref: quoteSource(index, choice.side, excerpt) }));
   return { text, quotes };
 }
 

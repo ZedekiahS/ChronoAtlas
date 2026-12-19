@@ -1,12 +1,13 @@
-/* The existing legend toggle also restores the unmuted territorial map.
-   Keep the annual fills intact and reduce only the contrast of their patterns. */
+/* Use annual controller IDs, including the pre-handover owner. A muted
+   territory still carries its own hue. Expanding the key restores all fills. */
 #china-commandery-map:has(.battle-map):has(~ .cmd-legend .journey-legend-toggle[aria-expanded="false"]) {
+  & .cmd[data-controllers]:not(
+    [data-controllers=""], [data-controllers~="曹操"], [data-controllers~="蜀汉"], [data-controllers~="孙吴"],
+    .active, .hovered, .range-selected, :hover, :focus
+  ) { filter: saturate(.5) brightness(.9); }
   & pattern[id^="china-handover-"] rect:not(:first-child),
   & pattern[id^="china-influence-"] circle { opacity: .35; }
   & .map-hillshade { opacity: .52; }
-}
-#china-commandery-map:has(~ .cmd-legend .journey-legend-toggle[aria-expanded="true"]) .battle-wash {
-  display: none;
 }
 
 /* In both editions the key sits below the SVG, clear of the southern routes. */
@@ -58,6 +59,7 @@
     color: #dfdfd2;
   }
   & .battle-key [aria-current] { color: #fff9e6; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  & .battle-key .battle-territory { margin-inline-start: auto; color: #c9c9bc; }
   & .battle-key i { width: 9px; height: 9px; margin: 0; transform: rotate(45deg); }
   & :is(.battle-army, .battle-envoy)::before { content: ""; width: 24px; border-top: 2px solid; }
   & .battle-envoy::before { border-top-style: dashed; }
@@ -67,5 +69,9 @@
     & .battle-key div { gap: 8px; }
     & .battle-key span { gap: 4px; }
     & :is(.battle-army, .battle-envoy)::before { width: 18px; }
+  }
+  @media (max-width: 360px) {
+    & .journey-legend-toggle svg:first-child { display: none; }
+    & .battle-key { column-gap: 8px; }
   }
 }

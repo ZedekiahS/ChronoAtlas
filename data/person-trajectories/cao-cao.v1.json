@@ -1274,7 +1274,30 @@
           "sourceId": "sgz54",
           "locator": "周瑜传",
           "layer": "正文",
+          "excerpt": "今寇众我寡，难与持久。然观操军船舰首尾相接，可烧而走也。",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传",
+          "layer": "正文",
           "excerpt": "先书报曹公，欺以欲降",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传",
+          "layer": "裴注",
+          "citedWork": "江表传",
+          "excerpt": "今日归命，是其实计。瑜所督领，自易摧破。交锋之日，盖为前部，当因事变化，效命在近。",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
+        },
+        {
+          "sourceId": "sgz54",
+          "locator": "周瑜传",
+          "layer": "裴注",
+          "citedWork": "江表传",
+          "excerpt": "曹公特见行人，密问之，口敕曰：\"但恐汝诈耳。盖若信实，当授爵赏，超於前后也。\"",
           "passageId": "ctext:sgz:sanguozhi-guoxue123-053:0002"
         },
         {

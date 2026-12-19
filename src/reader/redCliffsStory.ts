@@ -10,6 +10,31 @@ const council = "china-208-sun-liu-alliance-formed";
 const battle = "china-208-red-cliffs";
 const jiangling = "reading-jiangling-208-209";
 
+// The letter is fixed historical evidence. These two exercises do not
+// generate a different message, or score Cao Cao's private belief.
+export const letterSeats = [
+  {
+    side: 'sun', name: '黄盖', title: '江南献计', id: 'red-cliffs-huang-gai',
+    question: '你是黄盖，会向周瑜献哪一计？',
+    options: [
+      { label: '先致书诈降，趁近放火', reason: '要烧到相连的船，得先靠近。对方若把你当作来降的友军，就有机会接近船阵。' },
+      { label: '守住南岸，等曹军再来', reason: '守岸能避开接近敌船的风险。可曹军人多，一旦拖成长久的对峙，兵少的一方未必撑得住。' },
+    ],
+    historical: '黄盖向周瑜献火攻之计，先写信向曹操诈降。',
+    speaker: '黄盖 · 《周瑜传》正文', excerpt: '然观操军船舰首尾相接，可烧而走也。',
+  },
+  {
+    side: 'cao', name: '曹操', title: '江北读信', id: 'red-cliffs-cao-letter',
+    question: '你是曹操，这封降书有几分可信？',
+    options: [
+      { label: '更像真降，兵力悬殊是实情', reason: '对方兵少，前锋倒戈又能立功。可一封信能说清来降的好处，却不能证明船上载的是什么。' },
+      { label: '更像有诈，前锋正好借机近船', reason: '前锋最容易靠近你的船队。这也恰好是真心来降的人能把握的机会，单凭位置还不能断定有诈。' },
+    ],
+    historical: '《江表传》记曹操密问来使，既说怕有诈，也许诺真降就重赏。他究竟信了几分，这段记载没有交代。',
+    speaker: '曹操答使者 · 裴注引《江表传》', excerpt: '但恐汝诈耳。',
+  },
+] as const;
+
 export const redCliffsStory = [
   {
     title: '当阳南撤',
@@ -137,6 +162,7 @@ export const redCliffsStory = [
   {
     title: '赤壁交锋',
     time: '208 年冬',
+    seats: letterSeats,
     sides: {
       liu: {
         place: '赤壁 · 孙刘联军',
@@ -146,15 +172,15 @@ export const redCliffsStory = [
       },
       cao: {
         place: '赤壁 · 曹军',
-        brief: '《武帝纪》记载，曹操在赤壁与刘备交战失利，随后军中暴发大疫，许多将士病死。',
-        effect: '曹操引军北还，留下曹仁、徐晃守江陵。据《江表传》，曹操战后写信给孙权，自称因病烧船撤军，信中未提黄盖的火攻。',
-        refs: [cao(14, '公至赤壁', '曹公军吏士', '后书与权'), liu(39, '留曹仁')],
+        brief: '初战不利，曹军退驻江北。黄盖派人送来降书，说江东兵少，难敌北军。他自称是前锋，交战时就能投效。',
+        effect: '《武帝纪》记军中大疫，曹操引军北还。曹仁、徐晃留守江陵。据《江表传》，曹操战后写信给孙权，自称因病烧船撤军，信中未提黄盖的火攻。',
+        refs: [cao(14, '权遂遣瑜', '今日归命', '曹公特见', '曹公军吏士', '公至赤壁', '后书与权'), liu(39, '留曹仁')],
       },
       sun: {
         place: '赤壁 · 周瑜军中',
-        brief: '《周瑜传》说曹军已有疾病，初战退到江北。黄盖觉得兵少难以久持，献计用火，先送去一封诈降书。曹军吏士伸长脖子，等着看他来降。',
-        effect: '据《周瑜传》，黄盖点燃了诈降的船，火借风势，烧到曹军岸上的营地。',
-        refs: [cao(14, '权遂遣瑜', '先书报', '曹公军吏士', '后书与权'), battle],
+        brief: '曹军初战退到江北，船只首尾相接。隔江对峙，周瑜一方兵少，能撑多久？',
+        effect: '《周瑜传》记曹军将士伸长脖子看黄盖来降。黄盖同时点燃多船，火借风势，烧到岸上的营地。',
+        refs: [cao(14, '权遂遣瑜', '今寇众我寡', '先书报', '今日归命', '曹公军吏士', '后书与权'), battle],
       },
     },
   },

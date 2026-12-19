@@ -106,6 +106,15 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
           <button type="button" className="atlas-primary" onClick={() => onOpen("china", year)}><MapIcon />{china}</button>
           <button type="button" aria-label={rome} onClick={() => onOpen("rome", year)}><Landmark />{zh ? "同期罗马" : "Explore Rome"}</button>
         </div>
+        <button type="button" className="atlas-battle-entry" onClick={() => onJourney("red-cliffs")}
+          aria-labelledby="red-cliffs-title" aria-describedby="red-cliffs-hint">
+          <Swords size={24} aria-hidden="true" />
+          <span>
+            <strong id="red-cliffs-title">{zh ? "赤壁 · 三方推演" : "Red Cliffs · Three perspectives"}</strong>
+            <small id="red-cliffs-hint">{zh ? "六幕，六次抉择。换到对手一方看战局。" : "Six acts, six choices. Switch sides as you play."}</small>
+          </span>
+          <ArrowRight size={18} aria-hidden="true" />
+        </button>
         <div className="atlas-featured">
           <div className="atlas-walks" role="group" aria-label={zh ? "人物行迹" : "Journeys"}>
             {mainRoutes.map(mode => <button type="button" key={mode} className="atlas-year-story" onClick={() => onJourney(mode)}
@@ -115,9 +124,6 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
               {zh ? journeys[mode].name + "行迹" : { core: "Liu Bei", "cao-cao": "Cao Cao", "sun-quan": "Sun Quan" }[mode]}
             </button>)}
           </div>
-          <button type="button" className="atlas-year-story" onClick={() => onJourney("red-cliffs")}>
-            <Swords size={16} />{zh ? "赤壁 · 三方推演" : "Red Cliffs · Three perspectives"}
-          </button>
           {featured && <button type="button" className="atlas-year-story" onClick={() => onOpenReading(featured.link)}>
             <BookOpen size={16} />{bookLabel}<ArrowRight size={15} />
           </button>}

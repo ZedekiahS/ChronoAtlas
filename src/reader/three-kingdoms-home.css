@@ -60,7 +60,7 @@
   text-wrap: balance;
   min-height: 3.8em;
 }
-.atlas-entrances { display: flex; align-items: center; gap: 15px; margin-top: 25px; }
+.atlas-entrances { display: flex; align-items: center; gap: 15px; margin-top: 18px; }
 .atlas-entrances button {
   display: inline-flex;
   align-items: center;
@@ -78,6 +78,36 @@
 .atlas-entrances .atlas-primary { background: #173f3c; border-color: #173f3c; color: #fffcf4; }
 .atlas-entrances button:hover { background: #fffdf2; }
 .atlas-entrances .atlas-primary:hover { background: #235953; }
+.period-focus .atlas-battle-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  min-width: min(100%, 340px);
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 9px 14px;
+  border: 1px solid color-mix(in srgb, var(--atlas-accent) 60%, transparent);
+  border-left: 3px solid var(--atlas-accent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--atlas-paper) 94%, var(--atlas-accent));
+  color: var(--atlas-accent);
+  text-align: left;
+}
+.atlas-battle-entry strong { font: 700 18px/1.3 var(--atlas-type); }
+.atlas-battle-entry small {
+  display: block;
+  margin-top: 2px;
+  color: var(--atlas-ink);
+  font-size: 13px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.period-focus .atlas-battle-entry:hover {
+  background: var(--atlas-paper);
+  border-color: var(--atlas-accent);
+}
 .atlas-featured { min-height: 36px; display: flex; flex-wrap: wrap; column-gap: 18px; }
 .atlas-walks { display: flex; align-items: stretch; gap: 16px; }
 .atlas-walks button { white-space: nowrap; }
@@ -85,7 +115,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  margin-top: 16px;
+  margin-top: 10px;
   color: #863d26;
   font-size: 14px;
   font-weight: 600;
@@ -367,6 +397,7 @@
   .atlas-entrances { margin-top: 16px; gap: 10px; }
   .atlas-entrances button { font-size: 14px; min-height: 40px; gap: 6px; padding-inline: 14px; }
   .atlas-entrances button svg { width: 16px; }
+  .period-focus .atlas-battle-entry { margin-top: 9px; gap: 8px; padding-inline: 10px; }
   .period-focus .atlas-year-story { margin-top: 8px; padding: 6px 9px; border-radius: 4px; background: #fff6e6eb; }
   .atlas-featured, .atlas-walks { column-gap: 5px; }
   .atlas-featured .atlas-year-story { padding-inline: 6px; font-size: 13px; min-height: 35px; gap: 4px; }

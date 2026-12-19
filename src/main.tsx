@@ -5539,6 +5539,7 @@ function ChinaCommanderyPuzzleMap({
               data-block-id={block.id}
               fill={color}
               data-affiliation={affiliationLabel}
+              data-controllers={journeyLayer && colorMode === "faction" ? paint.controllers.join(" ") : undefined}
               key={block.id}
               onFocus={() => onHoverBlock(block.id)}
               onBlur={() => onHoverBlock(null)}

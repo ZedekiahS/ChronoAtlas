@@ -2,9 +2,9 @@ import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, LocateFixed, Pause, Play, Repeat2, RotateCcw, ScrollText, X } from "lucide-react";
 import { journeyEntry, journeyYear, journeys, mainRoutes, sides, type BattleCursor, type BattleSide } from "./liuBeiItinerary";
-import { citation } from "./liuBei208";
+import { citation, type Reference } from "./liuBei208";
 import { Evidence, fly, useJourneyClock, type JourneyProps } from "./journeyShared";
-import { choiceReason, decisionResult, directionFor, evidenceFor, parties, recapDecisions, stages } from "./redCliffs";
+import { choiceReason, decisionResult, directionFor, evidenceFor, parties, quoteSource, recapDecisions, stages, waitingForDecision } from "./redCliffs";
 import RedCliffsMap from "./RedCliffsMap";
 import "./red-cliffs.css";
 
@@ -15,8 +15,16 @@ type Props = JourneyProps & {
   onReturn?: () => void;
 };
 
-function Party({ side }: { side: BattleSide }) {
-  return <><i aria-hidden="true" style={{ background: parties[side].color }} />{parties[side].name}</>;
+function Party({ side, name }: { side: BattleSide; name?: string }) {
+  return <><i aria-hidden="true" style={{ background: parties[side].color }} />{name ?? parties[side].name}</>;
+}
+
+function Quote({ speaker, excerpt, sourceRef }: { speaker: string; excerpt: string; sourceRef: Reference }) {
+  const source = citation(sourceRef);
+  return <blockquote>
+    <a href={source.url} title={source.name} aria-label={speaker + "，查看" + source.name}
+      target="_blank" rel="noreferrer">{speaker}</a>「{excerpt}」
+  </blockquote>;
 }
 
 function Reason({ index, answers }: { index: number; answers: Props["answers"] }) {
@@ -24,14 +32,64 @@ function Reason({ index, answers }: { index: number; answers: Props["answers"] }
   if (!reason) return null;
   return <aside className="battle-reason" aria-label="当时的考量">
     <p>{reason.text}</p>
-    {reason.quotes.map(({ speaker, excerpt, ref }) => {
-      const source = citation(ref);
-      return <blockquote key={excerpt}>
-        <a href={source.url} title={source.name} aria-label={speaker + "，查看" + source.name}
-          target="_blank" rel="noreferrer">{speaker}</a>「{excerpt}」
-      </blockquote>;
-    })}
+    {reason.quotes.map(({ speaker, excerpt, ref }) =>
+      <Quote key={excerpt} speaker={speaker} excerpt={excerpt} sourceRef={ref} />)}
   </aside>;
+}
+
+const letterLine = "交锋之日，盖为前部，当因事变化，效命在近。";
+
+function LetterChoices({ cursor: { side, index }, answers, onAnswer, onSide }:
+  Pick<Props, "cursor" | "answers" | "onAnswer"> & { onSide: (side: BattleSide) => void }) {
+  const seats = stages[index].seats!;
+  const seat = seats.find(item => item.side === side);
+  const pending = seats.filter(item => !answers[item.id]);
+  const other = pending.find(item => item.side !== side);
+  return <section className="journey-question battle-letter" aria-label="两岸抉择" aria-live="polite">
+    {seat && <>
+      {side === "cao" && <div className="battle-reason">
+        <Quote speaker="黄盖来书 · 裴注引《江表传》" excerpt={letterLine} sourceRef={quoteSource(index, side, letterLine)} />
+      </div>}
+      <div className="battle-direction">情境推想 · {seat.title}
+        {pending.length > 0 && <span>已选 {seats.length - pending.length} / {seats.length}</span>}
+      </div>
+      <h3>{seat.question}</h3>
+      {seat.options.map(option =>
+        <button type="button" key={option.label} aria-pressed={answers[seat.id] === option.label}
+          onClick={() => {
+            onAnswer(seat.id, option.label);
+            if (other) onSide(other.side);
+          }}>
+          {option.label}{answers[seat.id] === option.label && <Check />}
+        </button>)}
+    </>}
+    {!seat && <h3>隔江两岸，同一封信</h3>}
+    {seats.map(item => item !== seat && (!seat || answers[seat.id]) &&
+      <button type="button" key={item.id} className="journey-seat" onClick={() => onSide(item.side)}>
+        <Repeat2 />{answers[item.id] ? "回看" : "换到"}{item.name} · {item.title}<ArrowRight />
+      </button>)}
+    {pending.length > 0 && <>
+      <small>{side === "cao" && pending.length === 1 && !other
+        ? "换到江北，只凭这封信判断。你在南岸的选择不会改写降书。"
+        : "两边各选一次，再对照史实。你的选择不会改写战局。"}</small>
+      <button type="button" className="journey-reveal" onClick={() => pending.forEach(item => onAnswer(item.id, "skip"))}>直接看史实</button>
+    </>}
+  </section>;
+}
+
+function LetterReview({ index, answers }: { index: number; answers: Props["answers"] }) {
+  return <>
+    <h3>两岸对读</h3>
+    {stages[index].seats!.map(seat => {
+      const option = seat.options.find(item => item.label === answers[seat.id]);
+      return <section key={seat.id} className="battle-reason">
+        <h4>{seat.name} · {seat.title}</h4>
+        {option && <p><b>你选 · {option.label}</b><br />情境推想　{option.reason}</p>}
+        <p><strong>史料记载</strong>　{seat.historical}</p>
+        <Quote speaker={seat.speaker} excerpt={seat.excerpt} sourceRef={quoteSource(index, seat.side, seat.excerpt)} />
+      </section>;
+    })}
+  </>;
 }
 
 const aftermath = {
@@ -67,13 +125,13 @@ function BattleRecap({ answers, side, onSide, onVisit, onBack, onRestart, onTrav
       </div>
     </section>
     <section>
-      <h3>四次抉择</h3>
-      {recapDecisions(answers).map(({ index, title, side: actor, result }) =>
+      <h3>六次抉择</h3>
+      {recapDecisions(answers).map(({ index, title, side: actor, name, result }) =>
         <button type="button" className="battle-review-row" key={title} onClick={() => onVisit(index, actor)}>
-          <strong>{title}<span><Party side={actor} /></span><ArrowRight /></strong>
+          <strong>{title}<span><Party side={actor} name={name} /></span><ArrowRight /></strong>
           {result ? <>
             <span>{result.picked ? "你选　" + result.picked : "直接看史实"}</span>
-            <span>史实　{result.historical}</span>
+            <span>{result.historical ? "史实　" + result.historical : "另一方尚未作答 · 回到这一幕"}</span>
           </> : <span>未作抉择 · 回到这一幕</span>}
         </button>)}
     </section>
@@ -98,7 +156,7 @@ export default function RedCliffsBattle(props: Props) {
   const { choice } = stage;
   const view = stage.sides[side];
   const result = decisionResult(index, answers);
-  const waiting = Boolean(choice && !result);
+  const waiting = waitingForDecision(index, answers);
   const last = index === stages.length - 1;
   const [playing, setPlaying] = useState(false);
   const [focus, setFocus] = useState(0);
@@ -111,8 +169,7 @@ export default function RedCliffsBattle(props: Props) {
 
   function go(to: number, auto = false, nextSide = side) {
     setReviewing(false);
-    const pending = stages[to].choice;
-    setPlaying(auto && to < stages.length - 1 && (!pending || Boolean(answers[pending.choiceId])));
+    setPlaying(auto && to < stages.length - 1 && !waitingForDecision(to, answers));
     if (inspecting) onResume();
     onTravel({ ...cursor, index: to, side: nextSide });
     if (!auto && bar.current && bar.current.getBoundingClientRect().top < 0) bar.current.scrollIntoView({ block: "start" });
@@ -120,7 +177,7 @@ export default function RedCliffsBattle(props: Props) {
   function answer(id: string, value: string) {
     pause();
     revealFeedback.current = true;
-    if (retry) setRetry({ ...retry, [id]: value });
+    if (retry) setRetry(prev => ({ ...prev, [id]: value }));
     else onAnswer(id, value);
   }
   function restart() {
@@ -214,7 +271,11 @@ export default function RedCliffsBattle(props: Props) {
         </button>}
         {waiting && <button type="button" className="journey-reveal" onClick={() => answer(choice.choiceId, "skip")}>直接看史实</button>}
       </section>}
+      {stage.seats && <LetterChoices cursor={cursor} answers={answers} onAnswer={answer} onSide={switchSide} />}
       {!waiting && <section className="battle-effects" aria-live="polite">
+        {stage.seats && <div className="battle-feedback battle-letter-review" ref={feedback}>
+          <LetterReview index={index} answers={answers} />
+        </div>}
         {result && <div ref={feedback} className="battle-feedback">
           <h3>当时的考量</h3>
           <dl className="battle-result">

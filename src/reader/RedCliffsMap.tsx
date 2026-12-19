@@ -9,11 +9,12 @@ type Project = JourneyProps["project"];
 type Place = keyof typeof places;
 
 function BattleKey({ side }: { side: BattleSide }) {
-  return <div className="battle-key" role="group" aria-label="战局路线">
-    <div>{sides.map(id => <span key={id} aria-current={side === id ? "true" : undefined}>
+  return <div className="battle-key" role="group" aria-label="战局图例">
+    <div><span>路线</span>{sides.map(id => <span key={id} aria-current={side === id ? "true" : undefined}>
       <i style={{ background: parties[id].color }} />{parties[id].name}
     </span>)}</div>
     <div><span className="battle-army">军队</span><span className="battle-envoy">使者</span></div>
+    <span className="battle-territory">底色示地块归属</span>
   </div>;
 }
 
@@ -84,7 +85,6 @@ export default function RedCliffsMap({ cursor: { index, side }, project, reveale
   const moves = routesFor(index, revealed).sort((a, b) => Number(a.party === side) - Number(b.party === side));
   return <g className="battle-map" data-stage={index + 1}>
     {legend && createPortal(<BattleKey side={side} />, legend)}
-    <rect className="battle-wash" x="-100" y="-100" width="300" height="300" fill="#162627" opacity=".28" />
     <mask id="battle-label-space" maskUnits="userSpaceOnUse" x="-100" y="-100" width="300" height="300">
       <rect x="-100" y="-100" width="300" height="300" fill="white" />
       {Object.values(places).map((point, i) => <g key={i} transform={`translate(${project(...point)})`}>

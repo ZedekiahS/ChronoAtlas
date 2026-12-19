@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { answerAt, begin, citation, scene, visit } from "../src/reader/liuBei208.ts";
 import { battleYears, journeyQuery, journeyYear, readJourney, sides } from "../src/reader/liuBeiItinerary.ts";
 import { readChinaMapLocation } from "../src/reader/navigation.ts";
-import { battleEntry, choiceReason, decisionResult, directionFor, evidenceFor, parties, places, recapDecisions, routesFor, stages } from "../src/reader/redCliffs.ts";
+import { battleEntry, choiceReason, decisionResult, directionFor, evidenceFor, parties, places, quoteSource, recapDecisions, routesFor, stages, waitingForDecision } from "../src/reader/redCliffs.ts";
 
 const read = search => readJourney(new URLSearchParams(search), readChinaMapLocation(search));
 
@@ -26,7 +26,7 @@ test("six acts open from every side, with only Jiangling framed in 209", () => {
   }
 });
 
-test("all four decisions use the walk's actual answers, including the Chaisang guest seat", () => {
+test("the first four decisions use the walk's actual answers, including the Chaisang guest seat", () => {
   const walks = [begin("208", 2), begin("208", 3), begin("cao-cao", 12), begin("sun-quan", 2)];
   for (const [index, walk] of walks.entries()) {
     const choice = stages[index].choice;
@@ -72,7 +72,8 @@ test("the recap distinguishes a picked answer, a reveal and an unvisited decisio
   const original = { [first.choiceId]: "丢下大队，速行保江陵", [stages[2].choice.choiceId]: "skip" };
   const rows = recapDecisions(original);
   assert.deepEqual(rows.map(({ index, side }) => [index, parties[side].name]),
-    [[0, "刘备"], [1, "刘备"], [2, "曹操"], [3, "孙权"]]);
+    [[0, "刘备"], [1, "刘备"], [2, "曹操"], [3, "孙权"], [4, "孙权"], [4, "曹操"]]);
+  assert.deepEqual(rows.slice(4).map(row => row.name), ["黄盖", "曹操"]);
   assert.equal(rows[0].result.picked, original[first.choiceId]);
   assert.equal(rows[0].result.historical, "不丢下跟来的人");
   assert.equal(rows[1].result, null);
@@ -80,6 +81,59 @@ test("the recap distinguishes a picked answer, a reveal and an unvisited decisio
   assert.equal(rows[2].result.historical, "顺江东下，继续进兵");
   assert.equal(rows[3].result, null);
   assert.ok(recapDecisions({}).every(row => row.result === null));
+});
+
+test("the two banks pause playback and keep the letter sealed until both are answered, in either order", () => {
+  const seats = stages[4].seats;
+  const shared = Object.fromEntries(stages.slice(0, 4).map(({ choice }) => [choice.choiceId, "skip"]));
+  assert.deepEqual(stages.map((_, i) => waitingForDecision(i, shared)), [false, false, false, false, true, false]);
+  for (const [i, first] of seats.entries()) {
+    const other = seats[1 - i];
+    const answers = { ...shared, [first.id]: first.options[0].label };
+    const partial = recapDecisions(answers);
+    assert.ok(waitingForDecision(4, answers));
+    assert.equal(partial[4 + i].result.picked, first.options[0].label);
+    assert.equal(partial[4 + i].result.historical, null);
+    assert.equal(partial[5 - i].result, null);
+    answers[other.id] = "skip";
+    assert.equal(waitingForDecision(4, answers), false);
+    assert.equal(recapDecisions(answers)[5 - i].result.picked, null);
+    assert.deepEqual(recapDecisions(answers).slice(0, 4), recapDecisions(shared).slice(0, 4));
+  }
+  assert.ok(waitingForDecision(4, {}));
+});
+
+test("neither bank's conjecture rewrites the other choice, historical actions or routes", () => {
+  const [huang, cao] = stages[4].seats;
+  const initial = structuredClone(routesFor(4, true));
+  for (const h of [...huang.options.map(o => o.label), "skip"]) {
+    for (const c of [...cao.options.map(o => o.label), "skip"]) {
+      const answers = { [huang.id]: h, [cao.id]: c };
+      const pair = recapDecisions(answers).slice(4);
+      assert.equal(waitingForDecision(4, answers), false);
+      assert.deepEqual(pair.map(row => row.result.picked), [h, c].map(s => s === "skip" ? null : s));
+      assert.match(pair[0].result.historical, /黄盖.*周瑜.*火攻.*诈降/);
+      assert.match(pair[1].result.historical, /密问来使.*怕有诈.*重赏.*没有交代/);
+      assert.deepEqual(routesFor(4, true), initial);
+    }
+  }
+});
+
+test("the briefing withholds the outcome and distinguishes the dispatch, reply and onlookers", () => {
+  for (const side of sides) assert.doesNotMatch(stages[4].sides[side].brief + directionFor(4, side, false), /诈降|火攻|烧船|疑心|但恐|放火/);
+  for (const seat of stages[4].seats) {
+    assert.equal(new Set(seat.options.map(o => o.reason)).size, 2);
+    assert.ok(seat.options.every(o => !("chosen" in o)));
+    const ref = quoteSource(4, seat.side, seat.excerpt);
+    assert.equal(ref.sourceId, "sgz54");
+    assert.equal(ref.layer, seat.side === "sun" ? "正文" : "裴注");
+  }
+  const letter = quoteSource(4, "cao", "交锋之日，盖为前部");
+  assert.equal(letter.citedWork, "江表传");
+  const reply = quoteSource(4, "cao", "但恐汝诈耳");
+  assert.equal(reply.citedWork, "江表传");
+  assert.match(reply.excerpt, /曹公特见行人.*密问之.*授爵赏/);
+  assert.equal(quoteSource(4, "sun", "曹公军吏士皆延颈观望").layer, "正文");
 });
 
 test("choice explanations respond to either answer, stay neutral on skip and disappear on restart", () => {
