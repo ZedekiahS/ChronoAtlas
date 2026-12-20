@@ -17,6 +17,7 @@ type Props = {
   cursor: BattleCursor | GuanduCursor;
   titles: string[];
   playing: boolean;
+  modeAction?: React.ReactNode;
   waiting: boolean;
   ready: boolean;
   inspecting: boolean;
@@ -28,7 +29,7 @@ type Props = {
 };
 
 export default function BattleBar({ bar, cursor, titles, playing, waiting, ready, inspecting,
-  onPlay, onGo, onResume, onExit, onReturn }: Props) {
+  onPlay, onGo, onResume, onExit, onReturn, modeAction }: Props) {
   const name = journeyTitle(cursor);
   const last = cursor.index === titles.length - 1;
   return <div className="journey-bar battle-bar" ref={bar}>
@@ -36,7 +37,7 @@ export default function BattleBar({ bar, cursor, titles, playing, waiting, ready
       <h2><span>{journeyYear(cursor)} 年</span>{name}</h2>
       <div className="journey-actions">
         {inspecting ? <button className="journey-primary" type="button" onClick={onResume}>返回战局</button>
-          : <button className="journey-primary" type="button" disabled={!ready || waiting}
+          : modeAction ?? <button className="journey-primary" type="button" disabled={!ready || waiting}
               title={waiting ? "先作抉择或直接看史实" : "每幕八秒，遇到未作的抉择暂停"} onClick={onPlay}>
             {playing ? <Pause /> : <Play />}{last ? "回放本次" : playing ? "暂停" : "播放战局"}
           </button>}

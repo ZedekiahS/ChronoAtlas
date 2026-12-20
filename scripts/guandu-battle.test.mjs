@@ -1,18 +1,21 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { guanduSides } from "../src/reader/liuBeiItinerary.ts";
-import { guanduActs, guanduBriefing, guanduResult, guanduTitle, fogLifted, revealGuandu } from "../src/reader/guandu.ts";
+import { guanduActs, guanduBriefing, guanduResult, guanduTitle, orderGuandu, revealGuandu } from "../src/reader/guandu.ts";
 import { guanduSources } from "../src/reader/guanduSources.ts";
 
-test("six acts, five orders, Liu Bei observes without commanding either main army", () => {
-  assert.deepEqual(guanduActs.map(act => act.decision?.actor), ["yuan", undefined, "yuan", "cao", "cao", "yuan"]);
+import { guanduWatch } from "../src/reader/guanduWatch.ts";
+
+test("six acts, eight orders, Liu Bei observes without commanding either main army", () => {
+  assert.deepEqual(guanduActs.map(a => a.decisions.map(d => d.actor)),
+    [["yuan"], ["cao"], ["yuan"], ["cao"], ["yuan", "cao"], ["yuan", "cao"]]);
   for (const [i, act] of guanduActs.entries()) {
     assert.equal(new Set(guanduSides.map(s => act.views[s].brief)).size, 3);
     for (const side of guanduSides) {
       const view = guanduBriefing(i, side, {});
-      assert.equal(view.revealed, i === 1);
+      assert.equal(view.revealed, false);
       assert.equal(view.fog, i >= 4);
-      assert.equal(view.decision !== null, side === act.decision?.actor);
+      assert.equal(view.decision !== null, act.decisions.some(d => d.actor === side));
       if (view.decision) {
         assert.equal(view.decision.options.length, 2);
         assert.ok(view.decision.options.every(o => o.reasoning.length && o.label.length));
@@ -25,11 +28,28 @@ test("six acts, five orders, Liu Bei observes without commanding either main arm
   assert.match(guanduActs[3].views.liu.brief, /汝南/);
 });
 
-test("a fresh sixth act offers the fifth before showing any side's dispatch", () => {
+test("Baima lets Cao weigh direct relief against the feint before any account of the result", () => {
+  const cao = guanduBriefing(1, "cao", {});
+  assert.match(cao.decision.options[0].label, /直赴白马/);
+  assert.match(cao.decision.options[1].label, /延津佯渡/);
   for (const side of guanduSides) {
-    assert.equal(guanduBriefing(5, side, {}).offerFifth, true);
-    assert.equal(guanduBriefing(5, side, { 0: 1, 3: 0 }).offerFifth, true);
-    for (const answers of [{ 4: 0 }, { 4: 1 }, { 5: 0 }, revealGuandu(4, {})]) {
+    const view = guanduBriefing(1, side, {});
+    assert.equal(view.title, "白马之围");
+    assert.doesNotMatch(view.brief, /关羽|先锋|前锋|分兵向西|解围后/);
+  }
+  const choices = [0, 1].map(pick => guanduResult(1, orderGuandu(1, "cao", pick, {})));
+  assert.notEqual(choices[0].choices[0].picked.reasoning, choices[1].choices[0].picked.reasoning);
+  assert.equal(choices[0].fact, choices[1].fact);
+  assert.match(choices[0].fact, /分兵向西.*轻兵.*关羽斩颜良/);
+  assert.match(choices[0].note, /直赴白马.*情境推想/);
+});
+
+test("a fresh sixth act warns about the fifth, even when only one side has played", () => {
+  for (const side of guanduSides) {
+    for (const answers of [{}, { 0: { yuan: 1 } }, { 4: { yuan: 0 } }, { 4: { cao: 1 } }]) {
+      assert.equal(guanduBriefing(5, side, answers).offerFifth, true);
+    }
+    for (const answers of [{ 4: { yuan: 0, cao: 1 } }, { 5: { yuan: 0 } }, revealGuandu(4, {})]) {
       assert.equal(guanduBriefing(5, side, answers).offerFifth, false);
     }
     assert.equal(guanduBriefing(4, side, {}).offerFifth, false);
@@ -38,85 +58,112 @@ test("a fresh sixth act offers the fifth before showing any side's dispatch", ()
 
 test("battle dispatches separate known circumstances from the later account", () => {
   for (const side of guanduSides) {
-    for (let i = 0; i < 4; i++) {
-      assert.match(guanduBriefing(i, side, {}).heading, /^(袁绍|曹操|刘备)视角$/);
-    }
+    for (let i = 0; i < 4; i++) assert.match(guanduBriefing(i, side, {}).heading, /^(袁绍|曹操|刘备)视角$/);
     for (const i of [4, 5]) {
-      assert.equal(guanduBriefing(i, side, {}).heading, "战争迷雾 · 情境推想");
-      assert.match(guanduBriefing(i, side, { 4: 1, 5: 0 }).heading, /视角$/);
+      if (side === "liu") {
+        assert.match(guanduBriefing(i, side, {}).heading, /先主传/);
+        assert.match(guanduBriefing(i, side, {}).time, /南线插叙/);
+      } else {
+        assert.equal(guanduBriefing(i, side, {}).heading, "战争迷雾 · 情境推想");
+        assert.match(guanduBriefing(i, side, revealGuandu(i, {})).heading, /视角$/);
+      }
     }
   }
-  assert.doesNotMatch(guanduBriefing(1, "liu", {}).brief, /关羽|先锋|前锋/);
-  assert.match(guanduResult(1, {}).fact, /关羽斩颜良/);
+  assert.match(guanduActs[4].views.liu.brief, /曹仁.*回到袁绍.*刘表/);
+  assert.match(guanduActs[5].views.liu.brief, /汝南.*龚都/);
   assert.doesNotMatch(guanduBriefing(4, "yuan", {}).brief, /夜|动静|偷袭/);
   const yuan = guanduBriefing(5, "yuan", {});
-  assert.doesNotMatch([yuan.brief, ...yuan.decision.options.map(o => o.label)].join(""), /曹操亲|曹操离营|曹操回救/);
-  assert.doesNotMatch(guanduBriefing(5, "cao", {}).brief, /亲自|你已率|你率兵/);
-  assert.match(guanduResult(4, { 4: 1, 5: 0 }).fact, /亲率步骑/);
+  assert.doesNotMatch([yuan.brief, ...yuan.decision.options.map(o => o.label)].join(""), /曹操亲|曹操离营|曹操回救|轻骑/);
+  assert.doesNotMatch(guanduBriefing(5, "cao", {}).brief, /亲自|你已率|你率兵|轻骑|已派/);
 });
 
-test("fog hides the messenger, the grain depot and all outcomes outside the informed seat", () => {
-  for (const answers of [{}, { 4: 0 }, { 5: 1 }, { 4: "skip" }]) {
-    assert.equal(fogLifted(answers), false);
-    assert.doesNotMatch(guanduActs[4].time, /出兵|夜袭/);
-    assert.doesNotMatch(guanduActs[5].views.cao.brief, /轻骑|骑兵正|已派/);
-    assert.ok(guanduActs[5].decision.options.every(o => !o.label.includes("轻骑")));
-    assert.doesNotMatch(guanduActs.map((_, i) => guanduTitle(i, answers)).join(""), /乌巢|许攸/);
-    for (const side of guanduSides) {
-      const night = guanduBriefing(4, side, answers);
-      const alarm = guanduBriefing(5, side, answers);
-      for (const view of [night, alarm]) {
-        assert.equal(view.result, null);
-        assert.equal(view.revealed, false);
-        assert.doesNotMatch(view.brief, /乌巢失守|攻破粮营|重兵攻曹营|袁军溃散/);
+test("fog seals each commander's order, even when the other side plays first", () => {
+  for (const i of [4, 5]) for (const first of ["cao", "yuan"]) {
+    const second = first === "cao" ? "yuan" : "cao";
+    const other = i === 4 ? 5 : 4;
+    for (const pick of [0, 1]) {
+      const answers = orderGuandu(i, first, pick, {});
+      assert.doesNotMatch(guanduActs[4].time, /出兵|夜袭/);
+      assert.doesNotMatch(guanduActs.map((_, j) => guanduTitle(j, answers)).join(""), /乌巢|许攸/);
+      const mine = guanduBriefing(i, first, answers);
+      assert.equal(mine.picked, pick);
+      assert.equal(mine.handoff, second);
+      const theirs = guanduBriefing(i, second, answers);
+      assert.equal(theirs.picked, undefined);
+      assert.deepEqual(theirs, guanduBriefing(i, second, orderGuandu(i, first, 1 - pick, {})));
+      assert.equal(guanduResult(other, answers), null);
+      for (const side of guanduSides) {
+        const night = guanduBriefing(4, side, answers);
+        const alarm = guanduBriefing(5, side, answers);
+        for (const view of [night, alarm]) {
+          assert.equal(view.result, null);
+          assert.equal(view.revealed, false);
+          assert.doesNotMatch(view.brief, /乌巢失守|攻破粮营|重兵攻曹营|袁军溃散/);
+        }
+        if (side !== "cao") assert.doesNotMatch(JSON.stringify(night), /乌巢|许攸|夜袭|贾诩/);
+        if (side === "liu") assert.doesNotMatch(JSON.stringify(alarm), /乌巢|曹洪|粮营|轻骑/);
+        if (side === "yuan") assert.doesNotMatch(alarm.brief, /许攸|荀攸|贾诩/);
       }
-      if (side !== "cao") {
-        assert.equal(night.picked, undefined);
-        assert.doesNotMatch(JSON.stringify(night), /乌巢|许攸|夜袭|贾诩/);
-      }
-      if (side === "liu") assert.doesNotMatch(JSON.stringify(alarm), /乌巢|曹洪|粮营|轻骑/);
-      if (side === "yuan") assert.doesNotMatch(alarm.brief, /许攸|荀攸|贾诩/);
+      const full = orderGuandu(i, second, 0, answers);
+      assert.equal(guanduResult(i, full).choices.find(c => c.actor === first).picked, mine.decision.options[pick]);
+      assert.equal(guanduResult(other, full), null);
+      assert.equal(guanduResult(i, answers), null);
     }
   }
 });
 
-test("a pending order in either camp stays sealed, including option zero and jumping back", () => {
+test("each pair has its own outlook, with identical history and no invented order on skip", () => {
   for (const i of [4, 5]) {
-    const other = i === 4 ? 5 : 4;
-    const answers = { 0: 1, 2: "skip", 3: 0, [i]: 0 };
-    assert.equal(guanduBriefing(i, guanduActs[i].decision.actor, answers).otherOrder, other);
-    assert.equal(guanduResult(i, answers), null);
-    assert.equal(guanduResult(other, answers), null);
-    const skipped = revealGuandu(other, answers);
-    assert.deepEqual(skipped, { ...answers, [other]: "skip" });
-    assert.equal(answers[other], undefined);
-    assert.equal(guanduResult(other, skipped).picked, null);
-    assert.equal(guanduResult(i, skipped).picked.label, guanduActs[i].decision.options[0].label);
-  }
-  assert.deepEqual(revealGuandu(4, {}), { 4: "skip", 5: "skip" });
-});
-
-test("the historical comparison is unchanged for every pair of orders, including both skips", () => {
-  for (const cao of [0, 1, "skip"]) for (const yuan of [0, 1, "skip"]) {
-    const answers = { 4: cao, 5: yuan };
-    assert.equal(fogLifted(answers), true);
-    assert.match(guanduResult(4, answers).fact, /留曹洪守营.*五千.*天明/);
-    assert.match(guanduResult(5, answers).fact, /轻骑救淳于琼.*重兵攻曹营.*曹营未下.*乌巢被攻破/);
-    for (const i of [4, 5]) {
+    const forecasts = new Set();
+    for (const yuan of [0, 1, "skip"]) for (const cao of [0, 1, "skip"]) {
+      const answers = { [i]: { yuan, cao } };
       const result = guanduResult(i, answers);
-      assert.deepEqual(result.picked, guanduActs[i].decision.options[answers[i]] ?? null);
+      if (yuan === "skip" || cao === "skip") assert.equal(result.outlook, null);
+      else {
+        assert.ok(result.outlook.length > 10);
+        forecasts.add(result.outlook);
+      }
+      if (i === 4) assert.match(result.fact, /没有派蒋奇.*留曹洪守营.*亲率步骑五千.*天明/);
+      else assert.match(result.fact, /轻骑救淳于琼.*重兵攻曹营.*没有分兵阻援.*曹营未下.*乌巢被攻破/);
+      assert.equal(result.fact, guanduActs[i].fact);
+      for (const [j, { actor, picked }] of result.choices.entries()) {
+        assert.deepEqual(picked, guanduActs[i].decisions[j].options[answers[i][actor]] ?? null);
+      }
       for (const side of guanduSides) assert.deepEqual(guanduBriefing(i, side, answers).result, result);
     }
+    assert.equal(forecasts.size, 4);
   }
 });
 
-test("restart and skipping preserve unanswered acts and keep the map independent of hypothetical choices", () => {
-  const previous = { 0: 1, 2: 0, 3: 1, 4: 1, 5: 0 };
-  assert.ok(guanduActs.every((_, i) => guanduResult(i, previous)));
-  for (const i of [0, 2, 3, 4, 5]) assert.equal(guanduResult(i, {}), null);
-  assert.deepEqual(revealGuandu(3, {}), { 3: "skip" });
-  assert.equal(guanduResult(3, revealGuandu(3, {})).picked, null);
-  assert.ok(!fogLifted({}));
+test("skipping fills only missing orders in this scene and preserves zero and earlier answers", () => {
+  const previous = { 0: { yuan: 1 }, 4: { yuan: 0 } };
+  const next = revealGuandu(4, previous);
+  assert.deepEqual(next, { 0: { yuan: 1 }, 4: { yuan: 0, cao: "skip" } });
+  assert.equal(guanduResult(4, previous), null);
+  assert.equal(guanduResult(5, next), null);
+  assert.deepEqual(revealGuandu(3, {}), { 3: { cao: "skip" } });
+  assert.deepEqual(revealGuandu(5, {}), { 5: { yuan: "skip", cao: "skip" } });
+  for (const i of guanduActs.keys()) assert.equal(guanduResult(i, {}), null);
+});
+
+test("spectator follows the historical order with a source in every shot and no hypothetical orders", () => {
+  assert.equal(guanduWatch.length, guanduActs.length);
+  const titles = new Set();
+  for (const [index, shots] of guanduWatch.entries()) {
+    assert.equal(shots.length, 3);
+    const act = guanduActs[index];
+    for (const { title, side, source, also = [], text } of shots) {
+      assert.ok(guanduSides.includes(side));
+      for (const id of [source, ...also]) assert.ok([act.quote, ...act.evidence].includes(id), title + " · " + id);
+      assert.ok(guanduSources[source]?.excerpt && title && text);
+      assert.doesNotMatch(text, /你|若是|可能|情境推想/);
+      titles.add(title);
+    }
+  }
+  assert.equal(titles.size, 18);
+  assert.deepEqual(guanduWatch[1].map(s => s.side), ["cao", "yuan", "cao"]);
+  assert.match(guanduWatch[4][0].text, /没有采纳/);
+  assert.match(guanduWatch[5][2].text, /攻破乌巢/);
 });
 
 test("all orders have independent evidence, with source text and commentary kept apart", () => {
@@ -132,6 +179,8 @@ test("all orders have independent evidence, with source text and commentary kept
   assert.equal(guanduSources.wuchao.layer, "正文");
   assert.equal(guanduSources.collapse.layer, "裴松之案语");
   assert.match(guanduSources.depot.excerpt, /绍营北四十里/);
+  assert.match(guanduSources.screen.excerpt, /蒋奇.*支军.*不从/);
+  assert.match(guanduSources.riders.excerpt, /贼骑稍近.*请分兵拒之/);
   assert.match(guanduSources.attack.excerpt, /攻其本营/);
   assert.match(guanduSources.rescue.excerpt, /救之/);
 });

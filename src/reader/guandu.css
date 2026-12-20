@@ -69,3 +69,57 @@
   .journey-story.guandu-story { gap: 10px; }
   .guandu-story .battle-parties button { padding-inline: 2px; gap: 4px; }
 }
+.guandu-forecast {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--journey-seal);
+  background: var(--journey-seat);
+}
+.guandu-forecast h3 span {
+  margin-left: auto;
+  font: 600 13px var(--atlas-type);
+  color: var(--journey-seal);
+}
+.guandu-forecast h4 {
+  font-size: 15px;
+  line-height: 1.55;
+  padding-inline-start: 18px;
+  position: relative;
+}
+.guandu-forecast h4 i { position: absolute; left: 1px; top: .42em; }
+.guandu-forecast p { margin-top: 3px; }
+.guandu-handoff strong { color: var(--journey-seal); }
+.guandu-watch header p { margin-top: 10px; font: 500 18px/1.8 var(--journey-song); }
+.guandu-film {
+  display: flex;
+  gap: 5px;
+  margin: 9px 0 18px;
+}
+.guandu-film i { transform: none; flex: 1; height: 3px; border: 0; background: var(--journey-line); }
+.guandu-film i.lit { background: var(--journey-seal); }
+.guandu-controls {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr auto;
+  align-items: center;
+  gap: 4px;
+  padding-block: 10px;
+  border-block-start: 1px solid var(--journey-line);
+}
+.guandu-watch .guandu-controls button {
+  padding-inline: 3px;
+  font-size: 14px;
+  gap: 4px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.guandu-controls button:last-child { min-width: 40px; border-color: var(--journey-line); }
+.guandu-watch section { display: grid; gap: 8px; }
+@media (max-width: 600px) {
+  .guandu-film { margin: 6px 0 9px; }
+  .guandu-watch header p { font-size: 16px; margin-top: 6px; }
+  .guandu-controls { padding-block: 6px 0; }
+}
+@media (max-width: 359px) {
+  .guandu-controls button:not(.battle-next) svg { display: none; }
+}

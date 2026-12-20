@@ -73,13 +73,13 @@ export function fly(svg: SVGSVGElement, to: number[], commit: JourneyProps["onVi
 }
 
 export function useJourneyClock({ inspecting, layer, panel }: JourneyProps, playing: boolean, step: string | number,
-  pause: () => void, advance: () => void) {
+  pause: () => void, advance: () => void, intervalMs = 8000) {
   const tick = useEffectEvent(advance);
   useEffect(() => {
     if (!playing) return;
     if (inspecting || !layer || !panel) { pause(); return; }
     const map = layer.ownerSVGElement!.parentElement!;
-    const timer = window.setTimeout(() => tick(), 8000);
+    const timer = window.setTimeout(() => tick(), intervalMs);
     const hide = () => { if (document.hidden) pause(); };
     document.addEventListener("visibilitychange", hide);
     map.addEventListener("pointerdown", pause, true);
@@ -92,5 +92,5 @@ export function useJourneyClock({ inspecting, layer, panel }: JourneyProps, play
       map.removeEventListener("wheel", pause, true);
       map.removeEventListener("keydown", pause, true);
     };
-  }, [playing, step, inspecting, panel, layer, pause]);
+  }, [playing, step, inspecting, panel, layer, pause, intervalMs]);
 }

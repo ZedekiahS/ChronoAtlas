@@ -1,18 +1,23 @@
 import type { GuanduCursor, GuanduSide } from "./liuBeiItinerary.ts";
+import { factionById } from "./factions.ts";
 import cao from "../../data/person-trajectories/cao-cao.v1.json" with { type: "json" };
 import liu from "../../data/person-trajectories/liu-bei.v1.json" with { type: "json" };
 
-export const guanduColors = { cao: "#ff896a", yuan: "#9edcff", liu: "#ffcf60" };
+// In 200 the controller ID 蜀汉 is displayed as 刘备 on the annual map.
+export const guanduColors = {
+  cao: factionById("曹操")!.color!,
+  yuan: factionById("袁绍")!.color!,
+  liu: factionById("蜀汉")!.color!,
+};
 
 // At battle zoom the upstream line ends a few pixels before the hand-traced
 // Han course begins. Join just the two endpoints in this overlay.
 export const guanduRiverJoin: [[number, number], [number, number]] = [[113.666, 34.908], [113.7, 34.92]];
 
-// Keep both night scenes on the same frame, even for a side that has no
-// intelligence. The eastern half has room for a non-geographic camp sketch.
-const night: [number, number, number] = [115.03, 34.89, 8.5];
+// Leave the east free for the inset and keep the southern theatre visible.
+const night: [number, number, number] = [115.25, 34.24, 9.25];
 const frames: [number, number, number][] = [
-  [115.85, 35.65, 12.8], [114.35, 35.32, 8.4], [114.35, 35.32, 8.4],
+  [115.85, 35.65, 12.8], [114.35, 35.26, 8], [114.35, 35.26, 8],
   [114.3, 34.05, 8.5], night, night,
 ];
 export function guanduFrame(index: number): [number, number, number] {
@@ -36,7 +41,7 @@ export const guanduPlaces = {
 type Place = keyof typeof guanduPlaces;
 export type GuanduMark = {
   at: Place; label: string; dock: "top" | "bottom" | "left" | "right";
-  side?: GuanduSide; town?: boolean;
+  side?: GuanduSide; town?: boolean; front?: boolean;
 };
 export function guanduLabelBox({ label, dock }: GuanduMark) {
   const width = label.length * 13 + 14;
@@ -48,23 +53,20 @@ export type GuanduMove = {
   side: GuanduSide; from: Place; to: Place; bend: number; letter?: boolean;
 };
 
-// The two adjacent field camps and the grain depot are positions on the
-// inset only. The panel can reveal the alarm without revealing the response.
-export function guanduSketch({ index, side }: GuanduCursor, revealed: boolean) {
+// Each turn has a separate fog boundary. Never send hidden routes to the SVG.
+function guanduSketch({ index, side }: GuanduCursor, revealed: boolean, watchStep?: 0 | 1 | 2) {
   if (index < 4) return null;
-  const alarm = index === 5;
-  if (!revealed && (side === "liu" || (!alarm && side === "yuan"))) {
-    return { status: "两军相持", messenger: false, raid: false, relief: false };
+  if (watchStep !== undefined) {
+    const stages = index === 4 ? ["grain", "report", "raid"] as const : ["alarm", "split", "fall"] as const;
+    return stages[watchStep];
   }
-  return {
-    status: alarm && revealed ? "乌巢失守" : alarm || revealed ? "乌巢告急" : "乌巢粮营",
-    messenger: !alarm,
-    raid: revealed,
-    relief: revealed && alarm,
-  };
+  if (revealed) return index === 4 ? "raid" : "fall";
+  if (side === "liu") return null;
+  if (index === 4) return side === "yuan" ? "grain" : "report";
+  return side === "yuan" ? "alarm" : "riders";
 }
 
-export function guanduSituation(cursor: GuanduCursor, revealed: boolean) {
+export function guanduSituation(cursor: GuanduCursor, revealed: boolean, watchStep?: 0 | 1 | 2) {
   const marks: GuanduMark[] = [];
   const moves: GuanduMove[] = [];
   const { index } = cursor;
@@ -90,25 +92,32 @@ export function guanduSituation(cursor: GuanduCursor, revealed: boolean) {
     );
     if (index === 1) {
       marks.push({ at: "yanjin", label: "延津", dock: "left" });
-      moves.push({ side: "cao", from: "guandu", to: "yanjin", bend: -.1 },
-        { side: "yuan", from: "liyang", to: "yanjin", bend: .35 },
-        { side: "cao", from: "yanjin", to: "baima", bend: .25 });
-    } else {
+      if (!revealed && watchStep === undefined) return { marks, moves, sketch: null };
+      moves.push({ side: "cao", from: "guandu", to: "yanjin", bend: -.1 });
+      if (watchStep !== 0) moves.push({ side: "yuan", from: "liyang", to: "yanjin", bend: .35 });
+      if (revealed) moves.push({ side: "cao", from: "yanjin", to: "baima", bend: .25 });
+    } else if (index === 2) {
       marks.push({ at: "south", label: "延津南", dock: "left" });
       moves.push({ side: "cao", from: "baima", to: "south", bend: -.25 });
-      if (revealed) moves.push({ side: "yuan", from: "liyang", to: "south", bend: .5 },
-        { side: "cao", from: "south", to: "guandu", bend: .16 });
+      if (revealed || watchStep === 1) moves.push({ side: "yuan", from: "liyang", to: "south", bend: .5 });
+      if (revealed) moves.push({ side: "cao", from: "south", to: "guandu", bend: .16 });
     }
   } else if (index === 3) {
     marks.push(
-      { at: "guandu", label: "官渡相持", dock: "right" },
+      { at: "guandu", label: "官渡相持", dock: "right", front: true },
       { at: "xu", label: "许", side: "cao", dock: "left", town: true },
-      { at: "runan", label: "汝南一带", side: "liu", dock: "right" },
     );
-    moves.push({ side: "cao", from: "guandu", to: "xu", bend: .4, letter: true },
-      { side: "liu", from: "guandu", to: "runan", bend: -1.25 });
+    moves.push({ side: "cao", from: "guandu", to: "xu", bend: .4, letter: true });
+    if (watchStep === undefined || revealed) {
+      marks.push({ at: "runan", label: "汝南一带", side: "liu", dock: "right" });
+      moves.push({ side: "liu", from: "guandu", to: "runan", bend: -1.25 });
+    }
   } else {
-    marks.push({ at: "guandu", label: "官渡", dock: "bottom" });
+    marks.push({ at: "guandu", label: "官渡前线", dock: "right", front: true });
+    if (cursor.side === "liu") {
+      marks.push({ at: "xu", label: "许", side: "cao", dock: "right", town: true },
+        { at: "runan", label: "汝南一带", side: "liu", dock: "left" });
+    }
   }
-  return { marks, moves, sketch: guanduSketch(cursor, revealed) };
+  return { marks, moves, sketch: guanduSketch(cursor, revealed, watchStep) } as const;
 }

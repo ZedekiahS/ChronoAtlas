@@ -8,7 +8,7 @@
   &:has([data-battle-place="xu"]) [data-place-id="xu"],
   &:has([data-battle-place="ye"]) [data-place-id="ye"],
   &:has([data-battle-place="xiapi"]) :is([data-place-id="xiapi"], [data-place-id="pengcheng"]),
-  &:has(.guandu-sketch) g:has(> [data-label-for^="陈留"].cmd-label-text) { display: none; }
+  &:has([data-battle-place="guandu"]) g:has(> [data-label-for^="陈留"].cmd-label-text) { display: none; }
   @media (max-width: 780px) {
     & :is(g:has(> g > .cmd-label-text), [data-place-id="hulao"]) { display: none; }
   }
@@ -20,13 +20,52 @@
     & .map-hillshade { opacity: .52; }
   }
 }
-@media (min-width: 1181px) {
-  .app-shell[data-presentation-mode="collector"] .map-mode-commandery:has(.guandu-map) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-  }
+.app-shell[data-presentation-mode="collector"] .map-mode-commandery:has(.guandu-map) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  & > :is(#china-commandery-map, .guandu-inset) { grid-area: 1 / 1 / 2 / -1; }
+  @media (max-width: 1180px) { grid-template-rows: auto auto; }
 }
-@media (min-width: 780px) and (min-height: 660px) {
-  .guandu-sketch { transform: scale(1.25); }
+
+/* Anchor the schematic in the SVG viewport, independent of the zoom and
+   the legend height. Simple mode uses the first row for the toolbar. */
+#china-commandery-map:has(~ .guandu-inset) ~ .cmd-compass { display: none; }
+#china-commandery-map ~ .guandu-inset {
+  grid-area: 2 / 1 / 3 / -1;
+  place-self: end;
+  z-index: 2;
+  margin: 7px;
+  background: #112323f7;
+  border: 1px solid #cfbe91;
+  color: #fff0c3;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0004;
+  &:has(.guandu-sketch) { width: min(43%, 188px); }
+  & button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    width: 100%;
+    min-height: 34px;
+    padding: 4px 9px;
+    border: 0;
+    border-radius: 0;
+    color: inherit;
+    background: #ffffff0a;
+    font: 600 14px var(--journey-song);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  & small { color: #d0c8b6; font: 12px sans-serif; }
+  & button:hover { background: #ffffff17; }
+  & button:focus-visible { outline: 2px solid #ffe2a1; outline-offset: -3px; }
+  & button[aria-expanded="false"] svg { transform: rotate(180deg); }
+  & .guandu-sketch { display: block; width: 100%; height: auto; border-top: 1px solid #cfbe9155; }
+  @media (max-width: 400px) {
+    & button { padding-inline: 4px; font-size: 13px; gap: 2px; }
+    & small { font-size: 11px; }
+  }
 }

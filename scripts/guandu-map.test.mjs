@@ -1,29 +1,59 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { guanduSides } from "../src/reader/liuBeiItinerary.ts";
-import { guanduFrame, guanduLabelBox, guanduPlaces, guanduRiverJoin, guanduSituation } from "../src/reader/guanduMapData.ts";
+import { guanduColors, guanduFrame, guanduLabelBox, guanduPlaces, guanduRiverJoin, guanduSituation } from "../src/reader/guanduMapData.ts";
+import { factionColors, factionDisplayName } from "../src/reader/factions.ts";
 import { mapRivers } from "../src/reader/mapLayers.ts";
 import { normalizeMapView, DEFAULT_MAP_VIEW } from "../src/reader/navigation.ts";
 
 const scene = (index, side, revealed = false) => guanduSituation({ mode: "guandu", index, side }, revealed);
+const watch = (index, watchStep) => guanduSituation({ mode: "guandu", index, side: "cao" }, watchStep === 2, watchStep);
+
+test("Guandu uses the annual controller palette for all three sides", () => {
+  const palette = factionColors();
+  assert.equal(factionDisplayName("蜀汉", 200), "刘备");
+  assert.deepEqual(guanduColors, { cao: palette.get("曹操"), yuan: palette.get("袁绍"), liu: palette.get("蜀汉") });
+});
+
+test("both candidate destinations are visible without hinting at the Baima feint", () => {
+  for (const side of guanduSides) {
+    const { marks, moves } = scene(1, side);
+    assert.deepEqual(moves, []);
+    assert.deepEqual(marks.map(mark => mark.at), ["liyang", "baima", "guandu", "yanjin"]);
+  }
+});
+
+test("spectator steps reveal each move in the historical sequence", () => {
+  const views = index => [0, 1, 2].map(step => watch(index, step));
+  assert.deepEqual(views(1).map(s => s.moves.map(m => m.to)), [
+    ["yanjin"], ["yanjin", "yanjin"], ["yanjin", "yanjin", "baima"],
+  ]);
+  assert.deepEqual(views(2).map(s => s.moves.map(m => m.to)), [
+    ["south"], ["south", "south"], ["south", "south", "guandu"],
+  ]);
+  assert.deepEqual(views(3).map(s => s.moves.map(m => m.to)), [["xu"], ["xu"], ["xu", "runan"]]);
+  assert.deepEqual(views(4).map(s => s.sketch), ["grain", "report", "raid"]);
+  assert.deepEqual(views(5).map(s => s.sketch), ["alarm", "split", "fall"]);
+  for (let index = 0; index < 6; index++) {
+    assert.deepEqual(watch(index, 2), scene(index, "cao", true));
+  }
+});
 
 test("the night map keeps each commander's reports private until both orders are in", () => {
   assert.deepEqual(guanduFrame(4), guanduFrame(5));
   assert.ok(!("wuchao" in guanduPlaces));
-  const waiting = scene(4, "yuan");
-  assert.deepEqual(waiting.sketch, { status: "两军相持", messenger: false, raid: false, relief: false });
-  assert.deepEqual(scene(4, "liu"), waiting);
-  assert.deepEqual(scene(5, "liu"), waiting);
-  assert.deepEqual(scene(4, "cao").sketch, { status: "乌巢粮营", messenger: true, raid: false, relief: false });
-  for (const side of ["cao", "yuan"]) {
-    assert.deepEqual(scene(5, side).sketch, { status: "乌巢告急", messenger: false, raid: false, relief: false });
-  }
+  assert.equal(scene(4, "yuan").sketch, "grain");
+  assert.equal(scene(4, "cao").sketch, "report");
+  assert.equal(scene(5, "yuan").sketch, "alarm");
+  assert.equal(scene(5, "cao").sketch, "riders");
+  assert.equal(scene(4, "liu").sketch, null);
+  assert.equal(scene(5, "liu").sketch, null);
   for (const side of guanduSides) {
-    assert.deepEqual(scene(4, side, true).sketch, { status: "乌巢告急", messenger: true, raid: true, relief: false });
-    assert.deepEqual(scene(5, side, true).sketch, { status: "乌巢失守", messenger: false, raid: true, relief: true });
+    assert.equal(scene(4, side, true).sketch, "raid");
+    assert.equal(scene(5, side, true).sketch, "fall");
     for (const index of [4, 5]) for (const revealed of [false, true]) {
       const { marks, moves } = scene(index, side, revealed);
-      assert.deepEqual(marks.map(mark => mark.at), ["guandu"]);
+      assert.deepEqual(marks.map(mark => mark.at), side === "liu" ? ["guandu", "xu", "runan"] : ["guandu"]);
       assert.deepEqual(moves, []);
     }
   }
@@ -66,15 +96,16 @@ test("the six Guandu views fit map navigation and projected labels remain distin
   for (let index = 0; index < 6; index++) {
     const [lon, lat, width] = guanduFrame(index);
     assert.notEqual(normalizeMapView(`0 0 ${width} ${width * .8}`), DEFAULT_MAP_VIEW);
-    for (const [w, h] of [[280, 265], [335, 310], [720, 360], [900, 450]]) {
+    for (const [w, h] of [[280, 212], [280, 265], [335, 310], [720, 360], [900, 450]]) {
       const scale = Math.min(w / width, h / (width * .8));
       const boxes = [];
-      for (const mark of scene(index, "cao", true).marks) {
+      for (const mark of scene(index, "liu", true).marks) {
         const [a, b] = guanduPlaces[mark.at];
         const { width: labelWidth, dx, dy } = guanduLabelBox(mark);
         const x = (a - lon) * 100 / 47 * scale + dx;
         const y = (lat - b) * 80 / 39 * scale + dy;
         assert.ok(Math.abs(x) + labelWidth / 2 < w / 2 && Math.abs(y) + 12 < h / 2, mark.label);
+        if (index >= 4) assert.ok(x + labelWidth / 2 < w / 2 - Math.min(.43 * w, 188) - 7, mark.label);
         for (const box of boxes) {
           assert.ok(Math.abs(box.x - x) > (box.width + labelWidth) / 2 || Math.abs(box.y - y) > 24, mark.label);
         }
