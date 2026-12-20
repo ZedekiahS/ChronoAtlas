@@ -96,12 +96,14 @@ export default function GuanduBattle(props: Props) {
   const [answers, setAnswers] = useState<GuanduAnswers>({});
   const [playing, setPlaying] = useState(false);
   const [review, setReview] = useState(false);
+  const [startWithSixth, setStartWithSixth] = useState(false);
   const [focus, setFocus] = useState(0);
   const pause = useCallback(() => setPlaying(false), []);
   const bar = useRef<HTMLDivElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const scrollAfterPick = useRef(false);
   const view = guanduBriefing(index, side, answers);
+  const offerFifth = view.offerFifth && !startWithSixth;
   const { actor, decision, result, otherOrder, fog, revealed } = view;
   const last = index === guanduActs.length - 1;
   const reviewing = last && review && revealed;
@@ -138,7 +140,7 @@ export default function GuanduBattle(props: Props) {
     if (!panel) return;
     panel.scrollTop = 0;
     if (reviewing && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: "start" });
-  }, [index, side, panel, reviewing]);
+  }, [index, side, panel, reviewing, offerFifth]);
   useLayoutEffect(() => {
     if (!scrollAfterPick.current) return;
     scrollAfterPick.current = false;
@@ -151,17 +153,26 @@ export default function GuanduBattle(props: Props) {
       onPlay={() => last ? go(0, "yuan", true) : setPlaying(!playing)}
       onResume={onResume} onExit={onExit} onReturn={onReturn} />
     {fog && <dialog className="guandu-notice" ref={props.readingNotice} aria-labelledby="guandu-warning">
-      <h3 id="guandu-warning">河南尹的记载会揭晓战果</h3>
+      <h3 id="guandu-warning">官渡阅读包会揭晓战果</h3>
       <p>两军还没有完成抉择。现在打开阅读包会退出推演。</p>
       <form method="dialog">
         <button type="submit">留在战局</button>
         <button type="button" onClick={onReading}>退出并阅读</button>
       </form>
     </dialog>}
-    {layer && !inspecting && createPortal(<GuanduMap cursor={cursor} project={project} layer={layer} revealed={revealed} />, layer)}
+    {layer && !inspecting && createPortal(<GuanduMap cursor={cursor} project={project} layer={layer} revealed={revealed} hideDispatch={offerFifth} />, layer)}
     {panel && !inspecting && createPortal(reviewing ?
       <Recap answers={answers} onVisit={go} onReading={onReading} onReturn={onReturn}
-        onBack={() => setReview(false)} onRestart={() => { setAnswers({}); go(0, "yuan"); }} /> :
+        onBack={() => setReview(false)} onRestart={() => { setAnswers({}); setStartWithSixth(false); go(0, "yuan"); }} /> :
+      offerFifth ? <article className="journey-story battle-story guandu-story" aria-live="polite">
+        <header>
+          <div className="journey-dateline"><span>建安五年 · 十月</span><span>第 6 幕 / 共 6 幕</span></div>
+          <h2>两营之间</h2>
+        </header>
+        <p>曹营还没下令。第六幕的军报会透露第五幕之后的战况。想先自己判断，建议从第五幕开始。</p>
+        <button type="button" className="battle-next" onClick={() => go(4)}>从第五幕开始<ArrowRight /></button>
+        <button type="button" onClick={() => setStartWithSixth(true)}>直接进入第六幕</button>
+      </article> :
       <article className="journey-story battle-story guandu-story" key={index}>
         <header aria-live="polite">
           <div className="journey-dateline"><span>{view.time}</span><span>第 {index + 1} 幕 / 共 6 幕</span></div>
@@ -180,7 +191,7 @@ export default function GuanduBattle(props: Props) {
           </button>)}
         </div>
         <section className={fog ? "guandu-dispatch fogged" : "guandu-dispatch"} aria-live="polite">
-          <h3>{fog && <EyeOff aria-hidden="true" />}{fog ? "战争迷雾" : commanders[side] + "视角"} · 情境推想</h3>
+          <h3>{fog && <EyeOff aria-hidden="true" />}{view.heading}</h3>
           <p>{view.brief}</p>
           {fog && <small>只显示这一方的军情。两军下令后，再对读史实。</small>}
         </section>

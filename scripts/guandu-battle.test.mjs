@@ -25,6 +25,36 @@ test("six acts, five orders, Liu Bei observes without commanding either main arm
   assert.match(guanduActs[3].views.liu.brief, /汝南/);
 });
 
+test("a fresh sixth act offers the fifth before showing any side's dispatch", () => {
+  for (const side of guanduSides) {
+    assert.equal(guanduBriefing(5, side, {}).offerFifth, true);
+    assert.equal(guanduBriefing(5, side, { 0: 1, 3: 0 }).offerFifth, true);
+    for (const answers of [{ 4: 0 }, { 4: 1 }, { 5: 0 }, revealGuandu(4, {})]) {
+      assert.equal(guanduBriefing(5, side, answers).offerFifth, false);
+    }
+    assert.equal(guanduBriefing(4, side, {}).offerFifth, false);
+  }
+});
+
+test("battle dispatches separate known circumstances from the later account", () => {
+  for (const side of guanduSides) {
+    for (let i = 0; i < 4; i++) {
+      assert.match(guanduBriefing(i, side, {}).heading, /^(袁绍|曹操|刘备)视角$/);
+    }
+    for (const i of [4, 5]) {
+      assert.equal(guanduBriefing(i, side, {}).heading, "战争迷雾 · 情境推想");
+      assert.match(guanduBriefing(i, side, { 4: 1, 5: 0 }).heading, /视角$/);
+    }
+  }
+  assert.doesNotMatch(guanduBriefing(1, "liu", {}).brief, /关羽|先锋|前锋/);
+  assert.match(guanduResult(1, {}).fact, /关羽斩颜良/);
+  assert.doesNotMatch(guanduBriefing(4, "yuan", {}).brief, /夜|动静|偷袭/);
+  const yuan = guanduBriefing(5, "yuan", {});
+  assert.doesNotMatch([yuan.brief, ...yuan.decision.options.map(o => o.label)].join(""), /曹操亲|曹操离营|曹操回救/);
+  assert.doesNotMatch(guanduBriefing(5, "cao", {}).brief, /亲自|你已率|你率兵/);
+  assert.match(guanduResult(4, { 4: 1, 5: 0 }).fact, /亲率步骑/);
+});
+
 test("fog hides the messenger, the grain depot and all outcomes outside the informed seat", () => {
   for (const answers of [{}, { 4: 0 }, { 5: 1 }, { 4: "skip" }]) {
     assert.equal(fogLifted(answers), false);

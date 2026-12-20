@@ -26,15 +26,15 @@ export type GuanduAnswers = Partial<Record<number, GuanduPick>>;
 const wuchao: Scene = {
   title: "乌巢告急", time: "建安五年 · 十月天明",
   views: {
-    yuan: { place: "袁军大营", brief: "淳于琼的粮营遭到急攻。张郃催你赶快去救，郭图却指向对面的曹营。曹操亲自出击，留下的大营能不能一举拿下？" },
-    cao: { place: "粮营外", brief: "淳于琼已经退入营中。眼前的营门还没攻破。袁绍若来救，你得提防身后。若他径直去打你的大营，留守的人撑得住吗？" },
+    yuan: { place: "袁军大营", brief: "淳于琼的粮营遭到急攻。张郃催你赶快去救，郭图却指向对面的曹营。曹营还留了多少守军？粮营能撑到你攻下曹营吗？" },
+    cao: { place: "乌巢一线", brief: "淳于琼已经退入营中，曹军还没攻破营门。袁绍若派兵来救，攻营的将士就要腹背受敌。若他径直去打你的大营，守军撑得住吗？" },
     liu: { place: "汝南一线", brief: "你手里还有跟随自己的旧部。北边两营隔得近，消息到这里却要走很远。眼下还看不出谁能腾出兵来南下。" },
   },
   decision: {
     actor: "yuan", question: "粮营告急，主力往哪里调？",
     options: [
       { label: "听张郃，主力急救乌巢", reasoning: "你把粮道放在第一位。张郃担心曹营坚固，攻不下来，救兵再回头就来不及了。可把主力调走，也就放过了曹操离营的时机。" },
-      { label: "听郭图，主力攻曹营，逼曹操回救", reasoning: "你赌的是两边谁先破营。郭图想逼曹操回救，袁绍还想到另一层，拿下曹营，曹操就无处可归。代价是淳于琼得靠少量援军多撑一阵。" },
+      { label: "听郭图，主力攻曹营，迫使敌军回援", reasoning: "你赌的是两边谁先破营。郭图想逼曹操回救，袁绍还想到另一层，拿下曹营，曹操就无处可归。代价是淳于琼得靠少量援军多撑一阵。" },
     ],
   },
   fact: "袁绍派轻骑救淳于琼，重兵攻曹营。曹营未下，乌巢被攻破。",
@@ -47,7 +47,7 @@ const night: Scene = {
   title: "许攸来投", time: "建安五年 · 十月",
   views: {
     cao: { place: "曹军大营", brief: "袁绍的谋士许攸来投，说淳于琼领兵接粮，守备松懈。帐下有人疑心，荀攸、贾诩却劝你出击。粮车会走，这个机会能等到明天吗？" },
-    yuan: { place: "袁军大营", brief: "你已派淳于琼等人接应粮车。对面曹营还在，前线的军队每天都要吃粮。入夜以后，营外的动静很难看清。" },
+    yuan: { place: "袁军大营", brief: "你已派淳于琼等人接应粮车。两军在官渡相持，前线每天都在耗粮。下一批粮车几时能进大营？" },
     liu: { place: "汝南一线", brief: "你正设法在南边与当地人马合兵。袁绍盼你从背后牵制曹操。至于两军主帅今夜各有什么打算，你手边没有消息。" },
   },
   decision: {
@@ -87,7 +87,7 @@ export const guanduActs: Scene[] = [
     views: {
       yuan: { place: "黎阳", brief: "颜良等人围住白马，你的大军在黎阳。西面延津却传来曹军要渡河的消息。若让曹操绕到身后，前面的围城军怎么办？" },
       cao: { place: "延津至白马", brief: "白马在东。荀攸却建议先往西边的延津去。要赶在颜良反应过来之前救下白马，得先让袁绍把兵分出去。" },
-      liu: { place: "袁绍军中", brief: "你在河北重新收拢旧部。白马这次出战，冲在曹军前面的将领里，有与你一同起兵的关羽。" },
+      liu: { place: "袁绍军中", brief: "你从徐州败走，投奔了袁绍。如今袁军围住白马，你还在河北收拢旧部。先前失散的将士，能有多少人归队？" },
     },
     fact: "曹操在延津摆出渡河的架势。袁绍分兵向西，曹操随即轻兵急赴白马。关羽斩颜良，白马解围。",
     consequence: "看看延津和白马之间的距离。袁军向西分兵时，曹军已经转头向东。解围后，曹军带着白马百姓沿河西撤。",
@@ -141,7 +141,7 @@ export function fogLifted(answers: GuanduAnswers) {
 
 export function guanduTitle(index: number, answers: GuanduAnswers, side?: GuanduSide) {
   if (!fogLifted(answers)) {
-    if (index === 4 && side !== "cao") return "夜幕降临";
+    if (index === 4 && side !== "cao") return "十月军情";
     if (index === 5 && side !== "yuan") return "两营之间";
   }
   return guanduActs[index].title;
@@ -164,6 +164,8 @@ export function guanduBriefing(index: number, side: GuanduSide, answers: GuanduA
   const result = guanduResult(index, answers);
   return {
     title: guanduTitle(index, answers, side), time: act.time,
+    heading: fog ? "战争迷雾 · 情境推想" : commanders[side] + "视角",
+    offerFifth: index === 5 && answers[4] === undefined && answers[5] === undefined,
     ...act.views[side], fog, result, revealed: result !== null,
     actor: act.decision?.actor,
     decision: act.decision?.actor === side ? act.decision : null,

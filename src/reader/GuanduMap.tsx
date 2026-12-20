@@ -107,8 +107,8 @@ function March({ move, project, active }: { move: GuanduMove; project: Project; 
   </g>;
 }
 
-export default function GuanduMap({ cursor, project, revealed, layer }: {
-  cursor: GuanduCursor; project: Project; revealed: boolean; layer: SVGGElement;
+export default function GuanduMap({ cursor, project, revealed, layer, hideDispatch }: {
+  cursor: GuanduCursor; project: Project; revealed: boolean; layer: SVGGElement; hideDispatch: boolean;
 }) {
   const legend = layer.ownerSVGElement?.parentElement?.querySelector(".cmd-legend");
   const { marks, moves, sketch } = guanduSituation(cursor, revealed);
@@ -116,6 +116,6 @@ export default function GuanduMap({ cursor, project, revealed, layer }: {
     {legend && createPortal(<MapKey cursor={cursor} />, legend)}
     <path className="map-river tier-1 guandu-river-join" d={`M${project(...guanduRiverJoin[0])}L${project(...guanduRiverJoin[1])}`} />
     {moves.map(move => <March key={move.to + move.side} move={move} project={project} active={move.side === cursor.side} />)}
-    {marks.map(mark => <Mark key={mark.at} mark={mark} project={project} sketch={sketch} side={cursor.side} />)}
+    {marks.map(mark => <Mark key={mark.at} mark={mark} project={project} sketch={hideDispatch ? null : sketch} side={cursor.side} />)}
   </g>;
 }
