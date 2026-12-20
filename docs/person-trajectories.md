@@ -8,6 +8,14 @@
 | [曹操](http://127.0.0.1:5173/?page=china&year=189&journey=cao-cao&stop=1) | 189 己吾至 220 洛阳 | 20 | 8 | 134 |
 | [孙权](http://127.0.0.1:5173/?page=china&year=200&journey=sun-quan&stop=1) | 200 吴县至 252 建业 | 20 | 7 | 125 |
 
+## 官渡曹袁推演
+
+从三国专题或 200 年地图的“人物行迹”进入[徐州之隙](http://127.0.0.1:5173/?page=china&year=200&journey=guandu&stop=1&side=yuan)。曹操的官渡站与刘备的邺城站也能从各自视角进入，结束后可返回原站。六幕中白马解围用于看清佯动方向，其余五幕由曹操或袁绍作出抉择，刘备作为客席观察。
+
+[许攸来投](http://127.0.0.1:5173/?page=china&year=200&journey=guandu&stop=5&side=cao)与[乌巢告急](http://127.0.0.1:5173/?page=china&year=200&journey=guandu&stop=6&side=yuan)可按任一顺序下令。双方都下令或主动选择直接看史实后，才展开两军的史料对照。选择不改变另一幕的历史处境，重新抉择会清空本轮选择。情境、各席所知和选项利弊是推想，原文区分正文、裴注及引书。
+
+参见[战场地理和军图依据](guandu-geography.md)。在有史书全文的本地库上用 `node scripts/check-guandu-sources.mjs --db=db/chronoatlas.sqlite` 逐句核对引文。
+
 ## 赤壁三方推演
 
 从三国专题进入[当阳南撤](http://127.0.0.1:5173/?page=china&year=208&journey=red-cliffs&stop=1&side=liu)，或在 208、209 年的地图上打开“人物行迹”。从个人行迹里的“赤壁 · 三方推演”进入会跳到相关一幕，“返回行迹”回到原站，保留本次阅读中的选择。

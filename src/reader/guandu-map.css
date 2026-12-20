@@ -1,0 +1,32 @@
+#china-commandery-map:has(.guandu-map) {
+  & .map-activity-flag { display: none; }
+  &:not(:has(.map-terrain)) .guandu-river-join { display: none; }
+  & :is(g:has(> g > .cmd-label-text), .map-places, g:has(> .map-river-label)) { opacity: .66; }
+  /* Drop a whole label when the battle uses that space. A rectangular
+     mask used to leave parts of 陈留 and 河南尹 on screen. */
+  & [data-place-id="chenliu"],
+  &:has([data-battle-place="xu"]) [data-place-id="xu"],
+  &:has([data-battle-place="ye"]) [data-place-id="ye"],
+  &:has([data-battle-place="xiapi"]) :is([data-place-id="xiapi"], [data-place-id="pengcheng"]),
+  &:has(.guandu-sketch) g:has(> [data-label-for^="陈留"].cmd-label-text) { display: none; }
+  @media (max-width: 780px) {
+    & :is(g:has(> g > .cmd-label-text), [data-place-id="hulao"]) { display: none; }
+  }
+  &:has(~ .cmd-legend .journey-legend-toggle[aria-expanded="false"]) {
+    & .cmd[data-controllers]:not(
+      [data-controllers=""], [data-controllers~="曹操"], [data-controllers~="袁绍"], [data-controllers~="蜀汉"],
+      .active, .hovered, .range-selected, :hover, :focus
+    ) { filter: saturate(.5) brightness(.9); }
+    & .map-hillshade { opacity: .52; }
+  }
+}
+@media (min-width: 1181px) {
+  .app-shell[data-presentation-mode="collector"] .map-mode-commandery:has(.guandu-map) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
+@media (min-width: 780px) and (min-height: 660px) {
+  .guandu-sketch { transform: scale(1.25); }
+}

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Map as MapIcon, Route, ScrollText, Swords } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Map as MapIcon, Route, Sailboat, ScrollText, Wheat } from "lucide-react";
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
 import { journeys, mainRoutes, type JourneyEntry } from "./liuBeiItinerary";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
@@ -32,7 +32,7 @@ const stories = [
 
 const storyLeads: Record<number, { zh: string; en: string }> = {
   199: { zh: "刘备夺取下邳，次年曹操东征。沿着下邳城的两次易手，追踪关羽的去向。", en: "Liu Bei took Xiapi. Follow Guan Yu through two changes of control as Cao Cao marched east the next year." },
-  200: { zh: "袁绍和曹操在官渡相持。乌巢的粮草失守后，袁军的防线如何瓦解？", en: "Cao Cao and Yuan Shao faced off at Guandu. How did the loss of the supplies at Wuchao turn the battle?" },
+  200: { zh: "曹操与袁绍在官渡相持。两军营垒相望，谁的粮道先撑不住？", en: "Cao Cao and Yuan Shao face each other at Guandu. Whose supply lines will hold out longer?" },
   208: { zh: "曹操率军南下，孙刘联军在赤壁迎战。沿长江上溯，看战局如何转向江陵。", en: "Cao Cao marched south to face Sun Quan and Liu Bei. Follow the fighting upriver from Red Cliffs to Jiangling." },
   214: { zh: "孙权攻克皖城。城池已经易手，为何不能把整个庐江郡都涂成孙氏的颜色？", en: "Sun Quan took Wancheng. Why is the capture of one city insufficient to assign all of Lujiang to him?" },
   219: { zh: "关羽在前线围攻樊城，后方的公安与江陵却相继易手。荆州的局势就此逆转。", en: "While Guan Yu besieged Fan, he lost Gong’an and Jiangling behind him. Control of Jing Province shifted." },
@@ -106,15 +106,26 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
           <button type="button" className="atlas-primary" onClick={() => onOpen("china", year)}><MapIcon />{china}</button>
           <button type="button" aria-label={rome} onClick={() => onOpen("rome", year)}><Landmark />{zh ? "同期罗马" : "Explore Rome"}</button>
         </div>
-        <button type="button" className="atlas-battle-entry" onClick={() => onJourney("red-cliffs")}
-          aria-labelledby="red-cliffs-title" aria-describedby="red-cliffs-hint">
-          <Swords size={24} aria-hidden="true" />
-          <span>
-            <strong id="red-cliffs-title">{zh ? "赤壁 · 三方推演" : "Red Cliffs · Three perspectives"}</strong>
-            <small id="red-cliffs-hint">{zh ? "六幕，六次抉择。换到对手一方看战局。" : "Six acts, six choices. Switch sides as you play."}</small>
-          </span>
-          <ArrowRight size={18} aria-hidden="true" />
-        </button>
+        <div className="atlas-battles" role="group" aria-label={zh ? "战役推演" : "Battle scenarios"}>
+          <button type="button" className="atlas-battle-entry" onClick={() => onJourney("guandu")}
+            aria-labelledby="guandu-title" aria-describedby="guandu-hint">
+            <Wheat size={22} aria-hidden="true" />
+            <span>
+              <strong id="guandu-title">{zh ? "官渡 · 曹袁推演" : "Guandu"}</strong>
+              <small id="guandu-hint">{zh ? "200 年 · 粮道之争" : "200 CE · Two sides"}</small>
+            </span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+          <button type="button" className="atlas-battle-entry" onClick={() => onJourney("red-cliffs")}
+            aria-labelledby="red-cliffs-title" aria-describedby="red-cliffs-hint">
+            <Sailboat size={22} aria-hidden="true" />
+            <span>
+              <strong id="red-cliffs-title">{zh ? "赤壁 · 三方推演" : "Red Cliffs"}</strong>
+              <small id="red-cliffs-hint">{zh ? "208 年 · 长江攻守" : "208 CE · Three sides"}</small>
+            </span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        </div>
         <div className="atlas-featured">
           <div className="atlas-walks" role="group" aria-label={zh ? "人物行迹" : "Journeys"}>
             {mainRoutes.map(mode => <button type="button" key={mode} className="atlas-year-story" onClick={() => onJourney(mode)}

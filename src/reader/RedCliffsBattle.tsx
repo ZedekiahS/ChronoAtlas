@@ -1,9 +1,10 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, LocateFixed, Pause, Play, Repeat2, RotateCcw, ScrollText, X } from "lucide-react";
-import { journeyEntry, journeyYear, journeys, mainRoutes, sides, type BattleCursor, type BattleSide } from "./liuBeiItinerary";
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, LocateFixed, Repeat2, RotateCcw, ScrollText } from "lucide-react";
+import { journeyEntry, journeys, mainRoutes, sides, type BattleCursor, type BattleSide } from "./liuBeiItinerary";
 import { citation, type Reference } from "./liuBei208";
-import { Evidence, fly, useJourneyClock, type JourneyProps } from "./journeyShared";
+import { Evidence, useJourneyClock, type JourneyProps } from "./journeyShared";
+import BattleBar, { useBattleFrame } from "./BattleBar";
 import { choiceReason, decisionResult, directionFor, evidenceFor, parties, quoteSource, recapDecisions, stages, waitingForDecision } from "./redCliffs";
 import RedCliffsMap from "./RedCliffsMap";
 import "./red-cliffs.css";
@@ -146,7 +147,7 @@ function BattleRecap({ answers, side, onSide, onVisit, onBack, onRestart, onTrav
 }
 
 export default function RedCliffsBattle(props: Props) {
-  const { cursor, onTravel, layer, panel, inspecting, project, onView, onResume, onExit, onAnswer, onReturn } = props;
+  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onAnswer, onReturn } = props;
   // The first play shares the walk's answers. A retry lasts only until we leave this battle.
   const [retry, setRetry] = useState<Props["answers"] | null>(null);
   const answers = retry ?? props.answers;
@@ -164,8 +165,6 @@ export default function RedCliffsBattle(props: Props) {
   const bar = useRef<HTMLDivElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const revealFeedback = useRef(false);
-  const leave = onReturn ?? onExit;
-  const leaveLabel = onReturn ? "返回行迹" : "退出推演";
 
   function go(to: number, auto = false, nextSide = side) {
     setReviewing(false);
@@ -195,13 +194,8 @@ export default function RedCliffsBattle(props: Props) {
     onTravel({ ...cursor, side: to });
   }
   useJourneyClock(props, playing, index, pause, () => go(index + 1, true));
-  useLayoutEffect(() => {
-    if (!layer?.ownerSVGElement || inspecting) return;
-    const [lon, lat, width] = index === 0 ? [113, 31.56, 11.1]
-      : last ? [112.97, 30.24, 8.4] : [113.62, index === 1 ? 31.12 : 30.36, 13.2];
-    const [x, y] = project(lon, lat);
-    return fly(layer.ownerSVGElement, [x - width / 2, y - width * .4, width, width * .8], onView);
-  }, [layer, inspecting, focus, index, last, onView, project]);
+  useBattleFrame(props, index === 0 ? [113, 31.56, 11.1]
+    : last ? [112.97, 30.24, 8.4] : [113.62, index === 1 ? 31.12 : 30.36, 13.2], index, focus);
   useLayoutEffect(() => {
     if (!panel) return;
     panel.scrollTop = 0;
@@ -216,26 +210,10 @@ export default function RedCliffsBattle(props: Props) {
   const next = () => last ? setReviewing(true) : go(index + 1);
 
   return <>
-    <div className="journey-bar battle-bar" ref={bar}>
-      <div className="journey-row">
-        <h2><span>{journeyYear(cursor)} 年</span>赤壁三方推演</h2>
-        <div className="journey-actions">
-          {inspecting ? <button className="journey-primary" type="button" onClick={onResume}>返回战局</button>
-            : <button className="journey-primary" type="button" disabled={!layer || !panel || waiting}
-                title={waiting ? "先作抉择或直接看史实" : "每幕八秒，遇到未作的抉择暂停"}
-                onClick={() => last ? go(0, true, "liu") : setPlaying(!playing)}>
-              {playing ? <Pause /> : <Play />}{last ? "回放本次" : playing ? "暂停" : "播放战局"}
-            </button>}
-          <button type="button" onClick={() => { if (inspecting) onResume(); leave(); }}>
-            {onReturn ? <ArrowLeft /> : <X />}{leaveLabel}
-          </button>
-        </div>
-      </div>
-      <nav aria-label="赤壁六幕">{stages.map((item, i) =>
-        <button type="button" key={item.title} aria-current={i === index ? "step" : undefined}
-          className={i < index ? "passed" : ""} onClick={() => go(i)}>{item.title}</button>)}
-      </nav>
-    </div>
+    <BattleBar bar={bar} cursor={cursor} titles={stages.map(item => item.title)} playing={playing} waiting={waiting}
+      ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
+      onPlay={() => last ? go(0, true, "liu") : setPlaying(!playing)}
+      onResume={onResume} onReturn={onReturn} onExit={onExit} />
     {layer && !inspecting && createPortal(<RedCliffsMap key={index} cursor={cursor} layer={layer} project={project} revealed={!waiting} />, layer)}
     {panel && !inspecting && createPortal(last && reviewing ?
       <BattleRecap answers={answers} side={side} onSide={switchSide} onBack={() => setReviewing(false)}

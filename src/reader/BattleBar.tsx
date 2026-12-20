@@ -1,0 +1,53 @@
+import { useLayoutEffect, type RefObject } from "react";
+import { ArrowLeft, Pause, Play, X } from "lucide-react";
+import { journeyTitle, journeyYear, type BattleCursor, type GuanduCursor } from "./liuBeiItinerary";
+import { fly, type JourneyProps } from "./journeyShared";
+
+export function useBattleFrame({ layer, inspecting, onView, project }: JourneyProps,
+  [lon, lat, width]: [number, number, number], index: number, focus: number) {
+  useLayoutEffect(() => {
+    if (!layer?.ownerSVGElement || inspecting) return;
+    const [x, y] = project(lon, lat);
+    return fly(layer.ownerSVGElement, [x - width / 2, y - width * .4, width, width * .8], onView);
+  }, [layer, inspecting, onView, project, lon, lat, width, index, focus]);
+}
+
+type Props = {
+  bar: RefObject<HTMLDivElement | null>;
+  cursor: BattleCursor | GuanduCursor;
+  titles: string[];
+  playing: boolean;
+  waiting: boolean;
+  ready: boolean;
+  inspecting: boolean;
+  onPlay: () => void;
+  onGo: (index: number) => void;
+  onResume: () => void;
+  onExit: () => void;
+  onReturn?: () => void;
+};
+
+export default function BattleBar({ bar, cursor, titles, playing, waiting, ready, inspecting,
+  onPlay, onGo, onResume, onExit, onReturn }: Props) {
+  const name = journeyTitle(cursor);
+  const last = cursor.index === titles.length - 1;
+  return <div className="journey-bar battle-bar" ref={bar}>
+    <div className="journey-row">
+      <h2><span>{journeyYear(cursor)} 年</span>{name}</h2>
+      <div className="journey-actions">
+        {inspecting ? <button className="journey-primary" type="button" onClick={onResume}>返回战局</button>
+          : <button className="journey-primary" type="button" disabled={!ready || waiting}
+              title={waiting ? "先作抉择或直接看史实" : "每幕八秒，遇到未作的抉择暂停"} onClick={onPlay}>
+            {playing ? <Pause /> : <Play />}{last ? "回放本次" : playing ? "暂停" : "播放战局"}
+          </button>}
+        <button type="button" onClick={() => { if (inspecting) onResume(); (onReturn ?? onExit)(); }}>
+          {onReturn ? <><ArrowLeft />返回行迹</> : <><X />退出推演</>}
+        </button>
+      </div>
+    </div>
+    <nav aria-label={name.slice(0, 2) + "六幕"}>{titles.map((title, i) =>
+      <button type="button" key={i} aria-current={i === cursor.index ? "step" : undefined}
+        className={i < cursor.index ? "passed" : ""} onClick={() => onGo(i)}>{title}</button>)}
+    </nav>
+  </div>;
+}

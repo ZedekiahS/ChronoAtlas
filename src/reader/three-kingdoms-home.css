@@ -78,16 +78,19 @@
 .atlas-entrances .atlas-primary { background: #173f3c; border-color: #173f3c; color: #fffcf4; }
 .atlas-entrances button:hover { background: #fffdf2; }
 .atlas-entrances .atlas-primary:hover { background: #235953; }
+.atlas-battles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 448px);
+  margin-top: 12px;
+  gap: 10px;
+}
 .period-focus .atlas-battle-entry {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  width: max-content;
-  min-width: min(100%, 340px);
-  max-width: 100%;
-  margin-top: 12px;
-  padding: 9px 14px;
+  gap: 8px;
+  padding: 9px 11px;
   border: 1px solid color-mix(in srgb, var(--atlas-accent) 60%, transparent);
   border-left: 3px solid var(--atlas-accent);
   border-radius: 4px;
@@ -95,7 +98,7 @@
   color: var(--atlas-accent);
   text-align: left;
 }
-.atlas-battle-entry strong { font: 700 18px/1.3 var(--atlas-type); }
+.atlas-battle-entry strong { font: 700 17px/1.3 var(--atlas-type); }
 .atlas-battle-entry small {
   display: block;
   margin-top: 2px;
@@ -397,7 +400,12 @@
   .atlas-entrances { margin-top: 16px; gap: 10px; }
   .atlas-entrances button { font-size: 14px; min-height: 40px; gap: 6px; padding-inline: 14px; }
   .atlas-entrances button svg { width: 16px; }
-  .period-focus .atlas-battle-entry { margin-top: 9px; gap: 8px; padding-inline: 10px; }
+  .atlas-battles { margin-top: 9px; gap: 7px; }
+  .period-focus .atlas-battle-entry { grid-template-columns: auto 1fr; gap: 6px; padding-inline: 8px; }
+  .atlas-battle-entry > svg:first-child { width: 17px; }
+  .atlas-battle-entry > svg:last-child { display: none; }
+  .atlas-battle-entry strong { font-size: 15px; }
+  .atlas-battle-entry small { font-size: 12px; }
   .period-focus .atlas-year-story { margin-top: 8px; padding: 6px 9px; border-radius: 4px; background: #fff6e6eb; }
   .atlas-featured, .atlas-walks { column-gap: 5px; }
   .atlas-featured .atlas-year-story { padding-inline: 6px; font-size: 13px; min-height: 35px; gap: 4px; }
@@ -419,6 +427,10 @@
   .period-focus:lang(en) .atlas-entrances button { padding-inline: 10px; font-size: 13px; }
   .period-focus:lang(en) .atlas-cover strong { font-size: 15px; letter-spacing: normal; }
   .period-focus:lang(en) .atlas-cover svg { display: none; }
+}
+@media (max-width: 380px) {
+  .period-focus .atlas-battle-entry { grid-template-columns: 1fr; padding-inline: 4px; text-align: center; }
+  .atlas-battle-entry > svg:first-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .atlas-cover::before { transition: none; }

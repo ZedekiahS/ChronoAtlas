@@ -6113,6 +6113,7 @@ function App() {
   const inJourney = journey !== null && page === "china" && year === journeyYear(journey) && chinaMapMode === "political";
   const [journeyLayer, setJourneyLayer] = useState<SVGGElement | null>(null);
   const [journeyPanel, setJourneyPanel] = useState<HTMLElement | null>(null);
+  const guanduReadingNotice = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (!inJourney) {
       setJourney(null);
@@ -6121,7 +6122,7 @@ function App() {
   }, [inJourney]);
   function travelTo(cursor: MapJourney) {
     setYear(journeyYear(cursor));
-    setJourney(cursor.mode === "red-cliffs" ? cursor : { mode: cursor.mode, index: cursor.index });
+    setJourney("side" in cursor ? cursor : { mode: cursor.mode, index: cursor.index });
   }
   function startJourney(mode: JourneyEntry) {
     const fromMap = page === "china";
@@ -6140,9 +6141,7 @@ function App() {
     setChinaMapProvince("");
     setChinaMapColorMode("faction");
     setComparisonMode("off");
-    travelTo(mode === "red-cliffs"
-      ? { mode, index: fromMap ? Math.max(0, battleYears.indexOf(year)) : 0, side: "liu" }
-      : journeyEntry(mode, fromMap ? year : undefined));
+    travelTo(journeyEntry(mode, fromMap ? year : undefined));
     window.scrollTo(0, 0);
   }
   function exitJourney() {
@@ -8778,7 +8777,7 @@ function App() {
     focusReadingBlock(step);
   }
 
-  function focusReadingBlock(step: ReaderMapLink) {
+  function focusReadingBlock(step: Pick<ReaderMapLink, "featureId" | "year">) {
     setSelectedChinaBlockId(step.featureId);
     setChinaMapMode("political");
     setChinaMapColorMode("faction");
@@ -10587,7 +10586,12 @@ function App() {
         {inJourney ? (
           <Suspense fallback={<div role="status">正在读取{journeyTitle(journey)}…</div>}>
             <PersonJourney cursor={journey} onTravel={travelTo} layer={journeyLayer} panel={journeyPanel} project={cmdProject}
+              readingNotice={guanduReadingNotice}
               inspecting={Boolean(selectedChinaBlockId)} onView={setChinaMapView}
+              onReading={() => {
+                setJourney(null);
+                focusReadingBlock({ featureId: "河南尹", year: 200 });
+              }}
               onResume={() => setSelectedChinaBlockId(null)} onExit={exitJourney} />
           </Suspense>
         ) : page === "china" && (
@@ -10633,6 +10637,7 @@ function App() {
               <select className="journey-start" aria-label="人物行迹" value="" onFocus={() => setMapPlaying(false)}
                 onChange={event => startJourney(event.currentTarget.value as JourneyEntry)}>
                 <option value="" disabled hidden>人物行迹</option>
+                {year === 200 && <option value="guandu">官渡 · 曹袁推演</option>}
                 {battleYears.includes(year) && <option value="red-cliffs">赤壁 · 三方推演</option>}
                 {mainRoutes.map(mode => {
                   const entry = journeyEntry(mode, year);
@@ -14471,7 +14476,10 @@ function App() {
                 onSelectProvince={setChinaMapProvince}
                 hoveredBlockId={hoveredChinaBlockId}
                 mapMode={chinaMapMode === "political" ? "commandery" : chinaMapMode}
-                onSelectBlock={setSelectedChinaBlockId}
+                onSelectBlock={journey?.mode === "guandu" ? (id, people) => {
+                  if (id === "河南尹" && guanduReadingNotice.current) guanduReadingNotice.current.showModal();
+                  else setSelectedChinaBlockId(id, people);
+                } : setSelectedChinaBlockId}
                 onHoverBlock={setHoveredChinaBlockId}
                 onClearSummary={() => {
                   setSelectedChinaBlockId(null);

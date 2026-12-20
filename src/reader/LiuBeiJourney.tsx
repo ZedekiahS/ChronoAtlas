@@ -3,11 +3,12 @@ import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, LocateFixed, Pause, Play, Repeat2, Swords, X } from "lucide-react";
 import { advance, answerAt, begin, camera, companions, court, follow, isLiu, itinerary, mapPosition, resumeJourney, routeThrough, scene, switchRoute, visit,
   type Progress } from "./liuBei208";
-import { journeys, journeyYear, mainRoutes } from "./liuBeiItinerary";
+import { guanduFromWalk, journeys, journeyYear, mainRoutes, type BattleCursor, type GuanduCursor } from "./liuBeiItinerary";
 import { mapPlaces } from "./mapLayers";
 import { Evidence, fly, useJourneyClock, type JourneyProps as Props } from "./journeyShared";
 import { battleEntry } from "./redCliffs";
 import RedCliffsBattle from "./RedCliffsBattle";
+import GuanduBattle from "./GuanduBattle";
 import "./liu-bei-journey.css";
 
 function Route({ state, project }: { state: ReturnType<typeof mapPosition>; project: Props["project"] }) {
@@ -78,21 +79,25 @@ const mapNotes = [
   "史书记至南郡，未指明城邑。地图仍显示 208 年。"
 ];
 
-export default function PersonJourney(props: Props) {
+export default function PersonJourney(props: Props & { onReading: () => void; readingNotice: React.RefObject<HTMLDialogElement | null> }) {
   const { cursor, onTravel } = props;
-  const [progress, setState] = useState(() => cursor.mode === "red-cliffs" ? begin() : begin(cursor.mode, cursor.index));
+  const [progress, setState] = useState(() => "side" in cursor ? begin() : begin(cursor.mode, cursor.index));
   const returnIndex = useRef<number | undefined>(undefined);
   const fromWalk = useRef(false);
+  const onReturn = fromWalk.current ? () => onTravel(progress) : undefined;
+  if (cursor.mode === "guandu") {
+    return <GuanduBattle {...props} cursor={cursor} onReturn={onReturn} />;
+  }
   if (cursor.mode === "red-cliffs") {
     return <RedCliffsBattle {...props} cursor={cursor} answers={progress.answers}
       onAnswer={(id, answer) => setState(prev => ({ ...prev, answers: { ...prev.answers, [id]: answer } }))}
-      onReturn={fromWalk.current ? () => onTravel(progress) : undefined} />;
+      onReturn={onReturn} />;
   }
   return <Walk {...props} state={{ ...progress, ...cursor }} setState={setState} returnIndex={returnIndex}
-    onBattle={state => {
+    onBattle={(state, battle) => {
       fromWalk.current = true;
       setState({ ...state, playing: false });
-      onTravel(battleEntry(state)!);
+      onTravel(battle);
     }} />;
 }
 
@@ -100,7 +105,7 @@ function Walk(props: Props & {
   state: Progress;
   setState: React.Dispatch<React.SetStateAction<Progress>>;
   returnIndex: React.RefObject<number | undefined>;
-  onBattle: (state: Progress) => void;
+  onBattle: (state: Progress, battle: BattleCursor | GuanduCursor) => void;
 }) {
   const { state, setState, returnIndex, onTravel, layer, panel, inspecting, project, onView, onResume, onExit } = props;
   const { index, mode, atCourt, playing, focus, returnTo } = state;
@@ -111,6 +116,7 @@ function Walk(props: Props & {
   const core = mode !== "208";
   const owner = journeys[mode].name;
   const links = companions(state);
+  const battle = guanduFromWalk(state) ?? battleEntry(state);
   const chaisang = perspective?.id === court.id;
   const rail = useRef<HTMLElement>(null);
   function move(next: Progress) {
@@ -218,8 +224,10 @@ function Walk(props: Props & {
           : itinerary(returnTo.mode).names[returnTo.index]}
       </button>}
       <p>{perspective?.situation ?? stop.situation}</p>
-      {battleEntry(state) && <button type="button" className="battle-link" onClick={() => props.onBattle(state)}>
-        <Swords /><span>赤壁 · 三方推演<small>同一幕，换到刘备、曹操或孙权一方</small></span><ArrowRight />
+      {battle && <button type="button" className="battle-link" onClick={() => props.onBattle(state, battle)}>
+        <Swords />{battle.mode === "guandu"
+          ? <span>官渡 · 曹袁推演<small>从徐州到乌巢，换到曹操或袁绍一方</small></span>
+          : <span>赤壁 · 三方推演<small>同一幕，换到刘备、曹操或孙权一方</small></span>}<ArrowRight />
       </button>}
 
       {decision && <section className="journey-question">

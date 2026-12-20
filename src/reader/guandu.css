@@ -1,0 +1,71 @@
+.journey-story.guandu-story { gap: 13px; }
+.guandu-notice {
+  max-width: min(90vw, 23rem);
+  margin: auto;
+  padding: 22px;
+  border: 1px solid var(--journey-border);
+  border-radius: 6px;
+  background: var(--journey-seat);
+  color: var(--journey-body);
+}
+.guandu-notice::backdrop { background: #10191499; }
+.guandu-notice h3 { font: 700 19px/1.5 var(--journey-song); }
+.guandu-notice p { margin-block: 12px 20px; line-height: 1.7; }
+.guandu-notice form { display: flex; gap: 10px; }
+.guandu-notice button {
+  flex: 1;
+  min-height: 40px;
+  background: transparent;
+  color: var(--journey-ink);
+  border: 1px solid var(--journey-border);
+  cursor: pointer;
+}
+.guandu-notice button:hover { background: var(--journey-hover); }
+.guandu-notice button[type="submit"] { color: var(--journey-play-text); background: var(--journey-ink); }
+.guandu-story .battle-parties button { gap: 5px; }
+.guandu-story .battle-parties button span { font-size: 12px; }
+.guandu-story .guandu-dispatch h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 14px/1.6 var(--atlas-type);
+  color: var(--journey-seal);
+  margin-bottom: 5px;
+}
+.guandu-story .fogged {
+  border-block: 1px solid var(--journey-border);
+  background: var(--journey-seat);
+  padding: 10px 13px;
+}
+.guandu-story .fogged small { display: block; margin-top: 6px; line-height: 1.6; }
+.guandu-story .guandu-handoff {
+  display: grid;
+  gap: 8px;
+  margin-top: 2px;
+}
+.guandu-story .guandu-handoff p, .guandu-story details p { font-size: 14px; line-height: 1.7; }
+.guandu-story .guandu-handoff .battle-next { justify-content: center; }
+.guandu-debrief, .guandu-handoff { scroll-margin-block: 12px; }
+.guandu-debrief, .guandu-outcome { display: grid; gap: 9px; }
+.guandu-debrief { padding-top: 12px; border-top: 1px solid var(--journey-line); }
+.guandu-story .guandu-outcome h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.guandu-outcome i { flex: none; }
+.guandu-story .guandu-outcome p { font-size: 15px; }
+.guandu-outcome strong { color: var(--journey-seal); }
+.guandu-story .guandu-outcome figure { margin: 0 0 6px; }
+.guandu-story blockquote { font: 500 16px/1.75 var(--journey-song); color: var(--journey-ink); }
+.guandu-story figcaption { color: var(--journey-dim); font-size: 13px; }
+.guandu-story figcaption a { color: var(--journey-seal); text-decoration: underline; text-underline-offset: 3px; }
+.guandu-story .battle-review-row strong { gap: 9px; }
+.guandu-story .battle-review-row > span { white-space: normal; }
+.guandu-story .journey-question button[aria-pressed] { white-space: normal; }
+@media (max-width: 600px) {
+  .journey-story.guandu-story { gap: 10px; }
+  .guandu-story .battle-parties button { padding-inline: 2px; gap: 4px; }
+}
