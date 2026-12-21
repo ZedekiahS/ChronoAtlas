@@ -53,12 +53,12 @@ export const guanduWatch: [Shot, Shot, Shot][] = [
   ],
   [
     {
-      side: "cao", title: "官渡寄书", source: "withdraw", also: ["xun"],
+      side: "cao", title: "官渡寄书", source: "withdraw", also: ["xun", "stayed"],
       text: "军粮快吃完了，曹操写信给荀彧，商量退回许县。荀彧回信劝他坚守，曹操留在了官渡。",
     },
     {
-      side: "yuan", title: "沮授请缓战", source: "wait",
-      text: "早在袁军进逼官渡时，沮授就主张凭着粮多的优势，拖住曹军。袁绍没有采纳，营垒一步步向前推进。",
+      side: "yuan", title: "沮授请缓战", source: "wait", also: ["advance"],
+      text: "早在袁军进逼官渡之前，沮授就主张凭着粮多的优势，拖住曹军。袁绍没有采纳，营垒一步步向前推进。",
     },
     {
       side: "liu", title: "刘备南下汝南", source: "runan",

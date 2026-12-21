@@ -119,7 +119,7 @@ export const guanduActs: Scene[] = [
     fact: "曹操在延津摆出渡河的架势。袁绍分兵向西，曹操随即轻兵急赴白马。关羽斩颜良，白马解围。",
     consequence: "看看延津和白马之间的距离。袁军向西分兵，曹军随即转向东，兼程赶赴白马。解围后，曹军带着白马百姓沿河西撤。",
     note: "延津佯渡是荀攸的建议。直赴白马是供比较的情境推想。",
-    quote: "baima", evidence: ["turn", "yanliang", "west", "gather"],
+    quote: "turn", evidence: ["baima", "yanliang", "west", "gather"],
   },
   {
     title: "渡河南下", time: "建安五年 · 白马解围后",
@@ -143,20 +143,22 @@ export const guanduActs: Scene[] = [
   {
     title: "官渡相持", time: "建安五年 · 秋",
     views: {
-      cao: { place: "官渡", brief: "挡住追兵已是几个月前的事。如今袁军的营垒一步步逼近，箭落如雨。军粮快尽了，你写信给荀彧，商量退回许县。" },
-      yuan: { place: "官渡前线", brief: "沮授算的是粮账。北方储备较足，拖下去对你有利。可把营垒一步步推近，眼看就能压住对面，还要再等多久？" },
-      liu: { place: "汝南一线", brief: "汝南的刘辟等人起兵响应袁绍。你奉命与他们一道袭扰许县附近，把曹军的目光从北边引回来。" },
+      cao: { place: "曹营军议", brief: "你写信给荀彧，打算退回许县，引袁军追来。现在，他的回信到了。" },
+      yuan: { place: "袁营议策", brief: "回到进逼官渡之前。曹操退回官渡，你已进驻阳武。眼下兵多，日后粮足，哪一项更值得倚仗？" },
+      liu: { place: "汝南一线", brief: "汝南的刘辟等人起兵响应袁绍。你奉命与他们一道袭扰许县周边。北面两军相持，曹操能抽出多少兵来对付你？" },
     },
     decisions: [{
       actor: "cao", question: "粮食快尽了，要不要退回许县？",
       options: [
-        { label: "退回许县，引袁军追来", reasoning: "你想换个地方再战，这也是曹操写信时考虑过的办法。难处是拔营的一刻。袁军就在对面，很可能趁乱追击。" },
-        { label: "听荀彧，守住官渡", reasoning: "你愿意再撑一阵，等袁军露出破绽。荀彧担心一退就被对手乘虚而入。可留在这里，每一天都要消耗余粮。" },
+        { label: "退回许县，引袁军追来", reasoning: "你想把交战地点引到许县。难处在拔营的一刻。若各营撤得有快有慢，袁军就有机会逐个追击。" },
+        { label: "听荀彧，守住官渡", reasoning: "你保住了已经筑好的营垒，仍有机会等到袁军露出破绽。可营中每天都要用粮，时间也在帮对手。" },
       ],
     }],
     fact: "袁绍没有采纳沮授缓战的建议，进逼官渡。相持日久，曹操采纳荀彧的意见，留在官渡。",
     consequence: "两军都盯着营垒，营外的粮道却越来越要紧。袁绍又派淳于琼等人接应运粮部队。",
-    quote: "withdraw", evidence: ["xun", "wait", "runan", "depot"],
+    quote: "stayed", evidence: ["line", "setback", "siege", "arrows", "shortage", "withdraw", "stand", "xun", "jia",
+      "earlyAttack", "yangwu", "wait", "advance", "surround", "runan", "size", "sizeNote", "depot"],
+    note: "军报据史书转述。荀彧、贾诩的意见分见本传，先后未详。曹军兵数见《武帝纪》，裴松之质疑其偏少，不据此推算兵力比。",
   },
   night, wuchao,
 ];
@@ -201,6 +203,10 @@ export function guanduBriefing(index: number, side: GuanduSide, answers: GuanduA
     actor: pending?.actor ?? act.decisions[0].actor, decision: decision ?? null, picked,
     handoff: picked !== undefined ? pending?.actor : undefined,
   };
+}
+
+export function hasUnseenGuanduHistory(answers: GuanduAnswers) {
+  return guanduActs.some((_, i) => !guanduResult(i, answers));
 }
 
 export function orderGuandu(index: number, actor: Commander, pick: 0 | 1, answers: GuanduAnswers): GuanduAnswers {

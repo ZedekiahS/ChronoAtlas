@@ -123,3 +123,58 @@
 @media (max-width: 359px) {
   .guandu-controls button:not(.battle-next) svg { display: none; }
 }
+.guandu-council [role="group"] {
+  display: grid;
+  grid-template-columns: .75fr 1fr 1fr;
+  border-block: 1px solid var(--journey-line);
+}
+.guandu-council [role="group"] button {
+  min-height: 39px;
+  padding: 3px;
+  border-radius: 0;
+  font: 600 15px var(--journey-song);
+}
+.guandu-council [role="group"] [aria-pressed="true"] {
+  background: var(--journey-seat);
+  box-shadow: inset 0 -2px var(--journey-seal);
+  color: var(--journey-seal);
+}
+.council-sheet { padding-top: 7px; border-bottom: 1px solid var(--journey-line); }
+.council-sheet small { display: block; margin-bottom: 3px; line-height: 1.55; }
+.guandu-story .council-sheet details { border-block: 0; padding: 0; }
+.guandu-story .council-sheet details + details { border-top: 1px dotted var(--journey-line); }
+.guandu-story .council-sheet summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  text-align: left;
+  gap: 8px;
+  padding: 7px 0;
+}
+.guandu-story .council-sheet summary b { color: var(--journey-seal); font-family: var(--journey-song); }
+.guandu-story .council-sheet summary span { color: var(--journey-body); font-weight: 400; }
+.council-sheet summary svg { margin-top: 4px; }
+.guandu-story .council-sheet button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px dotted var(--journey-line);
+  border-radius: 0;
+  font-size: 15px;
+  text-align: left;
+  min-height: 43px;
+}
+.council-sheet button[aria-pressed="true"] { background: var(--journey-choice); font-weight: 600; }
+.council-review { display: grid; gap: 10px; margin-block: 6px; }
+.guandu-story .council-review h3 { font-size: 20px; }
+.guandu-story .council-review p { font-size: 15px; }
+.guandu-story .council-review .council-prompt {
+  font: 600 17px/1.6 var(--journey-song);
+  color: var(--journey-ink);
+}
+.council-side { border-left: 3px solid; padding-inline-start: 12px; }
+.guandu-story .council-side figure { border: 0; padding: 0; margin: 4px 0 0; }
+.guandu-story .council-side blockquote { font-size: 15px; }
+.guandu-story .council-review h4 { color: var(--journey-ink); margin-bottom: 4px; }
+.council-concern { background: var(--journey-seat); padding: 9px 13px; }
+.council-concern small { color: var(--journey-seal); }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ShieldCheck, Swords, Tent, Wheat } from "lucide-react";
 import { createPortal } from "react-dom";
 import { guanduSides, type GuanduCursor, type GuanduSide } from "./liuBeiItinerary";
 import type { JourneyProps } from "./journeyShared";
@@ -85,20 +85,91 @@ function CampSketch({ sketch, side }: { sketch: Sketch; side: GuanduSide }) {
   </div>;
 }
 
+// The spectator view is a separate board, not another layer of geographic
+// coordinates. Only show movements already reported by the current shot.
+export function WatchCamps({ sketch }: { sketch: Sketch }) {
+  const [showMap, setShowMap] = useState(false);
+  const { cao, yuan } = guanduColors;
+  const attack = sketch === "alarm" || sketch === "split" || sketch === "fall";
+  const split = sketch === "split" || sketch === "fall";
+  const fallen = sketch === "fall";
+  const raid = attack || sketch === "raid";
+  const camps = [
+    { name: "乌巢粮营", status: fallen ? "曹军破营" : attack ? "淳于琼退守" : "淳于琼接粮",
+      color: yuan, Icon: attack ? Swords : Wheat },
+    { name: "袁军大营", status: split ? "兵分两路" : attack ? "粮营告急" : "袁绍",
+      color: yuan, Icon: Tent },
+    { name: "曹军大营", status: split ? "曹营未下" : raid ? "曹洪留守" : "曹操",
+      color: cao, Icon: split ? ShieldCheck : Tent },
+  ];
+  const arrows = [
+    { show: sketch === "grain", label: "接应粮车", d: "M36 48 H121", color: yuan, x: 74, y: 27 },
+    { show: sketch === "report", label: "许攸来投", d: "M276 141 C323 153 323 222 276 235", color: paper, x: 353, y: 188 },
+    { show: raid, label: attack ? "猛攻粮营" : "轻兵夜行", d: "M124 235 C71 210 71 76 124 47", color: cao, x: 39, y: 141 },
+    { show: split, label: "轻骑救粮", d: "M276 141 C323 126 323 62 276 47", color: yuan, x: 353, y: 93 },
+    { show: split, label: "重兵攻营", d: "M276 141 C323 153 323 222 276 235", color: yuan, x: 353, y: 188 },
+  ].filter(arrow => arrow.show);
+  const description = [campTitles[sketch], ...arrows.map(a => a.label), ...camps.map(c => c.name + " · " + c.status)].join("，");
+  return <div className="guandu-watch-field" data-dispatch={sketch} data-map={showMap || undefined}>
+    <div className="guandu-watch-heading">
+      {!showMap && <strong>近营示意<small>不按比例</small></strong>}
+      <button type="button" onClick={() => setShowMap(!showMap)}>
+        {showMap ? "展开营图" : "查看郡图"}
+      </button>
+    </div>
+    {!showMap && <svg className="guandu-watch-camps" role="img" aria-label={description} viewBox="0 0 400 282"
+      strokeLinejoin="round" textAnchor="middle" dominantBaseline="central" fill={paper}>
+      <defs>
+        {[cao, yuan, paper].map(color => <marker key={color} id={"watch-tip-" + color.slice(1)}
+          refX="12" refY="7" markerWidth="15" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse">
+          <path d="M0 1 L13 7 L0 13 L3 7Z" fill={color} stroke={paper} strokeWidth="1" />
+        </marker>)}
+      </defs>
+      <path d="M200 76 V111 M200 171 V206" stroke="#d4c29673" strokeDasharray="2 4" />
+      <path d="M112 188 H288" stroke="#d4c29675" strokeDasharray="12 4 2 4" />
+      {arrows.map(({ label, d, color, x, y }) =>
+        <g key={label} data-action={label}>
+          <g fill="none" strokeLinecap="round">
+            {color !== paper && <path d={d} stroke={paper} strokeWidth="6" />}
+            <path d={d} stroke={color} markerEnd={`url(#watch-tip-${color.slice(1)})`}
+              {...(color === paper ? { strokeWidth: 2.8, strokeDasharray: "5 6" }
+                : { strokeWidth: 4.2, className: "guandu-march", pathLength: 1 })} />
+          </g>
+          <text x={x} y={y} fontSize="16" fontWeight="600">{label}</text>
+        </g>)}
+      {camps.map(({ name, color, status, Icon }, i) =>
+        <g key={name} transform={`translate(200 ${47 + i * 94})`}>
+          {i === 0 && attack && <rect className="guandu-alarm" x="-75" y="-34" width="150" height="68" rx="8"
+            fill="none" stroke="#ffb27a" strokeWidth="2" strokeDasharray={fallen ? "9 6" : undefined} />}
+          <rect x="-68" y="-27" width="136" height="54" rx="5" fill="#142428"
+            stroke={i === 0 && fallen ? "#ffb27a" : color} strokeWidth="2" />
+          <path d="M-64 -23 H-32 V21 L-48 14 L-64 21Z" fill={i === 0 && fallen ? cao : color} />
+          <Icon x="-60" y="-16" width="24" height="24" stroke="#fff" strokeWidth="1.7" />
+          <text x="16" y="-9" fontSize="19" fontWeight="700">{name}</text>
+          <text x="16" y="13" fontSize="15" fill={i === 0 && attack ? "#ffbc87" : "#e0dbca"}>{status}</text>
+        </g>)}
+    </svg>}
+    {!showMap && <div className="guandu-watch-status"><span>{campTitles[sketch]}</span>箭头仅示行动方向</div>}
+  </div>;
+}
+
 function Mark({ mark, project }: { mark: GuanduMark; project: Project }) {
   const { at, label, town, front } = mark;
   const color = mark.side ? guanduColors[mark.side] : paper;
-  const { dx, dy, width } = guanduLabelBox(mark);
+  const { dx, dy, width, height } = guanduLabelBox(mark);
   return <g transform={`translate(${project(...guanduPlaces[at])})`} data-battle-place={at}>
     <g className="journey-sign">
       {town ? <circle r={4} fill={color} stroke="#231e15" strokeWidth={1.5} /> :
         <ellipse rx="10" ry="8" fill="#142322e6" stroke={color} strokeWidth={2} strokeDasharray="4 2" />}
-      {front && <g strokeWidth="4" strokeLinecap="round">
-        <path d="M-4 -3 H4" stroke={guanduColors.yuan} />
-        <path d="M-4 3 H4" stroke={guanduColors.cao} />
+      <rect x={dx - width / 2} y={dy - height / 2} width={width} height={height} rx="3"
+        fill="#171e1b" stroke={color} strokeWidth={mark.side || front ? 2 : 1} />
+      {front && <g transform={`translate(0 ${dy})`} textAnchor="middle" dominantBaseline="central" fill="#fff" fontSize="15" fontWeight="700">
+        <path d="M-56 -14 H-37 L-34 0 L-37 14 H-56Z" fill={guanduColors.yuan} />
+        <path d="M56 -14 H37 L34 0 L37 14 H56Z" fill={guanduColors.cao} />
+        <text x="-46">袁</text><text x="46">曹</text>
+        <path d="M-5 16 L0 25 L5 16Z" fill={paper} />
       </g>}
-      <rect x={dx - width / 2} y={dy - 12} width={width} height="24" rx="3" fill="#171e1b" stroke={color} strokeWidth={mark.side ? 2 : 1} />
-      <text x={dx} y={dy} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="700" fill={paper}>{label}</text>
+      <text x={dx} y={dy} textAnchor="middle" dominantBaseline="central" fontSize={front ? 16 : 13} fontWeight="700" fill={paper}>{label}</text>
     </g>
   </g>;
 }
@@ -133,7 +204,9 @@ export default function GuanduMap({ cursor, project, revealed, layer, hideDispat
   const { marks, moves, sketch } = guanduSituation(cursor, revealed, watchStep);
   return <g className="guandu-map" data-stage={cursor.index + 1}>
     {legend && createPortal(<MapKey cursor={cursor} moves={moves} />, legend)}
-    {frame && sketch && !hideDispatch && createPortal(<CampSketch sketch={sketch} side={cursor.side} />, frame)}
+    {frame && sketch && !hideDispatch && createPortal(watchStep !== undefined
+      ? <WatchCamps key={sketch} sketch={sketch} />
+      : <CampSketch sketch={sketch} side={cursor.side} />, frame)}
     <path className="map-river tier-1 guandu-river-join" d={`M${project(...guanduRiverJoin[0])}L${project(...guanduRiverJoin[1])}`} />
     {moves.map(move => <March key={move.to + move.side} move={move} project={project} active={move.side === cursor.side} />)}
     {marks.map(mark => <Mark key={mark.at} mark={mark} project={project} />)}

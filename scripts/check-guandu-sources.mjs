@@ -14,8 +14,12 @@ function layerBefore(text) {
   }
   if (!depth) return "正文";
   const heading = text.slice(start);
-  if (heading.startsWith("臣松之案")) return "裴松之案语";
-  return "裴注引《" + heading.split("曰", 1)[0] + "》";
+  if (heading.startsWith("臣松之案") || heading.startsWith("臣松之以为")) return "裴松之案语";
+  // 卷六 places 世语、孙盛评 and 献帝传 in one pair of brackets.
+  if (heading.includes("。献帝传曰：")) return "裴注引《献帝传》";
+  const book = heading.split("曰", 1)[0];
+  if (book === "习凿齿汉晋春秋") return "裴注引习凿齿《汉晋春秋》";
+  return "裴注引《" + book + "》";
 }
 
 const dbPath = process.argv.find(arg => arg.startsWith("--db="))?.slice(5) ?? "db/chronoatlas.sqlite";

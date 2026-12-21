@@ -69,3 +69,62 @@
     & small { font-size: 11px; }
   }
 }
+
+/* Keep the underlying SVG sized for returning to the geographic view,
+   but don't leave its hundreds of focusable targets behind the diagram. */
+.map-mode-commandery:has(> .guandu-watch-field:not([data-map])) > :not(.guandu-watch-field) {
+  visibility: hidden;
+}
+.guandu-watch-field {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  z-index: 3;
+  color: #fff0c3;
+  background:
+    linear-gradient(#a4bcac0a 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(90deg, #a4bcac0a 1px, transparent 1px) center / 32px 32px,
+    radial-gradient(ellipse at 50% 42%, #253f40, #102023 82%);
+  &[data-map] { inset: auto 9px 74px auto; background: none; }
+  & button {
+    padding: 5px 12px;
+    min-height: 36px;
+    background: #17292be8;
+    color: inherit;
+    font-size: 14px;
+    border: 1px solid #cfbe9188;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  & button:hover { background: #395155; }
+  & button:focus-visible { outline: 2px solid #ffe2a1; }
+  & .guandu-watch-heading, & .guandu-watch-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  &:not([data-map]) .guandu-watch-heading {
+    margin-inline: 12px;
+    padding-block: 7px;
+    border-bottom: 1px solid #cfbe914d;
+  }
+  & strong, & .guandu-watch-status span { color: #fff0c3; font: 700 18px var(--journey-song); }
+  & small, & .guandu-watch-status { color: #d9d6c5; font: 13px var(--atlas-type); }
+  & small { margin-left: 10px; }
+  & .guandu-watch-status { margin-inline: 12px; border-top: 1px solid #cfbe914d; padding-block: 9px; }
+  & .guandu-watch-camps { width: 100%; height: 100%; min-height: 0; font-family: var(--journey-song); }
+}
+.app-shell[data-presentation-mode="collector"] .guandu-watch-field:not([data-map]) {
+  background:
+    linear-gradient(#d6bc9009 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(90deg, #d6bc9009 1px, transparent 1px) center / 32px 32px,
+    radial-gradient(ellipse at 50% 42%, #35291d, #151311 82%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guandu-watch-camps .guandu-march { stroke-dasharray: 1; animation: guandu-advance .84s ease-out both; }
+  .guandu-watch-camps .guandu-alarm { animation: guandu-alert .75s ease-out 2 alternate; }
+}
+@keyframes guandu-advance { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes guandu-alert { from { opacity: .35; } to { opacity: 1; } }

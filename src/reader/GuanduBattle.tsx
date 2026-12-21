@@ -6,9 +6,11 @@ import { useJourneyClock, type JourneyProps } from "./journeyShared";
 import BattleBar, { useBattleFrame } from "./BattleBar";
 import GuanduMap from "./GuanduMap";
 import { guanduColors, guanduFrame } from "./guanduMapData";
-import { commanders, guanduActs, guanduBriefing, guanduResult, guanduTitle, orderGuandu, revealGuandu,
-  type GuanduAnswers, type GuanduPick, type GuanduSource } from "./guandu";
+import { commanders, guanduActs, guanduBriefing, guanduResult, guanduTitle, hasUnseenGuanduHistory, orderGuandu, revealGuandu,
+  type GuanduAnswers, type GuanduPick } from "./guandu";
 import { guanduSources } from "./guanduSources";
+import Source from "./GuanduEvidence";
+import { CouncilBriefing, CouncilReview, YuanCounsel, type Concern } from "./GuanduCouncil";
 import { guanduWatch } from "./guanduWatch";
 import "./red-cliffs.css";
 import "./guandu.css";
@@ -23,14 +25,6 @@ type Visit = (index: number, side?: GuanduSide) => void;
 
 function Party({ side }: { side: GuanduSide }) {
   return <><i aria-hidden="true" style={{ background: guanduColors[side] }} />{commanders[side]}</>;
-}
-
-function Source({ id }: { id: GuanduSource }) {
-  const { excerpt, work, layer, url } = guanduSources[id];
-  return <figure>
-    <blockquote>「{excerpt}」</blockquote>
-    <figcaption><a href={url} target="_blank" rel="noreferrer">{work}</a> · {layer}</figcaption>
-  </figure>;
 }
 
 function Outcome({ index, answers }: { index: number; answers: GuanduAnswers }) {
@@ -142,6 +136,8 @@ function Recap({ answers, onVisit, onRestart, onBack, onReading, onReturn }:
 export default function GuanduBattle(props: Props) {
   const { cursor, layer, inspecting, project, panel, onTravel, onExit, onResume, onReturn, onReading } = props;
   const { index, side } = cursor;
+  const [concern, setConcern] = useState<Concern | null>(null);
+  const watchNotice = useRef<HTMLDialogElement>(null);
   const [answers, setAnswers] = useState<GuanduAnswers>({});
   const [playing, setPlaying] = useState(false);
   const [review, setReview] = useState(false);
@@ -165,6 +161,9 @@ export default function GuanduBattle(props: Props) {
   const reviewing = !watching && last && review && revealed;
   const titles = guanduActs.map((act, i) => watching ? act.title : guanduTitle(i, answers));
   const ready = Boolean(layer && panel);
+  const council = index === 3;
+  const councilSeat = council && side === "cao" && !revealed;
+  const warnBeforeWatch = hasUnseenGuanduHistory(answers);
 
   function scrollToBar() {
     if (bar.current && bar.current.getBoundingClientRect().top < 0) bar.current.scrollIntoView({ block: "start" });
@@ -192,6 +191,7 @@ export default function GuanduBattle(props: Props) {
     onTravel({ ...cursor, side: key });
   }
   function retry() {
+    if (council) setConcern(null);
     const remaining = { ...answers };
     delete remaining[index];
     setAnswers(remaining);
@@ -218,7 +218,7 @@ export default function GuanduBattle(props: Props) {
   useLayoutEffect(() => {
     if (!scrollAfterPick.current) return;
     scrollAfterPick.current = false;
-    feedback.current?.scrollIntoView({ block: "nearest" });
+    feedback.current?.scrollIntoView({ block: council ? "start" : "nearest" });
   });
 
   return <>
@@ -227,10 +227,19 @@ export default function GuanduBattle(props: Props) {
       modeAction={watching ? <button type="button" className="journey-primary" onClick={() => seek(null)}>
         <ArrowLeft />返回推演
       </button> : playing ? undefined : <button type="button" className="journey-primary" disabled={!ready}
-        title="从头按史实播放，保留推演进度" onClick={() => seek(0, true)}>
+        aria-haspopup={warnBeforeWatch ? "dialog" : undefined}
+        onClick={() => warnBeforeWatch ? watchNotice.current?.showModal() : seek(0, true)}>
         <Play />观战模式
       </button>}
       onPlay={pause} onResume={onResume} onExit={onExit} onReturn={onReturn} />
+    <dialog className="guandu-notice" ref={watchNotice} aria-labelledby="guandu-watch-warning" aria-describedby="guandu-watch-text">
+      <h3 id="guandu-watch-warning">观战会揭晓史实</h3>
+      <p id="guandu-watch-text">还有军令未下。观战将从第一幕播放，也会揭晓尚未完成的战况。返回推演时保留你的选择。</p>
+      <form method="dialog">
+        <button type="submit">继续推演</button>
+        <button type="button" onClick={() => { watchNotice.current?.close(); seek(0, true); }}>开始观战</button>
+      </form>
+    </dialog>
     {!watching && !revealed && <dialog className="guandu-notice" ref={props.readingNotice} aria-labelledby="guandu-warning">
       <h3 id="guandu-warning">官渡阅读包会揭晓战果</h3>
       <p>本幕还没有完成抉择。现在打开阅读包会退出推演。</p>
@@ -246,7 +255,7 @@ export default function GuanduBattle(props: Props) {
         onToggle={() => frame === lastShot ? seek(0, true) : setPlaying(!playing)} onPause={pause} onReturn={() => seek(null)} /> :
       reviewing ?
       <Recap answers={answers} onVisit={go} onReading={onReading} onReturn={onReturn}
-        onBack={() => setReview(false)} onRestart={() => { setAnswers({}); setStartWithSixth(false); go(0, "yuan"); }} /> :
+        onBack={() => setReview(false)} onRestart={() => { setAnswers({}); setConcern(null); setStartWithSixth(false); go(0, "yuan"); }} /> :
       offerFifth ? <article className="journey-story battle-story guandu-story" aria-live="polite">
         <header>
           <div className="journey-dateline"><span>建安五年 · 十月</span><span>第 6 幕 / 共 6 幕</span></div>
@@ -259,7 +268,7 @@ export default function GuanduBattle(props: Props) {
       <article className="journey-story battle-story guandu-story" key={index}>
         <header aria-live="polite">
           <div className="journey-dateline"><span>{view.time}</span><span>第 {index + 1} 幕 / 共 6 幕</span></div>
-          <h2>{view.title}<span>{view.place}</span></h2>
+          <h2>{view.title}<span>{council && revealed ? "两军对读" : view.place}</span></h2>
         </header>
         <div className="journey-turn">
           <button type="button" disabled={!index} onClick={() => go(index - 1)}><ArrowLeft />上一幕</button>
@@ -273,12 +282,15 @@ export default function GuanduBattle(props: Props) {
             <Party side={key} />{key === "liu" && <span>客席</span>}
           </button>)}
         </div>
-        <section className={fog ? "guandu-dispatch fogged" : "guandu-dispatch"} aria-live="polite">
-          <h3>{fog && <EyeOff aria-hidden="true" />}{view.heading}</h3>
-          <p>{view.brief}</p>
-          {fog && side !== "liu" && <small>两军各下一令。对方的选择将在本幕结束时揭晓。</small>}
-          {side === "liu" && index >= 4 && <small>这段行迹见于《先主传》，与官渡战况的确切先后未详。</small>}
-        </section>
+        {councilSeat ? <CouncilBriefing concern={concern} onConcern={setConcern} /> :
+          <section className={fog ? "guandu-dispatch fogged" : "guandu-dispatch"} aria-live="polite">
+            <h3>{fog && <EyeOff aria-hidden="true" />}{view.heading}</h3>
+            <p>{view.brief}</p>
+            {fog && side !== "liu" && <small>两军各下一令。对方的选择将在本幕结束时揭晓。</small>}
+            {side === "liu" && index >= 4 && <small>这段行迹见于《先主传》，与官渡战况的确切先后未详。</small>}
+            {council && side === "yuan" && !revealed && <YuanCounsel />}
+            {council && side === "liu" && <Source id="runan" />}
+          </section>}
         {!result && <section className="journey-question">
           {decision ? <>
             <h3>{decision.question}</h3>
@@ -302,6 +314,7 @@ export default function GuanduBattle(props: Props) {
         {result && <>
           <div className="guandu-debrief" ref={feedback} aria-live="polite">
             <Outcome index={index} answers={answers} />
+            {council && <CouncilReview concern={concern} pick={answers[index]?.cao} />}
             <p>{result.consequence}</p>
           </div>
           <button className="battle-next" type="button" onClick={next}>

@@ -66,3 +66,44 @@ test('the topic keeps both battles accessible while the separate reading links l
     }
   } finally { await server.close(); }
 });
+
+test('the Cao council shows reports first, then compares the two camps without inventing choices', async () => {
+  const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] },
+    server: { middlewareMode: true, ws: false, watch: null } });
+  try {
+    const { CouncilBriefing, CouncilReview } = await server.ssrLoadModule('/src/reader/GuanduCouncil.tsx');
+    const brief = renderToStaticMarkup(createElement(CouncilBriefing, { concern: null }));
+    assert.match(brief, /军报.*谋士进言.*未知情报/);
+    assert.equal((brief.match(/<summary>/g) ?? []).length, 5);
+    assert.match(brief, /阵线.*交锋.*营防.*箭雨.*军粮/);
+    assert.match(brief, /合战不利.*行者皆蒙楯.*军粮方尽/);
+    assert.doesNotMatch(brief, /太祖乃住|绍不从|沮授|许攸|裴松之/);
+    const review = (concern, pick) => renderToStaticMarkup(createElement(CouncilReview, { concern, pick }));
+    const combinations = [];
+    for (const concern of ['pursuit', 'food', 'opening']) {
+      for (const pick of [0, 1]) {
+        const html = review(concern, pick);
+        assert.match(html, /你的顾虑.*情境推想/);
+        assert.match(html, /双视角复盘.*曹营.*荀彧传.*袁营.*袁绍传.*裴松之案语/);
+        assert.doesNotMatch(html, /许攸|乌巢/);
+        combinations.push(html);
+      }
+      assert.doesNotMatch(review(concern, 'skip'), /你的顾虑/);
+    }
+    assert.equal(new Set(combinations).size, 6);
+    assert.doesNotMatch(review(null, 0), /你的顾虑/);
+  } finally { await server.close(); }
+});
+
+test('the Yuan council dates the earlier proposal separately and keeps the decision out of the briefing', async () => {
+  const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] },
+    server: { middlewareMode: true, ws: false, watch: null } });
+  try {
+    const { YuanCounsel, CouncilReview } = await server.ssrLoadModule('/src/reader/GuanduCouncil.tsx');
+    const brief = renderToStaticMarkup(createElement(YuanCounsel));
+    assert.match(brief, /南征前.*审配、郭图.*裴注引《献帝传》.*进逼前.*沮授.*北利在於缓搏.*进保阳武/);
+    assert.doesNotMatch(brief, /绍不从|吾要当先围取之|荀彧|贾诩/);
+    const review = renderToStaticMarkup(createElement(CouncilReview, { concern: null }));
+    assert.match(review, /没写他拒绝沮授的理由.*吾要当先围取之.*裴注引习凿齿《汉晋春秋》/);
+  } finally { await server.close(); }
+});

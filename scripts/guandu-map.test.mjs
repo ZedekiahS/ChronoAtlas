@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createServer } from "vite";
 import { guanduSides } from "../src/reader/liuBeiItinerary.ts";
 import { guanduColors, guanduFrame, guanduLabelBox, guanduPlaces, guanduRiverJoin, guanduSituation } from "../src/reader/guanduMapData.ts";
 import { factionColors, factionDisplayName } from "../src/reader/factions.ts";
@@ -59,6 +62,39 @@ test("the night map keeps each commander's reports private until both orders are
   }
 });
 
+test("spectator shots 13–18 move to the camp board and add only the actions in each dispatch", async () => {
+  const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] },
+    server: { middlewareMode: true, ws: false, watch: null } });
+  try {
+    const { WatchCamps } = await server.ssrLoadModule("/src/reader/GuanduMap.tsx");
+    const frames = [4, 5].flatMap(index => [0, 1, 2].map(step => {
+      const { sketch } = watch(index, step);
+      const html = renderToStaticMarkup(createElement(WatchCamps, { sketch }));
+      assert.match(html, /近营示意.*不按比例/);
+      assert.match(html, /查看郡图/);
+      assert.match(html, /乌巢粮营.*袁军大营.*曹军大营/);
+      return html;
+    }));
+    assert.deepEqual(frames.map(html => Array.from(html.matchAll(/data-action="([^"]+)"/g), match => match[1])), [
+      ["接应粮车"], ["许攸来投"], ["轻兵夜行"], ["猛攻粮营"],
+      ["猛攻粮营", "轻骑救粮", "重兵攻营"], ["猛攻粮营", "轻骑救粮", "重兵攻营"],
+    ]);
+    assert.doesNotMatch(frames.slice(0, 5).join(""), /失守|破营/);
+    assert.match(frames[5], /曹军破营.*曹营未下/);
+  } finally { await server.close(); }
+});
+
+test("the confrontation gets one joint banner at Guandu and no invented camp coordinates", () => {
+  for (let i = 3; i < 6; i++) for (const side of guanduSides) {
+    const fronts = scene(i, side).marks.filter(m => m.front);
+    assert.deepEqual(fronts.map(m => m.at), ["guandu"]);
+    const box = guanduLabelBox(fronts[0]);
+    assert.ok(box.width >= 110 && box.height >= 30);
+    assert.equal(box.dx, 0);
+    assert.ok(box.dy + box.height / 2 < 0);
+  }
+});
+
 test("the Han river passes through Yanjin with Liyang north and Baima south of the channel", () => {
   const { lines } = mapRivers.find(r => r.id === "huang");
   assert.ok(lines.some(line => line.at(-1).every((v, i) => v === guanduRiverJoin[0][i])));
@@ -101,15 +137,15 @@ test("the six Guandu views fit map navigation and projected labels remain distin
       const boxes = [];
       for (const mark of scene(index, "liu", true).marks) {
         const [a, b] = guanduPlaces[mark.at];
-        const { width: labelWidth, dx, dy } = guanduLabelBox(mark);
+        const { width: labelWidth, height, dx, dy } = guanduLabelBox(mark);
         const x = (a - lon) * 100 / 47 * scale + dx;
         const y = (lat - b) * 80 / 39 * scale + dy;
-        assert.ok(Math.abs(x) + labelWidth / 2 < w / 2 && Math.abs(y) + 12 < h / 2, mark.label);
+        assert.ok(Math.abs(x) + labelWidth / 2 < w / 2 && Math.abs(y) + height / 2 < h / 2, mark.label);
         if (index >= 4) assert.ok(x + labelWidth / 2 < w / 2 - Math.min(.43 * w, 188) - 7, mark.label);
         for (const box of boxes) {
-          assert.ok(Math.abs(box.x - x) > (box.width + labelWidth) / 2 || Math.abs(box.y - y) > 24, mark.label);
+          assert.ok(Math.abs(box.x - x) > (box.width + labelWidth) / 2 || Math.abs(box.y - y) > (box.height + height) / 2, mark.label);
         }
-        boxes.push({ x, y, width: labelWidth });
+        boxes.push({ x, y, width: labelWidth, height });
       }
     }
   }

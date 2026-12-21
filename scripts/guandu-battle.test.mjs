@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { guanduSides } from "../src/reader/liuBeiItinerary.ts";
-import { guanduActs, guanduBriefing, guanduResult, guanduTitle, orderGuandu, revealGuandu } from "../src/reader/guandu.ts";
+import { guanduActs, guanduBriefing, guanduResult, guanduTitle, hasUnseenGuanduHistory, orderGuandu, revealGuandu } from "../src/reader/guandu.ts";
 import { guanduSources } from "../src/reader/guanduSources.ts";
 
 import { guanduWatch } from "../src/reader/guanduWatch.ts";
@@ -183,4 +183,44 @@ test("all orders have independent evidence, with source text and commentary kept
   assert.match(guanduSources.riders.excerpt, /贼骑稍近.*请分兵拒之/);
   assert.match(guanduSources.attack.excerpt, /攻其本营/);
   assert.match(guanduSources.rescue.excerpt, /救之/);
+});
+
+test("the main Baima excerpt describes the turn east, separately from Xun You's forecast", () => {
+  const resolved = guanduResult(1, revealGuandu(1, {}));
+  assert.equal(resolved.quote, "turn");
+  assert.match(guanduSources[resolved.quote].excerpt, /绍闻兵渡.*即分兵西应之.*趣白马/);
+  assert.ok(resolved.evidence.includes("baima"));
+  assert.match(guanduSources.baima.excerpt, /绍必西应之/);
+});
+
+test("the watch warning covers unvisited acts and partially sealed orders, including a replay", () => {
+  let answers = {};
+  assert.ok(hasUnseenGuanduHistory(answers));
+  for (const i of [5, 3, 0, 1, 2]) answers = revealGuandu(i, answers);
+  assert.ok(hasUnseenGuanduHistory(answers));
+  answers = orderGuandu(4, "cao", 0, answers);
+  assert.ok(hasUnseenGuanduHistory(answers));
+  assert.equal(hasUnseenGuanduHistory(orderGuandu(4, "yuan", 0, answers)), false);
+  assert.equal(hasUnseenGuanduHistory(revealGuandu(4, answers)), false);
+  assert.ok(hasUnseenGuanduHistory(answers));
+});
+
+test("the council separates the commanders' information from the historian's disputed troop count", () => {
+  const act = guanduActs[3];
+  for (const view of Object.values(act.views)) assert.doesNotMatch(view.brief, /不足万|不满万|一月|许攸|乌巢/);
+  assert.doesNotMatch(act.views.cao.brief, /沮授|贾诩.*同/);
+  assert.doesNotMatch(act.views.yuan.brief, /荀彧|贾诩/);
+  assert.equal(guanduSources.size.layer, "正文");
+  assert.equal(guanduSources.sizeNote.layer, "裴松之案语");
+  assert.match(guanduSources.sizeNote.excerpt, /未应如此之少/);
+  assert.match(guanduSources.jia.work, /贾诩传/);
+  assert.match(guanduSources.stand.excerpt, /先退者势屈/);
+  assert.match(guanduSources.wait.excerpt, /北利在於缓搏/);
+  assert.match(guanduSources.advance.excerpt, /绍不从.*逼官渡/);
+  for (const cao of [0, 1, "skip"]) {
+    const result = guanduResult(3, { 3: { cao } });
+    assert.equal(result.quote, "stayed");
+    assert.equal(result.fact, act.fact);
+    assert.equal(guanduResult(4, { 3: { cao } }), null);
+  }
 });

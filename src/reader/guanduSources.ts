@@ -1,6 +1,6 @@
 // Excerpts follow the library transcription. The public reading links use
 // one-based juan numbers, while the Guoxue123 transcription starts at 000.
-const volumes = { 武帝纪: 1, 袁绍传: 6, 荀彧传: 10, 荀攸传: 10, 张郃传: 17, 先主传: 32, 关羽传: 36 };
+const volumes = { 武帝纪: 1, 袁绍传: 6, 荀彧传: 10, 荀攸传: 10, 贾诩传: 10, 张郃传: 17, 先主传: 32, 关羽传: 36 };
 
 function cite(title: keyof typeof volumes, passage: number, excerpt: string, layer = "正文") {
   const volume = volumes[title];
@@ -27,9 +27,23 @@ export const guanduSources = {
   west: cite("武帝纪", 6, "遂解白马围，徙其民，循河而西。"),
   cross: cite("袁绍传", 11, "今宜留屯延津，分兵官渡，若其克获，还迎不晚，设其有难，众弗可还。", "裴注引《献帝传》"),
   wenchou: cite("袁绍传", 11, "绍渡河，壁延津南，使刘备、文丑挑战。太祖击破之，斩丑"),
-  wait: cite("袁绍传", 11, "南利在於急战，北利在於缓搏。宜徐持久，旷以日月。"),
+  earlyAttack: cite("袁绍传", 10, "今以明公之神武，跨河朔之强众，以伐曹氏。譬若覆手，今不时取，后难图也。", "裴注引《献帝传》"),
+  yangwu: cite("武帝纪", 6, "公还军官渡。绍进保阳武。"),
+  wait: cite("袁绍传", 11, "北兵数众而果劲不及南，南谷虚少而货财不及北；南利在於急战，北利在於缓搏。宜徐持久，旷以日月。"),
+  advance: cite("袁绍传", 11, "绍不从。连营稍前，逼官渡，合战，太祖军不利，复壁。"),
+  surround: cite("武帝纪", 6, "吾要当先围取之。", "裴注引习凿齿《汉晋春秋》"),
+  line: cite("武帝纪", 6, "八月，绍连营稍前，依沙塠为屯，东西数十里。"),
+  setback: cite("武帝纪", 6, "公亦分营与相当，合战不利。"),
+  size: cite("武帝纪", 6, "时公兵不满万，伤者十二三。"),
+  sizeNote: cite("武帝纪", 6, "但一破黄巾，受降卒三十馀万，馀所吞并，不可悉纪；虽征战损伤，未应如此之少也。", "裴松之案语"),
+  siege: cite("武帝纪", 7, "绍复进临官渡，起土山地道。公亦於内作之，以相应。"),
+  arrows: cite("武帝纪", 7, "绍射营中，矢如雨下，行者皆蒙楯，众大惧。"),
+  shortage: cite("武帝纪", 7, "时公粮少，与荀彧书，议欲还许。"),
   withdraw: cite("荀彧传", 3, "太祖军粮方尽，书与彧，议欲还许以引绍。"),
+  stand: cite("荀彧传", 3, "是时刘、项莫肯先退，先退者势屈也。"),
   xun: cite("荀彧传", 3, "情见势竭，必将有变，此用奇之时，不可失也。"),
+  stayed: cite("荀彧传", 3, "太祖乃住。"),
+  jia: cite("贾诩传", 9, "公明胜绍，勇胜绍，用人胜绍，决机胜绍，有此四胜而半年不定者，但顾万全故也。必决其机，须臾可定也。"),
   runan: cite("先主传", 2, "汝南黄巾刘辟等叛曹公应绍。绍遣先主将兵与辟等略许下。"),
   liureturn: cite("先主传", 2, "曹公遣曹仁将兵击先主，先主还绍军，阴欲离绍，乃说绍南连荆州牧刘表。"),
   liunan: cite("先主传", 2, "绍遣先主将本兵复至汝南，与贼龚都等合，众数千人。"),

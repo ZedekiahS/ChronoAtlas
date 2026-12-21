@@ -43,11 +43,14 @@ export type GuanduMark = {
   at: Place; label: string; dock: "top" | "bottom" | "left" | "right";
   side?: GuanduSide; town?: boolean; front?: boolean;
 };
-export function guanduLabelBox({ label, dock }: GuanduMark) {
+export function guanduLabelBox({ label, dock, front }: GuanduMark) {
+  // Both banners share one nameplate above the approximate point. Their
+  // screen positions must never turn into separate geographic locations.
+  if (front) return { width: 116, height: 32, dx: 0, dy: -25 };
   const width = label.length * 13 + 14;
   const dx = dock === "left" ? -14 - width / 2 : dock === "right" ? 14 + width / 2 : 0;
   const dy = dock === "top" ? -25 : dock === "bottom" ? 25 : 0;
-  return { width, dx, dy };
+  return { width, height: 24, dx, dy };
 }
 export type GuanduMove = {
   side: GuanduSide; from: Place; to: Place; bend: number; letter?: boolean;
@@ -104,7 +107,7 @@ export function guanduSituation(cursor: GuanduCursor, revealed: boolean, watchSt
     }
   } else if (index === 3) {
     marks.push(
-      { at: "guandu", label: "官渡相持", dock: "right", front: true },
+      { at: "guandu", label: "官渡相持", dock: "top", front: true },
       { at: "xu", label: "许", side: "cao", dock: "left", town: true },
     );
     moves.push({ side: "cao", from: "guandu", to: "xu", bend: .4, letter: true });
@@ -113,7 +116,7 @@ export function guanduSituation(cursor: GuanduCursor, revealed: boolean, watchSt
       moves.push({ side: "liu", from: "guandu", to: "runan", bend: -1.25 });
     }
   } else {
-    marks.push({ at: "guandu", label: "官渡前线", dock: "right", front: true });
+    marks.push({ at: "guandu", label: "官渡前线", dock: "top", front: true });
     if (cursor.side === "liu") {
       marks.push({ at: "xu", label: "许", side: "cao", dock: "right", town: true },
         { at: "runan", label: "汝南一带", side: "liu", dock: "left" });
