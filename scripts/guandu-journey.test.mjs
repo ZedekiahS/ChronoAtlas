@@ -75,7 +75,15 @@ test('the Cao council shows reports first, then compares the two camps without i
     const brief = renderToStaticMarkup(createElement(CouncilBriefing, { concern: null }));
     assert.match(brief, /军报.*谋士进言.*未知情报/);
     assert.equal((brief.match(/<summary>/g) ?? []).length, 5);
-    assert.match(brief, /阵线.*交锋.*营防.*箭雨.*军粮/);
+    const headlines = [...brief.matchAll(/<summary>(.*?)<\/summary>/g)].map(m => m[1].replace(/<[^>]*>/g, ''));
+    assert.deepEqual(headlines.map(s => s.slice(0, 2)), ['阵线', '营防', '反击', '后方', '军粮']);
+    assert.match(headlines[0], /袁军连营.*曹军交锋不利/);
+    assert.match(headlines[1], /土山.*箭如雨下.*举盾/);
+    assert.match(headlines[2], /发石车.*高橹/);
+    assert.match(headlines[3], /汝南刘辟.*刘备.*许县/);
+    assert.match(headlines[4], /余量不明/);
+    assert.doesNotMatch(headlines.join(''), /史书未详|先后未详|听荀彧/);
+    assert.match(brief, /击绍楼，皆破.*致书荀彧的先后未详.*略许下.*史书未详/);
     assert.match(brief, /合战不利.*行者皆蒙楯.*军粮方尽/);
     assert.doesNotMatch(brief, /太祖乃住|绍不从|沮授|许攸|裴松之/);
     const review = (concern, pick) => renderToStaticMarkup(createElement(CouncilReview, { concern, pick }));
@@ -85,6 +93,8 @@ test('the Cao council shows reports first, then compares the two camps without i
         const html = review(concern, pick);
         assert.match(html, /你的顾虑.*情境推想/);
         assert.match(html, /双视角复盘.*曹营.*荀彧传.*袁营.*袁绍传.*裴松之案语/);
+        assert.match(html, /荀彧和沮授都说等.*等一个战机.*等粮财优势显现/);
+        assert.doesNotMatch(html, /继续承受.*箭/);
         assert.doesNotMatch(html, /许攸|乌巢/);
         combinations.push(html);
       }
@@ -102,8 +112,49 @@ test('the Yuan council dates the earlier proposal separately and keeps the decis
     const { YuanCounsel, CouncilReview } = await server.ssrLoadModule('/src/reader/GuanduCouncil.tsx');
     const brief = renderToStaticMarkup(createElement(YuanCounsel));
     assert.match(brief, /南征前.*审配、郭图.*裴注引《献帝传》.*进逼前.*沮授.*北利在於缓搏.*进保阳武/);
+    assert.match(brief, /本幕在曹营下令/);
     assert.doesNotMatch(brief, /绍不从|吾要当先围取之|荀彧|贾诩/);
     const review = renderToStaticMarkup(createElement(CouncilReview, { concern: null }));
     assert.match(review, /没写他拒绝沮授的理由.*吾要当先围取之.*裴注引习凿齿《汉晋春秋》/);
+  } finally { await server.close(); }
+});
+
+test('sealed counsel never mounts enemy dispatches or retrospective quotations, even inside details', async () => {
+  const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] },
+    server: { middlewareMode: true, ws: false, watch: null } });
+  try {
+    const { FieldCounsel, XuYouReview, ZhangHeReview } = await server.ssrLoadModule('/src/reader/GuanduPerspectives.tsx');
+    const field = (index, side, inquiry = null) =>
+      renderToStaticMarkup(createElement(FieldCounsel, { index, side, inquiry }));
+    for (const i of [4, 5]) {
+      assert.equal(field(i, 'liu', 'camp'), '');
+      for (const side of ['cao', 'yuan']) {
+        assert.doesNotMatch(field(i, side), /绍复不从|轻骑救|大破琼|贼在背后|绍众大溃|图惭|郃惧|无所归|谮郃/);
+      }
+    }
+    assert.match(field(4, 'yuan'), /沮授.*蒋奇/);
+    assert.doesNotMatch(field(4, 'yuan', 'time'), /许攸|出兵时机|贾诩|乌巢/);
+    assert.match(field(4, 'cao'), /将骄卒惰.*左右疑之.*荀攸、贾诩劝公/);
+    assert.match(field(5, 'yuan'), /张郃.*曹公营固.*郭图.*势必还/);
+    assert.doesNotMatch(field(5, 'yuan'), /曹洪|亲率/);
+    assert.match(field(5, 'cao'), /贼骑稍近，请分兵拒之/);
+    assert.doesNotMatch(field(5, 'cao'), /张郃|郭图|投曹/);
+    const review = (inquiry, pick) => renderToStaticMarkup(createElement(XuYouReview, { inquiry, pick }));
+    const feedback = new Set();
+    for (const inquiry of ['trust', 'time', 'camp']) {
+      const before = field(4, 'cao', inquiry);
+      assert.match(before, /aria-pressed="true"/);
+      assert.doesNotMatch(before, /蒋奇|贪财|妻儿|许攸家|孔融|攸怒|攸必为变|公乃留|天明/);
+      for (const pick of [0, 1]) feedback.add(review(inquiry, pick));
+      assert.doesNotMatch(review(inquiry, 'skip'), /你在意的是/);
+    }
+    assert.equal(feedback.size, 6);
+    const xu = review(null, 0);
+    assert.doesNotMatch(xu, /你在意的是|潜在动机|郭图|张郃/);
+    assert.match(xu, /史料异说.*收其妻子.*贪财.*未说他因此投曹.*攸怒/);
+    assert.match(xu, /孔融谓彧.*若攸家犯其法.*曹操当时是否听过.*未详/);
+    const zhang = renderToStaticMarkup(createElement(ZhangHeReview));
+    assert.match(zhang, /势必还.*彼固无所归.*史料异说.*先降.*遂来降。绍众大溃.*先溃.*图惭.*裴松之案语/);
+    assert.match(zhang, /情境推想.*换位看败责.*张郃.*郭图.*袁绍.*留下申辩.*无法断定郭图献策时/);
   } finally { await server.close(); }
 });

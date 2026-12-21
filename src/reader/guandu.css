@@ -153,6 +153,15 @@
 }
 .guandu-story .council-sheet summary b { color: var(--journey-seal); font-family: var(--journey-song); }
 .guandu-story .council-sheet summary span { color: var(--journey-body); font-weight: 400; }
+.guandu-story .council-sheet summary strong {
+  display: block;
+  margin-bottom: 2px;
+  font: 600 15px/1.55 var(--journey-song);
+  color: var(--journey-ink);
+}
+.guandu-story .council-sheet summary:hover { background: var(--journey-hover); }
+.guandu-story .council-sheet details p { color: var(--journey-dim); margin: 3px 0 8px; }
+.guandu-story .council-sheet details[open] summary b { text-decoration: underline; text-underline-offset: 4px; }
 .council-sheet summary svg { margin-top: 4px; }
 .guandu-story .council-sheet button {
   width: 100%;
@@ -178,3 +187,32 @@
 .guandu-story .council-review h4 { color: var(--journey-ink); margin-bottom: 4px; }
 .council-concern { background: var(--journey-seat); padding: 9px 13px; }
 .council-concern small { color: var(--journey-seal); }
+.guandu-inquiry [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 4px;
+}
+.guandu-story .guandu-inquiry button {
+  min-height: 40px;
+  padding-inline: 2px;
+  border-color: var(--journey-border);
+  gap: 2px;
+  font-size: 14px;
+}
+.guandu-story .guandu-inquiry [aria-pressed="true"] {
+  background: var(--journey-ink);
+  color: var(--journey-play-text);
+}
+.guandu-story .guandu-inquiry button[aria-pressed="true"]:hover { background: var(--journey-play-hover); }
+.guandu-story .guandu-inquiry button:focus-visible { outline: 2px solid var(--journey-seal); outline-offset: 1px; }
+.guandu-inquiry button svg { width: 14px; height: 14px; }
+.guandu-story .guandu-inquiry p {
+  margin-top: 6px;
+  padding: 8px 12px;
+  font-size: 15px;
+  background: var(--journey-seat);
+  border-inline-start: 2px solid var(--journey-seal);
+}
+.guandu-story .council-review h3 + .council-sheet { padding-top: 0; }
+.guandu-story .council-review details + h3 { margin-top: 6px; }

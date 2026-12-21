@@ -26,15 +26,15 @@ export type GuanduAnswers = Partial<Record<number, Partial<Record<Commander, Gua
 const wuchao: Scene = {
   title: "乌巢告急", time: "建安五年 · 十月天明",
   views: {
-    yuan: { place: "袁军大营", brief: "淳于琼的粮营遭到急攻。张郃催你赶快去救，郭图却指向对面的曹营。曹营还留了多少守军？粮营能撑到你攻下曹营吗？" },
-    cao: { place: "乌巢一线", brief: "淳于琼已退入营中，营门还没攻破。身后传来马蹄声，袁军的援骑越来越近。左右请你分兵去挡。你看得见这队骑兵，却不知道后面还有多少人。" },
+    yuan: { place: "袁军大营", brief: "淳于琼的粮营遭到急攻。你不知道曹营留下多少守军，也不知道淳于琼还能撑多久。" },
+    cao: { place: "乌巢一线", brief: "淳于琼已退入营中，营门还没攻破。身后传来马蹄声。你看得见这队骑兵，却不知道后面还有多少人。" },
     liu: { place: "再赴汝南", brief: "袁绍准你带自己的旧部再去汝南。这一次，你与龚都等人合兵，已有数千人。身后是袁绍的军令，手里却有了一支能独自行动的队伍。" },
   },
   decisions: [{
     actor: "yuan", question: "粮营告急，主力往哪里调？",
     options: [
-      { label: "听张郃，主力急救乌巢", reasoning: "你把粮道放在第一位。张郃担心曹营坚固，攻不下来，救兵再回头就来不及了。可把主力调走，也就错过了进攻曹营的机会。" },
-      { label: "听郭图，主力攻曹营，迫使敌军回援", reasoning: "你赌的是两边谁先破营。若能拿下曹营，来袭的曹军就无处可归。代价是淳于琼得靠少量援军多撑一阵。" },
+      { label: "主力急救乌巢，保住军粮", reasoning: "你把粮道放在第一位。张郃担心曹营坚固，攻不下来，救兵再回头就来不及了。可把主力调走，也就错过了进攻曹营的机会。" },
+      { label: "主力攻曹营，迫使敌军回援", reasoning: "你赌的是围攻曹营的消息能让敌兵回头。若对方坚持攻粮营，淳于琼就得靠少量援军多撑一阵。" },
     ],
   }, {
     actor: "cao", question: "援骑逼近，要从攻营的人里分兵吗？",
@@ -48,26 +48,27 @@ const wuchao: Scene = {
     ["袁军主攻曹营，粮营方向压力较小。曹军仍分兵设防，可能把抢先破营的机会让给对手。", "两军各押一座营。曹军要赶在援骑到达前破门，袁军要赶在粮营失守前拿下曹营。"],
   ],
   fact: "袁绍派轻骑救淳于琼，重兵攻曹营。曹操没有分兵阻援，曹军继续猛攻。曹营未下，乌巢被攻破。",
-  consequence: "袁绍与袁谭渡河北还。张郃等人归曹，袁军溃散。这两件事谁先谁后，两传记法不同。",
-  quote: "split", evidence: ["riders", "liunan", "wuchao", "rescue", "attack", "motive", "escape", "collapse"],
+  consequence: "袁绍与袁谭渡河北还。张郃、高览转入曹营，河北之争还将继续。",
+  quote: "split", evidence: ["blockRiders", "riders", "liunan", "wuchao", "rescue", "attack", "counter", "motive",
+    "slander", "defect", "defectYuan", "escape", "collapse"],
   note: "《武帝纪》把张郃等人归降写在袁军大溃之前。《张郃传》先写军溃，再写张郃怕郭图进谗而投曹。裴松之指出了两说的出入。",
 };
 
 const night: Scene = {
   title: "许攸来投", time: "建安五年 · 十月",
   views: {
-    cao: { place: "曹军大营", brief: "袁绍的谋士许攸来投，说淳于琼领兵接粮，守备松懈。帐下有人疑心，荀攸、贾诩却劝你出击。粮车会走，这个机会能等到明天吗？" },
-    yuan: { place: "袁军大营", brief: "你已派淳于琼等人接粮。沮授建议再派蒋奇另领一军，在外围截击来劫粮的曹军。官渡两营相逼，你愿意从前线再抽走一支兵吗？" },
+    cao: { place: "曹军大营", brief: "袁绍的谋士许攸来投，带来一条粮道上的消息。你手中粮少，派兵去查要花时间，亲自出营又要把后背交给守军。" },
+    yuan: { place: "袁军大营", brief: "你已派淳于琼等人接粮。两军在官渡对峙，另派援兵护粮，就要从前线抽走一支兵。" },
     liu: { place: "回到袁营", brief: "曹仁领军来攻，你从汝南回到袁绍军中。你私下已有离意，向袁绍提议南联荆州的刘表。这次，你需要袁绍点头，才能带旧部再度南下。" },
   },
   decisions: [{
     actor: "yuan", question: "粮车有兵接应，还要另设一道外围防线吗？",
     options: [
-      { label: "听沮授，另派蒋奇在外围护粮", reasoning: "多一支兵在外围，就有机会提前发现来敌。代价是前线少了一支可以随时调用的队伍。" },
+      { label: "另派蒋奇，在外围护粮", reasoning: "多一支兵在外围，就有机会提前发现来敌。代价是前线少了一支可以随时调用的队伍。" },
       { label: "由淳于琼等接粮，暂不另派兵", reasoning: "你保留了前线兵力。若有敌兵绕过官渡，接粮的队伍就得一边看护粮车，一边应敌。" },
     ],
   }, {
-    actor: "cao", question: "只凭新降之人的消息，今夜出不出兵？",
+    actor: "cao", question: "许攸的军情，值得你今夜离营吗？",
     options: [
       { label: "留下守军，亲率轻兵夜袭", reasoning: "你押的是来得及。运粮兵正在宿营，一旦起行，许攸说的位置就未必有用了。可你亲自出马，也把自己的大营交到了别人手里。" },
       { label: "留守本营，先查清虚实", reasoning: "你和帐下起疑的人有同样的顾虑。若消息有误，半夜带精兵离营，谁来挡袁绍？可等斥候回来，粮车也许已经入营。" },
@@ -79,7 +80,8 @@ const night: Scene = {
   ],
   fact: "袁绍没有派蒋奇另设支军。曹操听从荀攸、贾诩的劝说，留曹洪守营，亲率步骑五千夜行，天明赶到。",
   consequence: "曹军赶到时，淳于琼先出阵，随后退入营中。袁绍如今要决定主力往哪里去。",
-  quote: "raid", evidence: ["screen", "liureturn", "arrival", "doubt", "report", "depot", "wuchao"],
+  quote: "raid", evidence: ["screenPlan", "screen", "liureturn", "arrival", "doubt", "dissent", "report", "depot", "wuchao",
+    "xuMoney", "xuHouse", "xuAdvice", "xuTalk", "xuForecast"],
   note: "两军议事的先后时刻未详。《武帝纪》记夜行的是曹军，许攸来投的时辰未详。粮营在袁营以北四十里，起算点是袁营。《张郃传》点明乌巢。",
 };
 
@@ -144,19 +146,19 @@ export const guanduActs: Scene[] = [
     title: "官渡相持", time: "建安五年 · 秋",
     views: {
       cao: { place: "曹营军议", brief: "你写信给荀彧，打算退回许县，引袁军追来。现在，他的回信到了。" },
-      yuan: { place: "袁营议策", brief: "回到进逼官渡之前。曹操退回官渡，你已进驻阳武。眼下兵多，日后粮足，哪一项更值得倚仗？" },
+      yuan: { place: "袁营议策", brief: "回到进逼官渡之前。曹操退回官渡，袁绍进驻阳武。袁营里，兵多和粮足给了谋士们两种不同的打算。" },
       liu: { place: "汝南一线", brief: "汝南的刘辟等人起兵响应袁绍。你奉命与他们一道袭扰许县周边。北面两军相持，曹操能抽出多少兵来对付你？" },
     },
     decisions: [{
       actor: "cao", question: "粮食快尽了，要不要退回许县？",
       options: [
         { label: "退回许县，引袁军追来", reasoning: "你想把交战地点引到许县。难处在拔营的一刻。若各营撤得有快有慢，袁军就有机会逐个追击。" },
-        { label: "听荀彧，守住官渡", reasoning: "你保住了已经筑好的营垒，仍有机会等到袁军露出破绽。可营中每天都要用粮，时间也在帮对手。" },
+        { label: "守住官渡，等待战机", reasoning: "你保住了已经筑好的营垒，仍有机会等到袁军露出破绽。可营中每天都要用粮，时间也在帮对手。" },
       ],
     }],
     fact: "袁绍没有采纳沮授缓战的建议，进逼官渡。相持日久，曹操采纳荀彧的意见，留在官渡。",
     consequence: "两军都盯着营垒，营外的粮道却越来越要紧。袁绍又派淳于琼等人接应运粮部队。",
-    quote: "stayed", evidence: ["line", "setback", "siege", "arrows", "shortage", "withdraw", "stand", "xun", "jia",
+    quote: "stayed", evidence: ["line", "setback", "siege", "arrows", "stoneCart", "shortage", "withdraw", "stand", "xun", "jia",
       "earlyAttack", "yangwu", "wait", "advance", "surround", "runan", "size", "sizeNote", "depot"],
     note: "军报据史书转述。荀彧、贾诩的意见分见本传，先后未详。曹军兵数见《武帝纪》，裴松之质疑其偏少，不据此推算兵力比。",
   },

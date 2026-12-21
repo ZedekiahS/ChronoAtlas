@@ -207,6 +207,15 @@ test("the watch warning covers unvisited acts and partially sealed orders, inclu
 
 test("the council separates the commanders' information from the historian's disputed troop count", () => {
   const act = guanduActs[3];
+  assert.doesNotMatch(act.views.yuan.brief, /[？?]/);
+  for (const scene of guanduActs.slice(3)) for (const { options } of scene.decisions) {
+    for (const { label } of options) assert.doesNotMatch(label, /听荀彧|听郭图|听张郃|听沮授/);
+  }
+  assert.equal(guanduSources.stoneCart.layer, "正文");
+  assert.equal(guanduSources.xuAdvice.layer, "裴注引习凿齿《汉晋春秋》");
+  assert.equal(guanduSources.xuForecast.work, "《三国志·荀彧传》");
+  assert.equal(guanduSources.dissent.work, "《三国志·荀攸传》");
+  assert.equal(guanduSources.collapse.layer, "裴松之案语");
   for (const view of Object.values(act.views)) assert.doesNotMatch(view.brief, /不足万|不满万|一月|许攸|乌巢/);
   assert.doesNotMatch(act.views.cao.brief, /沮授|贾诩.*同/);
   assert.doesNotMatch(act.views.yuan.brief, /荀彧|贾诩/);
