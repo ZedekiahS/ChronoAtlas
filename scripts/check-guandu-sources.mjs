@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { guanduSources } from "../src/reader/guanduSources.ts";
+import { chaisangSources } from "../src/reader/chaisangSources.ts";
 
 // In this transcription Pei's notes use 【】, may nest, and can start
 // in a preceding passage. Keep the outermost heading for the attribution.
@@ -14,10 +15,12 @@ function layerBefore(text) {
   }
   if (!depth) return "正文";
   const heading = text.slice(start);
-  if (heading.startsWith("臣松之案") || heading.startsWith("臣松之以为")) return "裴松之案语";
   // 卷六 places 世语、孙盛评 and 献帝传 in one pair of brackets.
   if (heading.includes("。献帝传曰：")) return "裴注引《献帝传》";
-  const book = heading.split("曰", 1)[0];
+  // Pei often adds his own verdict after a quoted work, inside the same brackets.
+  if (/臣松之(案|以为)/.test(heading)) return "裴松之案语";
+  // 江表传载曹公与权书曰 names a document quoted from that same work.
+  const book = heading.split("曰", 1)[0].replace(/载.*$/, "");
   if (book === "习凿齿汉晋春秋") return "裴注引习凿齿《汉晋春秋》";
   return "裴注引《" + book + "》";
 }
@@ -27,20 +30,26 @@ const db = new DatabaseSync(path.resolve(import.meta.dirname, "..", dbPath), { r
 try {
   const passages = db.prepare("SELECT id, text FROM source_passages WHERE source_id = ? ORDER BY sequence");
   const volumes = new Map();
-  for (const [key, { passageId, excerpt, layer, url }] of Object.entries(guanduSources)) {
-    const juan = Number(url.match(/卷(\d+)$/)?.[1]);
-    const sourceId = "sanguozhi-guoxue123-" + String(juan - 1).padStart(3, "0");
-    if (!volumes.has(sourceId)) volumes.set(sourceId, passages.all(sourceId));
-    const rows = volumes.get(sourceId);
-    const index = rows.findIndex(row => row.id === passageId);
-    assert.ok(index >= 0, key + ": missing passage in volume " + juan);
-    const at = rows[index].text.indexOf(excerpt);
-    assert.ok(at >= 0 && excerpt.trim(), key + ": missing excerpt in " + passageId);
-    assert.doesNotMatch(excerpt, /[【】]/, key + ": crosses a note boundary");
-    const before = rows.slice(0, index).map(row => row.text).join("") + rows[index].text.slice(0, at);
-    assert.equal(layerBefore(before), layer, key + ": check attribution");
+  for (const [battle, sources] of [["Guandu", guanduSources], ["Chaisang", chaisangSources]]) {
+    const used = new Set();
+    for (const [key, { passageId, excerpt, layer, url }] of Object.entries(sources)) {
+      const sourceId = passageId.split(":")[2];
+      used.add(sourceId);
+      // The transcriptions number 三国志 from 000, and place 通鉴 juan 65 in file 066.
+      const offset = sourceId.startsWith("sanguozhi") ? 1 : -1;
+      assert.equal(Number(url.match(/卷(\d+)$/)?.[1]), Number(sourceId.slice(-3)) + offset, key + ": link and passage disagree");
+      if (!volumes.has(sourceId)) volumes.set(sourceId, passages.all(sourceId));
+      const rows = volumes.get(sourceId);
+      const index = rows.findIndex(row => row.id === passageId);
+      assert.ok(index >= 0, key + ": missing passage in " + sourceId);
+      const at = rows[index].text.indexOf(excerpt);
+      assert.ok(at >= 0 && excerpt.trim(), key + ": missing excerpt in " + passageId);
+      assert.doesNotMatch(excerpt, /[【】]/, key + ": crosses a note boundary");
+      const before = rows.slice(0, index).map(row => row.text).join("") + rows[index].text.slice(0, at);
+      assert.equal(layerBefore(before), layer, key + ": check attribution");
+    }
+    console.log(`${battle}: verified ${Object.keys(sources).length} excerpts and attributions in ${used.size} volumes.`);
   }
-  console.log(`Guandu: verified ${Object.keys(guanduSources).length} excerpts and attributions in ${volumes.size} volumes.`);
 } finally {
   db.close();
 }

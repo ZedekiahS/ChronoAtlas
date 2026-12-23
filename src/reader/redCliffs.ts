@@ -125,6 +125,8 @@ export const places = {
   jiangling: point("cao", 13), xiakou: point("liu", 36), chaisang: point("sun", 3),
   fankou: point("liu", 37), gongan: point("liu", 40), reach: [113.65, 29.88],
   nanjun: [112.94, 29.78],
+  // 《鲁肃传》只说周瑜受使至鄱阳。这里示意鄱阳县一带。
+  poyang: [116.67, 29],
 } satisfies Record<string, [number, number]>;
 type Place = keyof typeof places;
 export type Movement = {
@@ -163,6 +165,21 @@ const movements: Movement[][] = [
     // 《先主传》只记追至南郡。另立公安营在后，不能用它代替追击终点。
     { party: "liu", from: "reach", to: "nanjun", bend: -.47 },
   ],
+];
+
+// The four Chaisang shots add one party at a time, as Sun Quan learns of it.
+export function chaisangRoutes(shot: number, recalled: boolean): Movement[] {
+  return [
+    advanceEast,
+    ...(shot > 0 ? [embassy] : []),
+    ...(shot > 2 || recalled ? [{ party: "sun", from: "poyang", to: "chaisang", bend: .2 } as Movement] : []),
+  ];
+}
+// Longitude, latitude and width of the map view for each shot. The first pans
+// downstream from Jiangling before it settles on Chaisang. A shared view is at least 8 wide.
+export const panStart: [number, number, number] = [112.5, 30.3, 8];
+export const chaisangFrames: [number, number, number][] = [
+  [115.1, 29.85, 8], [115.4, 29.65, 8], [116, 29.45, 8], [114.8, 29.75, 9.2],
 ];
 
 export function routesFor(index: number, revealed: boolean) {

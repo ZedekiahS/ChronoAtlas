@@ -4,12 +4,12 @@ import { journeyTitle, journeyYear, type BattleCursor, type GuanduCursor } from 
 import { fly, type JourneyProps } from "./journeyShared";
 
 export function useBattleFrame({ layer, inspecting, onView, project }: JourneyProps,
-  [lon, lat, width]: [number, number, number], index: number, focus: number) {
+  [lon, lat, width]: [number, number, number], index: number, focus: number, duration?: number) {
   useLayoutEffect(() => {
     if (!layer?.ownerSVGElement || inspecting) return;
     const [x, y] = project(lon, lat);
-    return fly(layer.ownerSVGElement, [x - width / 2, y - width * .4, width, width * .8], onView);
-  }, [layer, inspecting, onView, project, lon, lat, width, index, focus]);
+    return fly(layer.ownerSVGElement, [x - width / 2, y - width * .4, width, width * .8], onView, duration);
+  }, [layer, inspecting, onView, project, lon, lat, width, index, focus, duration]);
 }
 
 type Props = {

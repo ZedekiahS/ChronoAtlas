@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { sides, type BattleCursor, type BattleSide } from "./liuBeiItinerary";
-import { parties, places, routesFor, type Movement } from "./redCliffs";
+import { chaisangRoutes, parties, places, routesFor, type Movement } from "./redCliffs";
 import type { JourneyProps } from "./journeyShared";
 import "./red-cliffs-map.css";
 
@@ -18,7 +18,7 @@ function BattleKey({ side }: { side: BattleSide }) {
   </div>;
 }
 
-function Arrow({ move, project, active }: { move: Movement; project: Project; active: boolean }) {
+function Arrow({ move, project, active, unfold }: { move: Movement; project: Project; active: boolean; unfold: boolean }) {
   const [x, y] = project(...places[move.from]);
   const [u, v] = project(...places[move.to]);
   const len = Math.hypot(u - x, v - y);
@@ -29,11 +29,20 @@ function Arrow({ move, project, active }: { move: Movement; project: Project; ac
   const color = parties[move.party].color;
   const width = (active ? 4.8 : 2.8) - (move.envoy ? .6 : 0);
   const runner = useRef<SVGAnimateMotionElement>(null);
+  const curtain = useRef<SVGAnimateElement>(null);
+  // Draw the eastward march from left to right with the camera. Without motion the whole line is simply there.
+  const draw = unfold && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clip = `battle-unfold-${move.from}-${move.to}`;
   useLayoutEffect(() => {
     // The parent SVG's clock started when the user opened the map.
     runner.current?.beginElement();
+    curtain.current?.beginElement();
   }, [active]);
-  return <g data-party={move.party} data-to={move.to} data-envoy={move.envoy || undefined} opacity={active ? 1 : .78}>
+  return <g data-party={move.party} data-to={move.to} data-envoy={move.envoy || undefined} opacity={active ? 1 : .78}
+    clipPath={draw ? `url(#${clip})` : undefined}>
+    {draw && <clipPath id={clip}><rect x={x - 1} y={Math.min(y, v) - 3} width={u - x + 2} height={Math.abs(v - y) + 6}>
+      <animate ref={curtain} attributeName="width" from="0" to={u - x + 2} dur="6.5s" begin="indefinite" />
+    </rect></clipPath>}
     <g fill="none" strokeLinecap="round" strokeDasharray={move.envoy ? "4 7" : undefined}>
       {active && <path d={path} vectorEffect="non-scaling-stroke" stroke={color} strokeWidth={width + 10} opacity={.32} />}
       <path d={path} vectorEffect="non-scaling-stroke" stroke="#211f19" strokeWidth={width + 3} />
@@ -55,7 +64,7 @@ function Sign({ at, label, party, project, dock }: {
   at: Place; label: string; party?: BattleSide; project: Project; dock: "left" | "right" | "top" | "bottom";
 }) {
   const [x, y] = project(...places[at]);
-  const area = at === "reach" || at === "nanjun";
+  const area = at === "reach" || at === "nanjun" || at === "poyang";
   const color = party ? parties[party].color : "#fff1ce";
   const w = 16 + label.length * 13;
   // Stagger the two labels along the south bank so neither covers the
@@ -76,24 +85,26 @@ function Sign({ at, label, party, project, dock }: {
   </g>;
 }
 
-export default function RedCliffsMap({ cursor: { index, side }, project, revealed, layer }: {
+export default function RedCliffsMap({ cursor: { index, side }, project, revealed, layer, film }: {
   cursor: BattleCursor; project: Project; revealed: boolean; layer: SVGGElement;
+  film?: { shot: number; recalled: boolean };
 }) {
   const legend = layer.ownerSVGElement?.parentElement?.querySelector(".cmd-legend");
   const east = index > 2 || (index === 2 && revealed);
+  const away = film !== undefined && film.shot > 0;
   // Draw the chosen party last where routes meet, notably at Jiangling.
-  const moves = routesFor(index, revealed).sort((a, b) => Number(a.party === side) - Number(b.party === side));
+  const moves = (film ? chaisangRoutes(film.shot, film.recalled) : routesFor(index, revealed)).sort((a, b) => Number(a.party === side) - Number(b.party === side));
   return <g className="battle-map" data-stage={index + 1}>
     {legend && createPortal(<BattleKey side={side} />, legend)}
     <mask id="battle-label-space" maskUnits="userSpaceOnUse" x="-100" y="-100" width="300" height="300">
       <rect x="-100" y="-100" width="300" height="300" fill="white" />
-      {Object.values(places).map((point, i) => <g key={i} transform={`translate(${project(...point)})`}>
+      {Object.entries(places).filter(([id]) => id !== "poyang" || away).map(([id, point]) => <g key={id} transform={`translate(${project(...point)})`}>
         <rect className="journey-sign" x="-77" y="-49" width="154" height="98" fill="black" />
       </g>)}
       {moves.map((m, i) => <path key={i} d={`M${project(...places[m.from])}L${project(...places[m.to])}`}
         stroke="black" strokeWidth={1.25} />)}
     </mask>
-    {moves.map(move => <Arrow key={`${move.party}-${move.from}-${move.to}`} move={move} project={project} active={side === move.party} />)}
+    {moves.map(move => <Arrow key={`${move.party}-${move.from}-${move.to}`} move={move} project={project} active={side === move.party || film?.shot === 0} unfold={film?.shot === 0} />)}
     {index === 0 && <Sign at="xinye" party="cao" label="新野" project={project} dock="right" />}
     {index <= 1 && <Sign at="xiangyang" party="cao" label="襄阳" project={project} dock="left" />}
     {index <= 2 && <Sign at="dangyang" party={index ? undefined : "liu"}
@@ -106,7 +117,8 @@ export default function RedCliffsMap({ cursor: { index, side }, project, reveale
     {index <= 3 && <Sign at="xiakou" project={project} dock="top" party={index === 0 ? "sun" : index >= 2 ? "liu" : undefined}
       label={index === 0 ? "夏口 · 鲁肃" : "夏口"} />}
     {index >= 3 && index < 5 && <Sign at="fankou" project={project} dock="right" party="liu" label="樊口" />}
-    {index >= 1 && index < 5 && <Sign at="chaisang" party="sun" label="柴桑" project={project} dock="bottom" />}
+    {index >= 1 && index < 5 && <Sign at="chaisang" party="sun" label="柴桑" project={project} dock={film ? "top" : "bottom"} />}
+    {away && <Sign at="poyang" party="sun" label={film.shot > 2 || film.recalled ? "鄱阳" : "鄱阳 · 周瑜"} project={project} dock="bottom" />}
     {east && <Sign at="reach" label={index >= 4 ? "赤壁一带" : "长江中游"} project={project} dock={index === 5 ? "right" : "bottom"} />}
   </g>;
 }

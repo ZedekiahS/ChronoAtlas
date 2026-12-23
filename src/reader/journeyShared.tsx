@@ -29,7 +29,7 @@ export function Evidence({ refs, pack = false }: { refs: Reference[]; pack?: boo
 
 // Only the SVG moves during a flight. As in mapPan, commit a single view to
 // React and the URL, and yield ownership if another control changes the view.
-export function fly(svg: SVGSVGElement, to: number[], commit: JourneyProps["onView"]) {
+export function fly(svg: SVGSVGElement, to: number[], commit: JourneyProps["onView"], duration = 680) {
   const initial = svg.getAttribute("viewBox")!;
   const from = initial.split(" ").map(Number);
   const target = normalizeMapView(to.join(" "));
@@ -55,7 +55,7 @@ export function fly(svg: SVGSVGElement, to: number[], commit: JourneyProps["onVi
   }
   function draw(now: number) {
     if (svg.getAttribute("viewBox") !== painted) return stop();
-    const t = Math.min(1, Math.max(0, (now - start) / 680));
+    const t = Math.min(1, Math.max(0, (now - start) / duration));
     const ease = t * t * (3 - 2 * t);
     painted = t === 1 ? target : from.map((v, i) => v + (to[i] - v) * ease).join(" ");
     svg.setAttribute("viewBox", painted);

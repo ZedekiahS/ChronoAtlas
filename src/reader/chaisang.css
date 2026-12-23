@@ -1,0 +1,120 @@
+.chaisang-film .journey-dateline button { min-height: 32px; font-size: 13px; padding-inline: 8px; border-color: var(--journey-line); }
+.chaisang-film header nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+.chaisang-film header nav button {
+  min-height: 40px;
+  padding: 5px 0 0;
+  border: 0;
+  border-top: 3px solid var(--journey-line);
+  border-radius: 0;
+  font-size: 14px;
+  color: var(--journey-dim);
+}
+.chaisang-film header nav .lit { border-top-color: var(--journey-seal); }
+.chaisang-film header nav [aria-current] { color: var(--journey-seal); font-weight: 700; }
+.chaisang-scene { display: grid; gap: 12px; }
+.chaisang-caption { display: grid; gap: 10px; min-height: 210px; align-content: start; }
+.chaisang-caption p { font: 500 19px/1.8 var(--journey-song); color: var(--journey-ink); }
+.chaisang-caption button { justify-self: start; border-color: var(--journey-line); font-size: 14px; }
+
+/* The letter keeps its own paper in both editions. */
+.journey-story .chaisang-letter {
+  margin: 0;
+  padding: 22px 22px 14px;
+  border: 1px solid #b99a5f;
+  background: linear-gradient(100deg, #e9d7ae, #f4e8c9 30%, #efdfba);
+  box-shadow: 0 3px 10px #0003;
+  transform-origin: top;
+}
+.journey-story .chaisang-letter blockquote { font: 500 22px/1.85 KaiTi, STKaiti, "Kaiti SC", "Noto Serif SC", serif; color: #2b1c10; }
+.journey-story .chaisang-letter figcaption { margin-top: 12px; color: #6b5231; }
+.journey-story .chaisang-letter a { color: #8a2c1a; }
+
+.chaisang-film p b { color: var(--journey-ink); }
+.journey-story .chaisang-speech {
+  padding: 8px 0 8px 14px;
+  border-left: 3px solid var(--journey-seal);
+  font: 600 20px/1.65 var(--journey-song);
+  color: var(--journey-ink);
+}
+.journey-story button.chaisang-quiet { justify-self: start; padding-inline: 0; font-size: 14px; color: var(--journey-seal); }
+.chaisang-answer { display: grid; gap: 6px; }
+.chaisang-answer strong { color: var(--journey-seal); }
+.chaisang-answer figure { margin-bottom: 0; }
+.chaisang-perils { display: grid; gap: 6px; margin: 0; padding-left: 1.5em; font-size: 16px; line-height: 1.7; color: var(--journey-body); }
+.chaisang-perils li::marker { color: var(--journey-seal); font-weight: 700; }
+.chaisang-freeze { display: grid; gap: 4px; padding: 12px 14px; background: var(--journey-seat); }
+.journey-story .chaisang-note { font-size: 14px; color: var(--journey-dim); }
+
+.chaisang-tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--journey-line); }
+.journey-story .chaisang-tabs button { border-radius: 0; min-height: 40px; font: 600 15px var(--journey-song); }
+.chaisang-tabs [aria-pressed="true"] { background: var(--journey-seat); box-shadow: inset 0 -2px var(--journey-seal); color: var(--journey-seal); }
+.chaisang-sheet details { border-block: 0; padding: 0; }
+.chaisang-sheet > :is(details, .chaisang-line) + :is(details, .chaisang-line), .chaisang-sheet details + details { border-top: 1px dotted var(--journey-line); }
+.journey-story .chaisang-sheet summary, .chaisang-line {
+  display: grid;
+  grid-template-columns: 4.2em minmax(0, 1fr) 16px;
+  align-items: start;
+  gap: 8px;
+  padding: 9px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
+}
+.chaisang-sheet :is(summary, .chaisang-line) > b { color: var(--journey-seal); font-family: var(--journey-song); }
+.chaisang-sheet :is(summary, .chaisang-line) > span { color: var(--journey-body); }
+.chaisang-sheet summary strong { display: block; font: 600 16px/1.55 var(--journey-song); color: var(--journey-ink); }
+.chaisang-sheet summary svg { margin-top: 4px; }
+/* An open sheet must not turn the arrows of the closed entries inside it. */
+.journey-story .chaisang-dossier details:not([open]) summary svg:last-child { transform: none; }
+.chaisang-sheet > small { display: block; padding-block: 8px; }
+.chaisang-gauge { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--journey-ink); }
+.chaisang-gauge > span { display: flex; gap: 3px; }
+.chaisang-gauge i, .battle-story .chaisang-gauge i { width: 18px; height: 6px; transform: none; border: 1px solid var(--journey-border); }
+.battle-story .chaisang-gauge i.lit { background: var(--journey-seal); border-color: var(--journey-seal); }
+.chaisang-gauge[data-grade="未详"] { color: var(--journey-dim); }
+.chaisang-gauge[data-grade="未详"] i { border-style: dashed; }
+
+.chaisang-web { position: relative; height: 330px; margin-top: 10px; }
+.journey-story .chaisang-web svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.chaisang-web line { stroke: var(--journey-border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chaisang-web line.lit { stroke: var(--journey-seal); stroke-width: 2.5; }
+.journey-story .chaisang-web button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+  gap: 0;
+  min-width: 72px;
+  min-height: 46px;
+  padding: 3px 7px;
+  background: var(--journey-seat);
+  border-color: var(--journey-border);
+}
+.journey-story .chaisang-web button:hover:enabled { background: var(--journey-hover); }
+.chaisang-web button b { font: 700 15px/1.4 var(--journey-song); }
+.chaisang-web button small { font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.journey-story .chaisang-web button[aria-pressed="true"] { background: var(--journey-choice); border: 2px solid var(--journey-seal); }
+
+.chaisang-review { display: grid; gap: 10px; }
+.chaisang-review figure { margin-block: 2px 4px; }
+.chaisang-counts { display: grid; gap: 6px; margin: 0; font-size: 14px; }
+.chaisang-counts div { display: grid; grid-template-columns: 5em 1fr; align-items: center; }
+.chaisang-counts dt { color: var(--journey-dim); }
+.chaisang-counts dd { margin: 0; color: var(--journey-ink); font-weight: 600; }
+.battle-story .chaisang-counts i { display: block; height: 9px; width: 0; transform: none; border: 0; background: var(--journey-seal); }
+.chaisang-memory { padding: 9px 13px; background: var(--journey-seat); border-left: 3px solid var(--journey-seal); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chaisang-scene { animation: chaisang-in .45s ease-out; }
+  .chaisang-letter { animation: chaisang-unroll .7s ease-out; }
+  .chaisang-caption p { animation: chaisang-in .9s both; }
+  .chaisang-caption p:nth-child(2) { animation-delay: 1.7s; }
+  .chaisang-caption p:nth-child(3) { animation-delay: 4.2s; }
+}
+@keyframes chaisang-in { from { opacity: 0; } }
+@keyframes chaisang-unroll { from { transform: scaleY(.08); opacity: .3; } }
+@media (max-width: 600px) {
+  .journey-story .chaisang-letter { padding: 16px 16px 10px; }
+  .journey-story .chaisang-letter blockquote { font-size: 20px; }
+  .chaisang-caption { min-height: 180px; }
+  .chaisang-caption p { font-size: 17px; }
+}
