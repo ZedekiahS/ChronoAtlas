@@ -43,8 +43,8 @@ export function FieldCounsel({ index, side, inquiry, onInquiry }: {
     <div className="council-sheet">
       <small>史料记载 · 曹营所闻</small>
       <Dispatch label="许攸" text="淳于琼等领兵接粮，将领骄傲，士卒懈怠，可以截击。" source="arrival" />
-      <Dispatch label="帐下" text="众人起疑，荀攸和贾诩劝你出兵。" source="doubt" also="dissent"
-        note="《荀攸传》后一句的“攸”指荀攸。两传都没有逐一写下众人起疑的理由。" />
+      <Dispatch label="帐下" text="众人起疑，荀攸和贾诩劝你出兵。两传都没写众人怀疑的理由。" source="doubt" also="dissent"
+        note="《荀攸传》后一句的“攸”指荀攸。" />
     </div>
     <section className="guandu-inquiry" aria-label="出兵前的顾虑">
       <small>情境推想 · 你最想核实什么？可选一项</small>
@@ -106,7 +106,7 @@ export function XuYouReview({ inquiry, pick }: { inquiry: Inquiry | null; pick: 
 }
 
 const aftermath = {
-  张郃: "你劝过救粮，如今粮营失守，反有人说你盼着己方输。留下申辩，要冒被问罪的险。转投曹营，对方就肯收你吗？",
+  张郃: "你劝过救粮，如今粮营失守。按《张郃传》，反有人说你盼着己方输。留下申辩，要冒被问罪的险。转投曹营，对方就肯收你吗？",
   郭图: "你主张攻曹营，盼着敌人回援。现在曹营没拿下，粮营也丢了。主公追问时，你会怎样解释当初的判断？",
   袁绍: "攻曹营的军令是你下的。粮营已失，两员大将又降了曹。若先追究献策者的责任，其他人还敢向你报坏消息吗？",
 };
@@ -114,19 +114,20 @@ const aftermath = {
 export function ZhangHeReview() {
   const [seat, setSeat] = useState<keyof typeof aftermath>("张郃");
   return <section className="council-review" aria-label="乌巢战后责任与自保">
-    <h3>同样是攻曹营，图的是什么？</h3>
-    <p>郭图指望曹军回救，给粮营解围。《武帝纪》还记下袁绍对袁谭的说法，他想拿下曹营，让来袭的曹军无处可归。</p>
     <details>
-      <summary>史料记载 · 对读郭图与袁绍的说法<ChevronDown aria-hidden="true" /></summary>
+      <summary>同样是攻曹营，图的是什么？<ChevronDown aria-hidden="true" /></summary>
+      <p>郭图指望曹军回救，给粮营解围。《武帝纪》还记下袁绍对袁谭的说法，他想拿下曹营，让来袭的曹军无处可归。</p>
       <Source id="attack" /><Source id="motive" />
     </details>
     <h3>先有溃败，还是先有倒戈？</h3>
     <div className="council-sheet">
-      <small>史料异说 · 同一场败仗，两种先后</small>
+      <small>史料异说 · 同一场败仗，三种记载</small>
       <Dispatch label="先降" stance="《武帝纪》《袁绍传》" source="defect" also="defectYuan"
         text="张郃、高览等人先降曹，接着袁军大溃。" />
       <Dispatch label="先溃" stance="《张郃传》" source="slander"
         text="袁军先溃。郭图说张郃幸灾乐祸、出言不逊，张郃害怕遭谗，转而投曹。" />
+      <Dispatch label="计不用" stance="《荀攸传》" source="spurned"
+        text="张郃、高览烧掉攻具来降，袁绍随即弃军。曹洪不敢收，荀攸说张郃是计策不被采用，一怒而来。" />
     </div>
     <details>
       <summary>裴松之如何看这处分歧？<ChevronDown aria-hidden="true" /></summary>

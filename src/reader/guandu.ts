@@ -50,7 +50,7 @@ const wuchao: Scene = {
   fact: "袁绍派轻骑救淳于琼，重兵攻曹营。曹操没有分兵阻援，曹军继续猛攻。曹营未下，乌巢被攻破。",
   consequence: "袁绍与袁谭渡河北还。张郃、高览转入曹营，河北之争还将继续。",
   quote: "split", evidence: ["blockRiders", "riders", "liunan", "wuchao", "rescue", "attack", "counter", "motive",
-    "slander", "defect", "defectYuan", "escape", "collapse"],
+    "slander", "defect", "defectYuan", "spurned", "escape", "collapse"],
   note: "《武帝纪》把张郃等人归降写在袁军大溃之前。《张郃传》先写军溃，再写张郃怕郭图进谗而投曹。裴松之指出了两说的出入。",
 };
 

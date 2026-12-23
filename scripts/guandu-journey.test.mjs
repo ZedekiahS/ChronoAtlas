@@ -135,6 +135,7 @@ test('sealed counsel never mounts enemy dispatches or retrospective quotations, 
     assert.match(field(4, 'yuan'), /沮授.*蒋奇/);
     assert.doesNotMatch(field(4, 'yuan', 'time'), /许攸|出兵时机|贾诩|乌巢/);
     assert.match(field(4, 'cao'), /将骄卒惰.*左右疑之.*荀攸、贾诩劝公/);
+    assert.match(field(4, 'cao'), /<summary>[^]*?帐下[^]*?两传都没写众人怀疑的理由[^]*?<\/summary>/);
     assert.match(field(5, 'yuan'), /张郃.*曹公营固.*郭图.*势必还/);
     assert.doesNotMatch(field(5, 'yuan'), /曹洪|亲率/);
     assert.match(field(5, 'cao'), /贼骑稍近，请分兵拒之/);
@@ -155,6 +156,9 @@ test('sealed counsel never mounts enemy dispatches or retrospective quotations, 
     assert.match(xu, /孔融谓彧.*若攸家犯其法.*曹操当时是否听过.*未详/);
     const zhang = renderToStaticMarkup(createElement(ZhangHeReview));
     assert.match(zhang, /势必还.*彼固无所归.*史料异说.*先降.*遂来降。绍众大溃.*先溃.*图惭.*裴松之案语/);
-    assert.match(zhang, /情境推想.*换位看败责.*张郃.*郭图.*袁绍.*留下申辩.*无法断定郭图献策时/);
+    assert.match(zhang, /情境推想.*换位看败责.*张郃.*郭图.*袁绍.*按《张郃传》.*留下申辩.*无法断定郭图献策时/);
+    assert.match(zhang, /先溃.*图惭.*计不用.*《荀攸传》.*烧攻橹降.*郃计不用，怒而来/);
+    assert.match(zhang, /<details><summary>同样是攻曹营，图的是什么？/);
+    assert.doesNotMatch(zhang, /<details open/);
   } finally { await server.close(); }
 });
