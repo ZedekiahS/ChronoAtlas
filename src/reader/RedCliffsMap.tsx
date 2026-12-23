@@ -87,7 +87,7 @@ function Sign({ at, label, party, project, dock }: {
 
 export default function RedCliffsMap({ cursor: { index, side }, project, revealed, layer, film }: {
   cursor: BattleCursor; project: Project; revealed: boolean; layer: SVGGElement;
-  film?: { shot: number; recalled: boolean };
+  film?: { shot: number; recalled: boolean; skipped: boolean };
 }) {
   const legend = layer.ownerSVGElement?.parentElement?.querySelector(".cmd-legend");
   const east = index > 2 || (index === 2 && revealed);
@@ -104,7 +104,7 @@ export default function RedCliffsMap({ cursor: { index, side }, project, reveale
       {moves.map((m, i) => <path key={i} d={`M${project(...places[m.from])}L${project(...places[m.to])}`}
         stroke="black" strokeWidth={1.25} />)}
     </mask>
-    {moves.map(move => <Arrow key={`${move.party}-${move.from}-${move.to}`} move={move} project={project} active={side === move.party || film?.shot === 0} unfold={film?.shot === 0} />)}
+    {moves.map(move => <Arrow key={`${move.party}-${move.from}-${move.to}`} move={move} project={project} active={side === move.party || film?.shot === 0} unfold={film?.shot === 0 && !film.skipped} />)}
     {index === 0 && <Sign at="xinye" party="cao" label="新野" project={project} dock="right" />}
     {index <= 1 && <Sign at="xiangyang" party="cao" label="襄阳" project={project} dock="left" />}
     {index <= 2 && <Sign at="dangyang" party={index ? undefined : "liu"}

@@ -34,7 +34,7 @@ export function fly(svg: SVGSVGElement, to: number[], commit: JourneyProps["onVi
   const from = initial.split(" ").map(Number);
   const target = normalizeMapView(to.join(" "));
   if (target === initial) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || from[2] > 22 ||
+  if (duration === 0 || matchMedia("(prefers-reduced-motion: reduce)").matches || from[2] > 22 ||
       Math.hypot(to[0] - from[0], to[1] - from[1]) > to[2] * 2) {
     commit(target);
     return;

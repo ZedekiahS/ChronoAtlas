@@ -157,8 +157,8 @@ export default function RedCliffsBattle(props: Props) {
   const [reviewing, setReviewing] = useState(false);
   const [shot, setShot] = useState(0);
   const [replay, setReplay] = useState(false);
-  // 0 holds upstream at Jiangling, 1 pans downstream, 2 has arrived at Chaisang, 3 is any later visit.
-  const [pan, setPan] = useState<0 | 1 | 2 | 3>(0);
+  // 0 holds upstream at Jiangling, 1 pans downstream, 2 has arrived at Chaisang, 3 is any later visit, 4 was skipped.
+  const [pan, setPan] = useState<0 | 1 | 2 | 3 | 4>(0);
   const [panRun, setPanRun] = useState(0);
   const [sound, setSound] = useState<Sound | null>(null);
   const { index, side } = cursor;
@@ -243,9 +243,11 @@ export default function RedCliffsBattle(props: Props) {
   useEffect(() => {
     if (filming && shot === 0 && pan >= 2) sound?.cue("paper");
   }, [filming, shot, pan, sound]);
+  // Skipping (pan 4) settles the camera at once.
   // Moving from pan 1 to 2 keeps both target and pace, so it never restarts the flight.
   useBattleFrame(props, filming ? shot === 0 && pan === 0 ? panStart : chaisangFrames[shot] : index === 0 ? [113, 31.56, 11.1]
-    : last ? [112.97, 30.24, 8.4] : [113.62, index === 1 ? 31.12 : 30.36, 13.2], index, focus, filming && shot === 0 && (pan === 1 || pan === 2) ? 6200 : undefined);
+    : last ? [112.97, 30.24, 8.4] : [113.62, index === 1 ? 31.12 : 30.36, 13.2], index, focus,
+    !filming || shot > 0 ? undefined : pan === 4 ? 0 : pan === 1 || pan === 2 ? 6200 : undefined);
   useLayoutEffect(() => {
     if (!panel) return;
     panel.scrollTop = 0;
@@ -279,12 +281,12 @@ export default function RedCliffsBattle(props: Props) {
       onPlay={() => last ? go(0, true, "liu") : setPlaying(!playing)}
       onResume={onResume} onReturn={onReturn} onExit={onExit} />
     {layer && !inspecting && createPortal(<RedCliffsMap key={filming ? "film" + panRun : index} cursor={cursor} layer={layer} project={project} revealed={!waiting && !filming}
-      film={filming ? { shot, recalled } : undefined} />, layer)}
+      film={filming ? { shot, recalled, skipped: pan === 4 } : undefined} />, layer)}
     {panel && !inspecting && createPortal(last && reviewing ?
       <BattleRecap answers={answers} side={side} onSide={switchSide} onBack={() => setReviewing(false)}
         onRestart={restart} onVisit={(i, actor) => go(i, false, actor)} onTravel={onTravel} onReturn={onReturn} />
     : filming ? <ChaisangFilm shot={shot} arrived={pan >= 2} answers={answers} sound={sound !== null} replay={replay}
-      onSkipPan={() => setPan(2)} onReplayPan={startFilm} onShot={showShot} onSound={toggleSound}
+      onSkipPan={() => setPan(4)} onReplayPan={startFilm} onShot={showShot} onSound={toggleSound}
       onRecall={label => save(recallChoice.id, label)} onExitReplay={() => setReplay(false)}
       order={<section className="journey-question">{order}</section>}
       footer={<>
