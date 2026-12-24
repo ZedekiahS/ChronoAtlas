@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { jianglingSources } from "../src/reader/jianglingSources.ts";
-import { REVEALED, askChoice, chengCase, dossier, entriesFor, forecastRecall, forecastWeighs, jingCase, judgeChoice, judgment, lastBeat, people, precedent, probed, shots, ties, tiesFor, voices } from "../src/reader/jiangling.ts";
+import { REVEALED, askChoice, chengCase, dossier, entriesFor, forecastRecall, forecastWeighs, jingCase, judgeChoice, judgment, lastBeat, people, precedent, probeWeighs, probed, shots, ties, tiesFor, voices } from "../src/reader/jiangling.ts";
 import { tabs } from "../src/reader/council.ts";
 import { chaisangRoutes, decisionResult, jianglingFrames, jianglingRoutes, jianglingStart, recapDecisions, routesFor, stages } from "../src/reader/redCliffs.ts";
 import { DEFAULT_MAP_VIEW, normalizeMapView } from "../src/reader/navigation.ts";
@@ -76,6 +76,15 @@ test("the reader's forecast frames both orders, and stays silent when there is n
   const texts = [kill, keep].map(label => forecastWeighs({ [judgeChoice.id]: label }));
   assert.equal(new Set(texts).size, 2);
   for (const text of texts) assert.match(text, /照这样想.*可/);
+});
+
+test("what was looked into weighs on the order, and Liu Ba's mission waits until after the battle", () => {
+  assert.equal(probeWeighs({}), null);
+  const [sun, jing] = [askSun, askJing].map(label => probeWeighs({ [askChoice.id]: label }));
+  assert.match(sun, /程昱.*可/);
+  assert.match(jing, /东下.*留下.*可/);
+  assert.doesNotMatch(jing, /程昱/);
+  assert.ok(dossier.filter(item => item.source === "south").every(item => item.from === REVEALED));
 });
 
 test("the forecast is recalled after Chaisang, names the seat, and answers every pair of choices", () => {

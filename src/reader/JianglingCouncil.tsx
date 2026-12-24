@@ -1,6 +1,6 @@
 import { ArrowRight, Check, ChevronDown, RotateCcw } from "lucide-react";
 import { jianglingSources, type JianglingSource } from "./jianglingSources";
-import { REVEALED, askChoice, chengCase, entriesFor, forecastRecall, forecastWeighs, jingCase, judgeChoice, judgment, lastBeat, people, precedent, probed, shots, ties, voices, type Probe } from "./jiangling";
+import { REVEALED, askChoice, chengCase, entriesFor, forecastRecall, forecastWeighs, jingCase, judgeChoice, judgment, lastBeat, people, precedent, probeWeighs, probed, shots, ties, voices, type Probe } from "./jiangling";
 import { Beat, CouncilFilm, Dossier, OpeningCaption, ReplayPan, Source as Cited, Voices as Cards, type FilmProps } from "./CouncilFilm";
 
 type Answers = Record<string, string>;
@@ -105,7 +105,7 @@ function Eastward({ beat, answers, replay, onChoose }: Pick<FilmProps, "beat" | 
       <section className="journey-question">
         {/* Switching back and forth would read both for free. A replay may choose again. */}
         <Choice choice={askChoice} picked={answers[askChoice.id]} locked={probe !== null && !replay} onChoose={onChoose} />
-        <small>两件事都关系到要不要东下，下令前只能查问一件，选定就不能换。另一件，揭晓后再告诉你。</small>
+        <small>两件事都关系到要不要东下，{replay ? "第一次下令前只能查问一件。现在是回看，可以换一件再试。" : "下令前只能查问一件，选定就不能换。另一件，揭晓后再告诉你。"}</small>
       </section>
       {probe && <div className="chaisang-answer" aria-live="polite">
         {probe === "cheng" ? <>
@@ -130,8 +130,11 @@ function Eastward({ beat, answers, replay, onChoose }: Pick<FilmProps, "beat" | 
 
 function Order({ beat, answers, order, onChoose, onShot }: Pick<FilmProps, "beat" | "answers" | "order" | "onChoose" | "onShot">) {
   const weighs = forecastWeighs(answers);
+  const found = probeWeighs(answers);
   return <>
-    <p className="chaisang-note">贾诩这番话说在取得荆州之后、东下之前，程昱那番话说在刘备奔吴之后。两篇传记都没有写日子，也没有说他们同时在场。</p>
+    <p className="chaisang-note">{probed(answers) === "cheng"
+      ? "贾诩这番话说在取得荆州之后、东下之前，程昱那番话说在刘备奔吴之后。两篇传记都没有写日子，也没有说他们同时在场。"
+      : "贾诩这番话说在取得荆州之后、东下之前，传记没有写日子。把它放在众人议论刘备之后，是编排。"}</p>
     <Beat at={0} beat={beat}>
       <p>你打算顺江东下。贾诩劝你先停一停。</p>
       <blockquote className="chaisang-speech">不劳众而江东稽服。</blockquote>
@@ -152,6 +155,7 @@ function Order({ beat, answers, order, onChoose, onShot }: Pick<FilmProps, "beat
         <p><b>东下</b>　水军刚到手，刘备还没站稳。可新归附的人肯出几分力，你还不知道。</p>
         <p><b>留下</b>　将士可以休整，荆州可以安顿。可这段时间，刘备和孙权会做什么，你也不知道。</p>
         <p><b>你的判断</b>　{weighs}</p>
+        {found && <p><b>你查到的</b>　{found}</p>}
         <p className="chaisang-note">以上利弊是情境推想。</p>
       </div>
       {order}</>}
@@ -202,6 +206,11 @@ export function JianglingReview({ answers, onReplay, onEngage }: {
       <Source id="untimely" /><Source id="moment" />
       <p>他把战败归于疾疫和南风，不算作决策的过失。</p>
       <Source id="sick" />
+    </details>
+    <details>
+      <summary>刘巴后来的差事<ChevronDown /></summary>
+      <p>曹操派刘巴去招抚江南三郡。《刘巴传》正文没有写时间，裴注引《零陵先贤传》说是乌林战败、北还时的事。</p>
+      <Source id="south" /><Source id="southLater" />
     </details>
     <details>
       <summary>文聘后来怎样<ChevronDown /></summary>
