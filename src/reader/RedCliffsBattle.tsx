@@ -5,12 +5,14 @@ import { journeyEntry, journeys, mainRoutes, sides, type BattleCursor, type Batt
 import { citation, type Reference } from "./liuBei208";
 import { Evidence, useJourneyClock, type JourneyProps } from "./journeyShared";
 import BattleBar, { useBattleFrame } from "./BattleBar";
-import { chaisangFrames, choiceReason, decisionResult, directionFor, evidenceFor, jianglingFrames, jianglingStart, panStart, parties, quoteSource, recapDecisions, stages, waitingForDecision } from "./redCliffs";
+import { chaisangFrames, choiceReason, decisionResult, directionFor, evidenceFor, fireCameras, jianglingFrames, jianglingStart, panStart, parties, quoteSource, recapDecisions, stages, waitingForDecision } from "./redCliffs";
 import RedCliffsMap from "./RedCliffsMap";
 import { ChaisangFilm, ChaisangReview } from "./ChaisangCouncil";
 import { ForecastRecall, JianglingFilm, JianglingReview } from "./JianglingCouncil";
+import { FireFilm, FireReview } from "./FireCouncil";
 import { ZHOU_HEARD, chaisangMemory, lastBeat, waitedForZhou } from "./chaisang";
 import { lastBeat as lastJianglingBeat } from "./jiangling";
+import { banks, jianglingMemory, lastBeat as lastFireBeat, type Bank } from "./fire";
 import { openSound, type Sound } from "./chaisangSound";
 import "./red-cliffs.css";
 
@@ -43,43 +45,22 @@ function Reason({ index, answers }: { index: number; answers: Props["answers"] }
   </aside>;
 }
 
-const letterLine = "交锋之日，盖为前部，当因事变化，效命在近。";
-
-function LetterChoices({ cursor: { side, index }, answers, onAnswer, onSide }:
-  Pick<Props, "cursor" | "answers" | "onAnswer"> & { onSide: (side: BattleSide) => void }) {
+/** Outside the two films, while at least one bank still waits for its order. */
+function LetterSeats({ cursor: { side, index }, answers, onSkip, onSide }:
+  Pick<Props, "cursor" | "answers"> & { onSkip: () => void; onSide: (side: BattleSide) => void }) {
   const seats = stages[index].seats!;
-  const seat = seats.find(item => item.side === side);
-  const pending = seats.filter(item => !answers[item.id]);
-  const other = pending.find(item => item.side !== side);
+  const own = seats.find(item => item.side === side);
+  const picked = own && answers[own.id];
   return <section className="journey-question battle-letter" aria-label="两岸抉择" aria-live="polite">
-    {seat && <>
-      {side === "cao" && <div className="battle-reason">
-        <Quote speaker="黄盖来书 · 裴注引《江表传》" excerpt={letterLine} sourceRef={quoteSource(index, side, letterLine)} />
-      </div>}
-      <div className="battle-direction">情境推想 · {seat.title}
-        {pending.length > 0 && <span>已选 {seats.length - pending.length} / {seats.length}</span>}
-      </div>
-      <h3>{seat.question}</h3>
-      {seat.options.map(option =>
-        <button type="button" key={option.label} aria-pressed={answers[seat.id] === option.label}
-          onClick={() => {
-            onAnswer(seat.id, option.label);
-            if (other) onSide(other.side);
-          }}>
-          {option.label}{answers[seat.id] === option.label && <Check />}
-        </button>)}
-    </>}
-    {!seat && <h3>隔江两岸，同一封信</h3>}
-    {seats.map(item => item !== seat && (!seat || answers[seat.id]) &&
-      <button type="button" key={item.id} className="journey-seat" onClick={() => onSide(item.side)}>
-        <Repeat2 />{answers[item.id] ? "回看" : "换到"}{item.name} · {item.title}<ArrowRight />
-      </button>)}
-    {pending.length > 0 && <>
-      <small>{side === "cao" && pending.length === 1 && !other
-        ? "换到江北，只凭这封信判断。你在南岸的选择不会改写降书。"
-        : "两边各选一次，再对照史实。你的选择不会改写战局。"}</small>
-      <button type="button" className="journey-reveal" onClick={() => pending.forEach(item => onAnswer(item.id, "skip"))}>直接看史实</button>
-    </>}
+    <h3>{own ? "你已经下令，另一岸还没有" : "隔江两岸，各有一道抉择"}</h3>
+    {picked && picked !== "skip" && <p>{own.name} · 你选了「{picked}」。</p>}
+    {seats.map(item => item !== own && (answers[item.id]
+      ? <p key={item.id}>{item.name}一席已经下令。</p>
+      : <button type="button" key={item.id} className="journey-seat" onClick={() => onSide(item.side)}>
+        <Repeat2 />坐到{item.name}的位子上 · {item.title}<ArrowRight />
+      </button>))}
+    <small>两边都下令以后，再对照史实。你的选择不会改写战局。</small>
+    <button type="button" className="journey-reveal" onClick={onSkip}>直接看史实</button>
   </section>;
 }
 
@@ -151,14 +132,17 @@ function BattleRecap({ answers, side, onSide, onVisit, onBack, onRestart, onTrav
   </article>;
 }
 
-type Council = "jiangling" | "chaisang";
+type Council = "jiangling" | "chaisang" | Bank;
 // pan: 0 holds upstream, 1 pans downstream, 2 has arrived, 3 is any later visit, 4 was skipped.
 type Staging = { shot: number; pan: 0 | 1 | 2 | 3 | 4; beats: number[] };
 const opening: Staging = { shot: 0, pan: 0, beats: [0, 0, 0, 0] };
 const cameras = {
   jiangling: { start: jianglingStart, frames: jianglingFrames },
   chaisang: { start: panStart, frames: chaisangFrames },
+  ...fireCameras,
 };
+const unplayed: Record<Council, Staging> = { jiangling: opening, chaisang: opening, south: opening, north: opening };
+const bankSides = { south: "sun", north: "cao" } as const;
 
 export default function RedCliffsBattle(props: Props) {
   const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onAnswer, onReturn } = props;
@@ -171,7 +155,7 @@ export default function RedCliffsBattle(props: Props) {
   const [drafts, setDrafts] = useState<Props["answers"]>({});
   const redrafted = replay && Object.entries(drafts).some(([id, label]) => saved[id] !== label);
   const answers = redrafted ? { ...saved, ...drafts } : saved;
-  const [stagings, setStagings] = useState<Record<Council, Staging>>({ jiangling: opening, chaisang: opening });
+  const [stagings, setStagings] = useState(unplayed);
   const [panRun, setPanRun] = useState(0);
   const [sound, setSound] = useState<Sound | null>(null);
   const { index, side } = cursor;
@@ -181,12 +165,14 @@ export default function RedCliffsBattle(props: Props) {
   const result = decisionResult(index, answers);
   const waiting = waitingForDecision(index, answers);
   const last = index === stages.length - 1;
-  const council: Council | null = index === 2 && side === "cao" ? "jiangling" : index === 3 && side === "sun" ? "chaisang" : null;
+  const bank: Bank | null = index !== 4 || side === "liu" ? null : side === "sun" ? "south" : "north";
+  const seat = bank && stage.seats!.find(item => item.side === side)!;
+  const council: Council | null = bank ?? (index === 2 && side === "cao" ? "jiangling" : index === 3 && side === "sun" ? "chaisang" : null);
   const { shot, pan, beats } = council ? stagings[council] : opening;
-  const filming = council !== null && (waiting || replay);
+  const filming = council !== null && ((seat ? !answers[seat.id] : waiting) || replay);
   const waited = waitedForZhou(answers);
   // A replay shows every step at once, so both choices can be compared quickly.
-  const finalBeat = council === "jiangling" ? lastJianglingBeat(shot) : lastBeat(shot, waited);
+  const finalBeat = bank ? lastFireBeat(bank, shot) : council === "jiangling" ? lastJianglingBeat(shot) : lastBeat(shot, waited);
   const beat = replay ? finalBeat : Math.min(beats[shot], finalBeat);
   const zhou = !waited || shot < 2 ? "away" : shot === 3 && beat > 0 ? "back" : "summoned";
   const memory = index === 4 ? chaisangMemory(answers, stages[3].choice!.choiceId) : null;
@@ -206,7 +192,7 @@ export default function RedCliffsBattle(props: Props) {
     setPlaying(auto && to < stages.length - 1 && !waitingForDecision(to, answers));
     if (inspecting) onResume();
     onTravel({ ...cursor, index: to, side: nextSide });
-    if (!auto && bar.current && bar.current.getBoundingClientRect().top < 0) bar.current.scrollIntoView({ block: "start" });
+    if (!auto) toTop();
   }
   function answer(id: string, value: string) {
     pause();
@@ -219,6 +205,20 @@ export default function RedCliffsBattle(props: Props) {
       if (value !== "skip") sound?.cue("drum");
     }
     save(id, value);
+    // The first order carries the reader across the river. The other bank then opens its own film.
+    const other = seat && !replay && value !== "skip" && stage.seats!.find(item => item !== seat && !answers[item.id]);
+    if (other) {
+      revealFeedback.current = false;
+      switchSide(other.side);
+      toTop();
+    }
+  }
+  function skip() {
+    if (stage.seats) stage.seats.filter(item => !answers[item.id]).forEach(item => answer(item.id, "skip"));
+    else answer(choice!.choiceId, "skip");
+  }
+  function toTop() {
+    if (bar.current && bar.current.getBoundingClientRect().top < 0) bar.current.scrollIntoView({ block: "start" });
   }
   function save(id: string, value: string) {
     if (retry) setRetry(prev => ({ ...prev, [id]: value }));
@@ -231,7 +231,7 @@ export default function RedCliffsBattle(props: Props) {
   function showShot(to: number) {
     // The opening pan plays once. Afterwards the letter is ready at once.
     stageCouncil({ shot: to, pan: 3 });
-    if (bar.current && bar.current.getBoundingClientRect().top < 0) bar.current.scrollIntoView({ block: "start" });
+    toTop();
   }
   function replayFrom(to: number) {
     // Playback would carry the reader off to the next act in mid-scene.
@@ -240,6 +240,15 @@ export default function RedCliffsBattle(props: Props) {
     setReplay(true);
     if (to) showShot(to);
     else startFilm();
+  }
+  function replayBank(to: Bank, from: number) {
+    pause();
+    setDrafts({});
+    setReplay(true);
+    if (to !== bank) onTravel({ ...cursor, side: bankSides[to] });
+    setStagings(prev => ({ ...prev, [to]: from ? { ...prev[to], shot: from, pan: 3 } : opening }));
+    if (!from) setPanRun(run => run + 1);
+    toTop();
   }
   function play() {
     if (last) return go(0, true, "liu");
@@ -252,11 +261,16 @@ export default function RedCliffsBattle(props: Props) {
   }
   function restart() {
     setRetry({});
-    setStagings({ jiangling: opening, chaisang: opening });
+    setStagings(unplayed);
     go(0, false, "liu");
   }
   function switchSide(to: BattleSide) {
     pause();
+    // Both seats of act five have a film. A choice remade on one bank must not be saved by an order on the other.
+    if (stage.seats) {
+      setReplay(false);
+      setDrafts({});
+    }
     if (reviewing) {
       // On narrow screens the recap sits below the map. Keep the selected
       // route visible, even after the reader has panned away from Jiangling.
@@ -268,7 +282,7 @@ export default function RedCliffsBattle(props: Props) {
   useJourneyClock(props, playing, index, pause, () => go(index + 1, true));
   useEffect(() => () => sound?.close(), [sound]);
   // The river falls back when the room goes quiet, and under the eaves.
-  const hushed = (shot === 1 && beat === 2) || (council === "chaisang" && shot === 2);
+  const hushed = bank ? shot === 2 : (shot === 1 && beat === 2) || (council === "chaisang" && shot === 2);
   useEffect(() => sound?.river(!filming ? 0 : hushed ? .35 : 1), [sound, filming, hushed]);
   const panning = filming && shot === 0 && pan < 2 && Boolean(layer) && !inspecting;
   useEffect(() => {
@@ -315,7 +329,30 @@ export default function RedCliffsBattle(props: Props) {
       </button>)}
   </>;
 
+  const seatOrdered = seat && !redrafted ? answers[seat.id] : null;
+  const seatOrder = seat && <>
+    <h3>{seat.question}</h3>
+    {seat.options.map(({ label }) =>
+      <button type="button" key={label} aria-pressed={seatOrdered === label} onClick={() => answer(seat.id, label)}>
+        {label}{seatOrdered === label && <Check />}
+      </button>)}
+  </>;
   const Film = council === "jiangling" ? JianglingFilm : ChaisangFilm;
+  const film = {
+    shot, beat, arrived: pan >= 2, answers, sound: sound !== null, replay, redrafted,
+    onSkipPan: () => stageCouncil({ pan: 4 }), onReplayPan: startFilm, onShot: showShot, onSound: toggleSound,
+    onBeat: (to: number) => stageCouncil({ beats: beats.map((n, i) => i === shot ? to : n) }),
+    onChoose: (id: string, label: string) => replay ? setDrafts(prev => ({ ...prev, [id]: label })) : save(id, label),
+    onExitReplay: () => setReplay(false),
+    order: <section className="journey-question">{seatOrder ?? order}</section>,
+    footer: <>
+      {partySwitch}
+      <div className="journey-turn">
+        <button type="button" onClick={() => go(index - 1)}><ArrowLeft />上一幕</button>
+        {waiting && <button type="button" onClick={skip}>直接看史实<ArrowRight /></button>}
+      </div>
+    </>,
+  };
 
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={stages.map(item => item.title)} playing={playing} waiting={waiting}
@@ -327,18 +364,8 @@ export default function RedCliffsBattle(props: Props) {
     {panel && !inspecting && createPortal(last && reviewing ?
       <BattleRecap answers={answers} side={side} onSide={switchSide} onBack={() => setReviewing(false)}
         onRestart={restart} onVisit={(i, actor) => go(i, false, actor)} onTravel={onTravel} onReturn={onReturn} />
-    : filming ? <Film key={council} shot={shot} beat={beat} arrived={pan >= 2} answers={answers} sound={sound !== null} replay={replay} redrafted={redrafted}
-      onSkipPan={() => stageCouncil({ pan: 4 })} onReplayPan={startFilm} onShot={showShot} onSound={toggleSound}
-      onBeat={to => stageCouncil({ beats: beats.map((n, i) => i === shot ? to : n) })}
-      onChoose={(id, label) => replay ? setDrafts(prev => ({ ...prev, [id]: label })) : save(id, label)} onExitReplay={() => setReplay(false)}
-      order={<section className="journey-question">{order}</section>}
-      footer={<>
-        {partySwitch}
-        <div className="journey-turn">
-          <button type="button" onClick={() => go(index - 1)}><ArrowLeft />上一幕</button>
-          {waiting && <button type="button" onClick={() => answer(choice!.choiceId, "skip")}>直接看史实<ArrowRight /></button>}
-        </div>
-      </>} />
+    : filming ? bank ? <FireFilm key={bank} {...film} bank={bank} memory={bank === "south" ? memory : jianglingMemory(answers, stages[2].choice!.choiceId)} />
+      : <Film key={council} {...film} />
     : <article className="journey-story battle-story" key={index}>
       <header aria-live="polite">
         <div className="journey-dateline"><span>{stage.time}</span><span>第 {index + 1} 幕 / 共 {stages.length} 幕</span></div>
@@ -361,10 +388,11 @@ export default function RedCliffsBattle(props: Props) {
         </button>}
         {waiting && <button type="button" className="journey-reveal" onClick={() => answer(choice.choiceId, "skip")}>直接看史实</button>}
       </section>}
-      {stage.seats && <LetterChoices cursor={cursor} answers={answers} onAnswer={answer} onSide={switchSide} />}
+      {stage.seats && waiting && <LetterSeats cursor={cursor} answers={answers} onSkip={skip} onSide={switchSide} />}
       {!waiting && <section className="battle-effects" aria-live="polite">
         {stage.seats && <div className="battle-feedback battle-letter-review" ref={feedback}>
           <LetterReview index={index} answers={answers} />
+          <FireReview answers={answers} bank={bank ?? "south"} onReplay={replayBank} onEngage={pause} />
         </div>}
         {result && <div ref={feedback} className="battle-feedback">
           <h3>当时的考量</h3>

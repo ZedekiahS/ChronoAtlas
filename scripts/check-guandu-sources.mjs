@@ -4,6 +4,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { guanduSources } from "../src/reader/guanduSources.ts";
 import { chaisangSources } from "../src/reader/chaisangSources.ts";
+import { fireSources } from "../src/reader/fireSources.ts";
 import { jianglingSources } from "../src/reader/jianglingSources.ts";
 
 // In this transcription Pei's notes use 【】, may nest, and can start
@@ -23,13 +24,16 @@ function layerBefore(text) {
   const heading = text.slice(start);
   // 卷六 places 世语、孙盛评 and 献帝传 in one pair of brackets.
   if (heading.includes("。献帝传曰：")) return "裴注引《献帝传》";
+  // 卷八 places 傅子 and 吴书 on Zhang Xiu's revolt in one pair of brackets.
+  if (heading.includes("遂反。吴书曰：")) return "裴注引《吴书》";
   // Pei often adds his own verdict after a quoted work, inside the same brackets.
   if (/臣松之(案|以为)/.test(heading)) return "裴松之案语";
   // 江表传载曹公与权书曰 names a document quoted from that same work.
-  const book = heading.split("曰", 1)[0].replace(/载.*$/, "");
+  const book = heading.split("曰", 1)[0].replace(/载(?!记).*$/, "");
   // 卷三十一 misprints 汉晋春秋 here. The passage goes on with 习凿齿's own comment.
   if (book === "汉书春秋") return "裴注引《汉晋春秋》";
   if (book === "习凿齿汉晋春秋") return "裴注引习凿齿《汉晋春秋》";
+  if (book === "袁暐献帝春秋") return "裴注引袁暐《献帝春秋》";
   return "裴注引《" + book + "》";
 }
 
@@ -38,7 +42,7 @@ const db = new DatabaseSync(path.resolve(import.meta.dirname, "..", dbPath), { r
 try {
   const passages = db.prepare("SELECT id, text FROM source_passages WHERE source_id = ? ORDER BY sequence");
   const volumes = new Map();
-  for (const [battle, sources] of [["Guandu", guanduSources], ["Chaisang", chaisangSources], ["Jiangling", jianglingSources]]) {
+  for (const [battle, sources] of [["Guandu", guanduSources], ["Chaisang", chaisangSources], ["Jiangling", jianglingSources], ["Red Cliffs", fireSources]]) {
     const used = new Set();
     for (const [key, { passageId, excerpt, layer, url }] of Object.entries(sources)) {
       const sourceId = passageId.split(":")[2];

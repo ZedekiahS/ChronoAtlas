@@ -1,8 +1,8 @@
 // Excerpts follow the library transcription, including its variant characters.
 // scripts/check-guandu-sources.mjs compares every battle with the source database.
 const volumes = {
-  吴主传: 47, 孙策传: 46, 张昭传: 52, 诸葛瑾传: 52, 周瑜传: 54, 鲁肃传: 54, 程普传: 55, 朱治传: 56, 诸葛亮传: 35,
-  武帝纪: 1, 刘表传: 6, 荀彧传: 10, 贾诩传: 10, 程昱传: 14, 郭嘉传: 14, 张既传: 15, 文聘传: 18, 王粲传: 21, 刘璋传: 31, 先主传: 32, 刘巴传: 39,
+  吴主传: 47, 孙策传: 46, 张昭传: 52, 诸葛瑾传: 52, 周瑜传: 54, 鲁肃传: 54, 程普传: 55, 黄盖传: 55, 朱治传: 56, 诸葛亮传: 35,
+  武帝纪: 1, 刘表传: 6, 张绣传: 8, 荀彧传: 10, 荀攸传: 10, 贾诩传: 10, 程昱传: 14, 郭嘉传: 14, 张既传: 15, 文聘传: 18, 王粲传: 21, 刘璋传: 31, 先主传: 32, 刘巴传: 39,
 };
 
 export function cite(title: keyof typeof volumes, passage: number, excerpt: string, layer = "正文") {
@@ -22,7 +22,7 @@ export function mirror(excerpt: string, passage = 9, layer = "正文") {
     layer,
     excerpt,
     url: "https://zh.wikisource.org/wiki/資治通鑑/卷065",
-    passageId: "guoxue123:zztj:zizhi-tongjian-guoxue123-066:000" + passage,
+    passageId: "guoxue123:zztj:zizhi-tongjian-guoxue123-066:" + String(passage).padStart(4, "0"),
   };
 }
 const jiangbiao = "裴注引《江表传》";
