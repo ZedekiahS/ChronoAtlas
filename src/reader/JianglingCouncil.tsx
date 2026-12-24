@@ -17,11 +17,12 @@ function Voices({ at }: { at: number }) {
   return <Cards at={at} voices={voices} sources={jianglingSources} />;
 }
 
-function Entry({ arrived, onSkipPan, onReplayPan }: Pick<FilmProps, "arrived" | "onSkipPan" | "onReplayPan">) {
+function Entry({ arrived, memory, onSkipPan, onReplayPan }: Pick<FilmProps, "arrived" | "onSkipPan" | "onReplayPan"> & { memory: string | null }) {
   if (!arrived) return <OpeningCaption onSkip={onSkipPan} lines={[
     "建安十三年九月，刘琮举州归降。", "你轻骑南追，在长坂冲散了刘备的队伍。", "他抢先要去的江陵，如今是你的了。",
   ]} />;
   return <>
+    {memory && <p className="chaisang-memory">{memory}</p>}
     <figure className="chaisang-letter">
       <blockquote>{jianglingSources.letter.excerpt}</blockquote>
       <figcaption>曹操与荀彧书 · <a href={jianglingSources.letter.url} target="_blank" rel="noreferrer">{jianglingSources.letter.work}</a>{jianglingSources.letter.layer}</figcaption>
@@ -166,7 +167,7 @@ function Order({ beat, answers, order, onChoose, onShot }: Pick<FilmProps, "beat
 const nextLabels = ["看看归降的人", "往东看", "由你下令"];
 const beatLabels = [[], ["还有哪些人", "江边的水军"], ["下令前，再查一件事"], ["听完，下令"]];
 
-export function JianglingFilm(film: FilmProps) {
+export function JianglingFilm(film: FilmProps & { memory: string | null }) {
   const { shot, beat, answers } = film;
   return <CouncilFilm film={film} dateline="208 年秋 · 江陵进退" shots={shots} final={lastBeat(shot)}
     nextLabels={nextLabels} beatLabels={beatLabels} ready={shot !== 2 || Boolean(answers[askChoice.id] && judgment(answers))}

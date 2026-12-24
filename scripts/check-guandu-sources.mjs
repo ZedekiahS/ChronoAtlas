@@ -6,6 +6,8 @@ import { guanduSources } from "../src/reader/guanduSources.ts";
 import { chaisangSources } from "../src/reader/chaisangSources.ts";
 import { fireSources } from "../src/reader/fireSources.ts";
 import { jianglingSources } from "../src/reader/jianglingSources.ts";
+import { retreatSources } from "../src/reader/retreatSources.ts";
+import { siegeSources } from "../src/reader/siegeSources.ts";
 
 // In this transcription Pei's notes use 【】, may nest, and can start
 // in a preceding passage. Keep the outermost heading for the attribution.
@@ -26,6 +28,12 @@ function layerBefore(text) {
   if (heading.includes("。献帝传曰：")) return "裴注引《献帝传》";
   // 卷八 places 傅子 and 吴书 on Zhang Xiu's revolt in one pair of brackets.
   if (heading.includes("遂反。吴书曰：")) return "裴注引《吴书》";
+  // 卷三十二 places 英雄记 and 魏书 on Liu Biao's last wishes in one pair of brackets.
+  if (heading.startsWith("英雄记曰：表病") && heading.includes("魏书曰：") && !heading.includes("臣松之")) return "裴注引《魏书》";
+  // 卷六 places 傅子 on Fu Xun and 汉晋春秋 on Wang Wei in one pair of brackets.
+  if (heading.startsWith("傅子曰：巽") && heading.includes("汉晋春秋曰：")) return "裴注引《汉晋春秋》";
+  // 卷一 places 山阳公载记 and 孙盛异同评 on Red Cliffs in one pair of brackets.
+  if (heading.includes("孙盛异同评曰：")) return "裴注引《孙盛异同评》";
   // Pei often adds his own verdict after a quoted work, inside the same brackets.
   if (/臣松之(案|以为)/.test(heading)) return "裴松之案语";
   // 江表传载曹公与权书曰 names a document quoted from that same work.
@@ -33,6 +41,8 @@ function layerBefore(text) {
   // 卷三十一 misprints 汉晋春秋 here. The passage goes on with 习凿齿's own comment.
   if (book === "汉书春秋") return "裴注引《汉晋春秋》";
   if (book === "习凿齿汉晋春秋") return "裴注引习凿齿《汉晋春秋》";
+  if (book === "孔衍汉魏春秋") return "裴注引孔衍《汉魏春秋》";
+  if (book === "习凿齿") return "裴注引习凿齿评语";
   if (book === "袁暐献帝春秋") return "裴注引袁暐《献帝春秋》";
   return "裴注引《" + book + "》";
 }
@@ -42,7 +52,8 @@ const db = new DatabaseSync(path.resolve(import.meta.dirname, "..", dbPath), { r
 try {
   const passages = db.prepare("SELECT id, text FROM source_passages WHERE source_id = ? ORDER BY sequence");
   const volumes = new Map();
-  for (const [battle, sources] of [["Guandu", guanduSources], ["Chaisang", chaisangSources], ["Jiangling", jianglingSources], ["Red Cliffs", fireSources]]) {
+  for (const [battle, sources] of [["Guandu", guanduSources], ["Chaisang", chaisangSources], ["Jiangling", jianglingSources], ["Red Cliffs", fireSources],
+    ["Dangyang and Changban", retreatSources], ["Siege of Jiangling", siegeSources]]) {
     const used = new Set();
     for (const [key, { passageId, excerpt, layer, url }] of Object.entries(sources)) {
       const sourceId = passageId.split(":")[2];

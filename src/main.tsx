@@ -1,4 +1,4 @@
-import { lazy, StrictMode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, StrictMode, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { geoGraticule10, geoNaturalEarth1, geoPath } from "d3-geo";
@@ -5069,6 +5069,7 @@ function JourneyLegendToggle() {
 function ChinaCommanderyPuzzleMap({
   atlas,
   journeyLayer,
+  sealed = false,
   affiliations,
   yearChanges,
   readingIds,
@@ -5094,6 +5095,8 @@ function ChinaCommanderyPuzzleMap({
 }: {
   atlas: ChinaMapRuntime;
   journeyLayer?: (element: SVGGElement | null) => void;
+  /** The annual map knows how the year ends. While a decision is open it answers no question about a block. */
+  sealed?: boolean;
   affiliations: ChinaAffiliations;
   yearChanges: Map<string, MapYearChange>;
   readingIds: ReadonlySet<string>;
@@ -5416,7 +5419,7 @@ function ChinaCommanderyPuzzleMap({
   // Callouts may sit over a neighbour. Use the same destination as their polygon,
   // leaving keyboard navigation on the polygon and drag suppression on the SVG.
   function labelTarget(id: string | undefined) {
-    if (!id) return {};
+    if (!id || sealed) return {};
     return {
       "data-label-for": id,
       onMouseEnter: () => onHoverBlock(id),
@@ -5428,7 +5431,7 @@ function ChinaCommanderyPuzzleMap({
     };
   }
 
-  const tooltipBlock = tooltipId ? blockById.get(tooltipId) : null;
+  const tooltipBlock = tooltipId && !sealed ? blockById.get(tooltipId) : null;
   const tooltipProvince = tooltipBlock ? affiliations.get(tooltipBlock.id) : null;
   const tooltipPeriod = tooltipBlock ? mapPeriodAt(tooltipBlock.id, year) : undefined;
   const showHandovers = showChanges && comparisonMode === "handovers";
@@ -5536,26 +5539,28 @@ function ChinaCommanderyPuzzleMap({
             <path
               className={`cmd ${isActive ? "active" : ""} ${isHovered ? "hovered" : ""} ${selectedRange ? (inRange ? "range-selected" : "outside-faction") : ""} ${change ? "year-change-" + change.kind : ""}`}
               d={blockPath}
-              data-block-id={block.id}
               fill={color}
-              data-affiliation={affiliationLabel}
               data-controllers={journeyLayer && colorMode === "faction" ? paint.controllers.join(" ") : undefined}
               key={block.id}
-              onFocus={() => onHoverBlock(block.id)}
-              onBlur={() => onHoverBlock(null)}
-              onMouseEnter={() => onHoverBlock(block.id)}
-              onMouseLeave={() => onHoverBlock(null)}
-              onClick={(event) => {
-                event.stopPropagation();
-                const transform = block === northeastBlock && event.detail > 0 ? event.currentTarget.getScreenCTM() : null;
-                const point = transform && new DOMPoint(event.clientX, event.clientY).matrixTransform(transform.inverse());
-                onSelectBlock(block.id, point ? northeastPeopleAtPoint(point.x, point.y) : undefined);
+              {...sealed ? { style: { pointerEvents: "none" } } : {
+                "data-block-id": block.id,
+                "data-affiliation": affiliationLabel,
+                onFocus: () => onHoverBlock(block.id),
+                onBlur: () => onHoverBlock(null),
+                onMouseEnter: () => onHoverBlock(block.id),
+                onMouseLeave: () => onHoverBlock(null),
+                onClick: (event: React.MouseEvent<SVGPathElement>) => {
+                  event.stopPropagation();
+                  const transform = block === northeastBlock && event.detail > 0 ? event.currentTarget.getScreenCTM() : null;
+                  const point = transform && new DOMPoint(event.clientX, event.clientY).matrixTransform(transform.inverse());
+                  onSelectBlock(block.id, point ? northeastPeopleAtPoint(point.x, point.y) : undefined);
+                },
+                tabIndex: 0,
+                role: "button",
+                "aria-pressed": isActive,
+                "aria-label": `选择地块 · ${mapPlaceName(block, province.displayName)} · ${affiliationLabel}` + (activity ? ` · ${activity}` : "") + (change ? " · " + mapChangeLabels(change, year).join("，") : ""),
+                onKeyDown: (event: React.KeyboardEvent) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelectBlock(block.id); } },
               }}
-              tabIndex={0}
-              role="button"
-              aria-pressed={isActive}
-              aria-label={`选择地块 · ${mapPlaceName(block, province.displayName)} · ${affiliationLabel}` + (activity ? ` · ${activity}` : "") + (change ? " · " + mapChangeLabels(change, year).join("，") : "")}
-              onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelectBlock(block.id); } }}
             />
           );
         })}
@@ -5567,7 +5572,7 @@ function ChinaCommanderyPuzzleMap({
             <path key={river.id} className={`map-river tier-${river.tier}`} d={river.d} />)}
         </g>}
         {borderPath && <path className="cmd-faction-border" d={borderPath} aria-hidden="true" />}
-        {colorMode === "faction" && flash?.ids.map(id => pathCache.has(id) &&
+        {colorMode === "faction" && !sealed && flash?.ids.map(id => pathCache.has(id) &&
           <path key={`${flash.year}-${id}`} className="cmd-year-flash" d={pathCache.get(id)} aria-hidden="true" />)}
         {handoverSites.map(({ block }) => <path key={block.id} className="cmd-handover-outline" d={pathCache.get(block.id)} aria-hidden="true" />)}
         {activeBlockId && <path className="cmd-selected-outline" d={pathCache.get(activeBlockId)} aria-hidden="true" />}
@@ -5605,7 +5610,7 @@ function ChinaCommanderyPuzzleMap({
               style={{ fontSize: label.fontSize }}>{name}</text>}
           </g>)}
         </g>}
-        {[...activityBlocks].map(([id, accounts]) => {
+        {!sealed && [...activityBlocks].map(([id, accounts]) => {
           const block = blockById.get(id);
           if (!block) return null;
           const [x, y] = cmdProject(...block.center);
@@ -5647,7 +5652,7 @@ function ChinaCommanderyPuzzleMap({
       <div className="main-map-color-switch" role="group" aria-label="地图着色">
         <button type="button" aria-pressed={colorMode === "faction"} onClick={() => onColorModeChange("faction")}>势力</button>
         <button type="button" aria-pressed={colorMode === "province"} onClick={() => onColorModeChange("province")}>州</button>
-        {colorMode === "faction" && <button type="button" aria-pressed={comparisonMode === "all"} onClick={onToggleComparison}>年度变化</button>}
+        {colorMode === "faction" && !sealed && <button type="button" aria-pressed={comparisonMode === "all"} onClick={onToggleComparison}>年度变化</button>}
       </div>
       <div className="main-map-tools" aria-label="地图视野">
         <button type="button" aria-label="放大地图" title="放大" onClick={() => zoomMap(.8)}><Plus size={16} /></button>
@@ -5657,7 +5662,7 @@ function ChinaCommanderyPuzzleMap({
         <button type="button" aria-pressed={layers.places} title="都城、治所；放大后显示城邑与关隘" onClick={() => toggleLayer("places")}><Castle size={16} />城市</button>
       </div>
       <div className="cmd-legend" role="group" aria-label={colorMode === "province" ? "州属分布" : "势力范围"}>
-        {journeyLayer && <JourneyLegendToggle />}
+        {journeyLayer && !sealed && <JourneyLegendToggle />}
         {showChanges && <div className="map-year-change-key" aria-label="年度变化图例">
           <span className="handover">当地有据易手</span>
           {comparisonMode === "all" && <><span className="inferred">推定归属变化</span><span className="basis">依据或状态变化</span></>}
@@ -5668,7 +5673,7 @@ function ChinaCommanderyPuzzleMap({
               {name}{place && name !== place && ` · ${place}`}
             </button>)}</div>
           </details> : <div className="map-handover-list">{year} 年 · 暂无当地易手记载</div>)}
-        <div className="map-state-keys">
+        {!sealed && <div className="map-state-keys">
           {colorMode === "faction" && blockEntries.some(({ paint }) => paint.kind === "single") &&
             <span className="map-solid-key" title="点击地块可查看当年的归属依据">
               纯色 · 单方势力{blockEntries.some(({ period, paint }) => paint.kind === "single" && period?.type === "template") && "（含旧图推定）"}
@@ -5684,8 +5689,8 @@ function ChinaCommanderyPuzzleMap({
             <button className="map-activity-read" type="button" onClick={() => document.getElementById("china-map-local-notes")?.focus()}>
               读部众记载 ↓
             </button>}
-        </div>
-        {namedRanges.length > 0 && <div className="map-range-keys" role="group" aria-label={colorMode === "province" ? "按州筛选" : "按势力筛选"}>
+        </div>}
+        {!sealed && namedRanges.length > 0 && <div className="map-range-keys" role="group" aria-label={colorMode === "province" ? "按州筛选" : "按势力筛选"}>
           {namedRanges.map(({ id, label, color }) => (
             <button type="button" key={id} aria-pressed={selectedRange === id} onClick={() => selectRange(id)}>
               <i style={{ background: color }} />{label}
@@ -5704,6 +5709,7 @@ function ChinaCommanderyPuzzleMap({
 function ChinaRegionMap({
   atlas,
   journeyLayer,
+  sealed = false,
   affiliations,
   yearChanges,
   readingIds,
@@ -5731,6 +5737,8 @@ function ChinaRegionMap({
 }: {
   atlas: ChinaMapRuntime;
   journeyLayer?: (element: SVGGElement | null) => void;
+  /** The annual map knows how the year ends. While a decision is open it answers no question about a block. */
+  sealed?: boolean;
   affiliations: ChinaAffiliations;
   activeBlockId: string | null;
   blocks: ChinaBlock[];
@@ -5765,6 +5773,7 @@ function ChinaRegionMap({
     return (
       <ChinaCommanderyPuzzleMap
         journeyLayer={journeyLayer}
+        sealed={sealed}
         atlas={atlas}
         affiliations={affiliations}
         readingIds={readingIds}
@@ -6113,6 +6122,9 @@ function App() {
   const inJourney = journey !== null && page === "china" && year === journeyYear(journey) && chinaMapMode === "political";
   const [journeyLayer, setJourneyLayer] = useState<SVGGElement | null>(null);
   const [journeyPanel, setJourneyPanel] = useState<HTMLElement | null>(null);
+  // Closed until the act itself says that its orders are given, also while its code still loads.
+  const [revealedAct, setRevealedAct] = useState<number | null>(null);
+  const mapSealed = inJourney && journey.mode === "red-cliffs" && revealedAct !== journey.index;
   const guanduReadingNotice = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (!inJourney) {
@@ -6188,6 +6200,9 @@ function App() {
     setChinaMapColorMode(location.colorMode ?? "faction");
     setChinaMapProvince(location.province ?? "");
   }
+  useLayoutEffect(() => {
+    if (mapSealed && selectedChinaBlockId) restoreChinaBlockId(null);
+  }, [mapSealed, selectedChinaBlockId]);
   useEffect(() => {
     if (page === "china") mapPeriod.current = detailPeriodContext;
     if (page === "place-detail") {
@@ -10586,7 +10601,7 @@ function App() {
         {inJourney ? (
           <Suspense fallback={<div role="status">正在读取{journeyTitle(journey)}…</div>}>
             <PersonJourney cursor={journey} onTravel={travelTo} layer={journeyLayer} panel={journeyPanel} project={cmdProject}
-              readingNotice={guanduReadingNotice}
+              readingNotice={guanduReadingNotice} onReveal={setRevealedAct}
               inspecting={Boolean(selectedChinaBlockId)} onView={setChinaMapView}
               onReading={() => {
                 setJourney(null);
@@ -14453,11 +14468,12 @@ function App() {
             ) : atlas && chinaBlocks.length ? (
               <ChinaRegionMap
                 journeyLayer={inJourney ? setJourneyLayer : undefined}
+                sealed={mapSealed}
                 atlas={atlas}
                 affiliations={chinaAffiliations}
                 readingIds={readingIds}
                 yearChanges={chinaYearChanges}
-                comparisonMode={comparisonMode}
+                comparisonMode={mapSealed ? "off" : comparisonMode}
                 onToggleComparison={() => {
                   setMapPlaying(false);
                   setComparisonMode(current => current === "all" ? "off" : "all");
@@ -14468,7 +14484,7 @@ function App() {
                 controllerColorMap={chinaControllerColorMap}
                 viewBox={chinaMapView}
                 onViewChange={setChinaMapView}
-                selectedController={chinaMapFaction}
+                selectedController={mapSealed ? "" : chinaMapFaction}
                 onSelectController={setChinaMapFaction}
                 colorMode={chinaMapColorMode}
                 onColorModeChange={setChinaMapColorMode}

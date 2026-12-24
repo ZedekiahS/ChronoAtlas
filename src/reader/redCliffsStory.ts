@@ -1,4 +1,5 @@
 import type { BattleSide } from "./liuBeiItinerary";
+import { siegeSeats } from "./siege.ts";
 
 // 以站点和引文开头选段，避免整站照搬，把后续抉择也提前展开。
 function walk(side: BattleSide) {
@@ -187,11 +188,12 @@ export const redCliffsStory = [
   {
     title: '江陵攻守',
     time: '208 年冬—209 年',
+    seats: siegeSeats,
     sides: {
       liu: {
         place: '南郡至公安',
-        brief: '刘备与周瑜追到南郡，随后南征，武陵、长沙、桂阳、零陵四郡太守都降了。江陵城下，周瑜和曹仁还在相持。',
-        effect: '周瑜分出长江南岸的土地给刘备，刘备在油江口立营，改名公安。',
+        brief: '刘备与周瑜追到南郡，曹操已经往北走了。江陵还在曹仁手里，江南几个郡也还没有定下来。刘备眼下仍没有一块自己的地方。',
+        effect: '刘备南征，武陵、长沙、桂阳、零陵四郡太守都降了。周瑜分出长江南岸的土地给刘备，刘备在油江口立营，改名公安。',
         refs: [liu(39, '备、瑜', '瑜、仁'), liu(40, '先主表琦', '周瑜为', '备领荆州')],
       },
       cao: {

@@ -1,0 +1,15 @@
+/* The review of the whole campaign. Rows and folds come from red-cliffs.css and chaisang.css. */
+.battle-recap .campaign-act, .battle-recap .campaign-ledger { gap: 2px; margin-top: 8px; }
+.battle-recap h4 { display: flex; align-items: center; gap: 7px; margin: 0; font: 700 16px/1.6 var(--journey-song); color: var(--journey-ink); }
+.battle-recap h4 i, .battle-recap li b i { flex: none; display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.battle-recap li b i { margin-right: 5px; }
+.battle-recap .battle-review-row > span, .campaign-ledger dl { white-space: normal; line-height: 1.65; }
+.battle-recap .campaign-act .battle-review-row > span {
+  display: grid; grid-template-columns: 5em 1fr; gap: 8px;
+}
+.battle-recap .campaign-act .battle-review-row > span:not(:has(b)) { display: block; }
+.battle-review-row > span > b, .campaign-ledger dt { font-weight: 500; color: var(--journey-dim); }
+.campaign-ledger dl { display: grid; grid-template-columns: 4em 1fr; gap: 4px 8px; margin: 0; }
+.campaign-ledger dd { margin: 0; }
+.campaign-thread summary span { display: grid; gap: 2px; }
+.battle-recap :is(ol, ul) { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
