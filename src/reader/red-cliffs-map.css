@@ -10,6 +10,13 @@
   & .map-hillshade { opacity: .52; }
 }
 
+/* Act six is drawn on the map of 209, which already shows who took the south.
+   Until both seats have ordered, those commanderies stay blank and silent. */
+#china-commandery-map:has(.battle-map[data-sealed]) {
+  & .cmd[data-controllers~="蜀汉"] { fill: #8d9180; pointer-events: none; }
+  & :is(.cmd-year-flash, .cmd-handover-outline) { display: none; }
+}
+
 /* In both editions the key sits below the SVG, clear of the southern routes. */
 @media (min-width: 1181px) {
   .app-shell[data-presentation-mode="collector"] .map-mode-commandery:has(.battle-map) {

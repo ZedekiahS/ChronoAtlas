@@ -1,0 +1,14 @@
+/* The field below the wall of Jiangling, drawn in the panel. The frame comes from fire.css. */
+.siege-ground { fill: #9a8a5f; }
+.siege-wall { fill: #5d5140; stroke: #f3dfb8; stroke-width: 1; }
+.siege-ditch { fill: none; stroke: #4a6a70; stroke-width: 11; }
+/* The same colors as the routes on the map. */
+.siege-ring circle { fill: #59ebcd; stroke: #2b2417; }
+.siege-few circle, .siege-ride circle { fill: #ff896a; stroke: #2b2417; }
+.siege-ride path { fill: none; stroke: #2b2417; stroke-width: 2.4; }
+.journey-story .chaisang-review > ul.chaisang-perils { list-style: none; padding-left: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .siege-ride { animation: siege-ride 1.6s ease-out; }
+}
+@keyframes siege-ride { from { transform: translateX(-60px); opacity: 0; } }

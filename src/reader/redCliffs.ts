@@ -1,6 +1,9 @@
 import { begin, itinerary, scene, type Progress, type Reference } from "./liuBei208.ts";
 import type { BattleCursor, BattleSide, JourneyMode } from "./liuBeiItinerary.ts";
 import { redCliffsStory } from "./redCliffsStory.ts";
+import type { Retreat } from "./retreat.ts";
+import type { Bank } from "./fire.ts";
+import type { Camp } from "./siege.ts";
 import pack from "../../data/reader-releases/red-cliffs-208-209.v3.json" with { type: "json" };
 
 export const parties = {
@@ -36,8 +39,12 @@ function choice(side: BattleSide, seq: number) {
   return { side, choiceId, decision: decision! };
 }
 const choices = [choice("liu", 33), choice("liu", 34), choice("cao", 13), choice("sun", 3)];
-export const stages = redCliffsStory.map((story, index) => ({
-  ...story, choice: index < choices.length ? choices[index] : null,
+type Seat = {
+  side: BattleSide; name: string; title: string; id: string; question: string;
+  options: readonly { label: string; reason: string }[]; historical: string; speaker: string;
+};
+export const stages = redCliffsStory.map(({ seats, ...story }, index) => ({
+  ...story, seats: seats as readonly Seat[] | undefined, choice: index < choices.length ? choices[index] : null,
 }));
 
 export function waitingForDecision(index: number, answers: Progress["answers"]) {
@@ -61,12 +68,12 @@ export function decisionResult(index: number, answers: Progress["answers"]) {
 // banks' evidence sealed even when only one of the two decisions is pending.
 export function recapDecisions(answers: Progress["answers"]) {
   return stages.flatMap<{
-    index: number; title: string; side: BattleSide; name: string;
+    index: number; id: string; title: string; side: BattleSide; name: string;
     result: { name: string; picked: string | null; historical: string | null } | null;
   }>(({ title, choice, seats }, index) => {
-    if (choice) return [{ index, title, side: choice.side, name: parties[choice.side].name, result: decisionResult(index, answers) }];
+    if (choice) return [{ index, id: choice.choiceId, title, side: choice.side, name: parties[choice.side].name, result: decisionResult(index, answers) }];
     return (seats ?? []).map(({ id, name, side, title, historical }) => ({
-      index, title, side, name,
+      index, id, title, side, name,
       result: answers[id] ? {
         name, picked: answers[id] === "skip" ? null : answers[id],
         historical: waitingForDecision(index, answers) ? null : historical,
@@ -127,6 +134,8 @@ export const places = {
   nanjun: [112.94, 29.78],
   // 《鲁肃传》只说周瑜受使至鄱阳。这里示意鄱阳县一带。
   poyang: [116.67, 29],
+  // Estimates near 南阳 and 宜昌. Each is drawn only when its scene needs it.
+  wan: [112.53, 33], yiling: [111.29, 30.7],
 } satisfies Record<string, [number, number]>;
 type Place = keyof typeof places;
 export type Movement = {
@@ -164,6 +173,7 @@ const movements: Movement[][] = [
     { party: "sun", from: "reach", to: "jiangling", bend: -.36 },
     // 《先主传》只记追至南郡。另立公安营在后，不能用它代替追击终点。
     { party: "liu", from: "reach", to: "nanjun", bend: -.47 },
+    { party: "sun", from: "jiangling", to: "yiling", bend: .3, after: true },
   ],
 ];
 
@@ -209,6 +219,50 @@ export function fireRoutes(side: BattleSide, revealed: boolean): Movement[] {
   return side === "cao" && !revealed ? [advanceEast] : movements[4];
 }
 
+const news: Movement = { party: "cao", from: "wan", to: "xinye", bend: -.18 };
+// At Dangyang Liu Bei has only heard that Cao Cao reached 宛.
+export function dangyangRoutes(shot: number): Movement[] {
+  return shot === 0 ? [news] : [news, movements[0][0]];
+}
+export function changbanRoutes(shot: number): Movement[] {
+  return shot < 2 ? [south] : [south, movements[1][1]];
+}
+const [retreat, assault, pursuit] = movements[5];
+// The relief of 夷陵 waits for the reveal. Before it, the map shows only the town.
+export function siegeRoutes(camp: Camp): Movement[] {
+  return camp === "outside" ? [retreat, assault, pursuit] : [assault];
+}
+
+type Camera = [number, number, number];
+export type Council = Retreat | "jiangling" | "chaisang" | Bank | Camp;
+/** Every seat with a film: its act, its side, and the camera for the opening and each shot. */
+export const councils: Record<Council, { index: number; side: BattleSide; start: Camera; frames: Camera[] }> = {
+  dangyang: { index: 0, side: "liu", start: [112.5, 32.6, 8], frames: [[112.3, 31.8, 8], [112.2, 31.4, 8], [112.3, 31, 8.6], [112.5, 31.2, 9.8]] },
+  changban: { index: 1, side: "liu", start: [112.1, 31.9, 8], frames: [[112.2, 30.9, 8], [112.3, 30.9, 8], [113.2, 30.8, 9.8], [113, 30.6, 9.8]] },
+  jiangling: { index: 2, side: "cao", start: jianglingStart, frames: jianglingFrames },
+  chaisang: { index: 3, side: "sun", start: panStart, frames: chaisangFrames },
+  south: { index: 4, side: "sun", ...fireCameras.south },
+  north: { index: 4, side: "cao", ...fireCameras.north },
+  outside: { index: 5, side: "sun", start: [113.6, 30, 8], frames: [[112.5, 30.2, 8], [111.9, 30.4, 8], [112.2, 30.3, 8], [112.6, 30.2, 8.8]] },
+  inside: { index: 5, side: "cao", start: [113.6, 30, 8], frames: [[112.4, 30.3, 8], [112.4, 30.3, 8], [112.4, 30.3, 8], [112.5, 30.2, 8.6]] },
+};
+export function councilAt(index: number, side: BattleSide) {
+  return (Object.keys(councils) as Council[]).find(id => councils[id].index === index && councils[id].side === side) ?? null;
+}
+
+/** `zhou` tells the Chaisang council where Zhou Yu is. */
+export type BattleFilm = { council: Council; shot: number; skipped: boolean; zhou: "away" | "summoned" | "back" };
+export function filmRoutes({ council, shot, zhou }: BattleFilm): Movement[] {
+  switch (council) {
+    case "dangyang": return dangyangRoutes(shot);
+    case "changban": return changbanRoutes(shot);
+    case "jiangling": return jianglingRoutes(shot);
+    case "chaisang": return chaisangRoutes(shot, zhou);
+    case "outside": case "inside": return siegeRoutes(council);
+    default: return fireRoutes(councils[council].side, false);
+  }
+}
+
 export function routesFor(index: number, revealed: boolean) {
   return movements[index].filter(m => !m.after || revealed);
 }
@@ -220,7 +274,7 @@ export function directionFor(index: number, side: BattleSide, revealed: boolean)
     { liu: "诸葛亮东赴柴桑，刘备留在江夏", cao: revealed ? "曹军从江陵顺江东下" : "曹操进占江陵，去留未定", sun: revealed ? "孙权在柴桑，曹军正顺江东下" : "孙权坐镇柴桑，关注荆州局势" },
     { liu: "诸葛亮出使，刘备在樊口候船", cao: "曹军从江陵向东进兵", sun: revealed ? "周瑜、程普领水军西迎" : "孙权在柴桑听取战和两议" },
     { liu: "刘备与吴军并进，西迎曹军", cao: "曹军东下，初战后退至北岸", sun: "周瑜、程普率军西进，孙权未亲征赤壁" },
-    { liu: "刘备追到南郡，后在公安立营", cao: "曹仁先守江陵，撤出后周瑜进驻", sun: "周瑜向西攻江陵，孙权另围合肥" },
+    { liu: revealed ? "刘备追到南郡，后在公安立营" : "刘备追到南郡，与周瑜会合", cao: revealed ? "曹仁先守江陵，撤出后周瑜进驻" : "曹操北还，曹仁留守江陵", sun: "周瑜向西攻江陵，孙权另围合肥" },
   ];
   return lines[index][side];
 }

@@ -72,8 +72,8 @@ test("the recap distinguishes a picked answer, a reveal and an unvisited decisio
   const original = { [first.choiceId]: "丢下大队，速行保江陵", [stages[2].choice.choiceId]: "skip" };
   const rows = recapDecisions(original);
   assert.deepEqual(rows.map(({ index, side }) => [index, parties[side].name]),
-    [[0, "刘备"], [1, "刘备"], [2, "曹操"], [3, "孙权"], [4, "孙权"], [4, "曹操"]]);
-  assert.deepEqual(rows.slice(4).map(row => row.name), ["周瑜", "曹操"]);
+    [[0, "刘备"], [1, "刘备"], [2, "曹操"], [3, "孙权"], [4, "孙权"], [4, "曹操"], [5, "孙权"], [5, "曹操"]]);
+  assert.deepEqual(rows.slice(4).map(row => row.name), ["周瑜", "曹操", "周瑜", "曹仁"]);
   assert.equal(rows[0].result.picked, original[first.choiceId]);
   assert.equal(rows[0].result.historical, "不丢下跟来的人");
   assert.equal(rows[1].result, null);
@@ -86,7 +86,7 @@ test("the recap distinguishes a picked answer, a reveal and an unvisited decisio
 test("the two banks pause playback and keep the letter sealed until both are answered, in either order", () => {
   const seats = stages[4].seats;
   const shared = Object.fromEntries(stages.slice(0, 4).map(({ choice }) => [choice.choiceId, "skip"]));
-  assert.deepEqual(stages.map((_, i) => waitingForDecision(i, shared)), [false, false, false, false, true, false]);
+  assert.deepEqual(stages.map((_, i) => waitingForDecision(i, shared)), [false, false, false, false, true, true]);
   for (const [i, first] of seats.entries()) {
     const other = seats[1 - i];
     const answers = { ...shared, [first.id]: first.options[0].label };
@@ -109,7 +109,7 @@ test("neither bank's conjecture rewrites the other choice, historical actions or
   for (const h of [...zhou.options.map(o => o.label), "skip"]) {
     for (const c of [...cao.options.map(o => o.label), "skip"]) {
       const answers = { [zhou.id]: h, [cao.id]: c };
-      const pair = recapDecisions(answers).slice(4);
+      const pair = recapDecisions(answers).slice(4, 6);
       assert.equal(waitingForDecision(4, answers), false);
       assert.deepEqual(pair.map(row => row.result.picked), [h, c].map(s => s === "skip" ? null : s));
       assert.match(pair[0].result.historical, /黄盖献火攻.*诈降.*周瑜.*没有写/);

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { sides, type BattleCursor, type BattleSide } from "./liuBeiItinerary";
-import { chaisangRoutes, fireRoutes, jianglingRoutes, parties, places, routesFor, type Movement } from "./redCliffs";
+import { filmRoutes, fireRoutes, parties, places, routesFor, type BattleFilm, type Movement } from "./redCliffs";
 import type { JourneyProps } from "./journeyShared";
 import "./red-cliffs-map.css";
 
@@ -90,43 +90,49 @@ function Sign({ at, label, party, project, dock }: {
   </g>;
 }
 
-/** `zhou` tells the Chaisang council where Zhou Yu is. */
-export type BattleFilm = { shot: number; skipped: boolean; zhou?: "away" | "summoned" | "back" };
-
 export default function RedCliffsMap({ cursor: { index, side }, project, revealed, layer, film }: {
   cursor: BattleCursor; project: Project; revealed: boolean; layer: SVGGElement;
   film?: BattleFilm;
 }) {
   const legend = layer.ownerSVGElement?.parentElement?.querySelector(".cmd-legend");
   const east = index > 2 || (index === 2 && revealed);
-  const chaisang = film?.zhou !== undefined;
+  const chaisang = film?.council === "chaisang";
   const away = chaisang && film.shot > 0;
   // The camera looks from Chaisang toward Poyang, so this label would only be cut by the edge.
-  const downriver = (chaisang && film.shot === 2) || film?.zhou === "summoned";
+  const downriver = chaisang && (film.shot === 2 || film.zhou === "summoned");
+  const fleeing = film?.council === "dangyang" || film?.council === "changban";
+  const hidden = new Set<Place>([
+    ...(away ? [] : ["poyang"] as const),
+    ...(film?.council === "dangyang" && film.shot % 3 === 0 ? [] : ["wan"] as const),
+    ...(index === 5 && (film ? film.council === "outside" && film.shot > 0 : revealed) ? [] : ["yiling"] as const),
+    ...(index === 5 && !revealed ? ["gongan"] as const : []),
+  ]);
   // Draw the chosen party last where routes meet, notably at Jiangling.
-  const moves = (index === 4 ? [...fireRoutes(side, revealed)] : !film ? routesFor(index, revealed) : film.zhou ? chaisangRoutes(film.shot, film.zhou) : jianglingRoutes(film.shot)).sort((a, b) => Number(a.party === side) - Number(b.party === side));
-  return <g className="battle-map" data-stage={index + 1}>
+  const moves = [...film ? filmRoutes(film) : index === 4 ? fireRoutes(side, revealed) : routesFor(index, revealed)].sort((a, b) => Number(a.party === side) - Number(b.party === side));
+  return <g className="battle-map" data-stage={index + 1} data-sealed={index === 5 && !revealed || undefined}>
     {legend && createPortal(<BattleKey side={side} />, legend)}
     <mask id="battle-label-space" maskUnits="userSpaceOnUse" x="-100" y="-100" width="300" height="300">
       <rect x="-100" y="-100" width="300" height="300" fill="white" />
-      {Object.entries(places).filter(([id]) => id !== "poyang" || away).map(([id, point]) => <g key={id} transform={`translate(${project(...point)})`}>
+      {Object.entries(places).filter(([id]) => !hidden.has(id as Place)).map(([id, point]) => <g key={id} transform={`translate(${project(...point)})`}>
         <rect className="journey-sign" x="-77" y="-49" width="154" height="98" fill="black" />
       </g>)}
       {moves.map((m, i) => <path key={i} d={`M${project(...places[m.from])}L${project(...places[m.to])}`}
         stroke="black" strokeWidth={1.25} />)}
     </mask>
     {moves.map(move => <Arrow key={`${move.party}-${move.from}-${move.to}`} move={move} project={project} active={side === move.party || film?.shot === 0} unfold={film?.shot === 0 && !film.skipped} />)}
+    {!hidden.has("wan") && <Sign at="wan" party="cao" label="宛" project={project} dock="right" />}
     {index === 0 && <Sign at="xinye" party="cao" label="新野" project={project} dock="right" />}
     {index <= 1 && <Sign at="xiangyang" party="cao" label="襄阳" project={project} dock="left" />}
     {index <= 2 && <Sign at="dangyang" party={index ? undefined : "liu"}
       label={index ? "长坂" : "当阳"} project={project} dock={index === 2 ? "top" : "left"} />}
     <Sign at="jiangling" project={project} dock={index >= 4 ? "top" : "bottom"}
-      party={index >= 2 && index < 5 ? "cao" : undefined}
-      label={index === 5 ? "江陵 曹仁→周瑜" : index === 4 ? "江陵 · 曹军" : "江陵"} />
-    {index === 5 && <Sign at="nanjun" party="liu" label="南郡一带" project={project} dock="bottom" />}
-    {index === 5 && <Sign at="gongan" party="liu" label="公安 · 刘备" project={project} dock="bottom" />}
-    {index <= 3 && <Sign at="xiakou" project={project} dock={chaisang ? "bottom" : "top"} party={film && !chaisang && film.shot < 2 ? undefined : index === 0 ? "sun" : index >= 2 ? "liu" : undefined}
-      label={index === 0 ? "夏口 · 鲁肃" : "夏口"} />}
+      party={index >= 2 && !(index === 5 && revealed) ? "cao" : undefined}
+      label={index === 5 ? revealed ? "江陵 曹仁→周瑜" : "江陵 · 曹仁" : index === 4 ? "江陵 · 曹军" : "江陵"} />
+    {index === 5 && film?.council !== "inside" && <Sign at="nanjun" party="liu" label="南郡一带" project={project} dock="bottom" />}
+    {!hidden.has("yiling") && <Sign at="yiling" party="sun" label={revealed ? "夷陵" : "夷陵 · 甘宁"} project={project} dock="top" />}
+    {index === 5 && revealed && <Sign at="gongan" party="liu" label="公安 · 刘备" project={project} dock="bottom" />}
+    {index <= 3 && <Sign at="xiakou" project={project} dock={chaisang ? "bottom" : "top"} party={fleeing || (film && !chaisang && film.shot < 2) ? undefined : index === 0 ? "sun" : index >= 2 ? "liu" : undefined}
+      label={index === 0 && !film ? "夏口 · 鲁肃" : "夏口"} />}
     {index >= 3 && index < 5 && !(index === 4 && side === "cao" && !revealed) && <Sign at="fankou" project={project} dock="right" party="liu" label="樊口" />}
     {index >= 1 && index < 5 && <Sign at="chaisang" party="sun" label="柴桑" project={project} dock={chaisang ? "top" : "bottom"} />}
     {away && <Sign at="poyang" party="sun" label={film.zhou === "back" ? "鄱阳" : "鄱阳 · 周瑜"} project={project} dock="bottom" />}
