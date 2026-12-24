@@ -8,6 +8,7 @@ import { fireSources } from "../src/reader/fireSources.ts";
 import { jianglingSources } from "../src/reader/jianglingSources.ts";
 import { retreatSources } from "../src/reader/retreatSources.ts";
 import { siegeSources } from "../src/reader/siegeSources.ts";
+import { gaopingSources } from "../src/reader/gaopingSources.ts";
 
 // In this transcription Pei's notes use 【】, may nest, and can start
 // in a preceding passage. Keep the outermost heading for the attribution.
@@ -47,19 +48,38 @@ function layerBefore(text) {
   return "裴注引《" + book + "》";
 }
 
+// The notes on Cao Shuang chain up to seven works inside one pair of brackets,
+// so for 高平陵 the attribution is the last work named before the excerpt.
+const chained = /(?:^|[。！？\s"】])(世语|魏略|魏末传|魏氏春秋|汉晋春秋|干宝晋纪|干宝晋书|皇甫谧列女传|殷基通语|孙盛魏世谱)曰：/g;
+function lastWorkBefore(text) {
+  const layer = layerBefore(text);
+  if (!layer.startsWith("裴")) return layer;
+  let depth = 0, start = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === "【" && depth++ === 0) start = i + 1;
+    if (text[i] === "】" && depth > 0) depth--;
+  }
+  const heading = text.slice(start);
+  const works = [...heading.matchAll(chained)];
+  if (/臣松之(案|以为)/.test(heading.slice(works.at(-1)?.index))) return "裴松之案语";
+  return works.length ? "裴注引《" + works.at(-1)[1] + "》" : "裴注，未题书名";
+}
+
 const dbPath = process.argv.find(arg => arg.startsWith("--db="))?.slice(5) ?? "db/chronoatlas.sqlite";
 const db = new DatabaseSync(path.resolve(import.meta.dirname, "..", dbPath), { readOnly: true });
 try {
   const passages = db.prepare("SELECT id, text FROM source_passages WHERE source_id = ? ORDER BY sequence");
   const volumes = new Map();
   for (const [battle, sources] of [["Guandu", guanduSources], ["Chaisang", chaisangSources], ["Jiangling", jianglingSources], ["Red Cliffs", fireSources],
-    ["Dangyang and Changban", retreatSources], ["Siege of Jiangling", siegeSources]]) {
+    ["Dangyang and Changban", retreatSources], ["Siege of Jiangling", siegeSources],
+    ["Gaoping Tombs", gaopingSources]]) {
     const used = new Set();
     for (const [key, { passageId, excerpt, layer, url }] of Object.entries(sources)) {
       const sourceId = passageId.split(":")[2];
       used.add(sourceId);
       // The transcriptions number 三国志 from 000, and place 通鉴 juan 65 in file 066.
-      const offset = sourceId.startsWith("sanguozhi") ? 1 : -1;
+      // 晋书 files carry the printed numbers.
+      const offset = sourceId.startsWith("sanguozhi") ? 1 : sourceId.startsWith("jinshu") ? 0 : -1;
       assert.equal(Number(url.match(/卷(\d+)$/)?.[1]), Number(sourceId.slice(-3)) + offset, key + ": link and passage disagree");
       if (!volumes.has(sourceId)) volumes.set(sourceId, passages.all(sourceId));
       const rows = volumes.get(sourceId);
@@ -69,7 +89,7 @@ try {
       assert.ok(at >= 0 && excerpt.trim(), key + ": missing excerpt in " + passageId);
       assert.doesNotMatch(excerpt, /[【】]/, key + ": crosses a note boundary");
       const before = rows.slice(0, index).map(row => row.text).join("") + rows[index].text.slice(0, at);
-      assert.equal(layerBefore(before), layer, key + ": check attribution");
+      assert.equal((sources === gaopingSources ? lastWorkBefore : layerBefore)(before), layer, key + ": check attribution");
     }
     console.log(`${battle}: verified ${Object.keys(sources).length} excerpts and attributions in ${used.size} volumes.`);
   }

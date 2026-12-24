@@ -9,6 +9,7 @@ import { Evidence, fly, useJourneyClock, type JourneyProps as Props } from "./jo
 import { battleEntry } from "./redCliffs";
 import RedCliffsBattle from "./RedCliffsBattle";
 import GuanduBattle from "./GuanduBattle";
+import GaopingBattle from "./GaopingBattle";
 import "./liu-bei-journey.css";
 
 function Route({ state, project }: { state: ReturnType<typeof mapPosition>; project: Props["project"] }) {
@@ -87,6 +88,9 @@ export default function PersonJourney(props: Props & { onReveal: (act: number | 
   const onReturn = fromWalk.current ? () => onTravel(progress) : undefined;
   if (cursor.mode === "guandu") {
     return <GuanduBattle {...props} cursor={cursor} onReturn={onReturn} />;
+  }
+  if (cursor.mode === "gaoping") {
+    return <GaopingBattle {...props} cursor={cursor} onReturn={onReturn} />;
   }
   if (cursor.mode === "red-cliffs") {
     return <RedCliffsBattle {...props} cursor={cursor} answers={progress.answers}

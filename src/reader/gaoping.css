@@ -1,0 +1,13 @@
+/* Four acts and two seats. The frame comes from red-cliffs.css and chaisang.css. */
+.journey-bar.battle-bar nav:not(:has(> :nth-child(5))) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gaoping-seats { grid-template-columns: repeat(2, 1fr); }
+.gaoping-seats button:disabled { opacity: .55; }
+.gaoping-order, .gaoping-reveal { display: grid; gap: 6px; }
+.gaoping-order h4 { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 17px/1.5 var(--journey-song); color: var(--journey-ink); }
+.gaoping-order strong { color: var(--journey-seal); }
+.gaoping-order + .gaoping-order { padding-top: 10px; border-top: 1px solid var(--journey-line); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gaoping-plate { animation: chaisang-in .9s ease-out; }
+  .gaoping-route { animation: chaisang-in 1.2s .5s both; }
+}

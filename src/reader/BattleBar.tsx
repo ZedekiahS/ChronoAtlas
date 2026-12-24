@@ -1,6 +1,6 @@
 import { useLayoutEffect, type RefObject } from "react";
 import { ArrowLeft, Pause, Play, X } from "lucide-react";
-import { journeyTitle, journeyYear, type BattleCursor, type GuanduCursor } from "./liuBeiItinerary";
+import { journeyTitle, journeyYear, type BattleCursor, type GaopingCursor, type GuanduCursor } from "./liuBeiItinerary";
 import { fly, type JourneyProps } from "./journeyShared";
 
 export function useBattleFrame({ layer, inspecting, onView, project }: JourneyProps,
@@ -14,7 +14,7 @@ export function useBattleFrame({ layer, inspecting, onView, project }: JourneyPr
 
 type Props = {
   bar: RefObject<HTMLDivElement | null>;
-  cursor: BattleCursor | GuanduCursor;
+  cursor: BattleCursor | GuanduCursor | GaopingCursor;
   titles: string[];
   playing: boolean;
   modeAction?: React.ReactNode;
@@ -46,7 +46,7 @@ export default function BattleBar({ bar, cursor, titles, playing, waiting, ready
         </button>
       </div>
     </div>
-    <nav aria-label={name.slice(0, 2) + "六幕"}>{titles.map((title, i) =>
+    <nav aria-label={name.slice(0, -4) + (titles.length === 4 ? "四幕" : "六幕")}>{titles.map((title, i) =>
       <button type="button" key={i} aria-current={i === cursor.index ? "step" : undefined}
         className={i < cursor.index ? "passed" : ""} onClick={() => onGo(i)}>{title}</button>)}
     </nav>

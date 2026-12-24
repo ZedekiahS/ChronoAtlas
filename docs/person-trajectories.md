@@ -93,3 +93,7 @@ node --no-warnings --test scripts/rival-trajectories.test.mjs scripts/journey-cr
 ```
 
 引文按引用次数统计。脚本核对原文片段、卷次、正文与注文、所引书目和《资治通鉴》的年份。选站、白话概括、抉择措辞与坐标仍待人工审读。
+
+## 高平陵两方推演
+
+从三国专题或 248、249 年的地图进入[太傅病重](http://127.0.0.1:5173/?page=china&year=248&journey=gaoping&stop=1&side=shuang)。四幕六席：曹爽、司马懿、桓范、司马懿、曹爽、司马懿。一幕有两席时，先坐第一席，下令后才开第二席，两边都下令才揭晓。文字集中在 `src/reader/gaoping.ts`，引文在 `gaopingSources.ts`，由 `scripts/check-guandu-sources.mjs` 核对。洛阳城南是示意图，不按比例，城门次序据《通鉴》胡三省注，太傅府位置未详。
