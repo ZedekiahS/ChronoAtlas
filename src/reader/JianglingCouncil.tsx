@@ -208,7 +208,7 @@ export function JianglingReview({ answers, onReplay, onEngage }: {
       <Source id="sick" />
     </details>
     <details>
-      <summary>刘巴后来的差事<ChevronDown /></summary>
+      <summary>刘巴后来的差事 · 会提到这一仗的胜负<ChevronDown /></summary>
       <p>曹操派刘巴去招抚江南三郡。《刘巴传》正文没有写时间，裴注引《零陵先贤传》说是乌林战败、北还时的事。</p>
       <Source id="south" /><Source id="southLater" />
     </details>

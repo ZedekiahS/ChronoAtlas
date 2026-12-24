@@ -78,13 +78,14 @@ test("the reader's forecast frames both orders, and stays silent when there is n
   for (const text of texts) assert.match(text, /照这样想.*可/);
 });
 
-test("what was looked into weighs on the order, and Liu Ba's mission waits until after the battle", () => {
+test("what was looked into weighs on the order, and the file never tells how the battle ended", () => {
   assert.equal(probeWeighs({}), null);
   const [sun, jing] = [askSun, askJing].map(label => probeWeighs({ [askChoice.id]: label }));
   assert.match(sun, /程昱.*可/);
   assert.match(jing, /东下.*留下.*可/);
   assert.doesNotMatch(jing, /程昱/);
-  assert.ok(dossier.filter(item => item.source === "south").every(item => item.from === REVEALED));
+  // The open file must not tell how the battle ended, even after the order.
+  for (const { text, source } of dossier) assert.doesNotMatch(text + (source ? excerpt(source) : ""), /乌林|战败|北还/);
 });
 
 test("the forecast is recalled after Chaisang, names the seat, and answers every pair of choices", () => {

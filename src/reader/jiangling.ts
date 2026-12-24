@@ -107,7 +107,6 @@ export const dossier: Item[] = [
   { tab: "军情", label: "马超", from: 0, source: "hostage", text: "马腾入朝做了卫尉，他的部众交给儿子马超统领。" },
   { tab: "军情", label: "江夏", from: 2, needs: "jing", source: "uneasy", text: "江夏与孙权接壤，民心不安。你派文聘去做太守，把边境交给他。" },
   { tab: "军情", label: "荆州士人", from: 2, needs: "jing", source: "crowd", text: "刘备南逃，追随他的荆楚士人多得像云一样。刘巴没有跟去，往北来投了你。" },
-  { tab: "军情", label: "江南三郡", from: REVEALED, source: "south", text: "曹操派刘巴去招抚长沙、零陵、桂阳。裴注引《零陵先贤传》说，这是乌林战败、北还时的事。" },
   { tab: "军情", label: "孙权", from: 2, source: "huangzu", text: "今年春天，他刚攻灭刘表的江夏守将黄祖。刘备过去寄居在刘表那里。" },
   { tab: "军情", label: "两家往来", from: 2, text: "孙权和刘备有没有通使，你眼下没有确切的消息。" },
   { tab: "军情", label: "益州", from: 3, source: "yizhou", text: "益州牧刘璋开始接受征调，派兵补充你的军队。" },
