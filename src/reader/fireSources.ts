@@ -10,6 +10,7 @@ export const fireSources = {
   // Both banks.
   clash: cite("周瑜传", 2, "初一交战，公军败退，引次江北。瑜等在南岸。"),
   ill: cite("周瑜传", 2, "时曹公军众已有疾病"),
+  together: cite("吴主传", 2, "与备俱进，遇於赤壁"),
   stores, fleet, threat, marriage,
 
   // The south bank.

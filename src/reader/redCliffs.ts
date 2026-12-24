@@ -204,6 +204,11 @@ export const fireCameras: Record<"south" | "north", { start: [number, number, nu
   north: { start: [112.5, 30.3, 8], frames: [[113.5, 30.05, 8], [113.6, 29.95, 8], [113.6, 29.95, 8], [113.5, 30.1, 9.8]] },
 };
 
+// Cao Cao knows his own march. Where the allies gathered downstream waits for the reveal.
+export function fireRoutes(side: BattleSide): Movement[] {
+  return side === "cao" ? [advanceEast] : movements[4];
+}
+
 export function routesFor(index: number, revealed: boolean) {
   return movements[index].filter(m => !m.after || revealed);
 }

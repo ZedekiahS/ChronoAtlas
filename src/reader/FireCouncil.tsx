@@ -258,8 +258,8 @@ export function FireReview({ answers, bank, onReplay, onEngage }: {
 }) {
   const contrast = bankContrast(answers, letterSeats[1]);
   return <section className="chaisang-review" aria-label="赤壁交锋复盘" onClickCapture={onEngage}>
-    {contrast && <section className="chaisang-recall" aria-label="你在两岸的判断">
-      <h3>你在两岸的判断</h3>
+    {contrast && <section className="chaisang-recall" aria-label="你在两岸的判断和做法">
+      <h3>你在两岸的判断和做法</h3>
       {contrast.south && <p>{contrast.south}</p>}
       {contrast.north && <p>{contrast.north}</p>}
       {contrast.turn && <p>{contrast.turn}</p>}

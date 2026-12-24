@@ -210,7 +210,8 @@ export const files: Record<Bank, Item[]> = {
   north: [
     { tab: "军情", label: "初战", from: 0, source: "clash", text: "两军遇上，你的前军失利，退到江北。周瑜在南岸。" },
     { tab: "军情", label: "军中疫病", from: 0, source: "ill", text: "军中已经有人生病，病了多少没有记载。" },
-    { tab: "军情", label: "刘备", from: 0, source: "generals", text: "他与周瑜合兵，一同来迎战你。" },
+    { tab: "军情", label: "刘备", from: 0, source: "together", text: "他与周瑜合兵，一同来迎战你。带了多少人，你没有确数。" },
+    { tab: "军情", label: "周瑜兵力", from: REVEALED, source: "generals", text: "周瑜、程普分任左右督，各领一万人。史书没有写你当时知不知道这个数目。" },
     { tab: "军情", label: "黄盖", from: 1, text: "他带多少船、哪一天来，信里都没有说。" },
 
     { tab: "军需", label: "荆州水军", from: 0, source: "fleet", text: "刘表的水军归了你。史书说水陆兵力有数十万，确数不详。" },
@@ -263,7 +264,7 @@ export const ties: Record<Bank, Tie<Person, FireSource>[]> = {
     { pair: ["盖", "瑜"], label: "信中贬损", source: "minds", from: 1, text: "他说周瑜见识浅，不明白大势。" },
     { pair: ["盖", "肃"], label: "信中贬损", source: "minds", from: 1, text: "他把鲁肃和周瑜并提，说两人都没有想通。" },
     { pair: ["操", "权"], label: "两家联姻", source: "marriage", from: 0, text: "孙策在世时，你把侄女嫁给他的弟弟，又为儿子娶了孙贲的女儿。" },
-    { pair: ["备", "瑜"], label: "合兵", source: "generals", from: 0, text: "刘备与周瑜、程普一同进兵。" },
+    { pair: ["备", "瑜"], label: "合兵", source: "together", from: 0, text: "刘备与周瑜、程普一同进兵。" },
   ],
 };
 export function tiesFor(bank: Bank, person: Person, stage: number) {
@@ -279,7 +280,20 @@ export function jianglingMemory(answers: Answers, orderId: string) {
     : "在江陵，你坐在曹操的位子上，选了先安顿荆州。史书里的曹操没有停，如今他的船队停在赤壁一带的北岸。";
 }
 
-/** The reader has sat on both banks. The two answers are set side by side, never scored. */
+// Belief and action are separate answers on the north bank, so the comparison
+// keeps them apart. Keys: the forecast from the south, the reading, the order.
+const comparisons: Record<string, string> = {
+  "trust real accept": "两边的想法对得上。你估计曹操会信，自己坐在他的位子上，也信了，也答应了。",
+  "trust ruse accept": "你料到了曹操会接受投降。可真坐在他的位子上，你虽然答应了，心里仍然存疑。",
+  "trust real hold": "你估计曹操会信，自己坐在他的位子上，也觉得像真降，却没有放船过来。相信他，和放他靠近，是两回事。",
+  "trust ruse hold": "你估计曹操会信，也会放行。自己坐在他的位子上，却没有信，也没有放行。",
+  "doubt ruse hold": "两边的想法对得上。你估计曹操会起疑，自己坐在他的位子上，也起了疑，也拦住了船。",
+  "doubt ruse accept": "你料到了曹操会起疑。可真坐在他的位子上，你虽然怀疑，还是答应了。起了疑，未必就会拒绝。",
+  "doubt real hold": "你料到了曹操不会让船靠近，缘由却不一样。自己坐在他的位子上，你觉得像真降，只是不肯冒这个险。",
+  "doubt real accept": "你估计曹操会起疑，也会拦船。自己坐在他的位子上，却信了，也答应了。",
+};
+
+/** The reader has sat on both banks, in either order. The answers are set side by side, never scored. */
 export function bankContrast(answers: Answers, northSeat: { id: string; options: readonly { label: string }[] }) {
   const forecast = judged("south", answers);
   const reading = judged("north", answers);
@@ -290,10 +304,9 @@ export function bankContrast(answers: Answers, northSeat: { id: string; options:
   const read = reading && `觉得这封信${reading.label}`;
   const did = order < 0 ? null : accepts ? "许了重赏，让他照约来降" : "没有让他的船队靠近";
   const but = reading && order >= 0 && reading.trusts !== accepts ? "却" : "";
-  const north = (read || did) && `坐到曹操的位子上，你${[read, did && but + did].filter(Boolean).join("，")}。`;
-  const turn = forecast && order >= 0
-    ? forecast.trusts === accepts ? "换了位子，你做的正是自己先前估计的事。"
-      : "换了位子，你没有照自己先前的估计去做。坐在哪一边，看见的利害就不一样。"
+  const north = (read || did) && `坐在曹操的位子上，你${[read, did && but + did].filter(Boolean).join("，")}。`;
+  const turn = forecast && reading && order >= 0
+    ? comparisons[[forecast.trusts ? "trust" : "doubt", reading.trusts ? "real" : "ruse", accepts ? "accept" : "hold"].join(" ")]
     : null;
   return { south, north, turn };
 }

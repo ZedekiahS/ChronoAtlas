@@ -4,7 +4,7 @@ import { fireSources } from "../src/reader/fireSources.ts";
 import { REVEALED, bankContrast, banks, cases, entriesFor, files, jianglingMemory, judged, judgments, lastBeat, northVoices, people, probed, probes, southVoices, ties, tiesFor, unasked } from "../src/reader/fire.ts";
 import { letterSeats } from "../src/reader/redCliffsStory.ts";
 import { tabs } from "../src/reader/council.ts";
-import { decisionResult, fireCameras, recapDecisions, routesFor, stages } from "../src/reader/redCliffs.ts";
+import { decisionResult, fireCameras, fireRoutes, recapDecisions, routesFor, stages } from "../src/reader/redCliffs.ts";
 import { DEFAULT_MAP_VIEW, normalizeMapView } from "../src/reader/navigation.ts";
 
 const both = ["south", "north"];
@@ -53,6 +53,21 @@ test("the north bank never learns of the plan, and the south never sees Cao Cao'
   assert.ok(!south.sources.some(id => ["tian", "armoured", "zhanghe", "letter"].includes(id)));
 });
 
+test("a reader who expects acceptance, doubts the letter and still accepts is not told that the two agree", () => {
+  const { turn } = bankContrast({ [judgments.south.id]: judgments.south.options[0].label,
+    [judgments.north.id]: judgments.north.options[1].label, [cao.id]: cao.options[0].label }, cao);
+  assert.match(turn, /接受投降.*仍然存疑/);
+});
+
+test("the north bank learns the allied numbers and their gathering place only at the reveal", () => {
+  const north = open("north");
+  assert.ok(!north.sources.includes("generals"));
+  assert.doesNotMatch(north.text + north.sources.map(excerpt).join(""), /各领|三万|樊口|柴桑/);
+  assert.ok(entriesFor("north", "军情", REVEALED, null).some(item => item.source === "generals"));
+  assert.deepEqual(fireRoutes("cao").map(move => move.party), ["cao"]);
+  assert.deepEqual(fireRoutes("sun"), routesFor(4, true));
+});
+
 test("looking into one matter leaves the other for the reveal", () => {
   for (const bank of both) {
     const { id, options } = probes[bank];
@@ -90,16 +105,18 @@ test("the two banks are set side by side for every pair of answers, without a sc
   for (const f of judgments.south.options) for (const j of judgments.north.options) for (const [i, o] of cao.options.entries()) {
     const { south, north, turn } = bankContrast({ [judgments.south.id]: f.label, [judgments.north.id]: j.label, [cao.id]: o.label }, cao);
     assert.match(south, /坐在周瑜的位子上/);
-    assert.match(north, /坐到曹操的位子上/);
+    assert.match(north, /坐在曹操的位子上/);
     assert.equal(/却/.test(north), j.trusts !== (i === 0));
-    assert.match(turn, f.trusts === (i === 0) ? /正是/ : /没有照/);
+    // Belief and action are compared apart, and neither bank is assumed to come first.
+    assert.equal(/对得上/.test(turn), f.trusts === j.trusts && j.trusts === (i === 0));
+    assert.doesNotMatch(south + north + turn, /先前|后来|换了位子|坐到/);
     assert.doesNotMatch(south + north + turn, /对了|错了|得分|史实/);
-    seen.add(south + north);
+    seen.add(turn);
   }
   assert.equal(seen.size, 8);
   const orderOnly = bankContrast({ [cao.id]: cao.options[1].label }, cao);
   assert.equal(orderOnly.south, null);
-  assert.equal(orderOnly.north, "坐到曹操的位子上，你没有让他的船队靠近。");
+  assert.equal(orderOnly.north, "坐在曹操的位子上，你没有让他的船队靠近。");
   assert.equal(orderOnly.turn, null);
 });
 
