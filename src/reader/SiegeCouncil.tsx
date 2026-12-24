@@ -240,8 +240,8 @@ export function SiegeReview({ answers, camp, onReplay, onEngage }: {
       <summary>孙权在哪里 · 合肥之围<ChevronDown /></summary>
       <p>孙权自己领兵去围合肥，一个多月没有打下来。《吴主传》把这件事写在赤壁之后，《武帝纪》写在赤壁之前。孙盛比较以后，采用吴国一方的次序。</p>
       <Source id="hefei" /><Source id="before" /><Source id="sunSheng" />
-      <p>救兵只有张喜的一千骑兵。蒋济让人假称四万援军快到，信使故意分成三路，两路被孙权截获。孙权信了，烧营退走。</p>
-      <Source id="forged" />
+      <p>曹操只派了张喜带一千骑兵，路过汝南时再接上当地的兵，一起去解围。汝南兵有多少，没有记载，路上又有不少人染病。蒋济让人假称四万援军快到，信使故意分成三路，两路被孙权截获。孙权信了，烧营退走。</p>
+      <Source id="zhangxi" /><Source id="forged" />
     </details>
     <h3>下令以前，你没有查问的事</h3>
     <LeftAside weighing={weighingOf("outside")} sources={sources} answers={answers} prefix="城外 · " />

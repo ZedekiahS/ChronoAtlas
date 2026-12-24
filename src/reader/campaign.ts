@@ -124,7 +124,7 @@ export const threads: { name: string; line: string; steps: Step[] }[] = [
     steps: [
       { index: 0, side: "liu", text: "十几万人跟着刘备南下，一天只走十几里。", source: retreatSources.crowd },
       { index: 1, side: "liu", text: "徐庶的母亲被俘，他离开刘备，去了曹营。", source: retreatSources.xushu },
-      { index: 2, side: "cao", text: "文聘归降，仍旧带着原来的兵。", source: jianglingSources.troops },
+      { index: 2, side: "cao", text: "文聘归降，做了江夏太守，仍旧统领本部兵马。", source: fireSources.wenpin },
       { index: 5, side: "liu", text: "许多归了曹军的刘表旧部，后来又去投刘备。", source: siegeSources.shore },
     ],
   },

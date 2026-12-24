@@ -103,13 +103,13 @@ export const weighings: { dangyang: Weighing<"speed" | "city", RetreatSource>; c
       city: {
         title: "到了江陵能不能守",
         points: [
-          "江陵存着军需。存了多少，史书没有记。",
-          "关羽带着几百艘船走水路，约好在那里会合。",
-          "刘琮已经向曹操请降。江陵城里的人听谁的，你不知道。",
+          "十二年前你在徐州，带兵出去抵挡袁术，吕布趁机来袭下邳。",
+          "下邳守将曹豹反叛，把吕布迎了进去。你的妻子儿女被俘，你只好转去海西。",
+          "这一次，江陵是刘表的城，刘琮又已经请降。城里的人听谁的，你不知道。",
         ],
-        weighs: "先到江陵，就有军需，也有船接应。可荆州已经降了，你带着少数人赶去，城里肯不肯接纳你，还很难说。",
-        note: "谁在守江陵、肯不肯开门，史书都没有写。最后一条是情境推想。",
-        sources: ["stores", "crowd", "surrendered"],
+        weighs: "城里的人不向着你，城墙再高也守不住。带少数人赶去，未必进得了门。可江陵有军需，又有关羽的船来会合，早到一天，就多一分站稳的把握。",
+        note: "下邳的事见于《先主传》正文。谁在守江陵、肯不肯开门，史书都没有写。由你在路上想起它，是编排。",
+        sources: ["xiapi", "surrendered"],
       },
     },
     forecast: {
@@ -181,6 +181,7 @@ export const files: Record<Retreat, Item[]> = {
     { tab: "军情", label: "刘琦", from: 0, source: "qi", text: "刘表的长子，在江夏做太守。他手里有多少兵，这时还没有写。" },
     { tab: "军情", label: "孙权", from: 0, source: "huangzu", text: "今年春天，他攻打刘表的江夏守将黄祖。如今他有什么打算，你没有消息。" },
     { tab: "军情", label: "关羽船队", from: 1, source: "crowd", text: "几百艘船走水路，约在江陵会合。走到哪里了，没有消息。" },
+    { tab: "军情", label: "下邳旧事", from: 2, needs: "city", source: "xiapi", text: "你领兵在外，守将把吕布迎进了城。" },
     { tab: "军情", label: "徐州旧事", from: 2, needs: "speed", source: "scout", text: "你料定曹操来不了，他却亲自来了。" },
 
     { tab: "军需", label: "辎重", from: 1, source: "crowd", text: "几千辆车，和十几万人走在一起，一天只能走十几里。" },

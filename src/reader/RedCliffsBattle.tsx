@@ -23,6 +23,8 @@ import { openSound, type Sound } from "./chaisangSound";
 import "./red-cliffs.css";
 
 type Props = JourneyProps & {
+  /** Names the act whose map may be read in full, or null while a decision is open. */
+  onReveal: (act: number | null) => void;
   cursor: BattleCursor;
   answers: Record<string, string>;
   onAnswer: (id: string, answer: string) => void;
@@ -99,7 +101,7 @@ function finalBeat(council: Council | null, shot: number, waited: boolean) {
 }
 
 export default function RedCliffsBattle(props: Props) {
-  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onAnswer, onReturn } = props;
+  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onAnswer, onReturn, onReveal } = props;
   // The first play shares the walk's answers. A retry lasts only until we leave this battle.
   const [retry, setRetry] = useState<Props["answers"] | null>(null);
   const saved = retry ?? props.answers;
@@ -227,6 +229,11 @@ export default function RedCliffsBattle(props: Props) {
     }
     onTravel({ ...cursor, side: to });
   }
+  const revealed = !waiting && !filming;
+  useLayoutEffect(() => {
+    onReveal(revealed ? index : null);
+    return () => onReveal(null);
+  }, [onReveal, revealed, index]);
   useJourneyClock(props, playing, index, pause, () => go(index + 1, true));
   useEffect(() => () => sound?.close(), [sound]);
   // The river falls back when the room goes quiet, and under the eaves.
@@ -319,7 +326,7 @@ export default function RedCliffsBattle(props: Props) {
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
       onPlay={play}
       onResume={onResume} onReturn={onReturn} onExit={onExit} />
-    {layer && !inspecting && createPortal(<RedCliffsMap key={filming ? council + panRun : index} cursor={cursor} layer={layer} project={project} revealed={!waiting && !filming}
+    {layer && !inspecting && createPortal(<RedCliffsMap key={filming ? council + panRun : index} cursor={cursor} layer={layer} project={project} revealed={revealed}
       film={filming ? { council, shot, skipped: pan === 4, zhou } : undefined} />, layer)}
     {panel && !inspecting && createPortal(last && reviewing ?
       <BattleRecap answers={answers} side={side} onSide={switchSide} onBack={() => setReviewing(false)}

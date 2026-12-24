@@ -1,6 +1,6 @@
 /* Use annual controller IDs, including the pre-handover owner. A muted
    territory still carries its own hue. Expanding the key restores all fills. */
-#china-commandery-map:has(.battle-map):has(~ .cmd-legend .journey-legend-toggle[aria-expanded="false"]) {
+#china-commandery-map:has(.battle-map):not(:has(~ .cmd-legend .journey-legend-toggle[aria-expanded="true"])) {
   & .cmd[data-controllers]:not(
     [data-controllers=""], [data-controllers~="曹操"], [data-controllers~="蜀汉"], [data-controllers~="孙吴"],
     .active, .hovered, .range-selected, :hover, :focus
@@ -16,7 +16,7 @@
   & .cmd[data-controllers~="蜀汉"] { visibility: hidden; }
   /* The plain copy of every shape beneath the colors shows through where one is hidden. */
   & .cmd-gap-fill { fill: #8d9180; }
-  & :is(.cmd-year-flash, .cmd-handover-outline) { display: none; }
+  & .cmd-faction-border, & [data-place-id="gongan"], & pattern[id^="china-handover-"] rect:not(:first-child) { display: none; }
 }
 
 /* In both editions the key sits below the SVG, clear of the southern routes. */

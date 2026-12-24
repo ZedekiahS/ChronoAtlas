@@ -79,7 +79,7 @@ const mapNotes = [
   "史书记至南郡，未指明城邑。地图仍显示 208 年。"
 ];
 
-export default function PersonJourney(props: Props & { onReading: () => void; readingNotice: React.RefObject<HTMLDialogElement | null> }) {
+export default function PersonJourney(props: Props & { onReveal: (act: number | null) => void; onReading: () => void; readingNotice: React.RefObject<HTMLDialogElement | null> }) {
   const { cursor, onTravel } = props;
   const [progress, setState] = useState(() => "side" in cursor ? begin() : begin(cursor.mode, cursor.index));
   const returnIndex = useRef<number | undefined>(undefined);

@@ -86,3 +86,10 @@ test("forecasts name their seat, and the plan at Red Cliffs is recalled only whe
   assert.equal(planMemory({ [zhou.id]: "skip" }, zhou), null);
   assert.match(planMemory({ [zhou.id]: zhou.options[1].label }, zhou), /史书里/);
 });
+
+test("曹仁's file mentions the men sent to Yiling only at the reveal, since the order of the two fights is unknown", () => {
+  const entries = files.inside.filter(({ source }) => source === "encircled");
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].from, REVEALED);
+  assert.match(entries[0].text, /谁先谁后，史书没有写/);
+});

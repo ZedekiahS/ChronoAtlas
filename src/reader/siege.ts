@@ -213,7 +213,7 @@ export const files: Record<Camp, Item[]> = {
   inside: [
     { tab: "军情", label: "周瑜", from: 0, source: "wall", text: "领着几万人来攻，前锋几千人先到。" },
     { tab: "军情", label: "刘备", from: 0, source: "pursuit", text: "他和周瑜一起追到了南郡。眼下在哪里，你没有确切消息。" },
-    { tab: "军情", label: "夷陵", from: 0, source: "encircled", text: "甘宁先占了夷陵，你分出五六千人去围。" },
+    { tab: "军情", label: "夷陵", from: REVEALED, source: "encircled", text: "甘宁占了夷陵，曹仁派五六千人去围。这件事和牛金被围谁先谁后，史书没有写。" },
     { tab: "军情", label: "襄阳", from: 0, source: "yuejin", text: "乐进留守襄阳，在你北面。" },
     { tab: "军情", label: "当阳", from: 0, source: "dangyang", text: "满宠驻在当阳，也在你北面。" },
 
