@@ -8,7 +8,10 @@ const volumes = {
 };
 
 export function cite(title: keyof typeof volumes, passage: number, excerpt: string, layer = "正文") {
-  const volume = volumes[title];
+  return citeVolume(volumes[title], title, passage, excerpt, layer);
+}
+/** Later battles keep their own list of volumes. */
+export function citeVolume(volume: number, title: string, passage: number, excerpt: string, layer = "正文") {
   return {
     work: "《三国志·" + title + "》",
     layer,

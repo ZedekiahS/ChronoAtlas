@@ -8,6 +8,7 @@ import { fireSources } from "../src/reader/fireSources.ts";
 import { jianglingSources } from "../src/reader/jianglingSources.ts";
 import { retreatSources } from "../src/reader/retreatSources.ts";
 import { siegeSources } from "../src/reader/siegeSources.ts";
+import { yilingSources } from "../src/reader/yilingSources.ts";
 
 // In this transcription Pei's notes use 【】, may nest, and can start
 // in a preceding passage. Keep the outermost heading for the attribution.
@@ -34,6 +35,13 @@ function layerBefore(text) {
   if (heading.startsWith("傅子曰：巽") && heading.includes("汉晋春秋曰：")) return "裴注引《汉晋春秋》";
   // 卷一 places 山阳公载记 and 孙盛异同评 on Red Cliffs in one pair of brackets.
   if (heading.includes("孙盛异同评曰：")) return "裴注引《孙盛异同评》";
+  // 卷四十七 places 吴历 and 魏书 on Cao Pi's reply after Yiling in one pair of brackets.
+  if (heading.includes("魏书载诏答曰：")) return "裴注引《魏书》";
+  // 卷四十七 places 江表传 and 孙盛 on the title of King of Wu in one pair of brackets.
+  if (heading.includes("孙盛曰：\"昔伯夷")) return "裴注引孙盛评语";
+  // 卷三十七 ends 法正传 with a story whose book Pei does not name.
+  if (heading.startsWith("先主与曹公争，势有不便")) return "裴注，未署书名";
+  if (heading.startsWith("臣松之云")) return "裴松之案语";
   // Pei often adds his own verdict after a quoted work, inside the same brackets.
   if (/臣松之(案|以为)/.test(heading)) return "裴松之案语";
   // 江表传载曹公与权书曰 names a document quoted from that same work.
@@ -53,7 +61,8 @@ try {
   const passages = db.prepare("SELECT id, text FROM source_passages WHERE source_id = ? ORDER BY sequence");
   const volumes = new Map();
   for (const [battle, sources] of [["Guandu", guanduSources], ["Chaisang", chaisangSources], ["Jiangling", jianglingSources], ["Red Cliffs", fireSources],
-    ["Dangyang and Changban", retreatSources], ["Siege of Jiangling", siegeSources]]) {
+    ["Dangyang and Changban", retreatSources], ["Siege of Jiangling", siegeSources],
+    ["Yiling", yilingSources]]) {
     const used = new Set();
     for (const [key, { passageId, excerpt, layer, url }] of Object.entries(sources)) {
       const sourceId = passageId.split(":")[2];

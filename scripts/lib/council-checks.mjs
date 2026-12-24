@@ -66,7 +66,8 @@ export function checkDossier({ files, ties, people, voices, lastVoice }, council
   for (const { pair, from } of ties) for (const id of pair) assert.ok(people[id] && people[id].from <= from, pair.join());
   for (const id of Object.keys(people)) assert.ok(ties.some(({ pair }) => pair.includes(id)), id);
   assert.ok(voices.every(({ beat }) => beat <= lastVoice));
-  const { start, frames } = councils[council];
+  // Another campaign passes its own cameras.
+  const { start, frames } = typeof council === "string" ? councils[council] : council;
   assert.equal(frames.length, revealed);
   for (const [lon, lat, width] of [start, ...frames]) {
     assert.notEqual(normalizeMapView([lon - width / 2, lat - 30, width, width * .8].join(" ")), DEFAULT_MAP_VIEW);

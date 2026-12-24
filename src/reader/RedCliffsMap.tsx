@@ -18,9 +18,13 @@ function BattleKey({ side }: { side: BattleSide }) {
   </div>;
 }
 
-function Arrow({ move, project, active, unfold }: { move: Movement; project: Project; active: boolean; unfold: boolean }) {
-  const [x, y] = project(...places[move.from]);
-  const [u, v] = project(...places[move.to]);
+type Route = Omit<Movement, "from" | "to"> & { from: string; to: string };
+/** `at` lets another campaign draw the same arrows between its own places. */
+export function Arrow({ move, project, active, unfold, at = places }: {
+  move: Route; project: Project; active: boolean; unfold: boolean; at?: Record<string, [number, number]>;
+}) {
+  const [x, y] = project(...at[move.from]);
+  const [u, v] = project(...at[move.to]);
   const len = Math.hypot(u - x, v - y);
   const cx = (u + x) / 2 - (v - y) * move.bend / len;
   const cy = (v + y) / 2 + (u - x) * move.bend / len;
