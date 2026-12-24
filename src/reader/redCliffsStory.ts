@@ -10,27 +10,27 @@ const council = "china-208-sun-liu-alliance-formed";
 const battle = "china-208-red-cliffs";
 const jiangling = "reading-jiangling-208-209";
 
-// The letter is fixed historical evidence. These two exercises do not
-// generate a different message, or score Cao Cao's private belief.
+// The letter is fixed historical evidence. The two orders do not generate a
+// different message, or score Cao Cao's private belief.
 export const letterSeats = [
   {
-    side: 'sun', name: '黄盖', title: '江南献计', id: 'red-cliffs-huang-gai',
-    question: '你是黄盖，会向周瑜献哪一计？',
+    side: 'sun', name: '周瑜', title: '南岸定计', id: 'red-cliffs-zhou-yu-plan',
+    question: '用不用黄盖的计？',
     options: [
-      { label: '先致书诈降，趁近放火', reason: '要烧到相连的船，得先靠近。对方若把你当作来降的友军，就有机会接近船阵。' },
-      { label: '守住南岸，等曹军再来', reason: '守岸能避开接近敌船的风险。可曹军人多，一旦拖成长久的对峙，兵少的一方未必撑得住。' },
+      { label: '用他的计，先致书诈降，再近船放火', reason: '要烧对岸的船，得先靠近。对方若把黄盖当作来降的人，就有机会驶到近处。可信一送出，计策成不成，就看曹操怎样想了。' },
+      { label: '先不出击，守住南岸再等一等', reason: '守岸不必拿前锋去冒险，曹军远来，也未必等得起。可你兵少，对峙拖得越久，先撑不住的也可能是你。' },
     ],
-    historical: '黄盖向周瑜献火攻之计，先写信向曹操诈降。',
+    historical: '黄盖献火攻之计，船装好了柴草，先写信向曹操诈降。周瑜怎样答应他，《周瑜传》没有写。',
     speaker: '黄盖 · 《周瑜传》正文', excerpt: '然观操军船舰首尾相接，可烧而走也。',
   },
   {
-    side: 'cao', name: '曹操', title: '江北读信', id: 'red-cliffs-cao-letter',
-    question: '你是曹操，这封降书有几分可信？',
+    side: 'cao', name: '曹操', title: '北岸回信', id: 'red-cliffs-cao-answer',
+    question: '怎样答复黄盖？',
     options: [
-      { label: '更像真降，兵力悬殊是实情', reason: '对方兵少，前锋倒戈又能立功。可一封信能说清来降的好处，却不能证明船上载的是什么。' },
-      { label: '更像有诈，前锋正好借机近船', reason: '前锋最容易靠近你的船队。这也恰好是真心来降的人能把握的机会，单凭位置还不能断定有诈。' },
+      { label: '许他重赏，让他照信上说的来降', reason: '前锋倒戈，能省下一场硬仗，也做给江东其他将吏看。可你答应得越痛快，他的船就能靠得越近。' },
+      { label: '不许船队近营，让他只身过江再谈', reason: '人先过来，船留在江中，真假可以慢慢查。可他若是真降，离开部众过江，未必走得脱，你也可能失去这支前锋。' },
     ],
-    historical: '《江表传》记曹操密问来使，既说怕有诈，也许诺真降就重赏。他究竟信了几分，这段记载没有交代。',
+    historical: '曹操密问来使，说怕其中有诈，又许诺若是真降就重赏。《江表传》没有记他限制来船。',
     speaker: '曹操答使者 · 裴注引《江表传》', excerpt: '但恐汝诈耳。',
   },
 ] as const;

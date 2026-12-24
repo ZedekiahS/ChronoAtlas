@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { sides, type BattleCursor, type BattleSide } from "./liuBeiItinerary";
-import { chaisangRoutes, jianglingRoutes, parties, places, routesFor, type Movement } from "./redCliffs";
+import { chaisangRoutes, fireRoutes, jianglingRoutes, parties, places, routesFor, type Movement } from "./redCliffs";
 import type { JourneyProps } from "./journeyShared";
 import "./red-cliffs-map.css";
 
@@ -30,18 +30,23 @@ function Arrow({ move, project, active, unfold }: { move: Movement; project: Pro
   const width = (active ? 4.8 : 2.8) - (move.envoy ? .6 : 0);
   const runner = useRef<SVGAnimateMotionElement>(null);
   const curtain = useRef<SVGAnimateElement>(null);
-  // Draw the eastward march from left to right with the camera. Without motion the whole line is simply there.
+  const edge = useRef<SVGAnimateElement>(null);
+  // Draw the march in its own direction with the camera. Without motion the whole line is simply there.
   const draw = unfold && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [left, span, west] = [Math.min(x, u) - 1, Math.abs(u - x) + 2, u < x];
+  const sweep = { from: "0", to: span, dur: "6.5s", begin: "indefinite" };
   const clip = `battle-unfold-${move.from}-${move.to}`;
   useLayoutEffect(() => {
     // The parent SVG's clock started when the user opened the map.
     runner.current?.beginElement();
     curtain.current?.beginElement();
+    edge.current?.beginElement();
   }, [active]);
   return <g data-party={move.party} data-to={move.to} data-envoy={move.envoy || undefined} opacity={active ? 1 : .78}
     clipPath={draw ? `url(#${clip})` : undefined}>
-    {draw && <clipPath id={clip}><rect x={x - 1} y={Math.min(y, v) - 3} width={u - x + 2} height={Math.abs(v - y) + 6}>
-      <animate ref={curtain} attributeName="width" from="0" to={u - x + 2} dur="6.5s" begin="indefinite" />
+    {draw && <clipPath id={clip}><rect x={left} y={Math.min(y, v) - 3} width={span} height={Math.abs(v - y) + 6}>
+      <animate ref={curtain} attributeName="width" {...sweep} />
+      {west && <animate ref={edge} attributeName="x" {...sweep} from={left + span} to={left} />}
     </rect></clipPath>}
     <g fill="none" strokeLinecap="round" strokeDasharray={move.envoy ? "4 7" : undefined}>
       {active && <path d={path} vectorEffect="non-scaling-stroke" stroke={color} strokeWidth={width + 10} opacity={.32} />}
@@ -99,7 +104,7 @@ export default function RedCliffsMap({ cursor: { index, side }, project, reveale
   // The camera looks from Chaisang toward Poyang, so this label would only be cut by the edge.
   const downriver = (chaisang && film.shot === 2) || film?.zhou === "summoned";
   // Draw the chosen party last where routes meet, notably at Jiangling.
-  const moves = (!film ? routesFor(index, revealed) : film.zhou ? chaisangRoutes(film.shot, film.zhou) : jianglingRoutes(film.shot)).sort((a, b) => Number(a.party === side) - Number(b.party === side));
+  const moves = (index === 4 ? [...fireRoutes(side, revealed)] : !film ? routesFor(index, revealed) : film.zhou ? chaisangRoutes(film.shot, film.zhou) : jianglingRoutes(film.shot)).sort((a, b) => Number(a.party === side) - Number(b.party === side));
   return <g className="battle-map" data-stage={index + 1}>
     {legend && createPortal(<BattleKey side={side} />, legend)}
     <mask id="battle-label-space" maskUnits="userSpaceOnUse" x="-100" y="-100" width="300" height="300">
@@ -122,7 +127,7 @@ export default function RedCliffsMap({ cursor: { index, side }, project, reveale
     {index === 5 && <Sign at="gongan" party="liu" label="公安 · 刘备" project={project} dock="bottom" />}
     {index <= 3 && <Sign at="xiakou" project={project} dock={chaisang ? "bottom" : "top"} party={film && !chaisang && film.shot < 2 ? undefined : index === 0 ? "sun" : index >= 2 ? "liu" : undefined}
       label={index === 0 ? "夏口 · 鲁肃" : "夏口"} />}
-    {index >= 3 && index < 5 && <Sign at="fankou" project={project} dock="right" party="liu" label="樊口" />}
+    {index >= 3 && index < 5 && !(index === 4 && side === "cao" && !revealed) && <Sign at="fankou" project={project} dock="right" party="liu" label="樊口" />}
     {index >= 1 && index < 5 && <Sign at="chaisang" party="sun" label="柴桑" project={project} dock={chaisang ? "top" : "bottom"} />}
     {away && <Sign at="poyang" party="sun" label={film.zhou === "back" ? "鄱阳" : "鄱阳 · 周瑜"} project={project} dock="bottom" />}
     {east && !downriver && <Sign at="reach" label={index >= 4 ? "赤壁一带" : "长江中游"} project={project} dock={index === 5 ? "right" : "bottom"} />}

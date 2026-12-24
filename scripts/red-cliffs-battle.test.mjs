@@ -73,7 +73,7 @@ test("the recap distinguishes a picked answer, a reveal and an unvisited decisio
   const rows = recapDecisions(original);
   assert.deepEqual(rows.map(({ index, side }) => [index, parties[side].name]),
     [[0, "刘备"], [1, "刘备"], [2, "曹操"], [3, "孙权"], [4, "孙权"], [4, "曹操"]]);
-  assert.deepEqual(rows.slice(4).map(row => row.name), ["黄盖", "曹操"]);
+  assert.deepEqual(rows.slice(4).map(row => row.name), ["周瑜", "曹操"]);
   assert.equal(rows[0].result.picked, original[first.choiceId]);
   assert.equal(rows[0].result.historical, "不丢下跟来的人");
   assert.equal(rows[1].result, null);
@@ -104,16 +104,16 @@ test("the two banks pause playback and keep the letter sealed until both are ans
 });
 
 test("neither bank's conjecture rewrites the other choice, historical actions or routes", () => {
-  const [huang, cao] = stages[4].seats;
+  const [zhou, cao] = stages[4].seats;
   const initial = structuredClone(routesFor(4, true));
-  for (const h of [...huang.options.map(o => o.label), "skip"]) {
+  for (const h of [...zhou.options.map(o => o.label), "skip"]) {
     for (const c of [...cao.options.map(o => o.label), "skip"]) {
-      const answers = { [huang.id]: h, [cao.id]: c };
+      const answers = { [zhou.id]: h, [cao.id]: c };
       const pair = recapDecisions(answers).slice(4);
       assert.equal(waitingForDecision(4, answers), false);
       assert.deepEqual(pair.map(row => row.result.picked), [h, c].map(s => s === "skip" ? null : s));
-      assert.match(pair[0].result.historical, /黄盖.*周瑜.*火攻.*诈降/);
-      assert.match(pair[1].result.historical, /密问来使.*怕有诈.*重赏.*没有交代/);
+      assert.match(pair[0].result.historical, /黄盖献火攻.*诈降.*周瑜.*没有写/);
+      assert.match(pair[1].result.historical, /密问来使.*怕其中有诈.*重赏.*没有记他限制来船/);
       assert.deepEqual(routesFor(4, true), initial);
     }
   }

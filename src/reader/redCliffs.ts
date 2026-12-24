@@ -198,6 +198,17 @@ export const jianglingFrames: [number, number, number][] = [
   [112.7, 30.5, 8], [112.7, 30.75, 8.6], [114, 30.2, 9.8], [113.5, 30.3, 9.8],
 ];
 
+// Act five has a film for each bank. The south sails up from Chaisang, the north down from Jiangling.
+export const fireCameras: Record<"south" | "north", { start: [number, number, number]; frames: [number, number, number][] }> = {
+  south: { start: [115.3, 30.1, 8], frames: [[113.9, 30.05, 8], [113.7, 29.95, 8], [113.7, 29.95, 8], [113.9, 30.1, 9.8]] },
+  north: { start: [112.5, 30.3, 8], frames: [[113.5, 30.05, 8], [113.6, 29.95, 8], [113.6, 29.95, 8], [113.5, 30.1, 9.8]] },
+};
+
+// Cao Cao knows his own march. Where the allies gathered downstream waits for the reveal.
+export function fireRoutes(side: BattleSide, revealed: boolean): Movement[] {
+  return side === "cao" && !revealed ? [advanceEast] : movements[4];
+}
+
 export function routesFor(index: number, revealed: boolean) {
   return movements[index].filter(m => !m.after || revealed);
 }
