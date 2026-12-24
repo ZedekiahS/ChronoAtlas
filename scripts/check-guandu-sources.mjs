@@ -12,7 +12,18 @@ import { siegeSources } from "../src/reader/siegeSources.ts";
 import { yilingSources } from "../src/reader/yilingSources.ts";
 import { jingzhouSources } from "../src/reader/jingzhouSources.ts";
 import { gaopingSources } from "../src/reader/gaopingSources.ts";
+import { shuSources } from "../src/reader/shuSources.ts";
 
+const stacked = [
+  ["干宝曰：瞻", "干宝曰：", "干宝评语"],
+  ["干宝曰：瞻", "华阳国志曰：", "《华阳国志》"],
+  ["孙绰评曰：", "孙盛曰：", "孙盛评语"],
+  ["汉晋春秋曰：霍弋", "襄阳记曰：", "《襄阳记》"],
+  ["汉晋春秋曰：会阴怀异图", "华阳国志曰：", "《华阳国志》"],
+  ["汉晋春秋曰：会阴怀异图", "孙盛晋阳秋曰：", "孙盛《晋阳秋》"],
+  ["干宝晋纪云", "干宝晋纪云", "干宝《晋纪》"],
+  ["王隐蜀记曰", "王隐蜀记曰", "王隐《蜀记》"],
+];
 // In this transcription Pei's notes use 【】, may nest, and can start
 // in a preceding passage. Keep the outermost heading for the attribution.
 function layerBefore(text) {
@@ -28,6 +39,9 @@ function layerBefore(text) {
     return text.slice(note).includes("考異曰") ? "胡三省注引《考异》" : "胡三省注";
   }
   const heading = text.slice(start);
+  // 蜀书 and 卷二十八 place several works in one pair of brackets. Each row: first words, words that open the later work, its layer.
+  const later = !/臣松之(案|以为)/.test(heading) && stacked.findLast(([first, opens]) => heading.startsWith(first) && heading.includes(opens));
+  if (later) return "裴注引" + later[2];
   // 卷六 places 世语、孙盛评 and 献帝传 in one pair of brackets.
   if (heading.includes("。献帝传曰：")) return "裴注引《献帝传》";
   // 卷八 places 傅子 and 吴书 on Zhang Xiu's revolt in one pair of brackets.
@@ -85,7 +99,7 @@ try {
   for (const [battle, sources] of [["Guandu", guanduSources], ["Guandu councils", guanduFilmSources], ["Chaisang", chaisangSources], ["Jiangling", jianglingSources], ["Red Cliffs", fireSources],
     ["Dangyang and Changban", retreatSources], ["Siege of Jiangling", siegeSources],
     ["Yiling", yilingSources], ["Fan and Jing Province", jingzhouSources],
-    ["Gaoping Tombs", gaopingSources]]) {
+    ["Gaoping Tombs", gaopingSources], ["Conquest of Shu", shuSources]]) {
     const used = new Set();
     for (const [key, { passageId, excerpt, layer, url }] of Object.entries(sources)) {
       const sourceId = passageId.split(":")[2];

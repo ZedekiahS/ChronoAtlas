@@ -6124,7 +6124,7 @@ function App() {
   const [journeyPanel, setJourneyPanel] = useState<HTMLElement | null>(null);
   // Closed until the act itself says that its orders are given, also while its code still loads.
   const [revealedAct, setRevealedAct] = useState<number | null>(null);
-  const mapSealed = inJourney && (journey.mode === "red-cliffs" || journey.mode === "yiling" || journey.mode === "jingzhou" || journey.mode === "gaoping" || journey.mode === "guandu" && journey.index < 3) && revealedAct !== journey.index;
+  const mapSealed = inJourney && (journey.mode === "red-cliffs" || journey.mode === "yiling" || journey.mode === "jingzhou" || journey.mode === "gaoping" || journey.mode === "shu-fall" || journey.mode === "guandu" && journey.index < 3) && revealedAct !== journey.index;
   const guanduReadingNotice = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (!inJourney) {
@@ -10648,7 +10648,7 @@ function App() {
               if (next < yearMin || next > yearMax) syncDetailPeriodToRegion("china", next);
               else setYear(next);
             }} />
-            {year >= journeys.core.years[0] && year <= journeys["sun-quan"].years.at(-1)! &&
+            {year >= journeys.core.years[0] && year <= 264 &&
               <select className="journey-start" aria-label="人物行迹" value="" onFocus={() => setMapPlaying(false)}
                 onChange={event => startJourney(event.currentTarget.value as JourneyEntry)}>
                 <option value="" disabled hidden>人物行迹</option>
@@ -10657,6 +10657,7 @@ function App() {
                 {battleYears.includes(year) && <option value="red-cliffs">赤壁 · 三方推演</option>}
                 {yilingYears.includes(year) && <option value="yiling">夷陵 · 吴蜀推演</option>}
                 {gaopingYears.includes(year) && <option value="gaoping">高平陵 · 两方推演</option>}
+                {year >= 262 && year <= 264 && <option value="shu-fall">灭蜀之战 · 推演</option>}
                 {mainRoutes.map(mode => {
                   const entry = journeyEntry(mode, year);
                   const start = journeyYear(entry);
