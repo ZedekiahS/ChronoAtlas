@@ -37,7 +37,7 @@ export const journeys = {
 // The topic opens a complete biography. From the map, start at the first
 // recorded stop in that year, never interpolate a location between stops.
 export function journeyEntry(mode: JourneyEntry, year?: number): MapJourney {
-  if (mode === "guandu") return { mode, index: 0, side: "yuan" };
+  if (mode === "guandu") return { mode, index: 0, side: "cao" };
   if (mode === "red-cliffs") return { mode, index: year == null ? 0 : Math.max(0, battleYears.indexOf(year)), side: "liu" };
   if (mode === "core" && year === 208) return { mode: "208", index: 0 };
   return { mode, index: year == null ? 0 : Math.max(0, journeys[mode].years.indexOf(year)) };
@@ -65,7 +65,7 @@ export function readJourney(params: URLSearchParams, location: ChinaMapLocation 
   const index = Number(params.get("stop") ?? 1) - 1;
   if (!Number.isInteger(index) || index < 0) return null;
   if (journey === "guandu") {
-    const side = guanduSides.find(key => key === (params.get("side") ?? "yuan"));
+    const side = guanduSides.find(key => key === (params.get("side") ?? "cao"));
     return side && index < 6 && location.year === 200 ? { mode: journey, index, side } : null;
   }
   if (journey === "red-cliffs") {

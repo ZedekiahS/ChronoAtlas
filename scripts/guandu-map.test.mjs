@@ -112,7 +112,7 @@ test("the Han river passes through Yanjin with Liyang north and Baima south of t
 
 test("Guandu distinguishes the western feint, the pursuit south of the river and the letter to Xu", () => {
   const moves = (index, revealed) => scene(index, "yuan", revealed).moves;
-  assert.deepEqual(moves(0, false).map(m => m.to), ["pei"]);
+  assert.deepEqual(moves(0, false).map(m => m.to), []);
   assert.ok(moves(0, true).some(m => m.side === "liu" && m.to === "pingyuan"));
   assert.ok(guanduPlaces.yanjin[0] < guanduPlaces.baima[0]);
   assert.ok(guanduPlaces.liyang[1] > guanduPlaces.baima[1]);

@@ -1,4 +1,5 @@
 import type { GuanduCursor, GuanduSide } from "./liuBeiItinerary.ts";
+import type { Film } from "./guanduFilms.ts";
 import { factionById } from "./factions.ts";
 import cao from "../../data/person-trajectories/cao-cao.v1.json" with { type: "json" };
 import liu from "../../data/person-trajectories/liu-bei.v1.json" with { type: "json" };
@@ -69,7 +70,8 @@ function guanduSketch({ index, side }: GuanduCursor, revealed: boolean, watchSte
   return side === "yuan" ? "alarm" : "riders";
 }
 
-export function guanduSituation(cursor: GuanduCursor, revealed: boolean, watchStep?: 0 | 1 | 2) {
+/** `film` names the seat on stage. Each one shows only the marches its commander has heard of. */
+export function guanduSituation(cursor: GuanduCursor, revealed: boolean, watchStep?: 0 | 1 | 2, film?: Film) {
   const marks: GuanduMark[] = [];
   const moves: GuanduMove[] = [];
   const { index } = cursor;
@@ -81,7 +83,7 @@ export function guanduSituation(cursor: GuanduCursor, revealed: boolean, watchSt
       { at: "pei", label: "小沛", side: "liu", dock: "bottom" },
       { at: "xiapi", label: "下邳", dock: "bottom", town: true },
     );
-    moves.push({ side: "cao", from: "guandu", to: "pei", bend: -.8 });
+    if (revealed || watchStep !== undefined || film === "rear") moves.push({ side: "cao", from: "guandu", to: "pei", bend: -.8 });
     if (revealed) {
       marks.push({ at: "pingyuan", label: "平原", dock: "right" });
       moves.push({ side: "cao", from: "pei", to: "xiapi", bend: -.45 },
@@ -95,6 +97,7 @@ export function guanduSituation(cursor: GuanduCursor, revealed: boolean, watchSt
     );
     if (index === 1) {
       marks.push({ at: "yanjin", label: "延津", dock: "left" });
+      if (film === "relief") moves.push({ side: "yuan", from: "liyang", to: "baima", bend: -.3 });
       if (!revealed && watchStep === undefined) return { marks, moves, sketch: null };
       moves.push({ side: "cao", from: "guandu", to: "yanjin", bend: -.1 });
       if (watchStep !== 0) moves.push({ side: "yuan", from: "liyang", to: "yanjin", bend: .35 });
@@ -102,7 +105,7 @@ export function guanduSituation(cursor: GuanduCursor, revealed: boolean, watchSt
     } else if (index === 2) {
       marks.push({ at: "south", label: "延津南", dock: "left" });
       moves.push({ side: "cao", from: "baima", to: "south", bend: -.25 });
-      if (revealed || watchStep === 1) moves.push({ side: "yuan", from: "liyang", to: "south", bend: .5 });
+      if (revealed || watchStep === 1 || film === "slope") moves.push({ side: "yuan", from: "liyang", to: "south", bend: .5 });
       if (revealed) moves.push({ side: "cao", from: "south", to: "guandu", bend: .16 });
     }
   } else if (index === 3) {

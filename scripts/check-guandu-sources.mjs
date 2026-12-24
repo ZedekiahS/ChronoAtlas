@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { guanduSources } from "../src/reader/guanduSources.ts";
+import { ownSources as guanduFilmSources } from "../src/reader/guanduFilmSources.ts";
 import { chaisangSources } from "../src/reader/chaisangSources.ts";
 import { fireSources } from "../src/reader/fireSources.ts";
 import { jianglingSources } from "../src/reader/jianglingSources.ts";
@@ -52,15 +53,16 @@ const db = new DatabaseSync(path.resolve(import.meta.dirname, "..", dbPath), { r
 try {
   const passages = db.prepare("SELECT id, text FROM source_passages WHERE source_id = ? ORDER BY sequence");
   const volumes = new Map();
-  for (const [battle, sources] of [["Guandu", guanduSources], ["Chaisang", chaisangSources], ["Jiangling", jianglingSources], ["Red Cliffs", fireSources],
+  for (const [battle, sources] of [["Guandu", guanduSources], ["Guandu councils", guanduFilmSources], ["Chaisang", chaisangSources], ["Jiangling", jianglingSources], ["Red Cliffs", fireSources],
     ["Dangyang and Changban", retreatSources], ["Siege of Jiangling", siegeSources]]) {
     const used = new Set();
     for (const [key, { passageId, excerpt, layer, url }] of Object.entries(sources)) {
       const sourceId = passageId.split(":")[2];
       used.add(sourceId);
       // The transcriptions number 三国志 from 000, and place 通鉴 juan 65 in file 066.
-      const offset = sourceId.startsWith("sanguozhi") ? 1 : -1;
-      assert.equal(Number(url.match(/卷(\d+)$/)?.[1]), Number(sourceId.slice(-3)) + offset, key + ": link and passage disagree");
+      // 后汉书 splits some juan in two, so juan 74上 is file 080.
+      const offset = sourceId.startsWith("sanguozhi") ? 1 : sourceId.startsWith("houhanshu") ? -6 : -1;
+      assert.equal(Number(url.match(/卷(\d+)[上下]?$/)?.[1]), Number(sourceId.slice(-3)) + offset, key + ": link and passage disagree");
       if (!volumes.has(sourceId)) volumes.set(sourceId, passages.all(sourceId));
       const rows = volumes.get(sourceId);
       const index = rows.findIndex(row => row.id === passageId);

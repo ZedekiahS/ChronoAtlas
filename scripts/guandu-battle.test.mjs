@@ -6,9 +6,9 @@ import { guanduSources } from "../src/reader/guanduSources.ts";
 
 import { guanduWatch } from "../src/reader/guanduWatch.ts";
 
-test("six acts, eight orders, Liu Bei observes without commanding either main army", () => {
+test("six acts, ten orders, Liu Bei observes without commanding either main army", () => {
   assert.deepEqual(guanduActs.map(a => a.decisions.map(d => d.actor)),
-    [["yuan"], ["cao"], ["yuan"], ["cao"], ["yuan", "cao"], ["yuan", "cao"]]);
+    [["cao", "yuan"], ["cao"], ["yuan", "cao"], ["cao"], ["yuan", "cao"], ["yuan", "cao"]]);
   for (const [i, act] of guanduActs.entries()) {
     assert.equal(new Set(guanduSides.map(s => act.views[s].brief)).size, 3);
     for (const side of guanduSides) {
