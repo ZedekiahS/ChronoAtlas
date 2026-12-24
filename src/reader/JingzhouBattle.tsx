@@ -96,7 +96,7 @@ export default function JingzhouBattle(props: Props) {
   function go(to: number, auto = false, nextSide?: BattleSide) {
     setReviewing(false);
     setReplay(false);
-    setPlaying(auto && !isWaiting(to, answers));
+    setPlaying(auto && to < acts.length - 1 && !isWaiting(to, answers));
     if (inspecting) onResume();
     // An open act seats the reader with whoever orders next.
     const open = waitingFor(to, answers)[0];
