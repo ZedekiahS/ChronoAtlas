@@ -1,0 +1,20 @@
+/* 夷陵之战。The films reuse chaisang.css, the review reuses red-cliffs.css and campaign.css. */
+.journey-bar.battle-bar nav[data-acts="7"] { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.battle-story .yiling-effects { grid-template-columns: max-content 1fr; }
+.yiling-reveal { display: grid; gap: 8px; }
+.yiling-reveal > details > p { margin-block: 6px; }
+.yiling-field .yiling-hill { fill: #8d8a62; }
+.yiling-field .yiling-river { fill: none; stroke: #6f97a4; stroke-width: 15; }
+.yiling-field .yiling-camp { fill: #f0dfb4; stroke: #4b3a25; stroke-width: 1.3; }
+.yiling-field .yiling-flame { fill: #c9421f; }
+.yiling-field text { fill: #33291a; stroke: #f3e8c6; }
+.yiling-field .yiling-attack { fill: none; stroke: #14574d; stroke-width: 2.6; }
+.battle-recap .campaign-act .battle-review-row > span { white-space: normal; }
+
+/* The base map belongs to the end of the year. Until the order is given it must not
+   show who took what, nor that Baidi was renamed after the defeat. */
+#china-commandery-map:has(.battle-map[data-campaign="yiling"][data-unordered]) {
+  & pattern[id^="china-handover-"] rect:not(:first-child) { display: none; }
+  & pattern[id^="china-handover-"] rect:first-child { fill: #b9ad8b; }
+  & [data-place-id="baidi"] { display: none; }
+}
