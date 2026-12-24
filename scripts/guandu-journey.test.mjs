@@ -10,8 +10,8 @@ import { readChinaMapLocation } from '../src/reader/navigation.ts';
 const read = search => readJourney(new URLSearchParams(search), readChinaMapLocation(search));
 const base = '?page=china&year=200&journey=guandu';
 
-test('Guandu opens with Yuan Shao and keeps only scene and perspective in a shared link', () => {
-  const first = { mode: 'guandu', index: 0, side: 'yuan' };
+test('Guandu opens with Cao Cao and keeps only scene and perspective in a shared link', () => {
+  const first = { mode: 'guandu', index: 0, side: 'cao' };
   assert.deepEqual(journeyEntry('guandu'), first);
   assert.deepEqual(journeyEntry('guandu', 200), first);
   assert.deepEqual(read(base), first);

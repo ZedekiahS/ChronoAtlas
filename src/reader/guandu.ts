@@ -89,20 +89,27 @@ export const guanduActs: Scene[] = [
   {
     title: "徐州之隙", time: "建安五年 · 正月",
     views: {
-      yuan: { place: "河北", brief: "曹操离开官渡，亲自去打徐州的刘备。田丰催你趁机袭击曹操后方。眼下你有多少时间，全看刘备能撑多久。" },
-      cao: { place: "东征途中", brief: "先前派去的将领没能拿下刘备。你亲自东去，留下身后的袁绍。要在他动手前赶回官渡，东边这一仗就不能拖。" },
-      liu: { place: "徐州", brief: "你在徐州举兵，挡住了曹操先前派来的人。现在他亲自来了。袁绍若从北面出兵，曹操还能在这里留多久？" },
+      yuan: { place: "河北", brief: "你准备南下攻打许都。刘备在徐州举兵反曹，派人来和你联手。" },
+      cao: { place: "官渡", brief: "先前派去的将领没能拿下刘备。北面的袁绍也准备打过来。你手里的兵，只够先顾一头。" },
+      liu: { place: "徐州", brief: "你在徐州举兵，挡住了曹操派来的人，又派孙乾去联络袁绍。你料想曹操要防着北面，抽不出身来。真的是这样吗？" },
     },
     decisions: [{
+      actor: "cao", question: "先对付哪一边？",
+      options: [
+        { label: "亲自东征，先打刘备", reasoning: "趁刘备还没站稳，先除掉身边这个对手。可你一走，官渡就只能靠留守的人顶着，你得赶在袁绍动手以前回来。" },
+        { label: "留守官渡，先防袁绍", reasoning: "你守住了正面，袁绍找不到空隙。可刘备在东边一天天壮大，等袁绍真的南下，你就要两面应敌。" },
+      ],
+    }, {
       actor: "yuan", question: "曹操东去，你现在就出兵吗？",
       options: [
         { label: "趁他不在，立即袭击后方", reasoning: "你抓住了田丰看重的时机。曹操若被刘备缠住，救东就难顾西。风险在于，你不知道徐州多久会分出胜负。" },
-        { label: "暂不出兵，等徐州的消息", reasoning: "等一等，能看清徐州的形势。可田丰担心，等到消息传来，曹操也快回来了。史书只记袁绍以儿子患病推辞，这些权衡是推想。" },
+        { label: "暂不出兵，等徐州的消息", reasoning: "等一等，能看清徐州的形势。可田丰担心，等到消息传来，曹操也快回来了。" },
       ],
     }],
-    fact: "袁绍以儿子患病为由，没有采纳田丰的建议。曹操击败刘备，回到官渡。",
-    consequence: "刘备转投袁绍。曹操回师时，袁军还没有乘虚出击。",
+    fact: "曹操亲自东征，击败刘备，又回到官渡。袁绍以儿子患病为由，没有采纳田丰袭击后方的建议。",
+    consequence: "刘备转投袁绍。曹操腾出手来，专心对付北面。",
     quote: "tian", evidence: ["xu", "pei", "refuge", "pingyuan"],
+    note: "史书只记袁绍以儿子患病推辞，没有写他别的考虑。《于禁传》说，袁绍趁曹操东征攻打过延津，没有攻下。",
   },
   {
     title: "白马解围", time: "建安五年 · 二月至四月",
@@ -134,10 +141,16 @@ export const guanduActs: Scene[] = [
       actor: "yuan", question: "追兵过河，主力跟不跟？",
       options: [
         { label: "主力留屯延津，先分兵南下", reasoning: "你给军队留了一条退路。沮授担心大军一旦尽出，吃了败仗就很难一起撤回来。可先渡河的人手也会少些。" },
-        { label: "主力渡河，紧追曹军", reasoning: "你想趁曹军带着人和车还没走远，把兵力用在眼前。河水也会横在自己背后，追得越紧，回撤越难。" },
+        { label: "主力渡河，紧追曹军", reasoning: "你想趁曹军带着人和车还没走远，把兵力用在眼前。可河水也会横在自己背后，追得越紧，回撤越难。" },
+      ],
+    }, {
+      actor: "cao", question: "追兵到了，你退不退？",
+      options: [
+        { label: "收兵回营，据垒防守", reasoning: "营垒在手，骑兵再多也冲不进来。可路上的车队和白马百姓，就留给追兵了。" },
+        { label: "留在原地，拿车队作饵", reasoning: "你赌的是追兵会为了财物散开。若他们不散，你这点骑兵就会陷在平地上。" },
       ],
     }],
-    fact: "袁绍渡河，驻军延津南。刘备与文丑出战，曹军击破追兵，文丑战死。",
+    fact: "袁绍渡河，驻军延津南。刘备与文丑出战。曹操没有退回营垒，拿车队引诱追兵，再纵骑出击，文丑战死。",
     consequence: "白马、延津两战，袁军接连失去颜良和文丑。曹操退回官渡，袁绍继续进逼。",
     quote: "wenchou", evidence: ["cross", "west", "wagons"],
     note: "沮授劝留主力见裴注引《献帝传》。《袁绍传》说曹军斩文丑，没有指明是谁动的手。",
@@ -169,6 +182,7 @@ export const guanduActs: Scene[] = [
 export function guanduTitle(index: number, answers: GuanduAnswers, side?: GuanduSide) {
   if (!guanduResult(index, answers)) {
     if (index === 1) return "白马之围";
+    if (index === 2) return "黄河渡口";
     if (index === 4 && side !== "cao") return "十月军情";
     if (index === 5 && side !== "yuan") return "两营之间";
   }
@@ -192,7 +206,7 @@ export function guanduResult(index: number, answers: GuanduAnswers) {
 export function guanduBriefing(index: number, side: GuanduSide, answers: GuanduAnswers) {
   const act = guanduActs[index];
   const result = guanduResult(index, answers);
-  const fog = act.decisions.length === 2 && !result;
+  const fog = Boolean(act.outlook) && !result;
   const decision = act.decisions.find(d => d.actor === side);
   const pending = act.decisions.find(d => answers[index]?.[d.actor] === undefined);
   const picked = decision && answers[index]?.[decision.actor];
@@ -205,6 +219,12 @@ export function guanduBriefing(index: number, side: GuanduSide, answers: GuanduA
     actor: pending?.actor ?? act.decisions[0].actor, decision: decision ?? null, picked,
     handoff: picked !== undefined ? pending?.actor : undefined,
   };
+}
+
+/** The other commander, when this one's dispatch would give away an order not yet made. */
+export function guanduWaits(index: number, actor: GuanduSide, answers: GuanduAnswers): Commander | null {
+  const [first, second] = guanduActs[index].decisions;
+  return !guanduActs[index].outlook && second?.actor === actor && answers[index]?.[first.actor] === undefined ? first.actor : null;
 }
 
 export function hasUnseenGuanduHistory(answers: GuanduAnswers) {

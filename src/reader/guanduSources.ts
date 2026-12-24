@@ -1,8 +1,8 @@
 // Excerpts follow the library transcription. The public reading links use
 // one-based juan numbers, while the Guoxue123 transcription starts at 000.
-const volumes = { 武帝纪: 1, 袁绍传: 6, 荀彧传: 10, 荀攸传: 10, 贾诩传: 10, 张郃传: 17, 先主传: 32, 关羽传: 36 };
+const volumes = { 武帝纪: 1, 袁绍传: 6, 荀彧传: 10, 荀攸传: 10, 贾诩传: 10, 张郃传: 17, 于禁传: 17, 郭嘉传: 14, 程昱传: 14, 先主传: 32, 关羽传: 36 };
 
-function cite(title: keyof typeof volumes, passage: number, excerpt: string, layer = "正文") {
+export function cite(title: keyof typeof volumes, passage: number, excerpt: string, layer = "正文") {
   const volume = volumes[title];
   return {
     work: "《三国志·" + title + "》",

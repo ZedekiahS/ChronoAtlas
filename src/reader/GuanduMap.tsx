@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { guanduSides, type GuanduCursor, type GuanduSide } from "./liuBeiItinerary";
 import type { JourneyProps } from "./journeyShared";
 import { commanders } from "./guandu";
+import type { Film } from "./guanduFilms";
 import { guanduColors, guanduLabelBox, guanduPlaces, guanduRiverJoin, guanduSituation, type GuanduMark, type GuanduMove } from "./guanduMapData";
 import "./red-cliffs-map.css";
 import "./guandu-map.css";
@@ -196,13 +197,13 @@ function March({ move, project, active }: { move: GuanduMove; project: Project; 
   </g>;
 }
 
-export default function GuanduMap({ cursor, project, revealed, layer, hideDispatch, watchStep }: {
-  cursor: GuanduCursor; project: Project; revealed: boolean; layer: SVGGElement; hideDispatch: boolean; watchStep?: 0 | 1 | 2;
+export default function GuanduMap({ cursor, project, revealed, layer, hideDispatch, watchStep, film }: {
+  cursor: GuanduCursor; project: Project; revealed: boolean; layer: SVGGElement; hideDispatch: boolean; watchStep?: 0 | 1 | 2; film?: Film;
 }) {
   const frame = layer.ownerSVGElement?.parentElement;
   const legend = frame?.querySelector(".cmd-legend");
-  const { marks, moves, sketch } = guanduSituation(cursor, revealed, watchStep);
-  return <g className="guandu-map" data-stage={cursor.index + 1}>
+  const { marks, moves, sketch } = guanduSituation(cursor, revealed, watchStep, film);
+  return <g className="guandu-map" data-stage={cursor.index + 1} data-sealed={cursor.index < 3 && !revealed && watchStep === undefined || undefined}>
     {legend && createPortal(<MapKey cursor={cursor} moves={moves} />, legend)}
     {frame && sketch && !hideDispatch && createPortal(watchStep !== undefined
       ? <WatchCamps key={sketch} sketch={sketch} />
