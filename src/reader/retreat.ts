@@ -242,7 +242,7 @@ export const ties: Record<Retreat, Tie<Person, RetreatSource>[]> = {
     { pair: ["备", "琮"], label: "瞒着请降", source: "told", from: 0, text: "他向曹操请降，不敢告诉你。你派人去问，他才让宋忠来说。" },
     { pair: ["表", "琮"], label: "立为继承人", source: "heirs", from: 0, text: "刘表听了后妻的话，偏爱小儿子刘琮。" },
     { pair: ["琦", "表"], label: "不受喜爱", source: "heirs", from: 0, text: "刘表不喜欢长子刘琦。他后来离开襄阳，去做江夏太守。" },
-    { pair: ["备", "操"], label: "徐州之败", source: "scout", from: 0, text: "八年前他突然亲自来攻，你丢下部众逃走。" },
+    { pair: ["备", "操"], label: "领兵南下", source: "told", from: 0, text: "你得到消息时，他已经到了宛城。" },
     { pair: ["备", "亮"], label: "如鱼得水", source: "water", from: 0, text: "你用这句话安抚关羽和张飞。" },
     { pair: ["备", "羽"], label: "约在江陵", source: "crowd", from: 0, text: "你派他带几百艘船先走，到江陵会合。" },
     { pair: ["羽", "飞"], label: "以兄长相待", source: "brothers", from: 0, text: "关羽年长几岁，张飞把他当兄长。两人少年时就一同跟随你。" },

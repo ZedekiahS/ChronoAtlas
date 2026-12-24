@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { retreatSources } from "../src/reader/retreatSources.ts";
 import { REVEALED, cityVoices, dangyangMemory, entriesFor, envoyRecall, files, jianglingRemembers, lastBeat, luCase, people, pursuitRecall, retreats, stragglers, ties, weighings } from "../src/reader/retreat.ts";
 import { councils, dangyangRoutes, changbanRoutes, decisionResult, recapDecisions, routesFor, stages } from "../src/reader/redCliffs.ts";
-import { checkDossier, checkWeighing, openBeforeOrder } from "./lib/council-checks.mjs";
+import { checkDossier, checkTiesKeepSecrets, checkWeighing, openBeforeOrder } from "./lib/council-checks.mjs";
 
 const acts = ["dangyang", "changban"];
 const voices = { dangyang: cityVoices, changban: stragglers };
@@ -44,6 +44,7 @@ test("the debrief at Changban leaves Sun Quan's mind to the act at Chaisang", ()
 test("in both acts one matter is looked into, the other waits, and all of it cuts both ways", () => {
   for (const act of acts) {
     checkWeighing(weighings[act], files[act], (tab, stage, answers) => entriesFor(act, tab, stage, answers), REVEALED);
+    checkTiesKeepSecrets({ files: files[act], ties: ties[act], voices: voices[act] }, weighings[act]);
     checkDossier({ files: files[act], ties: ties[act], people: people[act], voices: voices[act], lastVoice: lastBeat(act, 1) }, act, REVEALED);
     assert.equal(retreats[act].shots.length, REVEALED);
   }

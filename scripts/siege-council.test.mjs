@@ -5,7 +5,7 @@ import { REVEALED, camps, cityRecall, entriesFor, files, insideVoices, lastBeat,
 import { letterSeats } from "../src/reader/redCliffsStory.ts";
 import { directionFor, recapDecisions, routesFor, siegeRoutes, stages, waitingForDecision } from "../src/reader/redCliffs.ts";
 import { sides } from "../src/reader/liuBeiItinerary.ts";
-import { checkDossier, checkWeighing, openBeforeOrder } from "./lib/council-checks.mjs";
+import { checkDossier, checkTiesKeepSecrets, checkWeighing, openBeforeOrder } from "./lib/council-checks.mjs";
 
 const both = ["outside", "inside"];
 const voices = { outside: outsideVoices, inside: insideVoices };
@@ -49,6 +49,7 @@ test("until both seats have ordered, the briefings, directions and routes hide w
 test("in both seats one matter is looked into, the other waits, and all of it cuts both ways", () => {
   for (const camp of both) {
     checkWeighing(weighings[camp], files[camp], (tab, stage, answers) => entriesFor(camp, tab, stage, answers), REVEALED);
+    checkTiesKeepSecrets({ files: files[camp], ties: ties[camp], voices: voices[camp] }, weighings[camp]);
     checkDossier({ files: files[camp], ties: ties[camp], people: people[camp], voices: voices[camp], lastVoice: lastBeat(camp, 1) }, camp, REVEALED);
     assert.equal(camps[camp].shots.length, REVEALED);
     for (const { reason } of seats[camp].options) assert.match(reason, /可/);

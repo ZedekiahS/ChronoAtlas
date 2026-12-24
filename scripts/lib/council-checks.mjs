@@ -50,6 +50,13 @@ export function checkWeighing({ probe, matters, forecast }, files, entries, reve
   }
 }
 
+/** The diagram is open to every reader, so it must not carry evidence that belongs to one matter. */
+export function checkTiesKeepSecrets({ files, ties, voices }, { matters }) {
+  const open = new Set([...files.filter(item => !item.needs).map(item => item.source), ...voices.flatMap(card => card.sources)]);
+  const secret = Object.values(matters).flatMap(matter => matter.sources).filter(id => !open.has(id));
+  for (const { source, label } of ties) assert.ok(!secret.includes(source), label);
+}
+
 export function checkDossier({ files, ties, people, voices, lastVoice }, council, revealed) {
   for (const { grade, source } of files) if (grade && grade !== "未详") assert.ok(source);
   for (const tab of sheets) {

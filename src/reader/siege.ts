@@ -258,7 +258,6 @@ export const ties: Record<Camp, Tie<Person, SiegeSource>[]> = {
     { pair: ["瑜", "备"], label: "换兵", source: "bargain", from: 0, text: "他用张飞和一千人，换走你两千人。" },
     { pair: ["瑜", "普"], label: "不睦", source: "discord", from: 0, text: "你待人宽厚，唯独和程普不和。" },
     { pair: ["瑜", "仁"], label: "隔江对峙", source: "facing", from: 0, text: "你在南岸，他在北岸的江陵。" },
-    { pair: ["仁", "备"], label: "官渡旧敌", source: "routed", from: 0, text: "刘备曾替袁绍在许都以南活动，被曹仁打跑。" },
     { pair: ["瑜", "宁"], label: "派往夷陵", source: "short", from: 1, text: "你派他先占夷陵。如今他来求救。" },
     { pair: ["瑜", "蒙"], label: "分兵之议", source: "xisu", from: 1, text: "你想给他添兵，他替袭肃推辞了。" },
     { pair: ["宁", "统"], label: "杀父之仇", source: "father", from: 1, text: "甘宁在黄祖手下时，射死了凌统的父亲凌操。" },
