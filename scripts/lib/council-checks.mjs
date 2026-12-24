@@ -57,7 +57,7 @@ export function checkTiesKeepSecrets({ files, ties, voices }, { matters }) {
   for (const { source, label } of ties) assert.ok(!secret.includes(source), label);
 }
 
-export function checkDossier({ files, ties, people, voices, lastVoice }, council, revealed) {
+export function checkDossier({ files, ties, people, voices, lastVoice }, council, revealed, cameras = councils[council]) {
   for (const { grade, source } of files) if (grade && grade !== "未详") assert.ok(source);
   for (const tab of sheets) {
     const labels = files.filter(item => item.tab === tab).map(item => item.label);
@@ -66,7 +66,7 @@ export function checkDossier({ files, ties, people, voices, lastVoice }, council
   for (const { pair, from } of ties) for (const id of pair) assert.ok(people[id] && people[id].from <= from, pair.join());
   for (const id of Object.keys(people)) assert.ok(ties.some(({ pair }) => pair.includes(id)), id);
   assert.ok(voices.every(({ beat }) => beat <= lastVoice));
-  const { start, frames } = councils[council];
+  const { start, frames } = cameras;
   assert.equal(frames.length, revealed);
   for (const [lon, lat, width] of [start, ...frames]) {
     assert.notEqual(normalizeMapView([lon - width / 2, lat - 30, width, width * .8].join(" ")), DEFAULT_MAP_VIEW);

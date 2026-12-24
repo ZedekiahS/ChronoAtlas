@@ -6124,7 +6124,7 @@ function App() {
   const [journeyPanel, setJourneyPanel] = useState<HTMLElement | null>(null);
   // Closed until the act itself says that its orders are given, also while its code still loads.
   const [revealedAct, setRevealedAct] = useState<number | null>(null);
-  const mapSealed = inJourney && journey.mode === "red-cliffs" && revealedAct !== journey.index;
+  const mapSealed = inJourney && (journey.mode === "red-cliffs" || journey.mode === "jingzhou") && revealedAct !== journey.index;
   const guanduReadingNotice = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (!inJourney) {
@@ -10653,6 +10653,7 @@ function App() {
                 onChange={event => startJourney(event.currentTarget.value as JourneyEntry)}>
                 <option value="" disabled hidden>人物行迹</option>
                 {year === 200 && <option value="guandu">官渡 · 曹袁推演</option>}
+                {year === 219 && <option value="jingzhou">襄樊与荆州 · 三方推演</option>}
                 {battleYears.includes(year) && <option value="red-cliffs">赤壁 · 三方推演</option>}
                 {mainRoutes.map(mode => {
                   const entry = journeyEntry(mode, year);

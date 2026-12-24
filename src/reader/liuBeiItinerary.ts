@@ -18,8 +18,10 @@ export type BattleCursor = { mode: "red-cliffs"; index: number; side: BattleSide
 export const guanduSides = ["yuan", "cao", "liu"] as const;
 export type GuanduSide = typeof guanduSides[number];
 export type GuanduCursor = { mode: "guandu"; index: number; side: GuanduSide };
-export type MapJourney = JourneyCursor | BattleCursor | GuanduCursor;
-export type JourneyEntry = MainRoute | "red-cliffs" | "guandu";
+// 襄樊与荆州. All six acts fall within one year.
+export type JingzhouCursor = { mode: "jingzhou"; index: number; side: BattleSide };
+export type MapJourney = JourneyCursor | BattleCursor | GuanduCursor | JingzhouCursor;
+export type JourneyEntry = MainRoute | "red-cliffs" | "guandu" | "jingzhou";
 
 export const journeys = {
   core: { name: "刘备", slug: "liu-bei-core", years: coreYears },
@@ -38,6 +40,7 @@ export const journeys = {
 // recorded stop in that year, never interpolate a location between stops.
 export function journeyEntry(mode: JourneyEntry, year?: number): MapJourney {
   if (mode === "guandu") return { mode, index: 0, side: "yuan" };
+  if (mode === "jingzhou") return { mode, index: 0, side: "liu" };
   if (mode === "red-cliffs") return { mode, index: year == null ? 0 : Math.max(0, battleYears.indexOf(year)), side: "liu" };
   if (mode === "core" && year === 208) return { mode: "208", index: 0 };
   return { mode, index: year == null ? 0 : Math.max(0, journeys[mode].years.indexOf(year)) };
@@ -51,11 +54,13 @@ export function guanduFromWalk(cursor: JourneyCursor): GuanduCursor | null {
 
 export function journeyYear({ mode, index }: MapJourney) {
   if (mode === "guandu") return 200;
+  if (mode === "jingzhou") return 219;
   return (mode === "red-cliffs" ? battleYears : journeys[mode].years)[index];
 }
 
 export function journeyTitle({ mode }: MapJourney) {
   if (mode === "guandu") return "官渡曹袁推演";
+  if (mode === "jingzhou") return "襄樊荆州三方推演";
   return mode === "red-cliffs" ? "赤壁三方推演" : journeys[mode].name + "行迹";
 }
 
@@ -67,6 +72,10 @@ export function readJourney(params: URLSearchParams, location: ChinaMapLocation 
   if (journey === "guandu") {
     const side = guanduSides.find(key => key === (params.get("side") ?? "yuan"));
     return side && index < 6 && location.year === 200 ? { mode: journey, index, side } : null;
+  }
+  if (journey === "jingzhou") {
+    const side = sides.find(key => key === (params.get("side") ?? "liu"));
+    return side && index < 6 && location.year === 219 ? { mode: journey, index, side } : null;
   }
   if (journey === "red-cliffs") {
     const side = sides.find(key => key === (params.get("side") ?? "liu"));

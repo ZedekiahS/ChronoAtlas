@@ -1,0 +1,6 @@
+/* The base map of 219 draws Jing Province with both its holders, the later one last.
+   Until the campaign is settled, keep only the first of them. */
+#china-commandery-map:has(.battle-map[data-unsettled]) {
+  & pattern[id^="china-handover-"] rect:not(:first-child) { display: none; }
+}
+.jingzhou-seats { display: grid; gap: 8px; }

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Map as MapIcon, Route, Sailboat, ScrollText, Wheat } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Mails, Map as MapIcon, Route, Sailboat, ScrollText, Wheat } from "lucide-react";
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
 import { journeys, mainRoutes, type JourneyEntry } from "./liuBeiItinerary";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
@@ -122,6 +122,15 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
             <span>
               <strong id="red-cliffs-title">{zh ? "赤壁 · 三方推演" : "Red Cliffs"}</strong>
               <small id="red-cliffs-hint">{zh ? "208 年 · 长江攻守" : "208 CE · Three sides"}</small>
+            </span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+          <button type="button" className="atlas-battle-entry" onClick={() => onJourney("jingzhou")}
+            aria-labelledby="jingzhou-title" aria-describedby="jingzhou-hint">
+            <Mails size={22} aria-hidden="true" />
+            <span>
+              <strong id="jingzhou-title">{zh ? "襄樊 · 三方推演" : "Fancheng"}</strong>
+              <small id="jingzhou-hint">{zh ? "219 年 · 荆州之争" : "219 CE · Three sides"}</small>
             </span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>

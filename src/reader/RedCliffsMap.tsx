@@ -8,7 +8,7 @@ import "./red-cliffs-map.css";
 type Project = JourneyProps["project"];
 type Place = keyof typeof places;
 
-function BattleKey({ side }: { side: BattleSide }) {
+export function BattleKey({ side }: { side: BattleSide }) {
   return <div className="battle-key" role="group" aria-label="战局图例">
     <div><span>路线</span>{sides.map(id => <span key={id} aria-current={side === id ? "true" : undefined}>
       <i style={{ background: parties[id].color }} />{parties[id].name}
@@ -18,9 +18,12 @@ function BattleKey({ side }: { side: BattleSide }) {
   </div>;
 }
 
-function Arrow({ move, project, active, unfold }: { move: Movement; project: Project; active: boolean; unfold: boolean }) {
-  const [x, y] = project(...places[move.from]);
-  const [u, v] = project(...places[move.to]);
+type March = Omit<Movement, "from" | "to"> & { from: string; to: string };
+export function Arrow({ move, project, active, unfold, points = places }: {
+  move: March; project: Project; active: boolean; unfold: boolean; points?: Record<string, [number, number]>;
+}) {
+  const [x, y] = project(...points[move.from]);
+  const [u, v] = project(...points[move.to]);
   const len = Math.hypot(u - x, v - y);
   const cx = (u + x) / 2 - (v - y) * move.bend / len;
   const cy = (v + y) / 2 + (u - x) * move.bend / len;

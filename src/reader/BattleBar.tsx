@@ -1,6 +1,6 @@
 import { useLayoutEffect, type RefObject } from "react";
 import { ArrowLeft, Pause, Play, X } from "lucide-react";
-import { journeyTitle, journeyYear, type BattleCursor, type GuanduCursor } from "./liuBeiItinerary";
+import { journeyTitle, journeyYear, type BattleCursor, type GuanduCursor, type JingzhouCursor } from "./liuBeiItinerary";
 import { fly, type JourneyProps } from "./journeyShared";
 
 export function useBattleFrame({ layer, inspecting, onView, project }: JourneyProps,
@@ -14,7 +14,7 @@ export function useBattleFrame({ layer, inspecting, onView, project }: JourneyPr
 
 type Props = {
   bar: RefObject<HTMLDivElement | null>;
-  cursor: BattleCursor | GuanduCursor;
+  cursor: BattleCursor | GuanduCursor | JingzhouCursor;
   titles: string[];
   playing: boolean;
   modeAction?: React.ReactNode;
