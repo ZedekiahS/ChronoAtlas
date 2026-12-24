@@ -62,7 +62,7 @@ import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yello
 import type { DisplayedControl, MapControlStatus } from "./reader/publishedMapControl";
 import type { MapYearChange } from "./reader/mapControlAnnual";
 import type { MapColorMode } from "./reader/provinces";
-import { battleYears, journeyEntry, journeyQuery, journeys, journeyTitle, journeyYear, mainRoutes, readJourney, yilingYears, type JourneyEntry, type MapJourney } from "./reader/liuBeiItinerary";
+import { battleYears, gaopingYears, journeyEntry, journeyQuery, journeys, journeyTitle, journeyYear, mainRoutes, readJourney, yilingYears, type JourneyEntry, type MapJourney } from "./reader/liuBeiItinerary";
 import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timelineRange, timelineTickOffset } from "./reader/timelinePeriods";
 import "./styles.css";
 import "./archive-context-pages.css";
@@ -6124,7 +6124,7 @@ function App() {
   const [journeyPanel, setJourneyPanel] = useState<HTMLElement | null>(null);
   // Closed until the act itself says that its orders are given, also while its code still loads.
   const [revealedAct, setRevealedAct] = useState<number | null>(null);
-  const mapSealed = inJourney && (journey.mode === "red-cliffs" || journey.mode === "yiling" || journey.mode === "jingzhou" || journey.mode === "guandu" && journey.index < 3) && revealedAct !== journey.index;
+  const mapSealed = inJourney && (journey.mode === "red-cliffs" || journey.mode === "yiling" || journey.mode === "jingzhou" || journey.mode === "gaoping" || journey.mode === "guandu" && journey.index < 3) && revealedAct !== journey.index;
   const guanduReadingNotice = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (!inJourney) {
@@ -10656,6 +10656,7 @@ function App() {
                 {year === 219 && <option value="jingzhou">襄樊与荆州 · 三方推演</option>}
                 {battleYears.includes(year) && <option value="red-cliffs">赤壁 · 三方推演</option>}
                 {yilingYears.includes(year) && <option value="yiling">夷陵 · 吴蜀推演</option>}
+                {gaopingYears.includes(year) && <option value="gaoping">高平陵 · 两方推演</option>}
                 {mainRoutes.map(mode => {
                   const entry = journeyEntry(mode, year);
                   const start = journeyYear(entry);
