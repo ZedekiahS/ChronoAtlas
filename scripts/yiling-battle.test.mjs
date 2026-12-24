@@ -39,7 +39,7 @@ for (const item of all) test(`${label(item)}: the seat is complete and its argum
   const { seat } = item;
   checkWeighing(seat.weighing, seat.files, (tab, stage, answers) => entriesFor(seat, tab, stage, answers), REVEALED);
   checkTiesKeepSecrets(seat, seat.weighing);
-  checkDossier({ ...seat, lastVoice: lastBeats[1] }, seat, REVEALED);
+  checkDossier({ ...seat, lastVoice: lastBeats[1] }, seat.title, REVEALED, seat);
   assert.equal(seat.shots.length, 4);
   assert.equal(seat.steps.length, lastBeats[1] + 1);
   assert.equal(seat.labels.steps.length, lastBeats[1]);

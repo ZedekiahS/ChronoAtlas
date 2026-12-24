@@ -10,6 +10,7 @@ import { jianglingSources } from "../src/reader/jianglingSources.ts";
 import { retreatSources } from "../src/reader/retreatSources.ts";
 import { siegeSources } from "../src/reader/siegeSources.ts";
 import { yilingSources } from "../src/reader/yilingSources.ts";
+import { jingzhouSources } from "../src/reader/jingzhouSources.ts";
 
 // In this transcription Pei's notes use 【】, may nest, and can start
 // in a preceding passage. Keep the outermost heading for the attribution.
@@ -30,6 +31,8 @@ function layerBefore(text) {
   if (heading.includes("。献帝传曰：")) return "裴注引《献帝传》";
   // 卷八 places 傅子 and 吴书 on Zhang Xiu's revolt in one pair of brackets.
   if (heading.includes("遂反。吴书曰：")) return "裴注引《吴书》";
+  // 卷五十四 places 吴书 and 吴录 on the surrender of Jiangling in one pair of brackets.
+  if (heading.includes("遂降。吴录曰：")) return "裴注引《吴录》";
   // 卷三十二 places 英雄记 and 魏书 on Liu Biao's last wishes in one pair of brackets.
   if (heading.startsWith("英雄记曰：表病") && heading.includes("魏书曰：") && !heading.includes("臣松之")) return "裴注引《魏书》";
   // 卷六 places 傅子 on Fu Xun and 汉晋春秋 on Wang Wei in one pair of brackets.
@@ -44,7 +47,7 @@ function layerBefore(text) {
   if (heading.startsWith("先主与曹公争，势有不便")) return "裴注，未署书名";
   if (heading.startsWith("臣松之云")) return "裴松之案语";
   // Pei often adds his own verdict after a quoted work, inside the same brackets.
-  if (/臣松之(案|以为)/.test(heading)) return "裴松之案语";
+  if (/臣松之(案|按|以为|云：以为)/.test(heading)) return "裴松之案语";
   // 江表传载曹公与权书曰 names a document quoted from that same work.
   const book = heading.split("曰", 1)[0].replace(/载(?!记).*$/, "");
   // 卷三十一 misprints 汉晋春秋 here. The passage goes on with 习凿齿's own comment.
@@ -63,14 +66,14 @@ try {
   const volumes = new Map();
   for (const [battle, sources] of [["Guandu", guanduSources], ["Guandu councils", guanduFilmSources], ["Chaisang", chaisangSources], ["Jiangling", jianglingSources], ["Red Cliffs", fireSources],
     ["Dangyang and Changban", retreatSources], ["Siege of Jiangling", siegeSources],
-    ["Yiling", yilingSources]]) {
+    ["Yiling", yilingSources], ["Fan and Jing Province", jingzhouSources]]) {
     const used = new Set();
     for (const [key, { passageId, excerpt, layer, url }] of Object.entries(sources)) {
       const sourceId = passageId.split(":")[2];
       used.add(sourceId);
-      // The transcriptions number 三国志 from 000, and place 通鉴 juan 65 in file 066.
+      // The transcriptions number 三国志 from 000 and 晋书 from 001, and place 通鉴 juan 65 in file 066.
       // 后汉书 splits some juan in two, so juan 74上 is file 080.
-      const offset = sourceId.startsWith("sanguozhi") ? 1 : sourceId.startsWith("houhanshu") ? -6 : -1;
+      const offset = sourceId.startsWith("sanguozhi") ? 1 : sourceId.startsWith("houhanshu") ? -6 : sourceId.startsWith("jinshu") ? 0 : -1;
       assert.equal(Number(url.match(/卷(\d+)[上下]?$/)?.[1]), Number(sourceId.slice(-3)) + offset, key + ": link and passage disagree");
       if (!volumes.has(sourceId)) volumes.set(sourceId, passages.all(sourceId));
       const rows = volumes.get(sourceId);
