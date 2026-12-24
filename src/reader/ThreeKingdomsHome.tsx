@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Map as MapIcon, Route, Sailboat, ScrollText, Wheat } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Globe2, Landmark, Map as MapIcon, Mountain, Route, Sailboat, ScrollText, Wheat } from "lucide-react";
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
 import { journeys, mainRoutes, type JourneyEntry } from "./liuBeiItinerary";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
@@ -122,6 +122,15 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
             <span>
               <strong id="red-cliffs-title">{zh ? "赤壁 · 三方推演" : "Red Cliffs"}</strong>
               <small id="red-cliffs-hint">{zh ? "208 年 · 长江攻守" : "208 CE · Three sides"}</small>
+            </span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+          <button type="button" className="atlas-battle-entry" onClick={() => onJourney("shu-fall")}
+            aria-labelledby="shu-fall-title" aria-describedby="shu-fall-hint">
+            <Mountain size={22} aria-hidden="true" />
+            <span>
+              <strong id="shu-fall-title">{zh ? "灭蜀之战 · 推演" : "Fall of Shu"}</strong>
+              <small id="shu-fall-hint">{zh ? "263 年 · 剑阁与阴平" : "263 CE · Two sides"}</small>
             </span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>

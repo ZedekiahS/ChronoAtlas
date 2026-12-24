@@ -6124,7 +6124,7 @@ function App() {
   const [journeyPanel, setJourneyPanel] = useState<HTMLElement | null>(null);
   // Closed until the act itself says that its orders are given, also while its code still loads.
   const [revealedAct, setRevealedAct] = useState<number | null>(null);
-  const mapSealed = inJourney && journey.mode === "red-cliffs" && revealedAct !== journey.index;
+  const mapSealed = inJourney && (journey.mode === "red-cliffs" || journey.mode === "shu-fall") && revealedAct !== journey.index;
   const guanduReadingNotice = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (!inJourney) {
@@ -10648,12 +10648,13 @@ function App() {
               if (next < yearMin || next > yearMax) syncDetailPeriodToRegion("china", next);
               else setYear(next);
             }} />
-            {year >= journeys.core.years[0] && year <= journeys["sun-quan"].years.at(-1)! &&
+            {year >= journeys.core.years[0] && year <= 264 &&
               <select className="journey-start" aria-label="人物行迹" value="" onFocus={() => setMapPlaying(false)}
                 onChange={event => startJourney(event.currentTarget.value as JourneyEntry)}>
                 <option value="" disabled hidden>人物行迹</option>
                 {year === 200 && <option value="guandu">官渡 · 曹袁推演</option>}
                 {battleYears.includes(year) && <option value="red-cliffs">赤壁 · 三方推演</option>}
+                {year >= 262 && year <= 264 && <option value="shu-fall">灭蜀之战 · 推演</option>}
                 {mainRoutes.map(mode => {
                   const entry = journeyEntry(mode, year);
                   const start = journeyYear(entry);

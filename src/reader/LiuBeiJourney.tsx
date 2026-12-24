@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, LocateFixed, Pause, Play, Repeat2, Swords, X } from "lucide-react";
 import { advance, answerAt, begin, camera, companions, court, follow, isLiu, itinerary, mapPosition, resumeJourney, routeThrough, scene, switchRoute, visit,
@@ -10,6 +10,8 @@ import { battleEntry } from "./redCliffs";
 import RedCliffsBattle from "./RedCliffsBattle";
 import GuanduBattle from "./GuanduBattle";
 import "./liu-bei-journey.css";
+
+const ShuBattle = lazy(() => import("./ShuBattle"));
 
 function Route({ state, project }: { state: ReturnType<typeof mapPosition>; project: Props["project"] }) {
   const { stops, names } = itinerary(state.mode);
@@ -88,6 +90,7 @@ export default function PersonJourney(props: Props & { onReveal: (act: number | 
   if (cursor.mode === "guandu") {
     return <GuanduBattle {...props} cursor={cursor} onReturn={onReturn} />;
   }
+  if (cursor.mode === "shu-fall") return <ShuBattle {...props} cursor={cursor} />;
   if (cursor.mode === "red-cliffs") {
     return <RedCliffsBattle {...props} cursor={cursor} answers={progress.answers}
       onAnswer={(id, answer) => setState(prev => ({ ...prev, answers: { ...prev.answers, [id]: answer } }))}
