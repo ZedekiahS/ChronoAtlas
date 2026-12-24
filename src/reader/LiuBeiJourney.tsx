@@ -10,6 +10,7 @@ import { battleEntry } from "./redCliffs";
 import RedCliffsBattle from "./RedCliffsBattle";
 import GuanduBattle from "./GuanduBattle";
 import YilingBattle from "./YilingBattle";
+import JingzhouBattle from "./JingzhouBattle";
 import "./liu-bei-journey.css";
 
 function Route({ state, project }: { state: ReturnType<typeof mapPosition>; project: Props["project"] }) {
@@ -90,10 +91,12 @@ export default function PersonJourney(props: Props & { onReveal: (act: number | 
     return <GuanduBattle {...props} cursor={cursor} onReturn={onReturn} />;
   }
   if (cursor.mode === "yiling") return <YilingBattle {...props} cursor={cursor} onReturn={onReturn} />;
+  const onAnswer = (id: string, answer: string) => setState(prev => ({ ...prev, answers: { ...prev.answers, [id]: answer } }));
+  if (cursor.mode === "jingzhou") {
+    return <JingzhouBattle {...props} cursor={cursor} answers={progress.answers} onAnswer={onAnswer} onReturn={onReturn} />;
+  }
   if (cursor.mode === "red-cliffs") {
-    return <RedCliffsBattle {...props} cursor={cursor} answers={progress.answers}
-      onAnswer={(id, answer) => setState(prev => ({ ...prev, answers: { ...prev.answers, [id]: answer } }))}
-      onReturn={onReturn} />;
+    return <RedCliffsBattle {...props} cursor={cursor} answers={progress.answers} onAnswer={onAnswer} onReturn={onReturn} />;
   }
   return <Walk {...props} state={{ ...progress, ...cursor }} setState={setState} returnIndex={returnIndex}
     onBattle={(state, battle) => {

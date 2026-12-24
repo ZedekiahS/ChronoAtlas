@@ -8,7 +8,7 @@ import "./red-cliffs-map.css";
 type Project = JourneyProps["project"];
 type Place = keyof typeof places;
 
-function BattleKey({ side }: { side: BattleSide }) {
+export function BattleKey({ side }: { side: BattleSide }) {
   return <div className="battle-key" role="group" aria-label="战局图例">
     <div><span>路线</span>{sides.map(id => <span key={id} aria-current={side === id ? "true" : undefined}>
       <i style={{ background: parties[id].color }} />{parties[id].name}

@@ -80,7 +80,7 @@ export function Beat({ at, beat, children }: { at: number; beat: number; childre
 
 export function Voices<S extends string>({ at, voices, sources: cited }: { at: number; voices: Card<S>[]; sources: Sources<S> }) {
   return <div className="chaisang-sheet">
-    {voices.filter(voice => voice.beat === at).map(({ name, stance, text, tie, sources, note }) => <details key={name}>
+    {voices.filter(voice => voice.beat === at).map(({ name, stance, text, tie, sources, note }) => <details key={name + stance}>
       <summary><b>{name}</b><span><strong>{stance}</strong>{tie}</span><ChevronDown aria-hidden="true" /></summary>
       <p>{text}</p>
       {note && <p className="chaisang-note">{note}</p>}
