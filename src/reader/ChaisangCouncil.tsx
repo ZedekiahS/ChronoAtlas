@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronDown, FastForward, RotateCcw, ScrollText, Volume2, VolumeX } from "lucide-react";
 import { chaisangSources, type ChaisangSource } from "./chaisangSources";
-import { REVEALED, entriesFor, grades, people, perils, recallChoice, recallMemory, shots, tabs, ties, tiesFor, voices,
+import { REVEALED, entriesFor, grades, knowledgeAt, lastBeat, people, perils, recallChoice, recallMemory, shots, tabs, ties, tiesFor, voices, waitedForZhou,
   type Grade, type Person, type Tab } from "./chaisang";
 import "./chaisang.css";
 
@@ -72,6 +72,7 @@ export function Dossier({ stage }: { stage: number }) {
 
 type FilmProps = {
   shot: number;
+  beat: number;
   arrived: boolean;
   answers: Answers;
   sound: boolean;
@@ -79,6 +80,7 @@ type FilmProps = {
   onSkipPan: () => void;
   onReplayPan: () => void;
   onShot: (shot: number) => void;
+  onBeat: (beat: number) => void;
   onRecall: (label: string) => void;
   onSound: () => void;
   onExitReplay: () => void;
@@ -105,65 +107,125 @@ function Letter({ arrived, onSkipPan, onReplayPan }: Pick<FilmProps, "arrived" |
   </>;
 }
 
-function Voices() {
+// Each step enters below the last one. The reader sets the pace.
+function Beat({ at, beat, children }: { at: number; beat: number; children: React.ReactNode }) {
+  return at <= beat && <div className="chaisang-beat" data-beat={at}>{children}</div>;
+}
+
+function Voices({ at }: { at: number }) {
+  return <div className="chaisang-sheet">
+    {voices.filter(voice => voice.beat === at).map(({ name, stance, text, tie, sources, note }) => <details key={name}>
+      <summary><b>{name}</b><span><strong>{stance}</strong>{tie}</span><ChevronDown aria-hidden="true" /></summary>
+      <p>{text}</p>
+      {note && <p className="chaisang-note">{note}</p>}
+      {sources.map(id => <Source key={id} id={id} />)}
+    </details>)}
+  </div>;
+}
+
+function Council({ beat }: Pick<FilmProps, "beat">) {
   return <>
-    <p>你问众人该怎么办，座中几乎都劝你迎曹。点开一个人，看他说了什么，又与你有什么渊源。</p>
-    <div className="chaisang-sheet">
-      {voices.map(({ name, stance, text, tie, sources, note }) => <details key={name}>
-        <summary><b>{name}</b><span><strong>{stance}</strong>{tie}</span><ChevronDown aria-hidden="true" /></summary>
-        <p>{text}</p>
-        {note && <p className="chaisang-note">{note}</p>}
-        {sources.map(id => <Source key={id} id={id} />)}
-      </details>)}
-    </div>
+    <Beat at={0} beat={beat}>
+      <p>你问众人该怎么办。张昭先开口。</p>
+      <blockquote className="chaisang-speech">今日拒之，事更不顺。</blockquote>
+      <Voices at={0} />
+    </Beat>
+    <Beat at={1} beat={beat}>
+      <p>座中的人接着说下去，说的都是同一个意思。</p>
+      <blockquote className="chaisang-speech">愚谓大计不如迎之。</blockquote>
+      <Voices at={1} />
+    </Beat>
+    <Beat at={2} beat={beat}>
+      <p>满座都在劝你迎曹。</p>
+      <p className="chaisang-hush">只有鲁肃，一句话也没有说。</p>
+      <Voices at={2} />
+    </Beat>
+    <Beat at={3} beat={beat}>
+      <p>还有两个人，你不能不想到。一个替刘备来求援，一个还在鄱阳。</p>
+      <Voices at={3} />
+    </Beat>
   </>;
 }
 
-function Eaves({ answers, onRecall }: Pick<FilmProps, "answers" | "onRecall">) {
+function Eaves({ beat, answers, onRecall }: Pick<FilmProps, "beat" | "answers" | "onRecall">) {
   const picked = recallMemory(answers);
   return <>
-    <p>你起身更衣，鲁肃追到檐下。你握住他的手，问他想说什么。</p>
-    <blockquote className="chaisang-speech">今肃可迎操耳，如将军，不可也。</blockquote>
-    <p>他说，自己归顺曹操，还能从小官做起，乘牛车，带随从，慢慢升到州郡长官。</p>
-    <blockquote className="chaisang-speech">将军迎操，欲安所归？</blockquote>
-    <details>
-      <summary>鲁肃的话 · 原文<ChevronDown /></summary>
-      <Source id="eaves" /><Source id="lusu" /><Source id="office" /><Source id="whither" />
-    </details>
-    <section className="journey-question">
-      <h3>{recallChoice.question}</h3>
-      {recallChoice.options.map(({ label }) => <button type="button" key={label} aria-pressed={picked?.label === label}
-        onClick={() => onRecall(label)}>{label}{picked?.label === label && <Check />}</button>)}
-      {picked && <div className="chaisang-answer" aria-live="polite">
-        <p><strong>情境推想</strong>　{picked.reason}</p>
-        <p><strong>史料记载</strong>　鲁肃劝孙权追召周瑜，周瑜从鄱阳赶了回来。</p>
-        <Source id="recall" />
-      </div>}
-    </section>
+    <Beat at={0} beat={beat}>
+      <p>你起身更衣，鲁肃追到檐下。你握住他的手，问他想说什么。</p>
+      <blockquote className="chaisang-speech">今肃可迎操耳，如将军，不可也。</blockquote>
+      <p>他说，自己归顺曹操，还能从小官做起，乘牛车，带随从，慢慢升到州郡长官。</p>
+    </Beat>
+    <Beat at={1} beat={beat}>
+      <blockquote className="chaisang-speech">将军迎操，欲安所归？</blockquote>
+      <details>
+        <summary>鲁肃的话 · 原文<ChevronDown /></summary>
+        <Source id="eaves" /><Source id="lusu" /><Source id="office" /><Source id="whither" /><Source id="recall" />
+      </details>
+      <section className="journey-question">
+        <h3>{recallChoice.question}</h3>
+        {recallChoice.options.map(({ label }) => <button type="button" key={label} aria-pressed={picked?.label === label}
+          onClick={() => onRecall(label)}>{label}{picked?.label === label && <Check />}</button>)}
+        {picked && <div className="chaisang-answer" aria-live="polite">
+          <p><strong>情境推想</strong>　{picked.reason}</p>
+        </div>}
+      </section>
+    </Beat>
   </>;
 }
 
-function Return({ order }: Pick<FilmProps, "order">) {
+function Perils() {
   return <>
-    <p>周瑜从鄱阳回到柴桑，当众反对迎曹。他说曹操此来，犯了用兵的四样忌讳。</p>
     <ol className="chaisang-perils">{perils.map(({ text, source }) => <li key={source}>{text}</li>)}</ol>
     <p>他请你拨给精兵三万，进驻夏口。</p>
     <details>
       <summary>周瑜的话 · 原文<ChevronDown /></summary>
       {perils.map(({ source }) => <Source key={source} id={source} />)}<Source id="request" />
     </details>
-    <div className="chaisang-freeze">
-      <p><b>主战的人</b>还没说清，曹军究竟有多少。</p>
-      <p><b>主迎的人</b>也没有回答，归顺以后，你会被安置在哪里。</p>
-    </div>
-    {order}
+  </>;
+}
+
+function Return({ beat, answers, order }: Pick<FilmProps, "beat" | "answers" | "order">) {
+  const freeze = <div className="chaisang-freeze">
+    <p><b>主战的人</b>还没说清，曹军究竟有多少。</p>
+    <p><b>主迎的人</b>也没有回答，归顺以后，你会被安置在哪里。</p>
+  </div>;
+  if (!waitedForZhou(answers)) return <Beat at={0} beat={beat}>
+    <p>你回到堂上。周瑜还在鄱阳，他会怎么说，你不知道。</p>
+    <p>说过曹军有弱处的，只有诸葛亮。他是刘备派来的人。</p>
+    {freeze}{order}
+  </Beat>;
+  return <>
+    <Beat at={0} beat={beat}>
+      <p>你派人去鄱阳追召周瑜。他几天能到，史书没有写。</p>
+      <p>你在等，曹军也在往下游来。走到了哪里，你不知道。</p>
+      <p>劝你迎曹的那些话，还没有人当众驳倒。</p>
+    </Beat>
+    <Beat at={1} beat={beat}>
+      <p>周瑜回来了。他当众反对迎曹，说曹操此来，犯了用兵的四样忌讳。</p>
+      <Perils />
+    </Beat>
+    <Beat at={2} beat={beat}>{freeze}{order}</Beat>
   </>;
 }
 
 const nextLabels = ["召群臣议事", "起身更衣", "回到堂上"];
+const beatLabels = [[], ["听众人怎么说", "看看谁没有开口", "想想不在座的人"], ["听他说完"], ["周瑜到了", "由你下令"]];
 
-export function ChaisangFilm({ shot, arrived, answers, sound, replay, onSkipPan, onReplayPan, onShot, onRecall, onSound,
+export function ChaisangFilm({ shot, beat, arrived, answers, sound, replay, onSkipPan, onReplayPan, onShot, onBeat, onRecall, onSound,
   onExitReplay, order, footer }: FilmProps) {
+  const waited = waitedForZhou(answers);
+  const final = lastBeat(shot, waited);
+  const scene = useRef<HTMLDivElement>(null);
+  const seen = useRef({ shot, beat });
+  useEffect(() => {
+    // Bring a newly opened step into view. Changing shots scrolls on its own.
+    if (seen.current.shot === shot && beat > seen.current.beat) {
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scene.current?.querySelector(`[data-beat="${seen.current.beat + 1}"]`)
+        ?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+    }
+    seen.current = { shot, beat };
+  }, [shot, beat]);
   return <article className="journey-story battle-story chaisang-film" data-shot={shot + 1}>
     <header aria-live="polite">
       <div className="journey-dateline">
@@ -177,16 +239,20 @@ export function ChaisangFilm({ shot, arrived, answers, sound, replay, onSkipPan,
           onClick={() => onShot(i)}>{name}</button>)}</nav>
       <h2>{shots[shot].title}</h2>
     </header>
-    <div className="chaisang-scene" key={shot + String(arrived)}>
+    <div className="chaisang-scene" ref={scene} aria-live="polite" key={shot + String(arrived)}>
       {shot === 0 && <Letter arrived={arrived} onSkipPan={onSkipPan} onReplayPan={onReplayPan} />}
-      {shot === 1 && <Voices />}
-      {shot === 2 && <Eaves answers={answers} onRecall={onRecall} />}
-      {shot === 3 && <Return order={order} />}
+      {shot === 1 && <Council beat={beat} />}
+      {shot === 2 && <Eaves beat={beat} answers={answers} onRecall={onRecall} />}
+      {shot === 3 && <Return beat={beat} answers={answers} order={order} />}
     </div>
-    {shot < shots.length - 1 && (shot > 0 || arrived) &&
+    {beat < final && <div className="chaisang-pace">
+      <button type="button" className="battle-next" onClick={() => onBeat(beat + 1)}>{beatLabels[shot][beat]}<ArrowRight /></button>
+      {beat + 1 < final && <button type="button" className="chaisang-quiet" onClick={() => onBeat(final)}><FastForward />全部显示</button>}
+    </div>}
+    {beat === final && shot < shots.length - 1 && (shot > 0 || arrived) && (shot !== 2 || recallMemory(answers)) &&
       <button type="button" className="battle-next" onClick={() => onShot(shot + 1)}>{nextLabels[shot]}<ArrowRight /></button>}
     {replay && <button type="button" className={shot === shots.length - 1 ? "battle-next" : "chaisang-quiet"} onClick={onExitReplay}>回到揭晓<ArrowRight /></button>}
-    <Dossier stage={shot} />
+    <Dossier stage={knowledgeAt(shot, beat, waited)} />
     {footer}
   </article>;
 }
@@ -197,9 +263,17 @@ const counts = [
   { label: "孙权选出", text: "3 万", width: 3.75 },
 ];
 
-export function ChaisangReview({ answers, onReplay }: { answers: Answers; onReplay: () => void }) {
+export function ChaisangReview({ answers, onReplay, onEngage }: {
+  answers: Answers; onReplay: (shot: number) => void; onEngage: () => void;
+}) {
   const recalled = recallMemory(answers);
-  return <section className="chaisang-review" aria-label="柴桑议战复盘">
+  const waited = waitedForZhou(answers);
+  return <section className="chaisang-review" aria-label="柴桑议战复盘" onClickCapture={onEngage}>
+    {!waited && <>
+      <h3>下令以前，你没有听到的话</h3>
+      <p>史书里，鲁肃劝孙权追召周瑜。周瑜从鄱阳赶回来，说曹操犯了用兵的四样忌讳。</p>
+      <Perils />
+    </>}
     <p>孙权拔刀砍向面前的奏案，说再有人敢提迎曹，就和这张案一样。</p>
     <Source id="desk" />
     <h3>当夜，周瑜算了一笔账</h3>
@@ -237,8 +311,13 @@ export function ChaisangReview({ answers, onReplay }: { answers: Answers; onRepl
       <p>裴注另引一说，鲁肃是用反话激孙权抗曹。孙盛不信，因为鲁肃初见孙权时就主张抗曹。</p>
       <Source id="goad" />
     </details>
-    {recalled && <p className="chaisang-note">檐下你选了「{recalled.label}」。史书里，周瑜被召了回来。</p>}
+    <section className="journey-question">
+      <h3>换一种选法，你会下同一道令吗？</h3>
+      <p>{recalled ? `檐下你选了「${recalled.label}」。` : "檐下那一问，你没有选。"}史书里，周瑜被召了回来。</p>
+      <Source id="recall" />
+      <button type="button" onClick={() => onReplay(2)}>回到檐下{waited ? "，试试不等周瑜" : "，试试等周瑜回来"}<ArrowRight /></button>
+    </section>
     <Dossier stage={REVEALED} />
-    <button type="button" className="chaisang-quiet" onClick={onReplay}><RotateCcw />回看四个镜头</button>
+    <button type="button" className="chaisang-quiet" onClick={() => onReplay(0)}><RotateCcw />回看四个镜头</button>
   </section>;
 }

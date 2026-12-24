@@ -10,36 +10,44 @@ export const shots = [
 ] as const;
 export const REVEALED = shots.length;
 
+// The council speaks in turn. A beat is one step of a shot, opened by the reader.
 type Card = {
-  name: string; stance: string; text: string; tie: string;
+  beat: number; name: string; stance: string; text: string; tie: string;
   sources: ChaisangSource[]; note?: string;
 };
 export const voices: Card[] = [
   {
-    name: "张昭", stance: "迎曹",
-    text: "曹操挟天子之名，抵抗他名分上更不顺。长江天险，如今曹军也有战船。兵力又相差太远。",
+    beat: 0, name: "张昭", stance: "迎曹",
+    text: "曹操挟天子之名征讨四方，动辄以朝廷为辞。抵抗他，名分上更不顺。",
     tie: "八年前兄长去世，把你托付给他。你悲伤得无法理事，是他扶你上马，让众人知道该追随谁。",
-    sources: ["zhang", "ships", "odds", "horse"],
+    sources: ["zhang", "horse"],
     note: "领头的人是张昭，这依据《资治通鉴》和裴注。《周瑜传》正文只写「议者」，《鲁肃传》写「诸将」，都没有点名。",
   },
   {
-    name: "鲁肃", stance: "一言不发",
+    beat: 1, name: "群臣", stance: "附议迎曹",
+    text: "刘表留下的蒙冲斗舰数以千计，如今都归了曹操。他还有步兵，水陆一起东下。",
+    tie: "长江天险已由两家共有，兵力又相差太远。",
+    sources: ["ships", "odds"],
+    note: "史书把这些理由连成一段，记在众人名下。谁先开口、谁来接话，是这里的编排。",
+  },
+  {
+    beat: 2, name: "鲁肃", stance: "一言不发",
     text: "满座都劝你迎曹，只有他没有开口。",
     tie: "他早就劝过你立足江东、静观天下。张昭却嫌他年少粗疏，说他不可用。",
     sources: ["silent", "tripod", "slight"],
   },
   {
-    name: "诸葛亮", stance: "联刘抗曹",
+    beat: 3, name: "诸葛亮", stance: "联刘抗曹",
     text: "曹军远来疲惫，北方人不习水战，荆州人也未必真心归附。请你派猛将领兵数万，与刘备合力。",
     tie: "他替刘备求援，自有立场。他的兄长诸葛瑾，正在你的帐下。",
     sources: ["together", "weary", "unwilling", "friend"],
     note: "他见你是在群臣议事之前还是之后，各书写法不同。《资治通鉴》排在曹操来信之前。",
   },
   {
-    name: "周瑜", stance: "不在座中",
+    beat: 3, name: "周瑜", stance: "不在座中",
     text: "他奉命去了鄱阳，还不知道会上说了什么。",
     tie: "他是兄长孙策的同年挚友。母亲让你把他当兄长看待。",
-    sources: ["recall", "comrade", "elder"],
+    sources: ["poyang", "comrade", "elder"],
     note: "《周瑜传》正文没有提他当时外出。《鲁肃传》写明他在鄱阳，裴松之也采信这一说。",
   },
 ];
@@ -51,7 +59,8 @@ export const perils: { text: string; source: ChaisangSource }[] = [
   { text: "士兵远道而来，水土不服，一定会生病。", source: "illness" },
 ];
 
-// A side choice. Like every answer here, it is recalled and never changes events.
+// A side choice. It decides whether Zhou Yu is heard before the order, and
+// never changes events.
 export const recallChoice = {
   id: "red-cliffs-recall-zhou-yu",
   question: "鲁肃劝你追回周瑜。等不等他？",
@@ -82,7 +91,7 @@ export const dossier: Entry[] = [
   { tab: "军需", label: "曹军草料", from: 0, until: 3, grade: "未详", text: "眼下没有人说起。" },
   { tab: "军需", label: "曹军草料", from: 3, grade: "紧", source: "fodder", text: "周瑜判断，严寒时节战马缺草。这是他的估计，不是曹营的账目。" },
   { tab: "军需", label: "曹军战船", from: 1, source: "ships", text: "群臣说，刘表留下的蒙冲斗舰数以千计，都到了曹操手里。" },
-  { tab: "军需", label: "曹军士卒", from: 1, source: "weary", text: "诸葛亮说他们远来疲惫，曾一日一夜追赶三百多里。" },
+  { tab: "军需", label: "曹军士卒", from: 1, source: "weary", text: "诸葛亮说曹军远来疲惫，追赶刘备的轻骑曾一日一夜走了三百多里。" },
 
   { tab: "文书", label: "曹操来信", from: 0, source: "letter", text: "你拿给群臣看，在座的人无不变色。" },
   { tab: "文书", label: "旧事 · 索要人质", from: 1, source: "hostage", text: "六年前，曹操来书要你送人质。张昭、秦松等犹豫不决，周瑜劝你不送。" },
@@ -116,7 +125,7 @@ export const ties: { pair: [Person, Person]; label: string; text: string; source
   { pair: ["昭", "肃"], label: "旧有嫌隙", source: "slight", from: 1, text: "张昭嫌鲁肃不够谦逊，屡次说他年少粗疏，不可任用。" },
   { pair: ["瑜", "肃"], label: "指囷之交", source: "granary", from: 1, text: "周瑜曾向鲁肃借粮。鲁肃家有两仓米，指着其中一仓全给了他。" },
   { pair: ["肃", "瑾"], label: "朋友", source: "friend", from: 1, text: "鲁肃见到诸葛亮，先说自己是他兄长子瑜的朋友，两人就此定交。" },
-  { pair: ["亮", "瑾"], label: "兄弟异主", source: "brother", from: 1, text: "诸葛瑾早已投到你的帐下，弟弟却为刘备而来。兄弟关系见后来诸葛瑾出使的记载。" },
+  { pair: ["亮", "瑾"], label: "兄弟异主", source: "brother", from: 1, text: "诸葛瑾早已投到你的帐下，弟弟却为刘备而来。" },
   { pair: ["权", "瑾"], label: "帐下宾客", source: "jin", from: 1, text: "孙策去世后，诸葛瑾经人推荐来投，与鲁肃等人同受礼遇。" },
   { pair: ["权", "贲"], label: "堂兄", source: "ben", from: 1, text: "孙贲是你的堂兄，镇守豫章，柴桑就在他的郡内。" },
   { pair: ["操", "贲"], label: "儿女亲家", source: "ben", from: 1, text: "孙贲的女儿嫁给了曹操的儿子。" },
@@ -131,13 +140,28 @@ export function recallMemory(answers: Record<string, string>) {
   return recallChoice.options.find(option => option.label === picked) ?? null;
 }
 
+export function waitedForZhou(answers: Record<string, string>) {
+  return answers[recallChoice.id] === recallChoice.options[0].label;
+}
+
+// Later beats of each shot. The last shot has more to tell when Zhou Yu was sent for:
+// the wait, his arguments, then the order.
+export function lastBeat(shot: number, waited: boolean) {
+  return [0, 3, 1, waited ? 2 : 0][shot];
+}
+
+// What Sun Quan has heard. Until Zhou Yu speaks, the last shot adds nothing.
+export function knowledgeAt(shot: number, beat: number, waited: boolean) {
+  return shot === 3 && !(waited && beat > 0) ? 2 : shot;
+}
+
 // Act five looks back at what the reader picked, and says plainly that the
 // fleet on the river comes from the record. Skipped questions stay silent.
 export function chaisangMemory(answers: Record<string, string>, choiceId: string) {
   const order = answers[choiceId];
   if (!order || order === "skip") return null;
   const war = order === "与刘备合兵迎战";
-  const waited = answers[recallChoice.id] === recallChoice.options[0].label;
+  const waited = waitedForZhou(answers);
   const recalled = recallMemory(answers)
     ? waited ? "你等回来的周瑜，" : "你没打算等周瑜。如今领军的正是他，他" : "周瑜";
   return war ? `在柴桑，你选了迎战。${recalled}与程普率水军逆江迎战。`

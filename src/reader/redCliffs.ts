@@ -167,19 +167,21 @@ const movements: Movement[][] = [
   ],
 ];
 
+const summons: Movement = { party: "sun", from: "chaisang", to: "poyang", bend: -.2, envoy: true };
+const homecoming: Movement = { party: "sun", from: "poyang", to: "chaisang", bend: .2, envoy: true };
 // The four Chaisang shots add one party at a time, as Sun Quan learns of it.
-export function chaisangRoutes(shot: number, recalled: boolean): Movement[] {
+export function chaisangRoutes(shot: number, zhou: "away" | "summoned" | "back"): Movement[] {
   return [
     advanceEast,
     ...(shot > 0 ? [embassy] : []),
-    ...(shot > 2 || recalled ? [{ party: "sun", from: "poyang", to: "chaisang", bend: .2 } as Movement] : []),
+    ...(zhou === "summoned" ? [summons] : zhou === "back" ? [homecoming] : []),
   ];
 }
 // Longitude, latitude and width of the map view for each shot. The first pans
 // downstream from Jiangling before it settles on Chaisang. A shared view is at least 8 wide.
 export const panStart: [number, number, number] = [112.5, 30.3, 8];
 export const chaisangFrames: [number, number, number][] = [
-  [115.1, 29.85, 8], [115.4, 29.65, 8], [116, 29.45, 8], [114.8, 29.75, 9.2],
+  [115.1, 30.15, 8], [114.95, 30.1, 9.8], [116.5, 30, 8], [114.95, 30.1, 9.8],
 ];
 
 export function routesFor(index: number, revealed: boolean) {

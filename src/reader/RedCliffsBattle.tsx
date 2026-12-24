@@ -8,7 +8,7 @@ import BattleBar, { useBattleFrame } from "./BattleBar";
 import { chaisangFrames, choiceReason, decisionResult, directionFor, evidenceFor, panStart, parties, quoteSource, recapDecisions, stages, waitingForDecision } from "./redCliffs";
 import RedCliffsMap from "./RedCliffsMap";
 import { ChaisangFilm, ChaisangReview } from "./ChaisangCouncil";
-import { chaisangMemory, recallChoice, recallMemory } from "./chaisang";
+import { chaisangMemory, lastBeat, recallChoice, waitedForZhou } from "./chaisang";
 import { openSound, type Sound } from "./chaisangSound";
 import "./red-cliffs.css";
 
@@ -160,6 +160,7 @@ export default function RedCliffsBattle(props: Props) {
   // 0 holds upstream at Jiangling, 1 pans downstream, 2 has arrived at Chaisang, 3 is any later visit, 4 was skipped.
   const [pan, setPan] = useState<0 | 1 | 2 | 3 | 4>(0);
   const [panRun, setPanRun] = useState(0);
+  const [beats, setBeats] = useState([0, 0, 0, 0]);
   const [sound, setSound] = useState<Sound | null>(null);
   const { index, side } = cursor;
   const stage = stages[index];
@@ -170,7 +171,10 @@ export default function RedCliffsBattle(props: Props) {
   const last = index === stages.length - 1;
   const council = index === 3 && side === "sun";
   const filming = council && (waiting || replay);
-  const recalled = Boolean(recallMemory(answers));
+  const waited = waitedForZhou(answers);
+  // A replay shows every step at once, so both choices can be compared quickly.
+  const beat = replay ? lastBeat(shot, waited) : Math.min(beats[shot], lastBeat(shot, waited));
+  const zhou = !waited || shot < 2 ? "away" : shot === 3 && beat > 0 ? "back" : "summoned";
   const memory = index === 4 ? chaisangMemory(answers, stages[3].choice!.choiceId) : null;
   const [playing, setPlaying] = useState(false);
   const [focus, setFocus] = useState(0);
@@ -203,6 +207,7 @@ export default function RedCliffsBattle(props: Props) {
   function startFilm() {
     setShot(0);
     setPan(0);
+    setBeats([0, 0, 0, 0]);
     setPanRun(run => run + 1);
   }
   function showShot(to: number) {
@@ -210,6 +215,18 @@ export default function RedCliffsBattle(props: Props) {
     // The opening pan plays once. Afterwards the letter is ready at once.
     setPan(3);
     if (bar.current && bar.current.getBoundingClientRect().top < 0) bar.current.scrollIntoView({ block: "start" });
+  }
+  function replayFrom(to: number) {
+    // Playback would carry the reader off to the next act in mid-scene.
+    pause();
+    setReplay(true);
+    if (to) showShot(to);
+    else startFilm();
+  }
+  function play() {
+    if (last) return go(0, true, "liu");
+    setReplay(false);
+    setPlaying(!playing);
   }
   function toggleSound() {
     if (sound) sound.close();
@@ -232,7 +249,9 @@ export default function RedCliffsBattle(props: Props) {
   }
   useJourneyClock(props, playing, index, pause, () => go(index + 1, true));
   useEffect(() => () => sound?.close(), [sound]);
-  useEffect(() => sound?.river(filming), [sound, filming]);
+  // The river falls back while nobody speaks for Lu Su, and under the eaves.
+  const hushed = (shot === 1 && beat === 2) || shot === 2;
+  useEffect(() => sound?.river(!filming ? 0 : hushed ? .35 : 1), [sound, filming, hushed]);
   const panning = filming && shot === 0 && pan < 2 && Boolean(layer) && !inspecting;
   useEffect(() => {
     if (!panning) return;
@@ -245,7 +264,7 @@ export default function RedCliffsBattle(props: Props) {
   }, [filming, shot, pan, sound]);
   // Skipping (pan 4) settles the camera at once.
   // Moving from pan 1 to 2 keeps both target and pace, so it never restarts the flight.
-  useBattleFrame(props, filming ? shot === 0 && pan === 0 ? panStart : chaisangFrames[shot] : index === 0 ? [113, 31.56, 11.1]
+  useBattleFrame(props, filming ? shot === 0 && pan === 0 ? panStart : chaisangFrames[zhou === "summoned" ? 2 : shot] : index === 0 ? [113, 31.56, 11.1]
     : last ? [112.97, 30.24, 8.4] : [113.62, index === 1 ? 31.12 : 30.36, 13.2], index, focus,
     !filming || shot > 0 ? undefined : pan === 4 ? 0 : pan === 1 || pan === 2 ? 6200 : undefined);
   useLayoutEffect(() => {
@@ -278,15 +297,16 @@ export default function RedCliffsBattle(props: Props) {
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={stages.map(item => item.title)} playing={playing} waiting={waiting}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
-      onPlay={() => last ? go(0, true, "liu") : setPlaying(!playing)}
+      onPlay={play}
       onResume={onResume} onReturn={onReturn} onExit={onExit} />
     {layer && !inspecting && createPortal(<RedCliffsMap key={filming ? "film" + panRun : index} cursor={cursor} layer={layer} project={project} revealed={!waiting && !filming}
-      film={filming ? { shot, recalled, skipped: pan === 4 } : undefined} />, layer)}
+      film={filming ? { shot, zhou, skipped: pan === 4 } : undefined} />, layer)}
     {panel && !inspecting && createPortal(last && reviewing ?
       <BattleRecap answers={answers} side={side} onSide={switchSide} onBack={() => setReviewing(false)}
         onRestart={restart} onVisit={(i, actor) => go(i, false, actor)} onTravel={onTravel} onReturn={onReturn} />
-    : filming ? <ChaisangFilm shot={shot} arrived={pan >= 2} answers={answers} sound={sound !== null} replay={replay}
+    : filming ? <ChaisangFilm shot={shot} beat={beat} arrived={pan >= 2} answers={answers} sound={sound !== null} replay={replay}
       onSkipPan={() => setPan(4)} onReplayPan={startFilm} onShot={showShot} onSound={toggleSound}
+      onBeat={to => setBeats(prev => prev.map((n, i) => i === shot ? to : n))}
       onRecall={label => save(recallChoice.id, label)} onExitReplay={() => setReplay(false)}
       order={<section className="journey-question">{order}</section>}
       footer={<>
@@ -331,7 +351,7 @@ export default function RedCliffsBattle(props: Props) {
           </dl>
           <Reason index={index} answers={answers} />
         </div>}
-        {council && <ChaisangReview answers={answers} onReplay={() => { startFilm(); setReplay(true); }} />}
+        {council && <ChaisangReview answers={answers} onEngage={pause} onReplay={replayFrom} />}
         <h3>三方得失</h3>
         {sides.map(key => <div key={key}>
           <b><Party side={key} /></b><p>{stage.sides[key].effect}</p>

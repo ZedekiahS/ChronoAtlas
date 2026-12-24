@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chaisangSources } from "../src/reader/chaisangSources.ts";
-import { REVEALED, chaisangMemory, dossier, entriesFor, people, perils, recallChoice, recallMemory, shots, tabs, ties, tiesFor, voices } from "../src/reader/chaisang.ts";
+import { REVEALED, chaisangMemory, dossier, entriesFor, knowledgeAt, lastBeat, people, perils, recallChoice, recallMemory, shots, tabs, ties, tiesFor, voices } from "../src/reader/chaisang.ts";
 import { chaisangFrames, chaisangRoutes, panStart, recapDecisions, routesFor, stages } from "../src/reader/redCliffs.ts";
 import { normalizeMapView, DEFAULT_MAP_VIEW } from "../src/reader/navigation.ts";
 
@@ -21,7 +21,13 @@ test("nothing shown before the order tells Sun Quan what only the night or the b
     assert.doesNotMatch(text + tie + note + sources.map(id => chaisangSources[id].excerpt).join(""), later);
     assert.ok(!sources.some(id => sealed.includes(id)));
   }
-  for (const tie of ties) assert.ok(!sealed.includes(tie.source));
+  for (const { source, from } of ties) {
+    assert.ok(!sealed.includes(source));
+    // 建安二十年 is 215, long after the council.
+    if (from < REVEALED) assert.doesNotMatch(chaisangSources[source].excerpt, /建安(十[四五六七八九]|二十)年/);
+  }
+  // Only Lu Su's advice under the eaves tells Sun Quan to send for Zhou Yu.
+  assert.ok(!voices.some(({ sources }) => sources.some(id => /追召/.test(chaisangSources[id].excerpt))));
   assert.ok(entriesFor("军情", REVEALED).some(item => item.source === "count"));
 });
 
@@ -31,6 +37,28 @@ test("Zhou Yu's arguments and Cheng Pu wait until he is back from Poyang", () =>
   }
   assert.ok(tiesFor("瑜", 2).every(({ pair }) => !pair.includes("普")));
   assert.ok(tiesFor("瑜", 3).some(({ pair }) => pair.includes("普")));
+});
+
+test("only a reader who waits hears Zhou Yu before giving the order", () => {
+  const known = waited => {
+    const stage = knowledgeAt(3, lastBeat(3, waited), waited);
+    return [...tabs.filter(tab => tab !== "人物").flatMap(tab => entriesFor(tab, stage)), ...ties.filter(tie => tie.from <= stage)]
+      .map(item => item.source);
+  };
+  for (const id of ["rear", "fodder", "request", "discord"]) {
+    assert.ok(known(true).includes(id));
+    assert.ok(!known(false).includes(id));
+  }
+  // While the messenger is on the road, nothing new is known either.
+  assert.equal(knowledgeAt(3, 0, true), 2);
+  assert.equal(knowledgeAt(1, 0, false), 1);
+  // Every voice belongs to a beat the council reaches.
+  assert.deepEqual([...new Set(voices.map(voice => voice.beat))], [0, 1, 2, 3]);
+  assert.equal(lastBeat(1, false), 3);
+});
+
+test("the three hundred li belong to the light horse, not the whole army", () => {
+  assert.match(dossier.find(item => item.source === "weary").text, /轻骑.*三百多里/);
 });
 
 test("every grade other than 未详 has a source, and each supply shows once at any moment", () => {
@@ -82,7 +110,8 @@ test("the camera frames are valid views, and Zhou Yu's return appears only once 
     assert.notEqual(normalizeMapView([lon - width / 2, lat - 30, width, width * .8].join(" ")), DEFAULT_MAP_VIEW);
   }
   const back = m => m.from === "poyang";
-  assert.deepEqual([[0, false], [2, false], [2, true], [3, false]].map(args => chaisangRoutes(...args).some(back)), [false, false, true, true]);
-  for (const shot of shots.keys()) assert.ok(!chaisangRoutes(shot, true).some(m => m.to === "fankou"));
+  assert.deepEqual(["away", "summoned", "back"].map(zhou => chaisangRoutes(3, zhou).some(back)), [false, false, true]);
+  assert.ok(chaisangRoutes(2, "summoned").some(m => m.to === "poyang"));
+  for (const shot of shots.keys()) assert.ok(!chaisangRoutes(shot, "back").some(m => m.to === "fankou"));
   assert.ok(!routesFor(3, true).some(back));
 });

@@ -15,13 +15,13 @@ function cite(title: keyof typeof volumes, passage: number, excerpt: string, lay
   };
 }
 // The library numbers this volume one higher than the printed juan 65.
-function mirror(excerpt: string) {
+function mirror(excerpt: string, passage = 9) {
   return {
     work: "《资治通鉴》卷六十五",
     layer: "正文",
     excerpt,
     url: "https://zh.wikisource.org/wiki/資治通鑑/卷065",
-    passageId: "guoxue123:zztj:zizhi-tongjian-guoxue123-066:0009",
+    passageId: "guoxue123:zztj:zizhi-tongjian-guoxue123-066:000" + passage,
   };
 }
 const jiangbiao = "裴注引《江表传》";
@@ -44,7 +44,7 @@ export const chaisangSources = {
   slight: cite("鲁肃传", 4, "张昭非肃谦下不足，颇訾毁之，云肃年少粗疏，未可用。"),
   friend: cite("鲁肃传", 4, '时诸葛亮与备相随，肃谓亮曰"我子瑜友也"，即共定交。'),
   jin: cite("诸葛瑾传", 5, "值孙策卒，孙权姊婿曲阿弘咨见而异之，荐之於权，与鲁肃等并见宾待"),
-  brother: cite("诸葛瑾传", 5, "建安二十年，权遣瑾使蜀通好刘备，与其弟亮俱公会相见，退无私面。"),
+  brother: mirror("子瑜者，亮兄瑾也", 8),
   envoy: cite("诸葛亮传", 2, "事急矣，请奉命求救於孙将军。"),
   allies: cite("诸葛亮传", 2, "今战士还者及关羽水军精甲万人，刘琦合江夏战士亦不下万人。"),
   weary: cite("诸葛亮传", 2, "曹操之众，远来疲弊，闻追豫州，轻骑一日一夜行三百馀里"),
@@ -59,6 +59,7 @@ export const chaisangSources = {
   lusu: cite("鲁肃传", 4, "今肃可迎操耳，如将军，不可也。"),
   office: cite("鲁肃传", 4, "今肃迎操，操当以肃还付乡党，品其名位，犹不失下曹从事，乘犊车，从吏卒，交游士林，累官故不失州郡也。"),
   whither: cite("鲁肃传", 4, "将军迎操，欲安所归？"),
+  poyang: cite("鲁肃传", 4, "时周瑜受使至鄱阳"),
   recall: cite("鲁肃传", 4, "时周瑜受使至鄱阳，肃劝追召瑜还。"),
   rear: cite("周瑜传", 1, "今北土既未平安，加马超、韩遂尚在关西，为操后患。"),
   boats: cite("周瑜传", 1, "且舍鞍马，仗舟楫，与吴越争衡，本非中国所长。"),
