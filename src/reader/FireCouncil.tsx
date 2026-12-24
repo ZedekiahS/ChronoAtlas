@@ -218,7 +218,7 @@ function Letter({ arrived, onSkipPan, onReplayPan, memory, answers }: BankFilm) 
   const crossed = letterSeats[0].options.some(({ label }) => label === answers[letterSeats[0].id]);
   return <>
     {memory && <p className="chaisang-memory">{memory}</p>}
-    {crossed && <p className="chaisang-note">你刚从南岸过来，知道这封信的来历。曹操不知道。请只凭他手里的东西来判断。南岸的选择不会改写这封信。</p>}
+    {crossed && <p className="chaisang-note">你已看过南岸的献计，知道这封信的来历。曹操不知道。请只凭他手里的东西来判断。南岸的选择不会改写这封信。</p>}
     <River scene="letter" />
     <figure className="chaisang-letter fire-longletter">
       <blockquote>{fireSources.letter.excerpt}</blockquote>

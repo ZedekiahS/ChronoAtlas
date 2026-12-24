@@ -64,8 +64,10 @@ test("the north bank learns the allied numbers and their gathering place only at
   assert.ok(!north.sources.includes("generals"));
   assert.doesNotMatch(north.text + north.sources.map(excerpt).join(""), /各领|三万|樊口|柴桑/);
   assert.ok(entriesFor("north", "军情", REVEALED, null).some(item => item.source === "generals"));
-  assert.deepEqual(fireRoutes("cao").map(move => move.party), ["cao"]);
-  assert.deepEqual(fireRoutes("sun"), routesFor(4, true));
+  assert.deepEqual(fireRoutes("cao", false).map(move => move.party), ["cao"]);
+  for (const [side, revealed] of [["cao", true], ["sun", false], ["liu", false]]) {
+    assert.deepEqual(fireRoutes(side, revealed), routesFor(4, true));
+  }
 });
 
 test("looking into one matter leaves the other for the reveal", () => {
