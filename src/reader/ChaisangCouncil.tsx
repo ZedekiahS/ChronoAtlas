@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronDown, FastForward, RotateCcw, ScrollText, Volume2, VolumeX } from "lucide-react";
 import { chaisangSources, type ChaisangSource } from "./chaisangSources";
-import { REVEALED, entriesFor, grades, knowledgeAt, lastBeat, people, perils, recallChoice, recallMemory, shots, tabs, ties, tiesFor, voices, waitedForZhou,
+import { REVEALED, entriesFor, grades, heardZhou, knowledgeAt, lastBeat, people, perils, recallChoice, recallMemory, shots, tabs, ties, tiesFor, voices, waitedForZhou,
   type Grade, type Person, type Tab } from "./chaisang";
 import "./chaisang.css";
 
@@ -77,6 +77,7 @@ type FilmProps = {
   answers: Answers;
   sound: boolean;
   replay: boolean;
+  redrafted: boolean;
   onSkipPan: () => void;
   onReplayPan: () => void;
   onShot: (shot: number) => void;
@@ -125,6 +126,7 @@ function Voices({ at }: { at: number }) {
 
 function Council({ beat }: Pick<FilmProps, "beat">) {
   return <>
+    <p className="chaisang-note">《资治通鉴》只写「长史张昭等曰」，没有写明谁先发言。下面的先后次序是编排。</p>
     <Beat at={0} beat={beat}>
       <p>你问众人该怎么办。张昭先开口。</p>
       <blockquote className="chaisang-speech">今日拒之，事更不顺。</blockquote>
@@ -211,7 +213,7 @@ function Return({ beat, answers, order }: Pick<FilmProps, "beat" | "answers" | "
 const nextLabels = ["召群臣议事", "起身更衣", "回到堂上"];
 const beatLabels = [[], ["听众人怎么说", "看看谁没有开口", "想想不在座的人"], ["听他说完"], ["周瑜到了", "由你下令"]];
 
-export function ChaisangFilm({ shot, beat, arrived, answers, sound, replay, onSkipPan, onReplayPan, onShot, onBeat, onRecall, onSound,
+export function ChaisangFilm({ shot, beat, arrived, answers, sound, replay, redrafted, onSkipPan, onReplayPan, onShot, onBeat, onRecall, onSound,
   onExitReplay, order, footer }: FilmProps) {
   const waited = waitedForZhou(answers);
   const final = lastBeat(shot, waited);
@@ -251,7 +253,7 @@ export function ChaisangFilm({ shot, beat, arrived, answers, sound, replay, onSk
     </div>}
     {beat === final && shot < shots.length - 1 && (shot > 0 || arrived) && (shot !== 2 || recallMemory(answers)) &&
       <button type="button" className="battle-next" onClick={() => onShot(shot + 1)}>{nextLabels[shot]}<ArrowRight /></button>}
-    {replay && <button type="button" className={shot === shots.length - 1 ? "battle-next" : "chaisang-quiet"} onClick={onExitReplay}>回到揭晓<ArrowRight /></button>}
+    {replay && <button type="button" className={shot === shots.length - 1 && !redrafted ? "battle-next" : "chaisang-quiet"} onClick={onExitReplay}>{redrafted ? "保留原来的选择，回到揭晓" : "回到揭晓"}<ArrowRight /></button>}
     <Dossier stage={knowledgeAt(shot, beat, waited)} />
     {footer}
   </article>;
@@ -269,7 +271,7 @@ export function ChaisangReview({ answers, onReplay, onEngage }: {
   const recalled = recallMemory(answers);
   const waited = waitedForZhou(answers);
   return <section className="chaisang-review" aria-label="柴桑议战复盘" onClickCapture={onEngage}>
-    {!waited && <>
+    {!heardZhou(answers) && <>
       <h3>下令以前，你没有听到的话</h3>
       <p>史书里，鲁肃劝孙权追召周瑜。周瑜从鄱阳赶回来，说曹操犯了用兵的四样忌讳。</p>
       <Perils />

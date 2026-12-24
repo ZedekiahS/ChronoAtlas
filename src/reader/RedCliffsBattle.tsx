@@ -8,7 +8,7 @@ import BattleBar, { useBattleFrame } from "./BattleBar";
 import { chaisangFrames, choiceReason, decisionResult, directionFor, evidenceFor, panStart, parties, quoteSource, recapDecisions, stages, waitingForDecision } from "./redCliffs";
 import RedCliffsMap from "./RedCliffsMap";
 import { ChaisangFilm, ChaisangReview } from "./ChaisangCouncil";
-import { chaisangMemory, lastBeat, recallChoice, waitedForZhou } from "./chaisang";
+import { ZHOU_HEARD, chaisangMemory, lastBeat, recallChoice, waitedForZhou } from "./chaisang";
 import { openSound, type Sound } from "./chaisangSound";
 import "./red-cliffs.css";
 
@@ -153,10 +153,14 @@ export default function RedCliffsBattle(props: Props) {
   const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onAnswer, onReturn } = props;
   // The first play shares the walk's answers. A retry lasts only until we leave this battle.
   const [retry, setRetry] = useState<Props["answers"] | null>(null);
-  const answers = retry ?? props.answers;
+  const saved = retry ?? props.answers;
   const [reviewing, setReviewing] = useState(false);
   const [shot, setShot] = useState(0);
   const [replay, setReplay] = useState(false);
+  // A choice remade in a replay waits for a new order. Leaving without one drops it.
+  const [redraft, setRedraft] = useState<string | null>(null);
+  const redrafted = replay && redraft !== null && redraft !== saved[recallChoice.id];
+  const answers = redrafted ? { ...saved, [recallChoice.id]: redraft } : saved;
   // 0 holds upstream at Jiangling, 1 pans downstream, 2 has arrived at Chaisang, 3 is any later visit, 4 was skipped.
   const [pan, setPan] = useState<0 | 1 | 2 | 3 | 4>(0);
   const [panRun, setPanRun] = useState(0);
@@ -195,6 +199,9 @@ export default function RedCliffsBattle(props: Props) {
     pause();
     revealFeedback.current = true;
     if (council) {
+      if (redrafted) save(recallChoice.id, redraft);
+      // The order can only be given after his speech. The record can be opened before it.
+      if (waited && (replay || beats[3] > 0)) save(ZHOU_HEARD, "yes");
       setReplay(false);
       if (value !== "skip") sound?.cue("drum");
     }
@@ -219,6 +226,7 @@ export default function RedCliffsBattle(props: Props) {
   function replayFrom(to: number) {
     // Playback would carry the reader off to the next act in mid-scene.
     pause();
+    setRedraft(null);
     setReplay(true);
     if (to) showShot(to);
     else startFilm();
@@ -285,12 +293,14 @@ export default function RedCliffsBattle(props: Props) {
       onClick={() => switchSide(key)}><Party side={key} /></button>)}
   </div>;
 
+  // After the side choice is remade, the earlier order no longer stands as the answer.
+  const ordered = redrafted ? null : result?.picked;
   const order = choice && <>
     <h3>{choice.decision.question}</h3>
     {choice.decision.options.map(option =>
-      <button type="button" key={option.label} aria-pressed={result?.picked === option.label}
+      <button type="button" key={option.label} aria-pressed={ordered === option.label}
         onClick={() => answer(choice.choiceId, option.label)}>
-        {option.label}{result?.picked === option.label && <Check />}
+        {option.label}{ordered === option.label && <Check />}
       </button>)}
   </>;
 
@@ -304,10 +314,10 @@ export default function RedCliffsBattle(props: Props) {
     {panel && !inspecting && createPortal(last && reviewing ?
       <BattleRecap answers={answers} side={side} onSide={switchSide} onBack={() => setReviewing(false)}
         onRestart={restart} onVisit={(i, actor) => go(i, false, actor)} onTravel={onTravel} onReturn={onReturn} />
-    : filming ? <ChaisangFilm shot={shot} beat={beat} arrived={pan >= 2} answers={answers} sound={sound !== null} replay={replay}
+    : filming ? <ChaisangFilm shot={shot} beat={beat} arrived={pan >= 2} answers={answers} sound={sound !== null} replay={replay} redrafted={redrafted}
       onSkipPan={() => setPan(4)} onReplayPan={startFilm} onShot={showShot} onSound={toggleSound}
       onBeat={to => setBeats(prev => prev.map((n, i) => i === shot ? to : n))}
-      onRecall={label => save(recallChoice.id, label)} onExitReplay={() => setReplay(false)}
+      onRecall={label => replay ? setRedraft(label) : save(recallChoice.id, label)} onExitReplay={() => setReplay(false)}
       order={<section className="journey-question">{order}</section>}
       footer={<>
         {partySwitch}

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chaisangSources } from "../src/reader/chaisangSources.ts";
-import { REVEALED, chaisangMemory, dossier, entriesFor, knowledgeAt, lastBeat, people, perils, recallChoice, recallMemory, shots, tabs, ties, tiesFor, voices } from "../src/reader/chaisang.ts";
+import { REVEALED, ZHOU_HEARD, chaisangMemory, dossier, entriesFor, heardZhou, knowledgeAt, lastBeat, people, perils, recallChoice, recallMemory, shots, tabs, ties, tiesFor, voices } from "../src/reader/chaisang.ts";
 import { chaisangFrames, chaisangRoutes, panStart, recapDecisions, routesFor, stages } from "../src/reader/redCliffs.ts";
 import { normalizeMapView, DEFAULT_MAP_VIEW } from "../src/reader/navigation.ts";
 
@@ -55,6 +55,14 @@ test("only a reader who waits hears Zhou Yu before giving the order", () => {
   // Every voice belongs to a beat the council reaches.
   assert.deepEqual([...new Set(voices.map(voice => voice.beat))], [0, 1, 2, 3]);
   assert.equal(lastBeat(1, false), 3);
+});
+
+test("sending for Zhou Yu does not count as hearing him", () => {
+  const [wait, go] = recallChoice.options.map(option => option.label);
+  assert.equal(heardZhou({ [recallChoice.id]: wait }), false);
+  assert.equal(heardZhou({ [recallChoice.id]: wait, [ZHOU_HEARD]: "yes" }), true);
+  // A later attempt without him leaves the earlier mark behind.
+  assert.equal(heardZhou({ [recallChoice.id]: go, [ZHOU_HEARD]: "yes" }), false);
 });
 
 test("the three hundred li belong to the light horse, not the whole army", () => {

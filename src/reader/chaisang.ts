@@ -28,7 +28,6 @@ export const voices: Card[] = [
     text: "刘表留下的蒙冲斗舰数以千计，如今都归了曹操。他还有步兵，水陆一起东下。",
     tie: "长江天险已由两家共有，兵力又相差太远。",
     sources: ["ships", "odds"],
-    note: "史书把这些理由连成一段，记在众人名下。谁先开口、谁来接话，是这里的编排。",
   },
   {
     beat: 2, name: "鲁肃", stance: "一言不发",
@@ -142,6 +141,13 @@ export function recallMemory(answers: Record<string, string>) {
 
 export function waitedForZhou(answers: Record<string, string>) {
   return answers[recallChoice.id] === recallChoice.options[0].label;
+}
+
+// Sending for Zhou Yu is not yet hearing him. A reader may open the record
+// while he is still on the road, and the review then supplies his case.
+export const ZHOU_HEARD = "red-cliffs-heard-zhou-yu";
+export function heardZhou(answers: Record<string, string>) {
+  return waitedForZhou(answers) && answers[ZHOU_HEARD] === "yes";
 }
 
 // Later beats of each shot. The last shot has more to tell when Zhou Yu was sent for:
