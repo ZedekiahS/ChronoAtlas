@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { sides, type BattleCursor, type BattleSide } from "./liuBeiItinerary";
-import { chaisangRoutes, parties, places, routesFor, type Movement } from "./redCliffs";
+import { chaisangRoutes, jianglingRoutes, parties, places, routesFor, type Movement } from "./redCliffs";
 import type { JourneyProps } from "./journeyShared";
 import "./red-cliffs-map.css";
 
@@ -85,17 +85,21 @@ function Sign({ at, label, party, project, dock }: {
   </g>;
 }
 
+/** `zhou` tells the Chaisang council where Zhou Yu is. */
+export type BattleFilm = { shot: number; skipped: boolean; zhou?: "away" | "summoned" | "back" };
+
 export default function RedCliffsMap({ cursor: { index, side }, project, revealed, layer, film }: {
   cursor: BattleCursor; project: Project; revealed: boolean; layer: SVGGElement;
-  film?: { shot: number; zhou: "away" | "summoned" | "back"; skipped: boolean };
+  film?: BattleFilm;
 }) {
   const legend = layer.ownerSVGElement?.parentElement?.querySelector(".cmd-legend");
   const east = index > 2 || (index === 2 && revealed);
-  const away = film !== undefined && film.shot > 0;
+  const chaisang = film?.zhou !== undefined;
+  const away = chaisang && film.shot > 0;
   // The camera looks from Chaisang toward Poyang, so this label would only be cut by the edge.
-  const downriver = film?.shot === 2 || film?.zhou === "summoned";
+  const downriver = (chaisang && film.shot === 2) || film?.zhou === "summoned";
   // Draw the chosen party last where routes meet, notably at Jiangling.
-  const moves = (film ? chaisangRoutes(film.shot, film.zhou) : routesFor(index, revealed)).sort((a, b) => Number(a.party === side) - Number(b.party === side));
+  const moves = (!film ? routesFor(index, revealed) : film.zhou ? chaisangRoutes(film.shot, film.zhou) : jianglingRoutes(film.shot)).sort((a, b) => Number(a.party === side) - Number(b.party === side));
   return <g className="battle-map" data-stage={index + 1}>
     {legend && createPortal(<BattleKey side={side} />, legend)}
     <mask id="battle-label-space" maskUnits="userSpaceOnUse" x="-100" y="-100" width="300" height="300">
@@ -116,10 +120,10 @@ export default function RedCliffsMap({ cursor: { index, side }, project, reveale
       label={index === 5 ? "江陵 曹仁→周瑜" : index === 4 ? "江陵 · 曹军" : "江陵"} />
     {index === 5 && <Sign at="nanjun" party="liu" label="南郡一带" project={project} dock="bottom" />}
     {index === 5 && <Sign at="gongan" party="liu" label="公安 · 刘备" project={project} dock="bottom" />}
-    {index <= 3 && <Sign at="xiakou" project={project} dock={film ? "bottom" : "top"} party={index === 0 ? "sun" : index >= 2 ? "liu" : undefined}
+    {index <= 3 && <Sign at="xiakou" project={project} dock={chaisang ? "bottom" : "top"} party={film && !chaisang && film.shot < 2 ? undefined : index === 0 ? "sun" : index >= 2 ? "liu" : undefined}
       label={index === 0 ? "夏口 · 鲁肃" : "夏口"} />}
     {index >= 3 && index < 5 && <Sign at="fankou" project={project} dock="right" party="liu" label="樊口" />}
-    {index >= 1 && index < 5 && <Sign at="chaisang" party="sun" label="柴桑" project={project} dock={film ? "top" : "bottom"} />}
+    {index >= 1 && index < 5 && <Sign at="chaisang" party="sun" label="柴桑" project={project} dock={chaisang ? "top" : "bottom"} />}
     {away && <Sign at="poyang" party="sun" label={film.zhou === "back" ? "鄱阳" : "鄱阳 · 周瑜"} project={project} dock="bottom" />}
     {east && !downriver && <Sign at="reach" label={index >= 4 ? "赤壁一带" : "长江中游"} project={project} dock={index === 5 ? "right" : "bottom"} />}
   </g>;

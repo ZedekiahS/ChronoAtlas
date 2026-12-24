@@ -1,24 +1,25 @@
 // Excerpts follow the library transcription, including its variant characters.
-// scripts/check-guandu-sources.mjs compares both battles with the source database.
+// scripts/check-guandu-sources.mjs compares every battle with the source database.
 const volumes = {
   吴主传: 47, 孙策传: 46, 张昭传: 52, 诸葛瑾传: 52, 周瑜传: 54, 鲁肃传: 54, 程普传: 55, 朱治传: 56, 诸葛亮传: 35,
+  武帝纪: 1, 刘表传: 6, 荀彧传: 10, 贾诩传: 10, 程昱传: 14, 郭嘉传: 14, 张既传: 15, 文聘传: 18, 王粲传: 21, 刘璋传: 31, 先主传: 32, 刘巴传: 39,
 };
 
-function cite(title: keyof typeof volumes, passage: number, excerpt: string, layer = "正文") {
+export function cite(title: keyof typeof volumes, passage: number, excerpt: string, layer = "正文") {
   const volume = volumes[title];
   return {
     work: "《三国志·" + title + "》",
     layer,
     excerpt,
-    url: "https://zh.wikisource.org/wiki/三國志/卷" + volume,
+    url: "https://zh.wikisource.org/wiki/三國志/卷" + String(volume).padStart(2, "0"),
     passageId: "ctext:sgz:sanguozhi-guoxue123-" + String(volume - 1).padStart(3, "0") + ":" + String(passage).padStart(4, "0"),
   };
 }
 // The library numbers this volume one higher than the printed juan 65.
-function mirror(excerpt: string, passage = 9) {
+export function mirror(excerpt: string, passage = 9, layer = "正文") {
   return {
     work: "《资治通鉴》卷六十五",
-    layer: "正文",
+    layer,
     excerpt,
     url: "https://zh.wikisource.org/wiki/資治通鑑/卷065",
     passageId: "guoxue123:zztj:zizhi-tongjian-guoxue123-066:000" + passage,

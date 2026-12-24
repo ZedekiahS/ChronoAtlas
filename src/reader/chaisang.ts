@@ -1,4 +1,5 @@
 import type { ChaisangSource } from "./chaisangSources.ts";
+import { entriesAt, tiesAt, type Card, type Entry, type Tab, type Tie } from "./council.ts";
 
 // 赤壁第四幕孙权一席的四个镜头。Every entry carries the first shot in which
 // Sun Quan could know it. REVEALED holds what the sources only tell afterwards.
@@ -10,12 +11,7 @@ export const shots = [
 ] as const;
 export const REVEALED = shots.length;
 
-// The council speaks in turn. A beat is one step of a shot, opened by the reader.
-type Card = {
-  beat: number; name: string; stance: string; text: string; tie: string;
-  sources: ChaisangSource[]; note?: string;
-};
-export const voices: Card[] = [
+export const voices: Card<ChaisangSource>[] = [
   {
     beat: 0, name: "张昭", stance: "迎曹",
     text: "曹操挟天子之名征讨四方，动辄以朝廷为辞。抵抗他，名分上更不顺。",
@@ -69,15 +65,7 @@ export const recallChoice = {
   ],
 } as const;
 
-export type Grade = "足" | "紧" | "告急" | "将尽" | "未详";
-export const grades: Grade[] = ["足", "紧", "告急", "将尽"];
-export const tabs = ["军情", "军需", "人物", "文书"] as const;
-export type Tab = typeof tabs[number];
-type Entry = {
-  tab: Exclude<Tab, "人物">; label: string; text: string; from: number; until?: number;
-  source?: ChaisangSource; grade?: Grade;
-};
-export const dossier: Entry[] = [
+export const dossier: Entry<ChaisangSource>[] = [
   { tab: "军情", label: "曹军", from: 0, source: "fleet", text: "刘琮已降，荆州水军归了曹操。来信自称水军八十万，虚实不明。" },
   { tab: "军情", label: "长江", from: 1, source: "ships", text: "群臣说，曹军水陆并进，长江天险已由两家共有。" },
   { tab: "军情", label: "刘备", from: 1, source: "allies", text: "诸葛亮自报，关羽水军等有精甲万人，刘琦的江夏兵也不下万人。" },
@@ -99,7 +87,7 @@ export const dossier: Entry[] = [
   { tab: "文书", label: "斫案之令", from: REVEALED, source: "desk", text: "孙权拔刀砍案，不许再有人说迎曹。" },
 ];
 export function entriesFor(tab: Tab, stage: number) {
-  return dossier.filter(item => item.tab === tab && item.from <= stage && stage < (item.until ?? Infinity));
+  return entriesAt(dossier, tab, stage);
 }
 
 // Positions are percentages of the diagram. Kinship and old quarrels are
@@ -116,7 +104,7 @@ export const people = {
   普: { name: "程普", role: "老将", x: 15, y: 88, from: 3 },
 } as const;
 export type Person = keyof typeof people;
-export const ties: { pair: [Person, Person]; label: string; text: string; source: ChaisangSource; from: number }[] = [
+export const ties: Tie<Person, ChaisangSource>[] = [
   { pair: ["权", "操"], label: "两家联姻", source: "marriage", from: 0, text: "孙策在世时，曹操把侄女嫁给你的弟弟孙匡，又为儿子曹彰娶了孙贲的女儿。" },
   { pair: ["权", "昭"], label: "兄长所托", source: "entrust", from: 1, text: "孙策临终把你托付给张昭，他率群臣拥立你。" },
   { pair: ["权", "瑜"], label: "事之如兄", source: "elder", from: 1, text: "周瑜与孙策同年相友，母亲让你以兄长之礼待他。" },
@@ -131,7 +119,7 @@ export const ties: { pair: [Person, Person]; label: string; text: string; source
   { pair: ["瑜", "普"], label: "不睦", source: "discord", from: 3, text: "诸将中程普年纪最长，史书说周瑜待人宽厚，唯独与程普不和。" },
 ];
 export function tiesFor(person: Person, stage: number) {
-  return ties.filter(({ pair, from }) => from <= stage && pair.includes(person));
+  return tiesAt(ties, person, stage);
 }
 
 export function recallMemory(answers: Record<string, string>) {

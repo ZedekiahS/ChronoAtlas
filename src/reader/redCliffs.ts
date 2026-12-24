@@ -184,6 +184,20 @@ export const chaisangFrames: [number, number, number][] = [
   [115.1, 30.15, 8], [114.95, 30.1, 9.8], [116.5, 30, 8], [114.95, 30.1, 9.8],
 ];
 
+
+const south: Movement = { party: "cao", from: "xiangyang", to: "dangyang", bend: -.38 };
+const seizure: Movement = { party: "cao", from: "dangyang", to: "jiangling", bend: .11 };
+const flight: Movement = { party: "liu", from: "dangyang", to: "xiakou", bend: .6 };
+// At Jiangling Cao Cao knows that Liu Bei fled east. He has no word yet of any envoy.
+export function jianglingRoutes(shot: number): Movement[] {
+  return [seizure, ...(shot === 0 ? [south] : []), ...(shot > 1 ? [flight] : [])];
+}
+// The opening follows the chase south from Xiangyang.
+export const jianglingStart: [number, number, number] = [112.2, 31.7, 8];
+export const jianglingFrames: [number, number, number][] = [
+  [112.7, 30.5, 8], [112.7, 30.75, 8.6], [114, 30.2, 9.8], [113.5, 30.3, 9.8],
+];
+
 export function routesFor(index: number, revealed: boolean) {
   return movements[index].filter(m => !m.after || revealed);
 }
