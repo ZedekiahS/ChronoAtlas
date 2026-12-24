@@ -1,14 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { jianglingSources } from "../src/reader/jianglingSources.ts";
-import { REVEALED, askChoice, asked, chengCase, dossier, entriesFor, forecastRecall, forecastWeighs, judgeChoice, judgment, lastBeat, people, shots, ties, tiesFor, voices } from "../src/reader/jiangling.ts";
+import { REVEALED, askChoice, chengCase, dossier, entriesFor, forecastRecall, forecastWeighs, jingCase, judgeChoice, judgment, lastBeat, people, precedent, probed, shots, ties, tiesFor, voices } from "../src/reader/jiangling.ts";
 import { tabs } from "../src/reader/council.ts";
 import { chaisangRoutes, decisionResult, jianglingFrames, jianglingRoutes, jianglingStart, recapDecisions, routesFor, stages } from "../src/reader/redCliffs.ts";
 import { DEFAULT_MAP_VIEW, normalizeMapView } from "../src/reader/navigation.ts";
 
 const [jiangling, chaisang] = [stages[2].choice, stages[3].choice];
 const orders = [jiangling.choiceId, chaisang.choiceId];
-const [ask, skipAsking] = askChoice.options.map(option => option.label);
+const [askSun, askJing] = askChoice.options.map(option => option.label);
 const [kill, keep] = judgeChoice.options.map(option => option.label);
 const excerpt = id => jianglingSources[id].excerpt;
 const sheets = tabs.filter(tab => tab !== "人物");
@@ -18,7 +18,7 @@ test("nothing Cao Cao reads before the order comes from the other side of the ri
   const beyond = /心服|水土|鲁肃|诸葛亮|周瑜|柴桑|八十万|赤壁|疾疫|军遂无利|多与备兵/;
   const sealed = ["proved", "outcome", "untimely", "moment", "sick", "decades", "zhangsong", "pride"];
   for (let shot = 0; shot < REVEALED; shot++) {
-    for (const { text, source } of sheets.flatMap(tab => entriesFor(tab, shot, true))) {
+    for (const { text, source } of sheets.flatMap(tab => ["cheng", "jing"].flatMap(probe => entriesFor(tab, shot, probe)))) {
       assert.doesNotMatch(text + (source ? excerpt(source) : ""), beyond);
       assert.ok(!sealed.includes(source));
     }
@@ -31,18 +31,24 @@ test("nothing Cao Cao reads before the order comes from the other side of the ri
     assert.doesNotMatch(text + excerpt(source), beyond);
     assert.ok(!sealed.includes(source));
   }
-  assert.doesNotMatch(chengCase.join(""), beyond);
+  assert.doesNotMatch([...chengCase, ...jingCase, ...precedent].join(""), beyond);
 });
 
-test("only a reader who asks hears Cheng Yu before the order", () => {
-  const labels = (stage, heard) => sheets.flatMap(tab => entriesFor(tab, stage, heard)).map(item => item.source);
-  assert.equal(asked({}), false);
-  assert.equal(asked({ [askChoice.id]: skipAsking }), false);
-  assert.equal(asked({ [askChoice.id]: ask }), true);
-  assert.ok(!labels(3, false).includes("cheng"));
-  assert.ok(labels(3, true).includes("cheng"));
-  assert.ok(labels(REVEALED, false).includes("cheng"));
-  assert.ok(!labels(1, true).includes("cheng"));
+test("looking into one matter before the order leaves the other for the reveal", () => {
+  const known = (stage, probe) => sheets.flatMap(tab => entriesFor(tab, stage, probe)).map(item => item.source);
+  assert.equal(probed({}), null);
+  assert.equal(probed({ [askChoice.id]: askSun }), "cheng");
+  assert.equal(probed({ [askChoice.id]: askJing }), "jing");
+  for (const [probe, own, other] of [["cheng", ["cheng"], ["crowd", "uneasy"]], ["jing", ["crowd", "uneasy"], ["cheng"]]]) {
+    for (const id of own) assert.ok(known(3, probe).includes(id));
+    for (const id of other) assert.ok(!known(3, probe).includes(id));
+  }
+  for (const id of ["cheng", "crowd", "uneasy"]) {
+    assert.ok(!known(3, null).includes(id));
+    assert.ok(known(REVEALED, null).includes(id));
+    // No card or line of the diagram may give away what was not looked into.
+    assert.ok(!voices.some(({ sources }) => sources.includes(id)) && !ties.some(({ source }) => source === id));
+  }
 });
 
 test("Jia Xu's advice waits for the last shot, and what became of Liu Bei is never filed in this act", () => {
@@ -54,7 +60,7 @@ test("Jia Xu's advice waits for the last shot, and what became of Liu Bei is nev
 test("grades need a source, supplies show once, and the diagram links known people", () => {
   for (const { grade, source } of dossier) if (grade && grade !== "未详") assert.ok(source);
   for (let stage = 0; stage <= REVEALED; stage++) {
-    const labels = entriesFor("军需", stage, true).map(item => item.label);
+    const labels = entriesFor("军需", stage, null).map(item => item.label);
     assert.equal(new Set(labels).size, labels.length);
   }
   for (const { pair, from } of ties) for (const id of pair) assert.ok(people[id].from <= from);
@@ -89,6 +95,8 @@ test("the forecast is recalled after Chaisang, names the seat, and answers every
       assert.doesNotMatch(then + now, /对了|错了|得分/);
       if (s !== "skip") assert.match(now, /孙权的位子/);
       if (s === "迎曹操，不战") assert.match(now, /史书里的孙权没有杀刘备/);
+      if (label === keep && s === "与刘备合兵迎战") assert.match(now, /大多劝他迎曹，鲁肃.*没有发言/);
+      assert.doesNotMatch(now, /满座/);
       seen.add(then + now);
       for (const o of order) assert.ok(forecastRecall({ ...answers, [orders[0]]: o }, ...orders).aside);
     }
@@ -98,7 +106,7 @@ test("the forecast is recalled after Chaisang, names the seat, and answers every
 
 test("the side choices change neither the result, the recap nor any route", () => {
   const base = { [orders[0]]: jiangling.decision.options[1].label };
-  for (const a of [ask, skipAsking]) for (const j of [kill, keep]) {
+  for (const a of [askSun, askJing]) for (const j of [kill, keep]) {
     const answers = { ...base, [askChoice.id]: a, [judgeChoice.id]: j };
     assert.deepEqual(decisionResult(2, answers), decisionResult(2, base));
     assert.deepEqual(recapDecisions(answers), recapDecisions(base));

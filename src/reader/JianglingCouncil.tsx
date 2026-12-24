@@ -1,6 +1,6 @@
 import { ArrowRight, Check, ChevronDown, RotateCcw } from "lucide-react";
 import { jianglingSources, type JianglingSource } from "./jianglingSources";
-import { REVEALED, askChoice, asked, chengCase, entriesFor, forecastRecall, forecastWeighs, judgeChoice, judgment, lastBeat, people, shots, ties, voices } from "./jiangling";
+import { REVEALED, askChoice, chengCase, entriesFor, forecastRecall, forecastWeighs, jingCase, judgeChoice, judgment, lastBeat, people, precedent, probed, shots, ties, voices, type Probe } from "./jiangling";
 import { Beat, CouncilFilm, Dossier, OpeningCaption, ReplayPan, Source as Cited, Voices as Cards, type FilmProps } from "./CouncilFilm";
 
 type Answers = Record<string, string>;
@@ -10,7 +10,7 @@ function Source({ id }: { id: JianglingSource }) {
 }
 
 function File({ stage, answers }: { stage: number; answers: Answers }) {
-  return <Dossier stage={stage} entries={tab => entriesFor(tab, stage, asked(answers))} people={people} ties={ties} self="操" sources={jianglingSources} />;
+  return <Dossier stage={stage} entries={tab => entriesFor(tab, stage, probed(answers))} people={people} ties={ties} self="操" sources={jianglingSources} />;
 }
 
 function Voices({ at }: { at: number }) {
@@ -51,54 +51,74 @@ function Newcomers({ beat }: Pick<FilmProps, "beat">) {
   </>;
 }
 
-function Case() {
+function Points({ items }: { items: string[] }) {
+  return <ol className="chaisang-perils">{items.map(text => <li key={text}>{text}</li>)}</ol>;
+}
+
+const cases = {
+  cheng: { points: chengCase, title: "程昱的话 · 原文", sources: ["cheng"] },
+  jing: { points: jingCase, title: "荆州的人心 · 原文", sources: ["crowd", "uneasy"] },
+} satisfies Record<Probe, { points: string[]; title: string; sources: JianglingSource[] }>;
+
+function Case({ of }: { of: Probe }) {
+  const { points, title, sources } = cases[of];
   return <>
-    <ol className="chaisang-perils">{chengCase.map(text => <li key={text}>{text}</li>)}</ol>
+    <Points items={points} />
     <details>
-      <summary>程昱的话 · 原文<ChevronDown /></summary>
-      <Source id="cheng" />
+      <summary>{title}<ChevronDown /></summary>
+      {sources.map(id => <Source key={id} id={id} />)}
     </details>
   </>;
 }
 
-function Choice({ choice, picked, onChoose }: {
+function Choice({ choice, picked, locked = false, onChoose }: {
   choice: { id: string; question: string; options: readonly { label: string }[] };
-  picked?: string; onChoose: FilmProps["onChoose"];
+  picked?: string; locked?: boolean; onChoose: FilmProps["onChoose"];
 }) {
   return <>
     <h3>{choice.question}</h3>
-    {choice.options.map(({ label }) => <button type="button" key={label} aria-pressed={picked === label}
+    {choice.options.map(({ label }) => <button type="button" key={label} aria-pressed={picked === label} disabled={locked && picked !== label}
       onClick={() => onChoose(choice.id, label)}>{label}{picked === label && <Check />}</button>)}
   </>;
 }
 
-function Eastward({ beat, answers, onChoose }: Pick<FilmProps, "beat" | "answers" | "onChoose">) {
-  const ask = answers[askChoice.id];
+function Judge({ answers, onChoose }: Pick<FilmProps, "answers" | "onChoose">) {
+  return <Choice choice={judgeChoice} picked={judgment(answers)?.label} onChoose={onChoose} />;
+}
+
+function Eastward({ beat, answers, replay, onChoose }: Pick<FilmProps, "beat" | "answers" | "replay" | "onChoose">) {
+  const probe = probed(answers);
   const picked = judgment(answers);
   return <>
     <Beat at={0} beat={beat}>
       <p>刘备往东逃，离孙权越来越近。大家议论起他的下场。</p>
       <blockquote className="chaisang-speech">孙权必杀备。</blockquote>
+      <p>他们没有留下理由。你却有过一次相似的经历，就在去年。</p>
+      <Points items={precedent} />
       <details>
-        <summary>众人的看法 · 原文<ChevronDown /></summary>
-        <Source id="others" />
-        <p>书里只写「论者」，没有留下姓名，也没有写他们凭什么这样想。</p>
+        <summary>众人的看法和去年的事 · 原文<ChevronDown /></summary>
+        <Source id="others" /><Source id="liaodong" /><Source id="pressed" />
+        <p>书里只写「论者」，没有写姓名和理由。拿辽东的事来对照，是我们的编排，史书没有说当时有人这样联想。</p>
       </details>
     </Beat>
     <Beat at={1} beat={beat}>
       <section className="journey-question">
-        <Choice choice={askChoice} picked={ask} onChoose={onChoose} />
+        {/* Switching back and forth would read both for free. A replay may choose again. */}
+        <Choice choice={askChoice} picked={answers[askChoice.id]} locked={probe !== null && !replay} onChoose={onChoose} />
+        <small>两件事都关系到要不要东下，下令前只能查问一件，选定就不能换。另一件，揭晓后再告诉你。</small>
       </section>
-      {ask && <div className="chaisang-answer" aria-live="polite">
-        {asked(answers) ? <>
-          <p>程昱不这么看。</p>
+      {probe && <div className="chaisang-answer" aria-live="polite">
+        {probe === "cheng" ? <>
+          <p>程昱不认同众人的看法。</p>
           <blockquote className="chaisang-speech">权必资之以御我。</blockquote>
-          <Case />
-          <p className="chaisang-note">《程昱传》记下了这番推断，没有写他是在回答谁，也没有写你怎样回应。由你来问，是编排。</p>
-        </> : <p><strong>情境推想</strong>　{askChoice.options[1].reason}</p>}
+        </> : <p>归降的人封了侯，做了官。可别处的人，各有各的去向。</p>}
+        <Case of={probe} />
+        <p className="chaisang-note">{probe === "cheng"
+          ? "《程昱传》记下了这番推断，没有写他是在回答谁，也没有写你怎样回应。由你来问，是编排。"
+          : "这几件事分别见于《刘巴传》和《文聘传》。由你来查问，是编排。水军的士卒怎么想，史书没有写。"}</p>
       </div>}
-      {ask && <section className="journey-question">
-        <Choice choice={judgeChoice} picked={picked?.label} onChoose={onChoose} />
+      {probe && <section className="journey-question">
+        <Judge answers={answers} onChoose={onChoose} />
         {picked && <div className="chaisang-answer" aria-live="polite">
           <p><strong>情境推想</strong>　{picked.reason}</p>
           <p>先记下这个判断。孙权怎么做，你在江陵还看不到。</p>
@@ -108,7 +128,7 @@ function Eastward({ beat, answers, onChoose }: Pick<FilmProps, "beat" | "answers
   </>;
 }
 
-function Order({ beat, answers, order }: Pick<FilmProps, "beat" | "answers" | "order">) {
+function Order({ beat, answers, order, onChoose, onShot }: Pick<FilmProps, "beat" | "answers" | "order" | "onChoose" | "onShot">) {
   const weighs = forecastWeighs(answers);
   return <>
     <p className="chaisang-note">贾诩这番话说在取得荆州之后、东下之前，程昱那番话说在刘备奔吴之后。两篇传记都没有写日子，也没有说他们同时在场。</p>
@@ -122,19 +142,25 @@ function Order({ beat, answers, order }: Pick<FilmProps, "beat" | "answers" | "o
       </details>
     </Beat>
     <Beat at={1} beat={beat}>
-      <div className="chaisang-freeze">
+      {/* The shot tabs lead straight here. Without a forecast, act four would have nothing to recall. */}
+      {!weighs && <section className="journey-question">
+        <p>下令以前，先答一问。众人都说孙权会杀刘备，这关系到你等不等得起。</p>
+        <Judge answers={answers} onChoose={onChoose} />
+      </section>}
+      {!weighs && <button type="button" className="chaisang-quiet" onClick={() => onShot(2)}>先去「东望」听听各方的理由<ArrowRight /></button>}
+      {weighs && <><div className="chaisang-freeze">
         <p><b>东下</b>　水军刚到手，刘备还没站稳。可新归附的人肯出几分力，你还不知道。</p>
         <p><b>留下</b>　将士可以休整，荆州可以安顿。可这段时间，刘备和孙权会做什么，你也不知道。</p>
-        {weighs && <p><b>你的判断</b>　{weighs}</p>}
+        <p><b>你的判断</b>　{weighs}</p>
         <p className="chaisang-note">以上利弊是情境推想。</p>
       </div>
-      {order}
+      {order}</>}
     </Beat>
   </>;
 }
 
 const nextLabels = ["看看归降的人", "往东看", "由你下令"];
-const beatLabels = [[], ["还有哪些人", "江边的水军"], ["要不要再问一句"], ["听完，下令"]];
+const beatLabels = [[], ["还有哪些人", "江边的水军"], ["下令前，再查一件事"], ["听完，下令"]];
 
 export function JianglingFilm(film: FilmProps) {
   const { shot, beat, answers } = film;
@@ -153,11 +179,16 @@ export function JianglingReview({ answers, onReplay, onEngage }: {
   answers: Answers; onReplay: (shot: number) => void; onEngage: () => void;
 }) {
   const picked = judgment(answers);
+  const probe = probed(answers);
   return <section className="chaisang-review" aria-label="江陵进退复盘" onClickCapture={onEngage}>
-    {!asked(answers) && <>
-      <h3>下令以前，你没有听到的话</h3>
+    <h3>下令以前，你没有查问的事</h3>
+    {probe !== "cheng" && <>
       <p>众人都说孙权会杀刘备，程昱的推断正好相反。</p>
-      <Case />
+      <Case of="cheng" />
+    </>}
+    {probe !== "jing" && <>
+      <p>荆州归降了，人心却不一样。</p>
+      <Case of="jing" />
     </>}
     <h3>孙权会怎样对待刘备？</h3>
     <p>{picked ? `你判断${picked.said}。` : "这一问你还没有作答。"}他究竟怎么做，下一幕换到他的位子上去看。</p>
@@ -173,17 +204,9 @@ export function JianglingReview({ answers, onReplay, onEngage }: {
       <Source id="sick" />
     </details>
     <details>
-      <summary>旧事重来？ · 去年的辽东<ChevronDown /></summary>
-      <p>去年袁尚兄弟逃到辽东，曹操按兵不追，公孙康就杀了他们。曹操说，逼急了他们会合力，放一放就会自相残杀。</p>
-      <Source id="liaodong" /><Source id="pressed" />
-      <p>刘备投奔江东，处境有几分相似。说孙权会杀刘备的人有没有想到这件事，史书没有写。</p>
-    </details>
-    <details>
-      <summary>荆州旧部靠得住吗？<ChevronDown /></summary>
+      <summary>文聘后来怎样<ChevronDown /></summary>
       <p>文聘后来守江夏几十年，名声让敌国忌惮。</p>
       <Source id="decades" />
-      <p>可当初也有很多荆楚士人跟着刘备南逃。同一个荆州，各人选的路并不一样。</p>
-      <Source id="crowd" />
     </details>
     <details>
       <summary>你当时怠慢的客人 · 益州张松<ChevronDown /></summary>
@@ -193,8 +216,8 @@ export function JianglingReview({ answers, onReplay, onEngage }: {
       <Source id="pride" />
     </details>
     <section className="journey-question">
-      <h3>换一种问法，你会下同一道令吗？</h3>
-      <button type="button" onClick={() => onReplay(2)}>回到东望{asked(answers) ? "，试试不问旁人" : "，试试多问一句"}<ArrowRight /></button>
+      <h3>换一件事查问，你会下同一道令吗？</h3>
+      <button type="button" onClick={() => onReplay(2)}>回到东望{probe === "cheng" ? "，改问荆州人心" : "，改问孙权的打算"}<ArrowRight /></button>
     </section>
     <File stage={REVEALED} answers={answers} />
     <button type="button" className="chaisang-quiet" onClick={() => onReplay(0)}><RotateCcw />回看四个镜头</button>
