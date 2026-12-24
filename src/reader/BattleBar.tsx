@@ -46,7 +46,7 @@ export default function BattleBar({ bar, cursor, titles, playing, waiting, ready
         </button>
       </div>
     </div>
-    <nav aria-label={name.slice(0, 2) + (titles.length === 7 ? "七幕" : "六幕")} data-acts={titles.length}>{titles.map((title, i) =>
+    <nav aria-label={`${name.slice(0, -4)}${"四五六七"[titles.length - 4]}幕`} data-acts={titles.length}>{titles.map((title, i) =>
       <button type="button" key={i} aria-current={i === cursor.index ? "step" : undefined}
         className={i < cursor.index ? "passed" : ""} onClick={() => onGo(i)}>{title}</button>)}
     </nav>

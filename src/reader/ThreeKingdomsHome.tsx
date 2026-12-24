@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Flame, Globe2, Landmark, Mails, Map as MapIcon, Route, Sailboat, ScrollText, Wheat } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, DoorClosed, Flame, Globe2, Landmark, Mails, Map as MapIcon, Route, Sailboat, ScrollText, Wheat } from "lucide-react";
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
 import { journeys, mainRoutes, type JourneyEntry } from "./liuBeiItinerary";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
@@ -140,6 +140,15 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
             <span>
               <strong id="yiling-title">{zh ? "夷陵 · 吴蜀推演" : "Yiling"}</strong>
               <small id="yiling-hint">{zh ? "221—222 年 · 山中相持" : "221–222 CE · Two sides"}</small>
+            </span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+          <button type="button" className="atlas-battle-entry" onClick={() => onJourney("gaoping")}
+            aria-labelledby="gaoping-title" aria-describedby="gaoping-hint">
+            <DoorClosed size={22} aria-hidden="true" />
+            <span>
+              <strong id="gaoping-title">{zh ? "高平陵 · 两方推演" : "Gaoping Tombs"}</strong>
+              <small id="gaoping-hint">{zh ? "249 年 · 洛阳政变" : "249 CE · Two sides"}</small>
             </span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>
