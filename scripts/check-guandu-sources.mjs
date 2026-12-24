@@ -4,6 +4,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { guanduSources } from "../src/reader/guanduSources.ts";
 import { chaisangSources } from "../src/reader/chaisangSources.ts";
+import { jianglingSources } from "../src/reader/jianglingSources.ts";
 
 // In this transcription Pei's notes use 【】, may nest, and can start
 // in a preceding passage. Keep the outermost heading for the attribution.
@@ -13,7 +14,12 @@ function layerBefore(text) {
     if (text[i] === "【" && depth++ === 0) start = i + 1;
     if (text[i] === "】" && depth > 0) depth--;
   }
-  if (!depth) return "正文";
+  if (!depth) {
+    // The 通鉴 transcription prints Hu Sanxing's notes, which carry the 考异, in 〔〕.
+    const note = text.lastIndexOf("〔");
+    if (note <= text.lastIndexOf("〕")) return "正文";
+    return text.slice(note).includes("考異曰") ? "胡三省注引《考异》" : "胡三省注";
+  }
   const heading = text.slice(start);
   // 卷六 places 世语、孙盛评 and 献帝传 in one pair of brackets.
   if (heading.includes("。献帝传曰：")) return "裴注引《献帝传》";
@@ -21,6 +27,8 @@ function layerBefore(text) {
   if (/臣松之(案|以为)/.test(heading)) return "裴松之案语";
   // 江表传载曹公与权书曰 names a document quoted from that same work.
   const book = heading.split("曰", 1)[0].replace(/载.*$/, "");
+  // 卷三十一 misprints 汉晋春秋 here. The passage goes on with 习凿齿's own comment.
+  if (book === "汉书春秋") return "裴注引《汉晋春秋》";
   if (book === "习凿齿汉晋春秋") return "裴注引习凿齿《汉晋春秋》";
   return "裴注引《" + book + "》";
 }
@@ -30,7 +38,7 @@ const db = new DatabaseSync(path.resolve(import.meta.dirname, "..", dbPath), { r
 try {
   const passages = db.prepare("SELECT id, text FROM source_passages WHERE source_id = ? ORDER BY sequence");
   const volumes = new Map();
-  for (const [battle, sources] of [["Guandu", guanduSources], ["Chaisang", chaisangSources]]) {
+  for (const [battle, sources] of [["Guandu", guanduSources], ["Chaisang", chaisangSources], ["Jiangling", jianglingSources]]) {
     const used = new Set();
     for (const [key, { passageId, excerpt, layer, url }] of Object.entries(sources)) {
       const sourceId = passageId.split(":")[2];

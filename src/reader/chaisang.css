@@ -106,6 +106,7 @@
 .chaisang-counts dd { margin: 0; color: var(--journey-ink); font-weight: 600; }
 .battle-story .chaisang-counts i { display: block; height: 9px; width: 0; transform: none; border: 0; background: var(--journey-seal); }
 .chaisang-memory { padding: 9px 13px; background: var(--journey-seat); border-left: 3px solid var(--journey-seal); }
+.chaisang-recall { display: grid; gap: 8px; padding: 14px 16px; background: var(--journey-seat); border-left: 3px solid var(--journey-seal); }
 
 @media (prefers-reduced-motion: no-preference) {
   .chaisang-scene { animation: chaisang-in .45s ease-out; }

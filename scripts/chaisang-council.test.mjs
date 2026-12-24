@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chaisangSources } from "../src/reader/chaisangSources.ts";
-import { REVEALED, ZHOU_HEARD, chaisangMemory, dossier, entriesFor, heardZhou, knowledgeAt, lastBeat, people, perils, recallChoice, recallMemory, shots, tabs, ties, tiesFor, voices } from "../src/reader/chaisang.ts";
+import { REVEALED, ZHOU_HEARD, chaisangMemory, dossier, entriesFor, heardZhou, knowledgeAt, lastBeat, people, perils, recallChoice, recallMemory, shots, ties, tiesFor, voices } from "../src/reader/chaisang.ts";
+import { tabs } from "../src/reader/council.ts";
 import { chaisangFrames, chaisangRoutes, panStart, recapDecisions, routesFor, stages } from "../src/reader/redCliffs.ts";
 import { normalizeMapView, DEFAULT_MAP_VIEW } from "../src/reader/navigation.ts";
 
