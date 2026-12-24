@@ -30,8 +30,16 @@ export const gaopingYears = [248, 249, 249, 249];
 export const gaopingSides = ["shuang", "yi"] as const;
 export type GaopingSide = typeof gaopingSides[number];
 export type GaopingCursor = { mode: "gaoping"; index: number; side: GaopingSide };
-export type MapJourney = JourneyCursor | BattleCursor | GuanduCursor | JingzhouCursor | YilingCursor | GaopingCursor;
-export type JourneyEntry = MainRoute | "red-cliffs" | "guandu" | "jingzhou" | "yiling" | "gaoping";
+// 263 on the map already shows the handover, so the first five acts are drawn on the year before the war.
+export const shuYears = [262, 262, 262, 262, 262, 264, 264];
+export const shuSeatKeys = [
+  ["liu-shan"], ["jiang-wei", "zhuge-xu"], ["deng-ai"], ["zhuge-zhan", "deng-ai-mianzhu"],
+  ["liu-shan-court", "jiang-wei-jiange"], ["deng-ai-chengdu"], ["zhong-hui", "jiang-wei-chengdu"],
+] as const satisfies readonly (readonly string[])[];
+export type ShuSeat = typeof shuSeatKeys[number][number];
+export type ShuCursor = { mode: "shu-fall"; index: number; side: ShuSeat };
+export type MapJourney = JourneyCursor | BattleCursor | GuanduCursor | JingzhouCursor | YilingCursor | GaopingCursor | ShuCursor;
+export type JourneyEntry = MainRoute | "red-cliffs" | "guandu" | "jingzhou" | "yiling" | "gaoping" | "shu-fall";
 
 export const journeys = {
   core: { name: "刘备", slug: "liu-bei-core", years: coreYears },
@@ -52,6 +60,7 @@ export function journeyEntry(mode: JourneyEntry, year?: number): MapJourney {
   if (mode === "guandu") return { mode, index: 0, side: "cao" };
   if (mode === "jingzhou") return { mode, index: 0, side: "liu" };
   if (mode === "gaoping") return { mode, index: year == null ? 0 : Math.max(0, gaopingYears.indexOf(year)), side: "shuang" };
+  if (mode === "shu-fall") return { mode, index: 0, side: "liu-shan" };
   if (mode === "red-cliffs") return { mode, index: year == null ? 0 : Math.max(0, battleYears.indexOf(year)), side: "liu" };
   if (mode === "yiling") {
     const index = year == null ? 0 : Math.max(0, yilingYears.indexOf(year));
@@ -81,6 +90,7 @@ export function journeyYear({ mode, index }: MapJourney) {
   if (mode === "guandu") return 200;
   if (mode === "jingzhou") return 219;
   if (mode === "gaoping") return gaopingYears[index];
+  if (mode === "shu-fall") return shuYears[index];
   return (mode === "red-cliffs" ? battleYears : journeys[mode].years)[index];
 }
 
@@ -89,6 +99,7 @@ export function journeyTitle({ mode }: MapJourney) {
   if (mode === "yiling") return "夷陵吴蜀推演";
   if (mode === "jingzhou") return "襄樊荆州三方推演";
   if (mode === "gaoping") return "高平陵两方推演";
+  if (mode === "shu-fall") return "灭蜀之战推演";
   return mode === "red-cliffs" ? "赤壁三方推演" : journeys[mode].name + "行迹";
 }
 
@@ -116,6 +127,11 @@ export function readJourney(params: URLSearchParams, location: ChinaMapLocation 
   if (journey === "yiling") {
     const side = yilingSeats[index]?.find(key => key === (params.get("side") ?? yilingSeats[index][0]));
     return side && yilingYears[index] === location.year ? { mode: journey, index, side } : null;
+  }
+  if (journey === "shu-fall") {
+    const keys: readonly ShuSeat[] = shuSeatKeys[index] ?? [];
+    const side = keys.find(key => key === (params.get("side") ?? keys[0]));
+    return side && shuYears[index] === location.year ? { mode: journey, index, side } : null;
   }
   const mode = journey === "liu-bei" ? "208" : mainRoutes.find(key => journeys[key].slug === journey);
   if (!mode) return null;

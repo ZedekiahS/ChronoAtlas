@@ -15,6 +15,8 @@ export function useBattleFrame({ layer, inspecting, onView, project }: JourneyPr
 type Props = {
   bar: RefObject<HTMLDivElement | null>;
   cursor: Exclude<MapJourney, JourneyCursor>;
+  /** Where the map is drawn on another year than the story. */
+  year?: string;
   titles: string[];
   playing: boolean;
   modeAction?: React.ReactNode;
@@ -29,12 +31,12 @@ type Props = {
 };
 
 export default function BattleBar({ bar, cursor, titles, playing, waiting, ready, inspecting,
-  onPlay, onGo, onResume, onExit, onReturn, modeAction }: Props) {
+  onPlay, onGo, onResume, onExit, onReturn, modeAction, year }: Props) {
   const name = journeyTitle(cursor);
   const last = cursor.index === titles.length - 1;
   return <div className="journey-bar battle-bar" ref={bar}>
     <div className="journey-row">
-      <h2><span>{journeyYear(cursor)} 年</span>{name}</h2>
+      <h2><span>{year ?? journeyYear(cursor)} 年</span>{name}</h2>
       <div className="journey-actions">
         {inspecting ? <button className="journey-primary" type="button" onClick={onResume}>返回战局</button>
           : modeAction ?? <button className="journey-primary" type="button" disabled={!ready || waiting}

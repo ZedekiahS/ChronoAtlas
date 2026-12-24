@@ -1,0 +1,12 @@
+/* Seven acts. On phones the bar takes two rows. */
+.journey-bar.battle-bar nav:has(> button:nth-child(7)) {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  @media (max-width: 600px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* The shared map styles fade every power outside the Red Cliffs campaign. Here Wei is one of the two sides. */
+#china-commandery-map#china-commandery-map:has(.shu-map) .cmd[data-controllers~="曹魏"]:not(.active, .hovered, .range-selected, :hover, :focus) { filter: none; }
+
+.battle-parties.shu-seats { grid-template-columns: repeat(2, 1fr); }
+.shu-review > section { display: grid; gap: 8px; }
+.shu-review > section + section { border-top: 1px solid var(--journey-line); padding-top: 12px; }
+.shu-review h4 { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 17px/1.5 var(--journey-song); color: var(--journey-ink); }
