@@ -148,3 +148,31 @@
 @media (max-width: 335px) {
   .journey-bar.battle-bar nav button { letter-spacing: -.5px; }
 }
+.battle-notice {
+  max-width: min(90vw, 23rem);
+  margin: auto;
+  padding: 22px;
+  border: 1px solid var(--journey-border);
+  border-radius: 6px;
+  background: var(--journey-seat);
+  color: var(--journey-body);
+}
+.battle-notice::backdrop { background: #10191499; }
+.battle-notice h3 { font: 700 19px/1.5 var(--journey-song); }
+.battle-notice p { margin-block: 12px 20px; line-height: 1.7; }
+.battle-notice form { display: flex; gap: 10px; }
+.battle-notice button {
+  flex: 1;
+  min-height: 40px;
+  background: transparent;
+  color: var(--journey-ink);
+  border: 1px solid var(--journey-border);
+  cursor: pointer;
+}
+.battle-notice button:hover { background: var(--journey-hover); }
+.battle-notice button[type="submit"] { color: var(--journey-play-text); background: var(--journey-ink); }
+.battle-restart { color: var(--journey-seal); }
+@media (max-width: 600px) {
+  .battle-restart span { display: none; }
+  .battle-bar .battle-restart svg { display: block; }
+}

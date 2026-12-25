@@ -2,6 +2,7 @@ import type { Citation, Tab } from "./council.ts";
 import { entriesHeard, foreseen, probed, type Answers } from "./weighing.ts";
 import { yilingSeats, yilingYears, type YilingCursor, type YilingSide } from "./liuBeiItinerary.ts";
 import type { Act, Camera, Seat } from "./yilingScript.ts";
+import type { Question } from "./battleProgress.ts";
 import { chengdu, xiaoting, zigui } from "./yilingShu.ts";
 import { fangong, huibing, pingdi, wuchang, yidao } from "./yilingWu.ts";
 import { yilingSources, type YilingSource } from "./yilingSources.ts";
@@ -166,6 +167,8 @@ export const seats: readonly { index: number; seat: Seat }[] = acts.flatMap((act
 export function seatAt(index: number, side: YilingSide): Seat {
   return acts[index].seats.find(seat => seat.side === side) ?? acts[index].seats[0];
 }
+/** Everything the reader can be asked in this battle. */
+export const questions: Question[] = seats.flatMap(({ seat: { order, weighing } }) => [order, weighing.probe, weighing.forecast]);
 export function waitingSeats(index: number, answers: Answers) {
   return acts[index].seats.filter(seat => !answers[seat.order.id]);
 }

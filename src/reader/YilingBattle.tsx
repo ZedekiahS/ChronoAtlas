@@ -4,13 +4,14 @@ import { ArrowLeft, ArrowRight, Check, ChevronDown, LocateFixed, Repeat2, Rotate
 import type { YilingCursor, YilingSide } from "./liuBeiItinerary";
 import { useJourneyClock, type JourneyProps } from "./journeyShared";
 import BattleBar, { useBattleFrame } from "./BattleBar";
+import { opening, useAnswers, useKept, useStagings, type Staging } from "./battleProgress";
 import { Beat, CouncilFilm, Dossier, OpeningCaption, ReplayPan, Source as Cited, Voices, type FilmProps } from "./CouncilFilm";
 import { LeftAside, Points, Quotes, WeighQuestions, WeighedOrder } from "./CouncilWeigh";
 import { foreseen, probed, type Answers } from "./weighing";
 import type { Sources } from "./council";
 import type { Passage, Quoted, Seat } from "./yilingScript";
 import { yilingSources, type YilingSource } from "./yilingSources";
-import { REVEALED, acts, cursorAt, entriesFor, lastBeats, memoryOf, pendingForecast, recallsAt, seatAt, settled, waitingSeats } from "./yiling";
+import { REVEALED, acts, cursorAt, entriesFor, lastBeats, memoryOf, pendingForecast, questions, recallsAt, seatAt, settled, waitingSeats } from "./yiling";
 import YilingMap from "./YilingMap";
 import { Party, YilingReview } from "./YilingReview";
 import { openSound, type Sound } from "./chaisangSound";
@@ -126,21 +127,19 @@ function Reveal({ index, answers, onReplay, onEngage, seat }: {
   </section>;
 }
 
-// pan: 0 holds the first frame, 1 moves, 2 has arrived, 3 is any later visit, 4 was skipped.
-type Staging = { shot: number; pan: 0 | 1 | 2 | 3 | 4; beats: number[] };
-const opening: Staging = { shot: 0, pan: 0, beats: [0, 0, 0, 0] };
-
 export default function YilingBattle(props: JourneyProps & {
   cursor: YilingCursor; onReveal: (act: number | null) => void; onReturn?: () => void;
 }) {
   const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onReturn, onReveal } = props;
   const { index, side } = cursor;
-  const [saved, setSaved] = useState<Answers>({});
+  const last = index === acts.length - 1;
+  const [saved, setSaved] = useAnswers("yiling", "answers", questions);
   // Side choices remade in a replay wait for a new order. Leaving without one drops them.
   const [drafts, setDrafts] = useState<Answers>({});
   const [replay, setReplay] = useState(false);
-  const [reviewing, setReviewing] = useState(false);
-  const [stagings, setStagings] = useState<Record<string, Staging>>({});
+  const [recap, setReviewing] = useKept("yiling", "reviewing", false);
+  const reviewing = recap && last;
+  const [stagings, setStagings] = useStagings<string>("yiling", {});
   const [panRun, setPanRun] = useState(0);
   const [sound, setSound] = useState<Sound | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -150,7 +149,6 @@ export default function YilingBattle(props: JourneyProps & {
   const act = acts[index];
   const seat = seatAt(index, side);
   const id = seat.order.id;
-  const last = index === acts.length - 1;
   const redrafted = replay && Object.entries(drafts).some(([key, label]) => saved[key] !== label);
   const answers = redrafted ? { ...saved, ...drafts } : saved;
   const waiting = waitingSeats(index, saved);
@@ -258,6 +256,7 @@ export default function YilingBattle(props: JourneyProps & {
         setReplay(false);
         setPlaying(!playing);
       }}
+      onRestart={Object.keys(saved).length ? restart : undefined}
       onResume={onResume} onReturn={onReturn} onExit={onExit} />
     {layer && !inspecting && createPortal(<YilingMap key={id + panRun + revealed} cursor={cursor} project={project} layer={layer} revealed={revealed}
       opening={filming && shot === 0 ? pan === 4 ? "still" : "drawn" : null} />, layer)}

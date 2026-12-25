@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, Check, LocateFixed, Repeat2, ScrollText } from "
 import { sides, type BattleSide, type JingzhouCursor } from "./liuBeiItinerary";
 import { useJourneyClock, type JourneyProps } from "./journeyShared";
 import BattleBar, { useBattleFrame } from "./BattleBar";
-import { actFrames, acts, blockedBy, isWaiting, lastBeat, memoryFor, orderId, ordered, picked, seatAt, seatIds, seats, seatsOf, waitingFor } from "./jingzhou";
+import { answersIn, opening, useAnswers, useKept, useStagings, type Staging } from "./battleProgress";
+import { actFrames, acts, blockedBy, isWaiting, lastBeat, memoryFor, orderId, ordered, picked, questions, seatAt, seatIds, seats, seatsOf, waitingFor } from "./jingzhou";
 import type { SeatId } from "./jingzhouSeat";
 import JingzhouMap from "./JingzhouMap";
 import JingzhouRecap from "./JingzhouRecap";
@@ -22,8 +23,6 @@ type Props = JourneyProps & {
   /** Opens the map to reading. The base map shows who won, so only the last act does so. */
   onReveal: (act: number | null) => void;
   cursor: JingzhouCursor;
-  answers: Answers;
-  onAnswer: (id: string, answer: string) => void;
   onReturn?: () => void;
 };
 
@@ -51,24 +50,23 @@ function OpenSeats({ index, own, answers, onSkip, onSide }: {
   </section>;
 }
 
-// pan: 0 holds, 1 travels, 2 has arrived, 3 is any later visit, 4 was skipped.
-type Staging = { shot: number; pan: 0 | 1 | 2 | 3 | 4; beats: number[] };
-const opening: Staging = { shot: 0, pan: 0, beats: [0, 0, 0, 0] };
 const unplayed = Object.fromEntries(seatIds.map(id => [id, opening])) as Record<SeatId, Staging>;
 
 export default function JingzhouBattle(props: Props) {
-  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onAnswer, onReturn, onReveal } = props;
+  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onReturn, onReveal } = props;
   const { index, side } = cursor;
-  // The first play shares the walk's answers. A retry lasts only until we leave this battle.
-  const [retry, setRetry] = useState<Answers | null>(null);
-  const saved = retry ?? props.answers;
-  const [reviewing, setReviewing] = useState(false);
+  const last = index === acts.length - 1;
+  const [own, setOwn] = useAnswers("jingzhou", "answers", questions);
+  // One seat remembers what was ordered ten years earlier at 赤壁.
+  const saved = { ...answersIn("red-cliffs"), ...own };
+  const [recap, setReviewing] = useKept("jingzhou", "reviewing", false);
+  const reviewing = recap && last;
   const [replay, setReplay] = useState(false);
   // Side choices remade in a replay wait for a new order. Leaving without one drops them.
   const [drafts, setDrafts] = useState<Answers>({});
   const redrafted = replay && Object.entries(drafts).some(([id, label]) => saved[id] !== label);
   const answers = redrafted ? { ...saved, ...drafts } : saved;
-  const [stagings, setStagings] = useState(unplayed);
+  const [stagings, setStagings] = useStagings("jingzhou", unplayed);
   const [panRun, setPanRun] = useState(0);
   const [sound, setSound] = useState<Sound | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -79,7 +77,6 @@ export default function JingzhouBattle(props: Props) {
   const revealFeedback = useRef(false);
 
   const act = acts[index];
-  const last = index === acts.length - 1;
   const waiting = isWaiting(index, answers);
   const seat = seatAt(index, side);
   const filming = seat !== null && (replay || (!ordered(seat, answers) && !blockedBy(seat, answers)));
@@ -106,8 +103,7 @@ export default function JingzhouBattle(props: Props) {
     if (!auto) toTop();
   }
   function save(id: string, value: string) {
-    if (retry) setRetry(prev => ({ ...prev, [id]: value }));
-    else onAnswer(id, value);
+    setOwn(prev => ({ ...prev, [id]: value }));
   }
   function give(label: string) {
     if (!seat) return;
@@ -149,7 +145,7 @@ export default function JingzhouBattle(props: Props) {
     toTop();
   }
   function restart() {
-    setRetry({});
+    setOwn({});
     setStagings(unplayed);
     setReviewing(false);
     setReplay(false);
@@ -243,7 +239,7 @@ export default function JingzhouBattle(props: Props) {
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={acts.map(item => item.title)} playing={playing} waiting={waiting}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
-      onPlay={play} onResume={onResume} onReturn={onReturn} onExit={onExit} />
+      onPlay={play} onRestart={Object.keys(own).length ? restart : undefined} onResume={onResume} onReturn={onReturn} onExit={onExit} />
     {layer && !inspecting && createPortal(<JingzhouMap key={filming ? seat + panRun : index} cursor={cursor} layer={layer} project={project}
       revealed={revealed} film={filming ? { seat, shot, skipped: pan === 4 } : undefined} />, layer)}
     {layer && !inspecting && scene && <SceneOverMap layer={layer} scene={scene} locate={focus} />}

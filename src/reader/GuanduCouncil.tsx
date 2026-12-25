@@ -47,7 +47,7 @@ export function YuanCounsel() {
 }
 
 // Optional player reflection. Only the forecast changes, never the order or the map.
-const uncertainties = {
+export const uncertainties = {
   food: {
     question: "余粮还能撑几天？",
     answers: ["撤军途中也要吃粮，若队伍被拖住，军粮未必够走到许县。", "若战机迟迟不来，缺粮可能迫使你在更不利的时候撤退。"],

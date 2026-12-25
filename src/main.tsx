@@ -62,7 +62,8 @@ import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yello
 import type { DisplayedControl, MapControlStatus } from "./reader/publishedMapControl";
 import type { MapYearChange } from "./reader/mapControlAnnual";
 import type { MapColorMode } from "./reader/provinces";
-import { battleYears, gaopingYears, journeyEntry, journeyQuery, journeys, journeyTitle, journeyYear, mainRoutes, readJourney, yilingYears, type JourneyEntry, type MapJourney } from "./reader/liuBeiItinerary";
+import { battleYears, gaopingYears, journeyEntry, journeyQuery, journeys, journeyTitle, journeyYear, mainRoutes, needsJourneyEntry, readJourney, yilingYears, type JourneyEntry, type MapJourney } from "./reader/liuBeiItinerary";
+import { keepPlace, leftAt, resumeLabel } from "./reader/battleProgress";
 import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timelineRange, timelineTickOffset } from "./reader/timelinePeriods";
 import "./styles.css";
 import "./archive-context-pages.css";
@@ -6118,6 +6119,9 @@ function App() {
   const requestedReadingStop = useRef<string | null>(null);
   const mapLocationRef = useRef<ChinaMapLocation | null>(initialMap);
   const [journey, setJourney] = useState(() => readJourney(initialUrlParams, initialMap));
+  // The journey that the current history entry stands for.
+  const shownJourney = useRef(journey);
+  const [historyVisit, setHistoryVisit] = useState(0);
   const journeyOrigin = useRef<{ location: ChinaMapLocation; comparison: MapComparisonMode; period: DetailPeriodContext } | null>(null);
   const inJourney = journey !== null && page === "china" && year === journeyYear(journey) && chinaMapMode === "political";
   const [journeyLayer, setJourneyLayer] = useState<SVGGElement | null>(null);
@@ -6132,9 +6136,15 @@ function App() {
       journeyOrigin.current = null;
     }
   }, [inJourney]);
+  useEffect(() => { if (journey) keepPlace(journey); }, []);
   function travelTo(cursor: MapJourney) {
+    keepPlace(cursor);
     setYear(journeyYear(cursor));
     setJourney("side" in cursor ? cursor : { mode: cursor.mode, index: cursor.index });
+  }
+  function resumeNote(mode: JourneyEntry) {
+    const label = resumeLabel(mode);
+    return label ? " · " + label : "";
   }
   function startJourney(mode: JourneyEntry) {
     const fromMap = page === "china";
@@ -6153,7 +6163,8 @@ function App() {
     setChinaMapProvince("");
     setChinaMapColorMode("faction");
     setComparisonMode("off");
-    travelTo(journeyEntry(mode, fromMap ? year : undefined));
+    if (!fromMap) window.history.replaceState({ ...window.history.state, atlasPage: page, overview: allPeriodsOpen }, "");
+    travelTo(leftAt(mode)?.cursor ?? journeyEntry(mode, fromMap ? year : undefined));
     window.scrollTo(0, 0);
   }
   function exitJourney() {
@@ -6162,7 +6173,6 @@ function App() {
     setComparisonMode(origin?.comparison ?? "off");
     if (origin) setDetailPeriodContext(origin.period);
     restoreMapLocation(origin?.location ?? { year, block: null, view: DEFAULT_MAP_VIEW, faction: "", trail: [] });
-    restoringMap.current = true;
     window.scrollTo(0, 0);
   }
   const placeMapOrigin = useRef<ChinaMapLocation | null>(initialPlace?.fromMap ?? null);
@@ -6215,7 +6225,11 @@ function App() {
       const place = readChinaPlaceLocation(window.location.search);
       restoringMap.current = Boolean(location);
       journeyOrigin.current = null;
-      setJourney(readJourney(new URLSearchParams(window.location.search), location));
+      const returning = readJourney(new URLSearchParams(window.location.search), location);
+      shownJourney.current = returning;
+      setJourney(returning);
+      setHistoryVisit(count => count + 1);
+      if (typeof event.state?.overview === "boolean") setAllPeriodsOpen(event.state.overview);
       if (location) {
         setPage("china");
         setDetailPeriodContext(mapPeriod.current);
@@ -6245,9 +6259,12 @@ function App() {
     const nextUrl = chinaMapUrl(next) + (inJourney ? journeyQuery(journey) : "");
     const changedReading = needsMapHistoryEntry(previous, next, requestedReadingStop.current === selectedReadingStep);
     requestedReadingStop.current = null;
+    const shown = inJourney ? journey : null;
+    const changedJourney = needsJourneyEntry(shownJourney.current, shown);
+    shownJourney.current = shown;
     if (window.location.search !== nextUrl) {
       if (readChinaPlaceLocation(window.location.search)) window.history.pushState({ previousPlace: true }, "", nextUrl);
-      else window.history[changedReading && !inJourney && !restoringMap.current ? "pushState" : "replaceState"](null, "", nextUrl);
+      else window.history[changedJourney || changedReading && !inJourney && !restoringMap.current ? "pushState" : "replaceState"](null, "", nextUrl);
     }
     mapLocationRef.current = next;
     restoringMap.current = false;
@@ -8731,6 +8748,7 @@ function App() {
     if (page === "china" || page === "place-detail") return;
     const nextUrl = new URL(window.location.href);
     const leavingPlace = nextUrl.searchParams.get("page") === "place-detail";
+    let leavingJourney = false;
     if (leavingPlace) {
       for (const key of ["page", "year", "block", "fromMap"]) nextUrl.searchParams.delete(key);
     }
@@ -8741,6 +8759,7 @@ function App() {
       nextUrl.searchParams.set("page", "governance");
       nextUrl.searchParams.delete("person");
     } else if (nextUrl.searchParams.get("page") === "china") {
+      leavingJourney = nextUrl.searchParams.has("journey");
       for (const key of ["page", "year", "block", "mapView", "mapMode", "read", "people", "faction", "colorBy", "province", "journey", "stop", "side"]) nextUrl.searchParams.delete(key);
     } else if (["person-detail", "governance"].includes(nextUrl.searchParams.get("page") ?? "")) {
       nextUrl.searchParams.delete("page");
@@ -8750,6 +8769,7 @@ function App() {
     }
     if (nextUrl.href !== window.location.href) {
       if (leavingPlace) window.history.pushState({ atlasPage: page, previousPlace: true }, "", nextUrl);
+      else if (leavingJourney) window.history.pushState({ atlasPage: page, overview: allPeriodsOpen }, "", nextUrl);
       else window.history.replaceState(window.history.state, "", nextUrl);
     }
   }, [page, selectedPersonId]);
@@ -10601,7 +10621,7 @@ function App() {
         {inJourney ? (
           <Suspense fallback={<div role="status">正在读取{journeyTitle(journey)}…</div>}>
             <PersonJourney cursor={journey} onTravel={travelTo} layer={journeyLayer} panel={journeyPanel} project={cmdProject}
-              readingNotice={guanduReadingNotice} onReveal={setRevealedAct}
+              visit={historyVisit} readingNotice={guanduReadingNotice} onReveal={setRevealedAct}
               inspecting={Boolean(selectedChinaBlockId)} onView={setChinaMapView}
               onReading={() => {
                 setJourney(null);
@@ -10652,12 +10672,12 @@ function App() {
               <select className="journey-start" aria-label="人物行迹" value="" onFocus={() => setMapPlaying(false)}
                 onChange={event => startJourney(event.currentTarget.value as JourneyEntry)}>
                 <option value="" disabled hidden>人物行迹</option>
-                {year === 200 && <option value="guandu">官渡 · 曹袁推演</option>}
-                {year === 219 && <option value="jingzhou">襄樊与荆州 · 三方推演</option>}
-                {battleYears.includes(year) && <option value="red-cliffs">赤壁 · 三方推演</option>}
-                {yilingYears.includes(year) && <option value="yiling">夷陵 · 吴蜀推演</option>}
-                {gaopingYears.includes(year) && <option value="gaoping">高平陵 · 两方推演</option>}
-                {year >= 262 && year <= 264 && <option value="shu-fall">灭蜀之战 · 推演</option>}
+                {year === 200 && <option value="guandu">官渡 · 曹袁推演{resumeNote("guandu")}</option>}
+                {year === 219 && <option value="jingzhou">襄樊与荆州 · 三方推演{resumeNote("jingzhou")}</option>}
+                {battleYears.includes(year) && <option value="red-cliffs">赤壁 · 三方推演{resumeNote("red-cliffs")}</option>}
+                {yilingYears.includes(year) && <option value="yiling">夷陵 · 吴蜀推演{resumeNote("yiling")}</option>}
+                {gaopingYears.includes(year) && <option value="gaoping">高平陵 · 两方推演{resumeNote("gaoping")}</option>}
+                {year >= 262 && year <= 264 && <option value="shu-fall">灭蜀之战 · 推演{resumeNote("shu-fall")}</option>}
                 {mainRoutes.map(mode => {
                   const entry = journeyEntry(mode, year);
                   const start = journeyYear(entry);

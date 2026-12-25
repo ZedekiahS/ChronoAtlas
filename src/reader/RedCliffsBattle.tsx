@@ -5,7 +5,8 @@ import { sides, type BattleCursor, type BattleSide } from "./liuBeiItinerary";
 import { citation, type Reference } from "./liuBei208";
 import { Evidence, useJourneyClock, type JourneyProps } from "./journeyShared";
 import BattleBar, { useBattleFrame } from "./BattleBar";
-import { choiceReason, councilAt, councils, decisionResult, directionFor, evidenceFor, parties, quoteSource, stages, waitingForDecision, type Council } from "./redCliffs";
+import { opening, useAnswers, useKept, useStagings, type Staging } from "./battleProgress";
+import { choiceReason, councilAt, councils, decisionResult, directionFor, evidenceFor, parties, questions, quoteSource, stages, waitingForDecision, type Council } from "./redCliffs";
 import RedCliffsMap from "./RedCliffsMap";
 import { ChaisangFilm, ChaisangReview } from "./ChaisangCouncil";
 import { ForecastRecall, JianglingFilm, JianglingReview } from "./JianglingCouncil";
@@ -87,9 +88,6 @@ function LetterReview({ answers }: Pick<Props, "answers">) {
   </>;
 }
 
-// pan: 0 holds upstream, 1 pans downstream, 2 has arrived, 3 is any later visit, 4 was skipped.
-type Staging = { shot: number; pan: 0 | 1 | 2 | 3 | 4; beats: number[] };
-const opening: Staging = { shot: 0, pan: 0, beats: [0, 0, 0, 0] };
 const unplayed = Object.fromEntries(Object.keys(councils).map(id => [id, opening])) as Record<Council, Staging>;
 
 function finalBeat(council: Council | null, shot: number, waited: boolean) {
@@ -104,25 +102,27 @@ function finalBeat(council: Council | null, shot: number, waited: boolean) {
 
 export default function RedCliffsBattle(props: Props) {
   const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onAnswer, onReturn, onReveal } = props;
-  // The first play shares the walk's answers. A retry lasts only until we leave this battle.
-  const [retry, setRetry] = useState<Props["answers"] | null>(null);
-  const saved = retry ?? props.answers;
-  const [reviewing, setReviewing] = useState(false);
+  const { index, side } = cursor;
+  const last = index === stages.length - 1;
+  // The first play shares the walk's answers. A retry stands alone.
+  const [own, setOwn] = useAnswers("red-cliffs", "answers", questions);
+  const [retried, setRetried] = useKept("red-cliffs", "retried", false);
+  const saved = retried ? own : { ...props.answers, ...own };
+  const [recap, setReviewing] = useKept("red-cliffs", "reviewing", false);
+  const reviewing = recap && last;
   const [replay, setReplay] = useState(false);
   // Side choices remade in a replay wait for a new order. Leaving without one drops them.
   const [drafts, setDrafts] = useState<Props["answers"]>({});
   const redrafted = replay && Object.entries(drafts).some(([id, label]) => saved[id] !== label);
   const answers = redrafted ? { ...saved, ...drafts } : saved;
-  const [stagings, setStagings] = useState(unplayed);
+  const [stagings, setStagings] = useStagings("red-cliffs", unplayed);
   const [panRun, setPanRun] = useState(0);
   const [sound, setSound] = useState<Sound | null>(null);
-  const { index, side } = cursor;
   const stage = stages[index];
   const { choice } = stage;
   const view = stage.sides[side];
   const result = decisionResult(index, answers);
   const waiting = waitingForDecision(index, answers);
-  const last = index === stages.length - 1;
   const council = councilAt(index, side);
   const bank = council === "south" || council === "north" ? council : null;
   const camp = council === "outside" || council === "inside" ? council : null;
@@ -180,8 +180,8 @@ export default function RedCliffsBattle(props: Props) {
     if (bar.current && bar.current.getBoundingClientRect().top < 0) bar.current.scrollIntoView({ block: "start" });
   }
   function save(id: string, value: string) {
-    if (retry) setRetry(prev => ({ ...prev, [id]: value }));
-    else onAnswer(id, value);
+    setOwn(prev => ({ ...prev, [id]: value }));
+    if (!retried) onAnswer(id, value);
   }
   function startFilm() {
     stageCouncil(opening);
@@ -212,7 +212,8 @@ export default function RedCliffsBattle(props: Props) {
     setSound(sound ? null : openSound());
   }
   function restart() {
-    setRetry({});
+    setOwn({});
+    setRetried(true);
     setStagings(unplayed);
     go(0, false, "liu");
   }
@@ -331,7 +332,7 @@ export default function RedCliffsBattle(props: Props) {
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={stages.map(item => item.title)} playing={playing} waiting={waiting}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
-      onPlay={play}
+      onPlay={play} onRestart={Object.keys(own).length ? restart : undefined}
       onResume={onResume} onReturn={onReturn} onExit={onExit} />
     {layer && !inspecting && createPortal(<RedCliffsMap key={filming ? council + panRun : index} cursor={cursor} layer={layer} project={project} revealed={revealed}
       film={filming ? { council, shot, skipped: pan === 4, zhou } : undefined} />, layer)}

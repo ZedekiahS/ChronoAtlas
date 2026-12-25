@@ -5,7 +5,7 @@ import type { GuanduSide } from "./liuBeiItinerary";
 import { Dispatch } from "./GuanduCouncil";
 import Source from "./GuanduEvidence";
 
-const questions = {
+export const questions = {
   trust: {
     label: "消息真假",
     prompt: "荀攸、贾诩都赞成出击。除了许攸的说法，你还能从哪里核实守军的虚实？",

@@ -1,9 +1,12 @@
 import { begin, itinerary, scene, type Progress, type Reference } from "./liuBei208.ts";
 import type { BattleCursor, BattleSide, JourneyMode } from "./liuBeiItinerary.ts";
 import { redCliffsStory } from "./redCliffsStory.ts";
-import type { Retreat } from "./retreat.ts";
-import type { Bank } from "./fire.ts";
-import type { Camp } from "./siege.ts";
+import { ZHOU_HEARD, recallChoice } from "./chaisang.ts";
+import { askChoice, judgeChoice } from "./jiangling.ts";
+import { weighings as retreatWeighings, type Retreat } from "./retreat.ts";
+import { judgments, probes, type Bank } from "./fire.ts";
+import { weighings as siegeWeighings, type Camp } from "./siege.ts";
+import type { Question } from "./battleProgress.ts";
 import pack from "../../data/reader-releases/red-cliffs-208-209.v3.json" with { type: "json" };
 
 export const parties = {
@@ -46,6 +49,14 @@ type Seat = {
 export const stages = redCliffsStory.map(({ seats, ...story }, index) => ({
   ...story, seats: seats as readonly Seat[] | undefined, choice: index < choices.length ? choices[index] : null,
 }));
+
+/** Everything the reader can be asked in this battle. */
+export const questions: Question[] = [
+  ...stages.flatMap(({ choice, seats }) => [...choice ? [{ id: choice.choiceId, options: choice.decision.options }] : [], ...seats ?? []]),
+  recallChoice, { id: ZHOU_HEARD, options: [{ label: "yes" }] }, askChoice, judgeChoice,
+  ...Object.values(probes), ...Object.values(judgments),
+  ...[...Object.values(retreatWeighings), ...Object.values(siegeWeighings)].flatMap(({ probe, forecast }) => [probe, forecast]),
+];
 
 export function waitingForDecision(index: number, answers: Progress["answers"]) {
   const { choice, seats } = stages[index];

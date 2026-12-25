@@ -103,7 +103,7 @@ export function journeyTitle({ mode }: MapJourney) {
   return mode === "red-cliffs" ? "赤壁三方推演" : journeys[mode].name + "行迹";
 }
 
-export function readJourney(params: URLSearchParams, location: ChinaMapLocation | null): MapJourney | null {
+export function readJourney(params: URLSearchParams, location: Pick<ChinaMapLocation, "year" | "mapMode"> | null): MapJourney | null {
   if (!location || location.mapMode) return null;
   const journey = params.get("journey");
   const index = Number(params.get("stop") ?? 1) - 1;
@@ -137,6 +137,12 @@ export function readJourney(params: URLSearchParams, location: ChinaMapLocation 
   if (!mode) return null;
   if (index >= journeys[mode].years.length) return null;
   return journeyYear({ mode, index }) === location.year ? { mode, index } : null;
+}
+
+/** Back returns to the act before, and from the first act to where the reader came from. A walk stays one entry. */
+export function needsJourneyEntry(from: MapJourney | null, to: MapJourney | null): boolean {
+  if (!from || !to) return from !== to;
+  return ("side" in from || "side" in to) && (from.mode !== to.mode || from.index !== to.index);
 }
 
 export function journeyQuery(cursor: MapJourney) {
