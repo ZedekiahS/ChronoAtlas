@@ -82,7 +82,69 @@
 .map-battle:is(:hover, :focus-visible) rect { fill: #7f2817; }
 .map-battle:focus { outline: none; }
 .map-battle:focus-visible rect { stroke-width: 3.5; }
-.map-legend-changes { padding: 4px 6px; color: #ffdb82; }
+/* Use the same two keys for the map strokes and the filters below the map. */
+.map-mode-commandery {
+  --battle-edge: #ffdb82;
+  --other-edge: #8eece3;
+}
+.cmd-result-outline {
+  fill: none;
+  stroke: var(--battle-edge);
+  stroke-width: 2.8px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.cmd-result-outline path { vector-effect: non-scaling-stroke; }
+.cmd-result-outline.other-handover { stroke: var(--other-edge); stroke-dasharray: 7 4; }
+.map-result-key { display: flex; flex-wrap: wrap; gap: 3px 10px; }
+.cmd-legend .map-result-key > :is(button, span) {
+  display: grid;
+  grid-template-columns: 22px auto;
+  align-items: center;
+  column-gap: 6px;
+  text-align: left;
+  line-height: 1.35;
+  padding: 3px 5px;
+}
+.map-result-key > :is(button, span)::before { content: ""; border-top: 3px solid var(--battle-edge); }
+.map-result-key > .other-handover::before { border-top: 3px dashed var(--other-edge); }
+.map-result-key small { grid-column: 2; color: #c3d4ce; font-size: 11px; }
+.map-handover-list strong { align-self: center; margin-inline: 4px; }
+
+/* Let an expanded annual list grow down the page instead of taking space from the map. */
+@media (max-width: 1180px) {
+  .app-shell[data-page="china"][data-presentation-mode] .map-workspace .map-stage:has(.map-result-key) {
+    flex: none;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    grid-template-rows: auto;
+    & .map-frame.map-mode-commandery {
+      display: grid;
+      min-height: 0;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: 48px clamp(240px, 68vw, 460px) auto;
+    }
+    & .commandery-puzzle-svg { grid-area: 2 / 1 / 3 / -1; }
+    & .cmd-legend { position: static; grid-column: 1 / -1; max-width: none; }
+    & .main-map-color-switch, & .main-map-tools {
+      position: static;
+      align-self: center;
+      max-width: none;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #827663 transparent;
+    }
+    & .main-map-color-switch { grid-area: 1 / 1; }
+    & .main-map-tools { grid-area: 1 / 2; }
+    & .cmd-tip { margin-top: 48px; }
+  }
+  .app-shell[data-presentation-mode="collector"] .map-mode-commandery:has(.map-result-key) {
+    & .main-map-tools { justify-content: safe end; }
+    & :is(.main-map-color-switch, .main-map-tools) button { min-width: 0; padding-inline: 5px; font-size: 12px; }
+    & .main-map-tools button[aria-pressed] svg { display: none; }
+  }
+}
 
 @media (max-width: 720px) {
   .battle-landing { display: block; }

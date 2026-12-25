@@ -1,4 +1,5 @@
 import type { Battle } from "./battleProgress.ts";
+import type { MapYearChange } from "./compiledMapControl.ts";
 
 type Text = { zh: string; en: string };
 /** Blocks that changed hands in the course of a battle, named by the town the records speak of. */
@@ -134,6 +135,34 @@ export const battleInYear = (year: number) => battleEntrances.find(({ from, end 
 export const playbackDelay = (year: number, playedFrom: number | null) =>
   year !== playedFrom && battleEntrances.some(battle => battle.year === year) ? 6000 : 1500;
 export const battleOfEvent = (eventId: string) => battleEntrances.find(({ events }) => events.includes(eventId));
+
+// A campaign can span several years. A gold outline marks a result of the campaign,
+// even if that place has no documented handover in its final year.
+export function battleMapResult(battle: BattleEntrance | undefined, yearChanges: ReadonlyMap<string, MapYearChange>) {
+  if (!battle?.changes.length) return;
+  const blocks = new Map(battle.changes.flatMap(change => change.blocks.map(id => [id, change] as const)));
+  const inBattle = new Set<string>();
+  const other = new Set<string>();
+  for (const [id, change] of yearChanges) {
+    if (change.kind !== "handover") continue;
+    (blocks.has(id) ? inBattle : other).add(id);
+  }
+  return { blocks, inBattle, other };
+}
+export type BattleMapResult = NonNullable<ReturnType<typeof battleMapResult>>;
+
+export function battleResultKeys(result: BattleMapResult, byFaction: boolean) {
+  const keys = [{
+    id: "battle-result", label: `本战战果 · ${result.blocks.size} 块`,
+    ids: [...result.blocks.keys()],
+    note: byFaction && result.inBattle.size ? "斜纹底色为易手后势力" : "",
+  }];
+  if (byFaction && result.other.size) {
+    keys.push({ id: "other-handover", label: `同年其他易手 · ${result.other.size} 块`,
+      ids: [...result.other], note: "斜纹底色为易手前势力" });
+  }
+  return keys;
+}
 
 export function battleView({ view: [lon, lat, width] }: BattleEntrance, project: (lon: number, lat: number) => [number, number]) {
   const [x, y] = project(lon, lat);

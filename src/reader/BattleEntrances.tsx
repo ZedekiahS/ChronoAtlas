@@ -63,8 +63,8 @@ export function BattleLanding({ battle, locale, onNext, onReview, onPlace }: {
     band.current.focus({ preventScroll: true });
     if (!window.matchMedia("(max-width: 720px)").matches) return;
     // On a phone the controls above would leave the map, with what changed hands, below the first screen.
-    // The band stops under the year rail, which sticks to the top of the screen.
-    const rail = document.querySelector<HTMLElement>(".map-timeline-dock");
+    // The topic and full maps use different sticky year rails.
+    const rail = document.querySelector<HTMLElement>(".atlas-map-rail, .map-timeline-dock");
     const covered = rail ? (parseFloat(getComputedStyle(rail).top) || 0) + rail.offsetHeight : 0;
     window.scrollBy(0, band.current.getBoundingClientRect().top - covered - 10);
   }, [battle]);

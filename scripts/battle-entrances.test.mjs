@@ -5,14 +5,16 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { loadEventSupplement } from './lib/event-supplement.mjs';
-import { battleEntrances, battleInYear, battleOfEvent, battleView, entranceOf, playbackDelay } from '../src/reader/battleSignposts.ts';
+import { battleEntrances, battleInYear, battleMapResult, battleOfEvent, battleResultKeys, battleView, entranceOf, playbackDelay } from '../src/reader/battleSignposts.ts';
+import { mapYearChanges } from '../src/reader/compiledMapControl.ts';
 import { battleActs, jingzhouFromWalk, journeyEntry, journeyQuery, journeyYear, mainRoutes, readJourney } from '../src/reader/liuBeiItinerary.ts';
 import { gaopingSources } from '../src/reader/gaopingSources.ts';
 import { yearFirst } from '../src/reader/yearEvents.ts';
 
 const supplementFile = new URL('../data/events-supplement.v1.json', import.meta.url);
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-const annual = read('../data/generated/china-map-control-annual.v1.json').blocks;
+const table = read('../data/generated/china-map-control-annual.v1.json');
+const annual = table.blocks;
 const project = (lon, lat) => [(lon - 89) / 47 * 100, (55 - lat) / 39 * 80];
 
 test('every battle has one flag, opens on its first act and ends in the year of its last', () => {
@@ -58,6 +60,52 @@ test('a place still hatched for the side that lost it names its new holder, as t
     const { controllers } = at(end + 1);
     if (controllers.length) assert.deepEqual(controllers, [holder], `${mode}: ${place.zh}`);
   }
+});
+
+const resultFor = battle => battleMapResult(battle, mapYearChanges(table, battle.end));
+
+test('the two closing-map filters separate the fighting around Fancheng from other transfers in 219', () => {
+  const result = resultFor(entranceOf('jingzhou'));
+  const [battle, other] = battleResultKeys(result, true);
+  assert.deepEqual(battle.ids, ['南郡', '宜都郡', '建平郡']);
+  assert.deepEqual(new Set(other.ids), new Set(['南阳郡', '新城郡', '上庸郡', '汉中郡']));
+  assert.match(battle.note, /易手后/);
+  assert.match(other.note, /易手前/);
+  for (const id of battle.ids) assert.equal(result.blocks.get(id).holder, '孙吴');
+  assert.equal(result.blocks.has('汉中郡'), false);
+  assert.equal(battleMapResult(undefined, mapYearChanges(table, 219)), undefined);
+});
+
+test('all six closing maps count each annual transfer once, including campaigns that span years', () => {
+  for (const [mode, total, overlap, other] of [
+    ['guandu', 1, 1, 1], ['red-cliffs', 7, 1, 0], ['jingzhou', 3, 3, 4],
+    ['yiling', 2, 1, 1], ['gaoping', 0, 0, 0], ['shu-fall', 22, 0, 1],
+  ]) {
+    const battle = entranceOf(mode);
+    const result = resultFor(battle);
+    const annualIds = [...mapYearChanges(table, battle.end)].filter(([, change]) => change.kind === 'handover').map(([id]) => id);
+    if (!total) {
+      assert.equal(result, undefined);
+      assert.deepEqual(annualIds, []);
+      continue;
+    }
+    assert.equal(result.blocks.size, total, mode);
+    assert.equal(result.inBattle.size, overlap, mode);
+    assert.equal(result.other.size, other, mode);
+    assert.deepEqual([...result.inBattle, ...result.other].sort(), annualIds.sort(), mode);
+    for (const id of result.other) assert.ok(!result.blocks.has(id), id);
+    const keys = battleResultKeys(result, true);
+    assert.equal(keys.length, other ? 2 : 1);
+    assert.equal(Boolean(keys[0].note), Boolean(overlap));
+    const province = battleResultKeys(result, false);
+    assert.equal(province.length, 1);
+    assert.equal(province[0].note, '');
+    assert.deepEqual(province[0].ids, keys[0].ids);
+  }
+  const redCliffs = resultFor(entranceOf('red-cliffs'));
+  assert.deepEqual([...redCliffs.inBattle], ['南郡']);
+  assert.equal(redCliffs.blocks.get('长沙郡').holder, undefined);
+  assert.deepEqual([...resultFor(entranceOf('shu-fall')).other], ['交趾郡']);
 });
 
 test('the playback stays longer in the year of a flag, unless the reader pressed play there', () => {
