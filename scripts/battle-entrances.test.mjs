@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { loadEventSupplement } from './lib/event-supplement.mjs';
-import { battleEntrances, battleInYear, battleOfEvent, battleView, entranceOf } from '../src/reader/battleSignposts.ts';
+import { battleEntrances, battleInYear, battleOfEvent, battleView, entranceOf, playbackDelay } from '../src/reader/battleSignposts.ts';
 import { battleActs, jingzhouFromWalk, journeyEntry, journeyQuery, journeyYear, mainRoutes, readJourney } from '../src/reader/liuBeiItinerary.ts';
 import { gaopingSources } from '../src/reader/gaopingSources.ts';
 import { yearFirst } from '../src/reader/yearEvents.ts';
@@ -45,6 +45,25 @@ test('a place counts as won or lost only where the yearly map records a change d
     const changed = years.some(period => period.type === 'changing' || period.handoverFrom)
       || at(from - 1).controllers.join() !== at(end).controllers.join();
     assert.ok(changed, `${mode}: ${place.zh} ${id}`);
+  }
+});
+
+test('a place still hatched for the side that lost it names its new holder, as the next settled year does', () => {
+  for (const { mode, end, changes } of battleEntrances) for (const { blocks, place, holder } of changes) for (const id of blocks) {
+    const at = year => annual[id].periods.find(period => period.startYear <= year && year <= period.endYear);
+    const { handoverPlace, handoverFrom } = at(end);
+    assert.equal(Boolean(holder), Boolean(handoverPlace), `${mode}: ${place.zh} ${id}`);
+    if (!holder) continue;
+    assert.notEqual(holder, handoverFrom, `${mode}: ${place.zh}`);
+    const { controllers } = at(end + 1);
+    if (controllers.length) assert.deepEqual(controllers, [holder], `${mode}: ${place.zh}`);
+  }
+});
+
+test('the playback stays longer in the year of a flag, unless the reader pressed play there', () => {
+  for (const { year } of battleEntrances) {
+    assert.ok(playbackDelay(year, 184) > playbackDelay(year - 2, 184), String(year));
+    assert.equal(playbackDelay(year, year), playbackDelay(year - 2, 184), String(year));
   }
 });
 

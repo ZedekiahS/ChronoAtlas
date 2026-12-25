@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Flag, MapPinned, RotateCcw } from "lucide-react";
 import { battleEntrances, type BattleEntrance } from "./battleSignposts";
 import { leftAt, resumeLabel } from "./battleProgress";
@@ -58,7 +58,16 @@ export function BattleLanding({ battle, locale, onNext, onReview, onPlace }: {
   // 官渡 can also be watched to its end without a single order. Then there is no review to go back to.
   const played = leftAt(battle.mode)?.reviewing;
   const band = useRef<HTMLElement>(null);
-  useEffect(() => { band.current?.focus({ preventScroll: true }); }, [battle]);
+  useEffect(() => {
+    if (!band.current) return;
+    band.current.focus({ preventScroll: true });
+    if (!window.matchMedia("(max-width: 720px)").matches) return;
+    // On a phone the controls above would leave the map, with what changed hands, below the first screen.
+    // The band stops under the year rail, which sticks to the top of the screen.
+    const rail = document.querySelector<HTMLElement>(".map-timeline-dock");
+    const covered = rail ? (parseFloat(getComputedStyle(rail).top) || 0) + rail.offsetHeight : 0;
+    window.scrollBy(0, band.current.getBoundingClientRect().top - covered - 10);
+  }, [battle]);
   return <section className="battle-landing" ref={band} tabIndex={-1} aria-label={zh ? battle.name.zh + "到此结束" : battle.name.en + " is over"}>
     <div>
       <h3>{zh ? battle.name.zh + (played ? "推演打完了" : "演完了") : `${battle.name.en} is over`}</h3>
@@ -83,7 +92,10 @@ export function BattleMark({ battle, project, unit, bounds: [left, top, width, h
   battle: MapBattle; project: (lon: number, lat: number) => [number, number]; unit: number; bounds: [number, number, number, number];
 }): ReactNode {
   const [x, y] = project(battle.lon, battle.lat);
-  const wide = 46 + [...battle.label].reduce((sum, char) => sum + (char.charCodeAt(0) > 255 ? 14 : 7.6), 0);
+  // Fonts differ in width from one system to the next, so the sign is cut to the text as drawn.
+  const [length, setLength] = useState(0);
+  const measure = useCallback((text: SVGTextElement | null) => { if (text) setLength(text.getComputedTextLength()); }, [battle.label]);
+  const wide = 46 + length;
   if (x < left || x > left + width || y < top || y > top + height) return null;
   // The sign stands clear of the towns around the field, and slides along to stay inside the picture.
   // On a phone it hangs below the field, away from the compass.
@@ -98,7 +110,7 @@ export function BattleMark({ battle, project, unit, bounds: [left, top, width, h
     <g transform={`translate(${right} ${down})`}>
       <rect width={wide} height="30" rx="4" />
       <path className="flag" d="M14 23V7M15 8h11l-3 3.5 3 3.5H15z" />
-      <text x="34" y="20">{battle.label}</text>
+      <text ref={measure} x="34" y="20">{battle.label}</text>
     </g>
   </g>;
 }

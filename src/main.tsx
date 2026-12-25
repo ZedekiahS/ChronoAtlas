@@ -65,7 +65,7 @@ import type { MapYearChange } from "./reader/mapControlAnnual";
 import type { MapColorMode } from "./reader/provinces";
 import { battleActs, battleYears, gaopingYears, journeyEntry, journeyQuery, journeys, journeyTitle, journeyYear, mainRoutes, needsJourneyEntry, readJourney, yilingYears, type JourneyEntry, type MapJourney } from "./reader/liuBeiItinerary";
 import { keep, keepPlace, leftAt, resumeLabel, type BattleMode } from "./reader/battleProgress";
-import { battleInYear, battleOfEvent, battleView, entranceOf } from "./reader/battleSignposts";
+import { battleInYear, battleOfEvent, battleView, entranceOf, playbackDelay } from "./reader/battleSignposts";
 import { yearFirst } from "./reader/yearEvents";
 import { BattleCard, BattleFlags, BattleLanding, BattleLine, BattleMark, type MapBattle } from "./reader/BattleEntrances";
 import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timelineRange, timelineTickOffset } from "./reader/timelinePeriods";
@@ -3055,7 +3055,8 @@ function getChinaLifeEventsForYear(year: number, filter: ThreeKingdomsFilter = "
     .filter((lifeEvent) => isLifeEventInYear(lifeEvent, year))
     .map((lifeEvent) => {
       const person = chinaPersonById.get(lifeEvent.personId);
-      if (!person) {
+      // The people index also holds Rome and Persia.
+      if (person?.region !== "china") {
         return null;
       }
 
@@ -5093,7 +5094,7 @@ function ChinaCommanderyPuzzleMap({
   journeyLayer,
   sealed = false,
   battle,
-  changedHands = [],
+  changedHands,
   affiliations,
   yearChanges,
   readingIds,
@@ -5123,8 +5124,8 @@ function ChinaCommanderyPuzzleMap({
   sealed?: boolean;
   /** The battle a reader may enter in this year. */
   battle?: MapBattle;
-  /** Blocks that changed hands in the battle just finished. */
-  changedHands?: readonly string[];
+  /** Blocks that changed hands in the battle just finished, and who holds them now. */
+  changedHands?: ReadonlyMap<string, string | undefined>;
   affiliations: ChinaAffiliations;
   yearChanges: Map<string, MapYearChange>;
   readingIds: ReadonlySet<string>;
@@ -5255,12 +5256,14 @@ function ChinaCommanderyPuzzleMap({
     () =>
       blocks.map(block => {
         const period = mapPeriodAt(block.id, year);
-        return { block, period, paint: mapDisplayPaint(period, year, block.id),
+        const paint = mapDisplayPaint(period, year, block.id);
+        const holder = paint.kind === "handover" && changedHands?.get(block.id);
+        return { block, period, paint: holder ? { ...paint, controllers: [holder] } : paint,
           frontier: colorMode === "faction" ? frontierAreaAt(block.id, year, period) : undefined,
           shared: period?.type === "shared" ? period : null,
           province: affiliations.get(block.id)!, control: singleMapControl(block.id, period) };
       }),
-    [atlas, affiliations, blocks, year, colorMode],
+    [atlas, affiliations, blocks, year, colorMode, changedHands],
   );
   const northeastBlock = colorMode === "faction" ? blockEntries.find(({ block, period }) =>
     period?.type === "unresolved" && isNortheastBlock(block.id, year))?.block : undefined;
@@ -5386,7 +5389,7 @@ function ChinaCommanderyPuzzleMap({
     if (blockEntries.some(entry => entry.period?.type === "changing" && !entry.period.handoverPlace)) {
       stateKeys.push({ id: "changing", label: "年内局势有变" });
     }
-    const transfers = blockEntries.filter(entry => entry.paint.kind === "handover");
+    const transfers = blockEntries.filter(entry => entry.paint.kind === "handover" && !changedHands?.get(entry.block.id));
     if (transfers.length) {
       const previousHolders = new Set(transfers.map(entry => entry.period?.handoverFrom));
       const base = previousHolders.size === 1 ? getChinaControllerColor(controllerColorMap, transfers[0].period?.handoverFrom) : "#c5b18b";
@@ -5603,7 +5606,7 @@ function ChinaCommanderyPuzzleMap({
         {colorMode === "faction" && !sealed && flash?.ids.map(id => pathCache.has(id) &&
           <path key={`${flash.year}-${id}`} className="cmd-year-flash" d={pathCache.get(id)} aria-hidden="true" />)}
         {handoverSites.map(({ block }) => <path key={block.id} className="cmd-handover-outline" d={pathCache.get(block.id)} aria-hidden="true" />)}
-        {changedHands.map(id => pathCache.has(id) && <path key={id} className="cmd-handover-outline" d={pathCache.get(id)} aria-hidden="true" />)}
+        {changedHands && [...changedHands.keys()].map(id => pathCache.has(id) && <path key={id} className="cmd-handover-outline" d={pathCache.get(id)} aria-hidden="true" />)}
         {activeBlockId && <path className="cmd-selected-outline" d={pathCache.get(activeBlockId)} aria-hidden="true" />}
         <g aria-hidden="true" pointerEvents="none">
           {labelEntries.map(({ id, name, x, y, anchorX, anchorY }) => {
@@ -5699,7 +5702,7 @@ function ChinaCommanderyPuzzleMap({
           <span className="handover">当地有据易手</span>
           {comparisonMode === "all" && <><span className="inferred">推定归属变化</span><span className="basis">依据或状态变化</span></>}
         </div>}
-        {changedHands.length > 0 && <span className="map-legend-changes">金边 · 刚打完的这一仗里易手的地方</span>}
+        {changedHands && changedHands.size > 0 && <span className="map-legend-changes">金边 · 这一仗里易手的地方{[...changedHands.values()].some(Boolean) && "，斜纹底色为易手后势力"}</span>}
         {showHandovers && (handoverSites.length ? <details className="map-handover-list">
             <summary>{year} 年 · {handoverSites.length} 个地块有易手记载</summary>
             <div>{handoverSites.map(({ block, name, place }) => <button type="button" key={block.id} onClick={() => onSelectBlock(block.id)}>
@@ -5776,8 +5779,8 @@ function ChinaRegionMap({
   sealed?: boolean;
   /** The battle a reader may enter in this year. */
   battle?: MapBattle;
-  /** Blocks that changed hands in the battle just finished. */
-  changedHands?: readonly string[];
+  /** Blocks that changed hands in the battle just finished, and who holds them now. */
+  changedHands?: ReadonlyMap<string, string | undefined>;
   affiliations: ChinaAffiliations;
   activeBlockId: string | null;
   blocks: ChinaBlock[];
@@ -6150,6 +6153,8 @@ function App() {
   const [chinaMapFaction, setChinaMapFaction] = useState(initialMap?.faction ?? "");
   const [chinaMapColorMode, setChinaMapColorMode] = useState<MapColorMode>(initialMap?.colorMode ?? "faction");
   const [mapPlaying, setMapPlaying] = useState(false);
+  // The year in which the reader last pressed play.
+  const playedFrom = useRef<number | null>(null);
   const [comparisonMode, setComparisonMode] = useState<MapComparisonMode>("off");
   const [chinaMapProvince, setChinaMapProvince] = useState(initialMap?.province ?? "");
   const [readingOrigin, setReadingOrigin] = useState<Pick<ChinaMapLocation, "block" | "year" | "trail"> | null>(initialMap);
@@ -6168,6 +6173,7 @@ function App() {
   const [landed, setLanded] = useState<BattleMode | null>(window.history.state?.landed ?? null);
   const inJourney = journey !== null && page === "china" && year === journeyYear(journey) && chinaMapMode === "political";
   const landing = landed && page === "china" && !inJourney && year === entranceOf(landed).end ? entranceOf(landed) : undefined;
+  const changedHands = useMemo(() => landing && new Map(landing.changes.flatMap(({ blocks, holder }) => blocks.map(id => [id, holder] as const))), [landing]);
   const yearBattle = page === "china" && !inJourney ? battleInYear(year) : undefined;
   useEffect(() => {
     if (landed && year !== entranceOf(landed).end) setLanded(null);
@@ -6469,7 +6475,7 @@ function App() {
     const timer = window.setTimeout(() => {
       setReadingOrigin(null);
       setYear(year + 1);
-    }, 1500);
+    }, playbackDelay(year, playedFrom.current));
     return () => window.clearTimeout(timer);
   }, [mapPlaying, canPlayMap, year, playbackEnd, chinaControlDbStatus]);
   useEffect(() => {
@@ -6488,6 +6494,7 @@ function App() {
       setReadingOrigin(null);
       setYear(playbackStart);
     }
+    playedFrom.current = year;
     setComparisonMode("handovers");
     setMapPlaying(true);
   }
@@ -14595,7 +14602,7 @@ function App() {
                   label: yearBattle.name[locale] + (locale === "zh" ? " · " : ": ") + (resumeLabel(yearBattle.mode, locale === "zh") ?? (locale === "zh" ? "进入推演" : "enter")),
                   onEnter: () => startJourney(yearBattle.mode),
                 }}
-                changedHands={landing?.changes.flatMap(change => change.blocks)}
+                changedHands={changedHands}
                 atlas={atlas}
                 affiliations={chinaAffiliations}
                 readingIds={readingIds}
