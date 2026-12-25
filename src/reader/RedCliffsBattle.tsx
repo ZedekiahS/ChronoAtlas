@@ -20,6 +20,8 @@ import { dangyangMemory, jianglingRemembers, lastBeat as lastRetreatBeat } from 
 import { lastBeat as lastSiegeBeat, planMemory } from "./siege";
 import { letterSeats } from "./redCliffsStory";
 import { openSound, type Sound } from "./chaisangSound";
+import { SceneOverMap } from "./PaintedScene";
+import { riverScenes, siegeScenes } from "./battleScenes";
 import "./red-cliffs.css";
 
 type Props = JourneyProps & {
@@ -267,6 +269,11 @@ export default function RedCliffsBattle(props: Props) {
 
   // From one council to the next, the reader takes the seat that decides. Other viewpoints stay put.
   const nextSeat = council && !last ? stages[index + 1].choice?.side ?? side : side;
+  // The opening shot travels over the map first, then the picture of the place comes up.
+  const arrived = shot > 0 || pan >= 2;
+  const scene = reviewing ? null
+    : filming ? !arrived ? null : bank ? riverScenes[bank](shot) : camp === "inside" ? siegeScenes.inside(shot) : null
+    : !revealed ? null : index === 4 ? riverScenes.fire : last ? siegeScenes.ride : null;
   const next = () => last ? setReviewing(true) : go(index + 1, false, nextSeat);
 
   const partySwitch = <div role="group" aria-label="切换同一幕的视角" className="battle-parties">
@@ -328,6 +335,7 @@ export default function RedCliffsBattle(props: Props) {
       onResume={onResume} onReturn={onReturn} onExit={onExit} />
     {layer && !inspecting && createPortal(<RedCliffsMap key={filming ? council + panRun : index} cursor={cursor} layer={layer} project={project} revealed={revealed}
       film={filming ? { council, shot, skipped: pan === 4, zhou } : undefined} />, layer)}
+    {layer && !inspecting && scene && <SceneOverMap layer={layer} scene={scene} locate={focus} />}
     {panel && !inspecting && createPortal(last && reviewing ?
       <BattleRecap answers={answers} side={side} onSide={switchSide} onBack={() => setReviewing(false)}
         onRestart={restart} onVisit={(i, actor) => go(i, false, actor)} onTravel={onTravel} onReturn={onReturn} />

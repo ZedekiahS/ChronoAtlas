@@ -12,6 +12,8 @@ import { JingzhouFilm, JingzhouReview } from "./JingzhouCouncil";
 import { Party } from "./CampaignReview";
 import { openSound, type Sound } from "./chaisangSound";
 import type { Answers } from "./weighing";
+import { SceneOverMap } from "./PaintedScene";
+import { floodScenes } from "./battleScenes";
 import "./red-cliffs.css";
 import "./fire.css";
 import "./jingzhou.css";
@@ -234,12 +236,17 @@ export default function JingzhouBattle(props: Props) {
       </>} />;
   }
 
+  // The opening shot travels over the map first, then the picture of the place comes up.
+  const scene = index !== 1 || reviewing ? null : revealed ? floodScenes.oath
+    : filming && (shot > 0 || pan >= 2) ? floodScenes.inside(shot) : null;
+
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={acts.map(item => item.title)} playing={playing} waiting={waiting}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
       onPlay={play} onResume={onResume} onReturn={onReturn} onExit={onExit} />
     {layer && !inspecting && createPortal(<JingzhouMap key={filming ? seat + panRun : index} cursor={cursor} layer={layer} project={project}
       revealed={revealed} film={filming ? { seat, shot, skipped: pan === 4 } : undefined} />, layer)}
+    {layer && !inspecting && scene && <SceneOverMap layer={layer} scene={scene} locate={focus} />}
     {panel && !inspecting && createPortal(settled && reviewing ?
       <JingzhouRecap answers={answers} side={side} onSide={switchSide} onBack={() => setReviewing(false)}
         onRestart={restart} onVisit={(i, actor) => go(i, false, actor)} onTravel={onTravel} onReturn={onReturn} />

@@ -5,6 +5,8 @@ import { REVEALED, camps, cityRecall, entriesFor, insideVoices, lastBeat, outsid
 import { foreseen, probed, type Answers, type Weighing } from "./weighing";
 import { Beat, CouncilFilm, Dossier, OpeningCaption, ReplayPan, Source as Cited, Voices, type FilmProps } from "./CouncilFilm";
 import { LeftAside, Points, Quotes, WeighQuestions, WeighedOrder } from "./CouncilWeigh";
+import { PaintedFigure } from "./PaintedScene";
+import { siegeScenes } from "./battleScenes";
 import "./fire.css";
 import "./siege.css";
 
@@ -19,31 +21,6 @@ function Source({ id }: { id: SiegeSource }) {
 function File({ camp, stage, answers }: { camp: Camp; stage: number; answers: Answers }) {
   return <Dossier<Person, SiegeSource> key={camp} stage={stage} entries={tab => entriesFor(camp, tab, stage, answers)}
     people={people[camp] as Record<Person, NonNullable<typeof people.outside.瑜>>} ties={ties[camp]} self={camps[camp].self} sources={sources} />;
-}
-
-const crowd = Array.from({ length: 22 }, (_, i) => {
-  const turn = i / 22 * Math.PI * 2;
-  return [250 + Math.cos(turn) * 62, 90 + Math.sin(turn) * 46];
-});
-
-/** The wall, the ditch and the ring of soldiers, drawn without scale. */
-function Field({ ride = false }: { ride?: boolean }) {
-  return <figure className="fire-river siege-field">
-    <svg viewBox="0 0 360 176" role="img" aria-label={ride
-      ? "曹仁带几十名骑兵从江陵城冲过壕沟，冲进围住牛金的人群。" : "江陵城外有一道壕沟。沟外，牛金的人被周瑜的前锋围在中间。"}>
-      <rect width="360" height="176" className="siege-ground" />
-      <path className="siege-wall" d="M0 18h64v12h10v14h-10v12h10v14h-10v12h10v14h-10v12h10v14h-10v12h10v14h-10v14H0z" />
-      <path className="siege-ditch" d="M128 0q-14 44 0 88t0 88" />
-      <g className="siege-ring">{crowd.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="5" />)}</g>
-      <g className="siege-few">{[[240, 82], [254, 80], [246, 94], [260, 95], [250, 106], [236, 98]].map(([x, y]) => <circle key={x + "-" + y} cx={x} cy={y} r="4.5" />)}</g>
-      {ride && <g className="siege-ride">
-        <path d="M80 92H222" /><path d="M212 84l12 8l-12 8" />
-        {[92, 106, 120].map(x => <circle key={x} cx={x} cy={x === 106 ? 84 : 100} r="4.5" />)}
-      </g>}
-      <text x="8" y="14">江陵</text><text x="138" y="168">壕沟</text><text x="222" y="30">周瑜前锋</text>
-    </svg>
-    <figcaption>城下示意，不按比例。人数不按点数计算</figcaption>
-  </figure>;
 }
 
 function Across({ arrived, onSkipPan, onReplayPan, memory }: CampFilm) {
@@ -106,7 +83,6 @@ function Wall({ arrived, onSkipPan, onReplayPan }: CampFilm) {
   ]} />;
   return <>
     <p>这一幕，你是曹仁。你登上城头看了看，招募了三百人，让部将牛金带出城去挑战。</p>
-    <Field />
     <p>对方人多，牛金人少，很快就被围住了。</p>
     <Quotes title="登城和出战 · 原文" ids={["wall"]} sources={sources}>
       <p>《曹仁传》没有写这一仗在哪个月，也没有写它和夷陵之战谁先谁后。</p>
@@ -210,7 +186,7 @@ export function SiegeReview({ answers, camp, onReplay, onEngage }: {
       </li>)}
     </ul>
     <h3>江陵城下</h3>
-    <Field ride />
+    <PaintedFigure scene={siegeScenes.ride} />
     <p>陈矫他们以为，曹仁会停在壕沟边上，远远声援。他却直接冲过壕沟，杀进包围。回来以后，众人感叹说，将军真是天上的人。</p>
     <Source id="marvel" />
     <h3>夷陵解围</h3>

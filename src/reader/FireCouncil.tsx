@@ -3,6 +3,8 @@ import { fireSources, type FireSource } from "./fireSources";
 import { REVEALED, bankContrast, banks, cases, entriesFor, judged, judgments, lastBeat, northVoices, people, probed, probes, southVoices, ties, unasked, type Bank, type Person, type Probe } from "./fire";
 import { letterSeats } from "./redCliffsStory";
 import { Beat, CouncilFilm, Dossier, OpeningCaption, ReplayPan, Source as Cited, Voices as Cards, type FilmProps } from "./CouncilFilm";
+import { PaintedFigure } from "./PaintedScene";
+import { riverScenes } from "./battleScenes";
 import "./fire.css";
 
 type Answers = Record<string, string>;
@@ -15,36 +17,6 @@ function Source({ id }: { id: FireSource }) {
 function File({ bank, stage, answers }: { bank: Bank; stage: number; answers: Answers }) {
   return <Dossier<Person, FireSource> key={bank} stage={stage} entries={tab => entriesFor(bank, tab, stage, probed(bank, answers))}
     people={people[bank] as Record<Person, typeof people.south.瑜>} ties={ties[bank]} self={banks[bank].self} sources={fireSources} />;
-}
-
-const ships = Array.from({ length: 11 }, (_, i) => 62 + i * 24);
-
-/** The two banks, drawn without scale. The map is too coarse to show them. */
-function River({ scene }: { scene: "facing" | "letter" | "fire" }) {
-  const label = {
-    facing: "两军隔江相对。曹军的船沿北岸排开，周瑜的船在南岸。",
-    letter: "一封信从南岸送往北岸。",
-    fire: "十艘船从南岸驶向北岸，在离曹军二里多处一齐点火。东南风吹向北岸。",
-  }[scene];
-  return <figure className="fire-river" data-scene={scene}>
-    <svg viewBox="0 0 360 176" role="img" aria-label={label}>
-      <rect width="360" height="176" className="fire-water" />
-      <path className="fire-bank" d="M0 0H360V34Q300 42 236 36T112 38T0 32Z" />
-      <path className="fire-bank" d="M0 176H360V146Q290 138 214 145T84 142T0 148Z" />
-      {[112, 152, 224, 264].map(x => <path key={x} className="fire-camp" d={`M${x} 26l9 -14l9 14z`} />)}
-      <text x="10" y="21">北岸 · 曹军</text>
-      <text x="10" y="167">南岸 · 周瑜</text>
-      <g className="fire-north">{ships.map(x => <path key={x} d={`M${x} 46h22l-4 7h-14z`} />)}</g>
-      <g className="fire-south">{[150, 178, 206, 234].map(x => <path key={x} d={`M${x} 128h20l-4 7h-12z`} />)}</g>
-      {scene === "letter" && <g className="fire-letter"><path d="M196 124V62" /><path d="M188 88h16v11h-16z" /><path d="M188 88l8 6l8 -6" /></g>}
-      {scene === "fire" && <>
-        <g className="fire-boats">{Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${112 + i * 17} ${i % 2 ? 84 : 78}l5 -10l5 10z`} />)}</g>
-        <g className="fire-flames">{ships.map((x, i) => <path key={x} d={`M${x + 4} 46q-3 -9 5 -${15 + i % 3 * 4}q0 7 6 9q4 5 -1 ${10 + i % 3 * 4 - 4}z`} />)}</g>
-        <g className="fire-wind"><path d="M338 134L306 102" /><path d="M306 113v-11h11" /><text x="290" y="160">东南风</text></g>
-      </>}
-    </svg>
-    <figcaption>江面示意，不按比例{scene === "fire" && "。十艘船、东南风和二里，依据《江表传》"}</figcaption>
-  </figure>;
 }
 
 function Points({ items }: { items: string[] }) {
@@ -85,7 +57,6 @@ function Facing({ arrived, onSkipPan, onReplayPan, memory }: BankFilm) {
   return <>
     {memory && <p className="chaisang-memory">{memory}</p>}
     <p>这一幕，你是周瑜。头一仗，曹军没有占到便宜。他们退到江北，你停在南岸。</p>
-    <River scene="facing" />
     <figure className="chaisang-letter">
       <blockquote>{fireSources.request.excerpt}</blockquote>
       <figcaption>周瑜对孙权说 · <a href={fireSources.request.url} target="_blank" rel="noreferrer">{fireSources.request.work}</a></figcaption>
@@ -219,7 +190,6 @@ function Letter({ arrived, onSkipPan, onReplayPan, memory, answers }: BankFilm) 
   return <>
     {memory && <p className="chaisang-memory">{memory}</p>}
     {crossed && <p className="chaisang-note">你已看过南岸的献计，知道这封信的来历。曹操不知道。请只凭他手里的东西来判断。南岸的选择不会改写这封信。</p>}
-    <River scene="letter" />
     <figure className="chaisang-letter fire-longletter">
       <blockquote>{fireSources.letter.excerpt}</blockquote>
       <figcaption>黄盖致曹操书 · <a href={fireSources.letter.url} target="_blank" rel="noreferrer">{fireSources.letter.work}</a>{fireSources.letter.layer}</figcaption>
@@ -268,7 +238,7 @@ export function FireReview({ answers, bank, onReplay, onEngage }: {
     <p>他担心有诈，也许诺了重赏。心里究竟信了几分，《江表传》没有交代，也没有写他下令戒备。</p>
     <Source id="reply" />
     <h3>交战那天</h3>
-    <River scene="fire" />
+    <PaintedFigure scene={riverScenes.fire} />
     <ol className="chaisang-perils">
       <li>黄盖取十艘轻快的船，装上干荻枯柴，浇了鱼油，用红幔盖住，插上旗帜。</li>
       <li>那天东南风正急。十艘船走在最前面，到江心升起了帆。</li>
