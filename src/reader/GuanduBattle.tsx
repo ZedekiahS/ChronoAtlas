@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, EyeOff, LocateFixed, Pause, Play, Repeat2, RotateCcw, ScrollText } from "lucide-react";
 import { guanduSides, type GuanduCursor, type GuanduSide } from "./liuBeiItinerary";
 import { useJourneyClock, type JourneyProps } from "./journeyShared";
-import BattleBar, { useBattleFrame } from "./BattleBar";
+import BattleBar, { BackToYears, useBattleFrame } from "./BattleBar";
 import { opening, useAnswers, useKept, useStagings, type Staging } from "./battleProgress";
 import GuanduMap from "./GuanduMap";
 import { guanduColors, guanduFrame } from "./guanduMapData";
@@ -54,9 +54,9 @@ function Outcome({ index, answers }: { index: number; answers: GuanduAnswers }) 
 
 const lastShot = guanduWatch.length * 3 - 1;
 
-function WatchPanel({ frame, playing, fast, onSeek, onToggle, onSpeed, onPause, onReturn }: {
+function WatchPanel({ frame, playing, fast, onSeek, onToggle, onSpeed, onPause, onReturn, onFinish }: {
   frame: number; playing: boolean; fast: boolean; onSeek: (frame: number) => void;
-  onToggle: () => void; onSpeed: () => void; onPause: () => void; onReturn: () => void;
+  onToggle: () => void; onSpeed: () => void; onPause: () => void; onReturn: () => void; onFinish: () => void;
 }) {
   const index = Math.floor(frame / 3);
   const step = frame % 3;
@@ -86,6 +86,7 @@ function WatchPanel({ frame, playing, fast, onSeek, onToggle, onSpeed, onPause, 
       <h3>战至乌巢</h3>
       <p>袁军把重兵投向曹营，曹军把兵力留在乌巢。曹营守住了，袁军却先失去粮草。官渡胜负已分，河北之争还要继续。</p>
       <button type="button" className="journey-seat" onClick={onReturn}><Repeat2 />返回推演<ArrowRight /></button>
+      <BackToYears mode="guandu" onFinish={onFinish} />
     </section>}
     <details key={frame} onToggle={e => { if (e.currentTarget.open) onPause(); }}>
       <summary><BookOpen />本镜史料 · {guanduSources[shot.source].work}<ChevronDown /></summary>
@@ -99,8 +100,8 @@ function WatchPanel({ frame, playing, fast, onSeek, onToggle, onSpeed, onPause, 
 
 const unplayed = Object.fromEntries(filmIds.map(id => [id, opening])) as Record<Film, Staging>;
 
-function Recap({ answers, notes, onVisit, onRestart, onBack, onReading, onReturn }:
-  Pick<Props, "onReading" | "onReturn"> & {
+function Recap({ answers, notes, onVisit, onRestart, onBack, onReading, onReturn, onFinish }:
+  Pick<Props, "onReading" | "onReturn" | "onFinish"> & {
     answers: GuanduAnswers; notes: Notes; onVisit: Visit; onRestart: () => void; onBack: () => void;
   }) {
   return <article className="journey-story battle-story battle-recap guandu-story">
@@ -140,13 +141,14 @@ function Recap({ answers, notes, onVisit, onRestart, onBack, onReading, onReturn
       </details>
       <button type="button" className="battle-next" onClick={onReading}><BookOpen />接着读 · 从官渡到邺城<ArrowRight /></button>
     </section>
+    <BackToYears mode="guandu" onFinish={onFinish} />
     {onReturn && <button type="button" onClick={onReturn}><ArrowLeft />返回原行迹</button>}
     <button type="button" onClick={onRestart}><RotateCcw />重新抉择</button>
   </article>;
 }
 
 export default function GuanduBattle(props: Props) {
-  const { cursor, layer, inspecting, project, panel, onTravel, onExit, onResume, onReturn, onReading, onReveal } = props;
+  const { cursor, layer, inspecting, project, panel, onTravel, onExit, onResume, onReturn, onReading, onReveal, onFinish } = props;
   const { index, side } = cursor;
   const last = index === guanduActs.length - 1;
   const [concern, setConcern] = useKept<Concern | null>("guandu", "concern", null, kept => kept && kept in uncertainties ? kept : null);
@@ -292,6 +294,8 @@ export default function GuanduBattle(props: Props) {
     else pause();
   }, watching && fast ? 4000 : 8000);
   const readable = watching || revealed && !filming;
+  // Watching to the last shot tells the whole battle too.
+  const finished = watching ? frame === lastShot : last && readable;
   useLayoutEffect(() => {
     onReveal(readable ? index : null);
     return () => onReveal(null);
@@ -364,7 +368,8 @@ export default function GuanduBattle(props: Props) {
         <Play />观战模式
       </button>}
       onRestart={!watching && (Object.keys(answers).length || Object.keys(saved).length) ? restart : undefined}
-      onPlay={pause} onResume={onResume} onExit={onExit} onReturn={onReturn} />
+      onPlay={pause} onResume={onResume} onExit={onExit} onReturn={onReturn}
+      onFinish={finished ? onFinish : undefined} />
     <dialog className="battle-notice" ref={watchNotice} aria-labelledby="guandu-watch-warning" aria-describedby="guandu-watch-text">
       <h3 id="guandu-watch-warning">观战会揭晓史实</h3>
       <p id="guandu-watch-text">还有军令未下。观战将从第一幕播放，也会揭晓尚未完成的战况。返回推演时保留你的选择。</p>
@@ -386,10 +391,11 @@ export default function GuanduBattle(props: Props) {
       film={film && filming ? film : undefined} locate={focus} />, layer)}
     {panel && !inspecting && createPortal(watching ?
       <WatchPanel frame={frame} playing={playing} fast={fast} onSeek={seek} onSpeed={() => setFast(!fast)}
-        onToggle={() => frame === lastShot ? seek(0, true) : setPlaying(!playing)} onPause={pause} onReturn={() => seek(null)} /> :
+        onToggle={() => frame === lastShot ? seek(0, true) : setPlaying(!playing)} onPause={pause} onReturn={() => seek(null)}
+        onFinish={onFinish} /> :
       reviewing ?
       <Recap answers={answers} notes={saved} onVisit={go} onReading={onReading} onReturn={onReturn}
-        onBack={() => setReview(false)} onRestart={restart} /> :
+        onBack={() => setReview(false)} onRestart={restart} onFinish={onFinish} /> :
       offerFifth ? <article className="journey-story battle-story guandu-story" aria-live="polite">
         <header>
           <div className="journey-dateline"><span>建安五年 · 十月</span><span>第 6 幕 / 共 6 幕</span></div>

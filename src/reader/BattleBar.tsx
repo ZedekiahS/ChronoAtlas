@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, type RefObject } from "react";
-import { ArrowLeft, Pause, Play, RotateCcw, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw, X } from "lucide-react";
 import { journeyTitle, journeyYear, type JourneyCursor, type MapJourney } from "./liuBeiItinerary";
 import { fly, type JourneyProps } from "./journeyShared";
+import { entranceOf } from "./battleSignposts";
 
 export function useBattleFrame({ layer, inspecting, onView, project }: JourneyProps,
   [lon, lat, width]: [number, number, number], index: number, focus: number, duration?: number) {
@@ -30,10 +31,17 @@ type Props = {
   onResume: () => void;
   onExit: () => void;
   onReturn?: () => void;
+  /** Given once the last act is told. Leaving then goes on to the year in which the battle ended. */
+  onFinish?: () => void;
 };
 
+/** Closes the review of a whole battle. */
+export function BackToYears({ mode, onFinish }: { mode: Props["cursor"]["mode"]; onFinish: () => void }) {
+  return <button type="button" className="battle-next" onClick={onFinish}>回到年份地图 · {entranceOf(mode).end} 年<ArrowRight /></button>;
+}
+
 export default function BattleBar({ bar, cursor, titles, playing, waiting, ready, inspecting,
-  onPlay, onGo, onRestart, onResume, onExit, onReturn, modeAction, year }: Props) {
+  onPlay, onGo, onRestart, onResume, onExit, onReturn, onFinish, modeAction, year }: Props) {
   const notice = useRef<HTMLDialogElement>(null);
   const name = journeyTitle(cursor);
   const last = cursor.index === titles.length - 1;
@@ -48,8 +56,8 @@ export default function BattleBar({ bar, cursor, titles, playing, waiting, ready
           </button>}
         {onRestart && !inspecting && <button type="button" className="battle-restart" title="从头开始" aria-label="从头开始"
           aria-haspopup="dialog" onClick={() => notice.current?.showModal()}><RotateCcw /><span>从头开始</span></button>}
-        <button type="button" onClick={() => { if (inspecting) onResume(); (onReturn ?? onExit)(); }}>
-          {onReturn ? <><ArrowLeft />返回行迹</> : <><X />退出推演</>}
+        <button type="button" onClick={() => { if (inspecting) onResume(); (onReturn ?? onFinish ?? onExit)(); }}>
+          {onReturn ? <><ArrowLeft />返回行迹</> : onFinish ? <><ArrowLeft />回到年份地图</> : <><X />退出推演</>}
         </button>
       </div>
     </div>

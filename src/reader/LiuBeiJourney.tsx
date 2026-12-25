@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, LocateFixed, Pause, Play, Repeat2, Swords, X } from "lucide-react";
 import { advance, answerAt, begin, camera, companions, court, follow, isLiu, itinerary, mapPosition, resumeJourney, routeThrough, scene, switchRoute, visit,
   type Progress } from "./liuBei208";
-import { guanduFromWalk, journeys, journeyYear, mainRoutes, yilingFromWalk, type BattleCursor, type GuanduCursor, type YilingCursor } from "./liuBeiItinerary";
+import { guanduFromWalk, jingzhouFromWalk, journeys, journeyYear, mainRoutes, yilingFromWalk, type BattleCursor, type GuanduCursor, type JingzhouCursor, type YilingCursor } from "./liuBeiItinerary";
 import { mapPlaces } from "./mapLayers";
 import { Evidence, fly, useJourneyClock, type JourneyProps as Props } from "./journeyShared";
 import { battleEntry } from "./redCliffs";
@@ -121,7 +121,7 @@ function Walk(props: Props & {
   state: Progress;
   setState: React.Dispatch<React.SetStateAction<Progress>>;
   returnIndex: React.RefObject<number | undefined>;
-  onBattle: (state: Progress, battle: BattleCursor | GuanduCursor | YilingCursor) => void;
+  onBattle: (state: Progress, battle: BattleCursor | GuanduCursor | YilingCursor | JingzhouCursor) => void;
 }) {
   const { state, setState, returnIndex, onTravel, layer, panel, inspecting, project, onView, onResume, onExit } = props;
   const { index, mode, atCourt, playing, focus, returnTo } = state;
@@ -132,7 +132,7 @@ function Walk(props: Props & {
   const core = mode !== "208";
   const owner = journeys[mode].name;
   const links = companions(state);
-  const battle = guanduFromWalk(state) ?? yilingFromWalk(state) ?? battleEntry(state);
+  const battle = guanduFromWalk(state) ?? yilingFromWalk(state) ?? jingzhouFromWalk(state) ?? battleEntry(state);
   const chaisang = perspective?.id === court.id;
   const rail = useRef<HTMLElement>(null);
   function move(next: Progress) {
@@ -244,6 +244,7 @@ function Walk(props: Props & {
         <Swords />{battle.mode === "guandu"
           ? <span>官渡 · 曹袁推演<small>从徐州到乌巢，换到曹操或袁绍一方</small></span>
           : battle.mode === "yiling" ? <span>夷陵 · 吴蜀推演<small>从成都议伐到白帝收兵，坐到刘备、孙权或陆逊的位子上</small></span>
+          : battle.mode === "jingzhou" ? <span>襄樊 · 三方推演<small>从前将军印到江陵城门，坐到关羽、曹仁或孙权的位子上</small></span>
           : <span>赤壁 · 三方推演<small>同一幕，换到刘备、曹操或孙权一方</small></span>}<ArrowRight />
       </button>}
 

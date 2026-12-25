@@ -43,7 +43,7 @@ function Pending({ index, of, answers, onSeat, onSkip }: {
 }
 
 export default function ShuBattle(props: Props) {
-  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onReveal } = props;
+  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onReveal, onFinish } = props;
   const { index } = cursor;
   const act = acts[index];
   const last = index === acts.length - 1;
@@ -176,12 +176,14 @@ export default function ShuBattle(props: Props) {
     <BattleBar bar={bar} cursor={cursor} titles={titles} playing={playing} waiting={waiting} year={act.time.slice(0, 3)}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
       onPlay={() => last ? go(0, undefined, true) : setPlaying(!playing)}
-      onRestart={Object.keys(saved).length ? restart : undefined} onResume={onResume} onExit={onExit} />
+      onRestart={Object.keys(saved).length ? restart : undefined} onResume={onResume} onExit={onExit}
+      onFinish={last && revealed ? onFinish : undefined} />
     {layer && !inspecting && createPortal(<ShuMap key={filming ? side + panRun : index} cursor={{ ...cursor, side }} party={seat.party} layer={layer} project={project}
       revealed={revealed} opening={!filming || shot === 0} unfold={filming && shot === 0 && pan !== 4} />, layer)}
     {layer && !inspecting && scene && <SceneOverMap layer={layer} scene={scene} locate={focus} />}
     {panel && !inspecting && createPortal(last && reviewing && !waiting ?
-      <ShuRecap answers={saved} onBack={() => setReviewing(false)} onRestart={restart} onVisit={(i, key) => go(i, key)} />
+      <ShuRecap answers={saved} onBack={() => setReviewing(false)} onRestart={restart} onVisit={(i, key) => go(i, key)}
+        onFinish={onFinish} />
     : filming ? <ShuFilm key={side} of={side} shot={shot} beat={beat} arrived={pan >= 2} answers={answers} sound={sound !== null}
       replay={replay} redrafted={redrafted}
       onSkipPan={() => stage({ pan: 4 })} onReplayPan={startFilm}

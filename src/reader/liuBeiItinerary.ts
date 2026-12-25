@@ -38,6 +38,10 @@ export const shuSeatKeys = [
 ] as const satisfies readonly (readonly string[])[];
 export type ShuSeat = typeof shuSeatKeys[number][number];
 export type ShuCursor = { mode: "shu-fall"; index: number; side: ShuSeat };
+export const battleActs = {
+  guandu: 6, "red-cliffs": battleYears.length, jingzhou: 6, yiling: yilingYears.length,
+  gaoping: gaopingYears.length, "shu-fall": shuYears.length,
+};
 export type MapJourney = JourneyCursor | BattleCursor | GuanduCursor | JingzhouCursor | YilingCursor | GaopingCursor | ShuCursor;
 export type JourneyEntry = MainRoute | "red-cliffs" | "guandu" | "jingzhou" | "yiling" | "gaoping" | "shu-fall";
 
@@ -85,6 +89,15 @@ export function yilingFromWalk(cursor: JourneyCursor): YilingCursor | null {
   return { mode: "yiling", index, side };
 }
 
+// 襄樊 begins in the autumn of 219. Liu Bei's walk reaches it at Mianyang, where he became king, and not at
+// Dingjun in the spring. Sun Quan takes his seat in the fourth act, where he decides about the alliance.
+export function jingzhouFromWalk({ mode, index }: JourneyCursor): JingzhouCursor | null {
+  if (mode === "core" && index === 16) return { mode: "jingzhou", index: 0, side: "liu" };
+  if (mode === "cao-cao" && index === 18) return { mode: "jingzhou", index: 1, side: "cao" };
+  if (mode === "sun-quan" && index === 10) return { mode: "jingzhou", index: 3, side: "sun" };
+  return null;
+}
+
 export function journeyYear({ mode, index }: MapJourney) {
   if (mode === "yiling") return yilingYears[index];
   if (mode === "guandu") return 200;
@@ -110,11 +123,11 @@ export function readJourney(params: URLSearchParams, location: Pick<ChinaMapLoca
   if (!Number.isInteger(index) || index < 0) return null;
   if (journey === "guandu") {
     const side = guanduSides.find(key => key === (params.get("side") ?? "cao"));
-    return side && index < 6 && location.year === 200 ? { mode: journey, index, side } : null;
+    return side && index < battleActs.guandu && location.year === 200 ? { mode: journey, index, side } : null;
   }
   if (journey === "jingzhou") {
     const side = sides.find(key => key === (params.get("side") ?? "liu"));
-    return side && index < 6 && location.year === 219 ? { mode: journey, index, side } : null;
+    return side && index < battleActs.jingzhou && location.year === 219 ? { mode: journey, index, side } : null;
   }
   if (journey === "gaoping") {
     const side = gaopingSides.find(key => key === (params.get("side") ?? "shuang"));

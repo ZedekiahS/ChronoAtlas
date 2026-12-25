@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ChevronDown, RotateCcw } from "lucide-react";
 import { gaopingSides, type GaopingSide } from "./liuBeiItinerary";
+import { BackToYears } from "./BattleBar";
 import type { Citation } from "./council";
 import type { Answers } from "./weighing";
 import { REVEALED, accounts, actFilms, acts, aftermath, contrast, filmIds, films, forecastRecall, ledger, parties, picked, promiseRecall, recalledIn, reveals, threads, viewOf, type FilmId } from "./gaoping";
@@ -70,9 +71,9 @@ function Cited({ of }: { of: Citation[] }) {
 }
 
 /** The review of the whole. It opens only after the last act is revealed. */
-export function GaopingRecap({ answers, onVisit, onBack, onRestart, onReturn }: {
+export function GaopingRecap({ answers, onVisit, onBack, onRestart, onReturn, onFinish }: {
   answers: Answers; onVisit: (index: number, side: GaopingSide) => void;
-  onBack: () => void; onRestart: () => void; onReturn?: () => void;
+  onBack: () => void; onRestart: () => void; onReturn?: () => void; onFinish: () => void;
 }) {
   const promise = promiseRecall(answers);
   return <article className="journey-story battle-story battle-recap">
@@ -148,7 +149,8 @@ export function GaopingRecap({ answers, onVisit, onBack, onRestart, onReturn }: 
         <ol>{accounts.map(({ text, source }) => <li key={text}><p>{text}</p><Source of={source} /></li>)}</ol>
       </details>
     </section>
-    <button className="battle-next" type="button" onClick={onRestart}><RotateCcw />重新抉择</button>
+    <BackToYears mode="gaoping" onFinish={onFinish} />
+    <button type="button" onClick={onRestart}><RotateCcw />重新抉择</button>
     {onReturn && <button type="button" onClick={onReturn}><ArrowLeft />返回原行迹</button>}
   </article>;
 }

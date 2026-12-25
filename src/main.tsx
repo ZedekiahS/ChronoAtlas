@@ -1,4 +1,4 @@
-import { lazy, StrictMode, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, lazy, StrictMode, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { geoGraticule10, geoNaturalEarth1, geoPath } from "d3-geo";
@@ -32,6 +32,7 @@ import {
   UserRound,
   UsersRound,
   X,
+  Swords,
 } from "lucide-react";
 import { CaoFamilyAtlas } from "./CaoFamilyAtlas";
 import ContentGovernanceWorkbench from "./ContentGovernanceWorkbench";
@@ -62,8 +63,11 @@ import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yello
 import type { DisplayedControl, MapControlStatus } from "./reader/publishedMapControl";
 import type { MapYearChange } from "./reader/mapControlAnnual";
 import type { MapColorMode } from "./reader/provinces";
-import { battleYears, gaopingYears, journeyEntry, journeyQuery, journeys, journeyTitle, journeyYear, mainRoutes, needsJourneyEntry, readJourney, yilingYears, type JourneyEntry, type MapJourney } from "./reader/liuBeiItinerary";
-import { keepPlace, leftAt, resumeLabel } from "./reader/battleProgress";
+import { battleActs, battleYears, gaopingYears, journeyEntry, journeyQuery, journeys, journeyTitle, journeyYear, mainRoutes, needsJourneyEntry, readJourney, yilingYears, type JourneyEntry, type MapJourney } from "./reader/liuBeiItinerary";
+import { keep, keepPlace, leftAt, resumeLabel, type BattleMode } from "./reader/battleProgress";
+import { battleInYear, battleOfEvent, battleView, entranceOf } from "./reader/battleSignposts";
+import { yearFirst } from "./reader/yearEvents";
+import { BattleCard, BattleFlags, BattleLanding, BattleLine, BattleMark, type MapBattle } from "./reader/BattleEntrances";
 import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timelineRange, timelineTickOffset } from "./reader/timelinePeriods";
 import "./styles.css";
 import "./archive-context-pages.css";
@@ -91,6 +95,7 @@ const RomeProvinceMap = lazy(() => import("./reader/RomeProvinceMap").catch(erro
     <DataLoadState status="error" label={locale === "zh" ? "罗马地图" : "Rome map"} locale={locale} /> };
 }));
 type ChinaMapRuntime = typeof import("./reader/chinaMapRuntime");
+type JourneyOrigin = { location: ChinaMapLocation; comparison: MapComparisonMode; period: DetailPeriodContext };
 type ChinaDataset = { data: FrontendChinaControlDb; atlas: ChinaMapRuntime };
 type ChinaAffiliations = Map<string, ReturnType<ChinaMapRuntime["provinceForFeature"]>>;
 
@@ -2980,6 +2985,22 @@ function getChinaFocusLifeEvents(year: number) {
     .slice(0, 3);
 }
 
+function LifeEventNotes({ items }: { items: FocusLifeEvent[] }) {
+  return <div className="comparison-event-list event-stack-focus">
+    {items.map(({ inferred, lifeEvent, person }) => (
+      <article className="comparison-event-item focus-note" key={lifeEvent.id}>
+        <strong>
+          {person.name}：{lifeEvent.title}
+        </strong>
+        <small>
+          {inferred ? "延续上一阶段：" : ""}
+          {lifeEvent.summary}
+        </small>
+      </article>
+    ))}
+  </div>;
+}
+
 function getChinaLifeEventTerms(item: FocusLifeEvent) {
   return [
     item.person.id,
@@ -5071,6 +5092,8 @@ function ChinaCommanderyPuzzleMap({
   atlas,
   journeyLayer,
   sealed = false,
+  battle,
+  changedHands = [],
   affiliations,
   yearChanges,
   readingIds,
@@ -5098,6 +5121,10 @@ function ChinaCommanderyPuzzleMap({
   journeyLayer?: (element: SVGGElement | null) => void;
   /** The annual map knows how the year ends. While a decision is open it answers no question about a block. */
   sealed?: boolean;
+  /** The battle a reader may enter in this year. */
+  battle?: MapBattle;
+  /** Blocks that changed hands in the battle just finished. */
+  changedHands?: readonly string[];
   affiliations: ChinaAffiliations;
   yearChanges: Map<string, MapYearChange>;
   readingIds: ReadonlySet<string>;
@@ -5576,6 +5603,7 @@ function ChinaCommanderyPuzzleMap({
         {colorMode === "faction" && !sealed && flash?.ids.map(id => pathCache.has(id) &&
           <path key={`${flash.year}-${id}`} className="cmd-year-flash" d={pathCache.get(id)} aria-hidden="true" />)}
         {handoverSites.map(({ block }) => <path key={block.id} className="cmd-handover-outline" d={pathCache.get(block.id)} aria-hidden="true" />)}
+        {changedHands.map(id => pathCache.has(id) && <path key={id} className="cmd-handover-outline" d={pathCache.get(id)} aria-hidden="true" />)}
         {activeBlockId && <path className="cmd-selected-outline" d={pathCache.get(activeBlockId)} aria-hidden="true" />}
         <g aria-hidden="true" pointerEvents="none">
           {labelEntries.map(({ id, name, x, y, anchorX, anchorY }) => {
@@ -5633,6 +5661,9 @@ function ChinaCommanderyPuzzleMap({
           );
         })}
         {showNortheastNames && <NortheastMapNames year={year} fontSize={labelSize} />}
+        {battle && !journeyLayer && svgSize.width > 0 && <BattleMark battle={battle} project={cmdProject} unit={unitsPerPixel}
+          bounds={[viewX + (viewWidth - svgSize.width * unitsPerPixel) / 2, viewY + (viewHeight - svgSize.height * unitsPerPixel) / 2,
+            svgSize.width * unitsPerPixel, svgSize.height * unitsPerPixel]} />}
         {journeyLayer && <g ref={journeyLayer} pointerEvents="none" aria-hidden="true"
           style={{ "--journey-unit": unitsPerPixel } as React.CSSProperties} />}
       </svg>
@@ -5668,6 +5699,7 @@ function ChinaCommanderyPuzzleMap({
           <span className="handover">当地有据易手</span>
           {comparisonMode === "all" && <><span className="inferred">推定归属变化</span><span className="basis">依据或状态变化</span></>}
         </div>}
+        {changedHands.length > 0 && <span className="map-legend-changes">金边 · 刚打完的这一仗里易手的地方</span>}
         {showHandovers && (handoverSites.length ? <details className="map-handover-list">
             <summary>{year} 年 · {handoverSites.length} 个地块有易手记载</summary>
             <div>{handoverSites.map(({ block, name, place }) => <button type="button" key={block.id} onClick={() => onSelectBlock(block.id)}>
@@ -5711,6 +5743,8 @@ function ChinaRegionMap({
   atlas,
   journeyLayer,
   sealed = false,
+  battle,
+  changedHands,
   affiliations,
   yearChanges,
   readingIds,
@@ -5740,6 +5774,10 @@ function ChinaRegionMap({
   journeyLayer?: (element: SVGGElement | null) => void;
   /** The annual map knows how the year ends. While a decision is open it answers no question about a block. */
   sealed?: boolean;
+  /** The battle a reader may enter in this year. */
+  battle?: MapBattle;
+  /** Blocks that changed hands in the battle just finished. */
+  changedHands?: readonly string[];
   affiliations: ChinaAffiliations;
   activeBlockId: string | null;
   blocks: ChinaBlock[];
@@ -5775,6 +5813,8 @@ function ChinaRegionMap({
       <ChinaCommanderyPuzzleMap
         journeyLayer={journeyLayer}
         sealed={sealed}
+        battle={battle}
+        changedHands={changedHands}
         atlas={atlas}
         affiliations={affiliations}
         readingIds={readingIds}
@@ -6122,8 +6162,16 @@ function App() {
   // The journey that the current history entry stands for.
   const shownJourney = useRef(journey);
   const [historyVisit, setHistoryVisit] = useState(0);
-  const journeyOrigin = useRef<{ location: ChinaMapLocation; comparison: MapComparisonMode; period: DetailPeriodContext } | null>(null);
+  // Where the reader stood on the year map. It travels with each history entry, so a refresh and Back keep it.
+  const journeyOrigin = useRef<JourneyOrigin | null>(window.history.state?.journeyOrigin ?? null);
+  // The battle that has just been finished, while the reader still stands in the year in which it ended.
+  const [landed, setLanded] = useState<BattleMode | null>(window.history.state?.landed ?? null);
   const inJourney = journey !== null && page === "china" && year === journeyYear(journey) && chinaMapMode === "political";
+  const landing = landed && page === "china" && !inJourney && year === entranceOf(landed).end ? entranceOf(landed) : undefined;
+  const yearBattle = page === "china" && !inJourney ? battleInYear(year) : undefined;
+  useEffect(() => {
+    if (landed && year !== entranceOf(landed).end) setLanded(null);
+  }, [landed, year]);
   const [journeyLayer, setJourneyLayer] = useState<SVGGElement | null>(null);
   const [journeyPanel, setJourneyPanel] = useState<HTMLElement | null>(null);
   // Closed until the act itself says that its orders are given, also while its code still loads.
@@ -6151,6 +6199,7 @@ function App() {
     if (fromMap && mapLocationRef.current) {
       journeyOrigin.current = { location: mapLocationRef.current, comparison: comparisonMode, period: detailPeriodContext };
     }
+    setLanded(null);
     // The topic comparison starts in 193. The first stop predates that range.
     const period = chinaMapTimelinePeriods[0];
     setDetailPeriodContext({
@@ -6164,7 +6213,8 @@ function App() {
     setChinaMapColorMode("faction");
     setComparisonMode("off");
     if (!fromMap) window.history.replaceState({ ...window.history.state, atlasPage: page, overview: allPeriodsOpen }, "");
-    travelTo(leftAt(mode)?.cursor ?? journeyEntry(mode, fromMap ? year : undefined));
+    // A battle always opens on its first act. A walk opens on its first stop in the year of the map.
+    travelTo(leftAt(mode)?.cursor ?? journeyEntry(mode, fromMap && !(mode in battleActs) ? year : undefined));
     window.scrollTo(0, 0);
   }
   function exitJourney() {
@@ -6172,8 +6222,31 @@ function App() {
     setJourney(null);
     setComparisonMode(origin?.comparison ?? "off");
     if (origin) setDetailPeriodContext(origin.period);
-    restoreMapLocation(origin?.location ?? { year, block: null, view: DEFAULT_MAP_VIEW, faction: "", trail: [] });
+    // From the topic page or a link there is no such place. A battle then leaves the reader at its own.
+    const battle = journey && "side" in journey ? entranceOf(journey.mode) : null;
+    restoreMapLocation(origin?.location ?? {
+      year: battle?.year ?? year, block: null, view: battle ? battleView(battle, cmdProject) : DEFAULT_MAP_VIEW, faction: "", trail: [],
+    });
     window.scrollTo(0, 0);
+  }
+  /** A battle played to its end leaves the reader in the year in which it ended, with what changed hands marked. */
+  function finishBattle() {
+    if (!journey || !("side" in journey)) return;
+    const battle = entranceOf(journey.mode);
+    const period = journeyOrigin.current?.period;
+    if (journey.index === battleActs[journey.mode] - 1) keep(journey.mode, "reviewing", true);
+    setJourney(null);
+    setComparisonMode("off");
+    if (period && period.startYear <= battle.end && battle.end < period.endYear) setDetailPeriodContext(period);
+    setLanded(battle.mode);
+    restoreMapLocation({ year: battle.end, block: null, view: battleView(battle, cmdProject), faction: "", trail: [] });
+    window.scrollTo(0, 0);
+  }
+  function locateBattle(battle: NonNullable<typeof yearBattle>) {
+    setMapPlaying(false);
+    setChinaMapMode("political");
+    setChinaMapView(battleView(battle, cmdProject));
+    document.querySelector(".map-stage")?.scrollIntoView({ block: "nearest" });
   }
   const placeMapOrigin = useRef<ChinaMapLocation | null>(initialPlace?.fromMap ?? null);
   const mapPeriod = useRef(detailPeriodContext);
@@ -6224,7 +6297,8 @@ function App() {
       const location = readChinaMapLocation(window.location.search);
       const place = readChinaPlaceLocation(window.location.search);
       restoringMap.current = Boolean(location);
-      journeyOrigin.current = null;
+      journeyOrigin.current = event.state?.journeyOrigin ?? null;
+      setLanded(event.state?.landed ?? null);
       const returning = readJourney(new URLSearchParams(window.location.search), location);
       shownJourney.current = returning;
       setJourney(returning);
@@ -6267,7 +6341,8 @@ function App() {
     shownJourney.current = shown;
     if (window.location.search !== nextUrl) {
       if (readChinaPlaceLocation(window.location.search)) window.history.pushState({ previousPlace: true }, "", nextUrl);
-      else window.history[changedJourney || changedReading && !inJourney && !restoringMap.current ? "pushState" : "replaceState"](null, "", nextUrl);
+      else window.history[changedJourney || changedReading && !inJourney && !restoringMap.current ? "pushState" : "replaceState"](
+        inJourney ? { journeyOrigin: journeyOrigin.current } : landing ? { landed: landing.mode } : null, "", nextUrl);
     }
     mapLocationRef.current = next;
     restoringMap.current = false;
@@ -6695,9 +6770,13 @@ function App() {
           )
           .sort((left, right) => Math.min(Math.abs(left.startYear - year), Math.abs(left.endYear - year)) - Math.min(Math.abs(right.startYear - year), Math.abs(right.endYear - year)) || sortEventsByYearThenTitle(left, right))
           .slice(0, 8);
+  // The sidebar of the year map tells what happened in this year first, and then in the years around it.
+  const listsYearFirst = detailRegionId === "china" && page !== "world";
+  const { inYear: chinaYearEvents, around: eventsAroundYear } =
+    yearFirst(listsYearFirst ? visibleEvents.filter((event) => event.region === detailRegionId) : [], year);
   const selectedRegionEvents =
-    detailRegionId === "china" && page !== "world"
-      ? visibleEvents.filter((event) => event.region === detailRegionId)
+    listsYearFirst
+      ? [...chinaYearEvents, ...eventsAroundYear]
       : detailRegionExactEvents.length
         ? detailRegionExactEvents
         : detailRegionNearbyEvents;
@@ -6722,9 +6801,9 @@ function App() {
       : filteredRegionEvents.slice(0, Number(regionalEventLimit));
   const hiddenFilteredRegionEventCount =
     Math.max(0, filteredRegionEvents.length - visibleFilteredRegionEvents.length);
-  const shouldUseChinaFallbackLifeEvents = detailRegionId === "china" && selectedRegionEvents.length === 0;
+  const shouldUseChinaFallbackLifeEvents = detailRegionId === "china" && (listsYearFirst ? chinaYearEvents : selectedRegionEvents).length === 0;
   const selectedRegionFallbackLifeEvents =
-    shouldUseChinaFallbackLifeEvents && filteredRegionEvents.length === 0 ? getChinaLifeEventsForYear(year, eventFilter) : [];
+    shouldUseChinaFallbackLifeEvents && (listsYearFirst || filteredRegionEvents.length === 0) ? getChinaLifeEventsForYear(year, eventFilter) : [];
   const selectedRegionTotalFallbackLifeEvents =
     shouldUseChinaFallbackLifeEvents ? getChinaLifeEventsForYear(year, "all") : [];
   const selectedRegionFocusLifeEvents =
@@ -6754,7 +6833,8 @@ function App() {
   const eventFilterCounts = Object.fromEntries(
     threeKingdomsFilters.map((filter) => {
       const eventCount = selectedRegionEvents.filter((event) => matchesThreeKingdomsFilter(event, filter.id)).length;
-      return [filter.id, eventCount || (shouldUseChinaFallbackLifeEvents ? getChinaLifeEventsForYear(year, filter.id).length : 0)];
+      const lifeEventCount = shouldUseChinaFallbackLifeEvents && (listsYearFirst || !eventCount) ? getChinaLifeEventsForYear(year, filter.id).length : 0;
+      return [filter.id, eventCount + lifeEventCount];
     }),
   ) as Record<ThreeKingdomsFilter, number>;
   const selectedEvent =
@@ -10425,6 +10505,12 @@ function App() {
               })}
             </div>
           )}
+          {chinaSliderPeriod && <BattleFlags year={year} locale={locale} range={{ start: chinaSliderPeriod.startYear, end: chinaSliderPeriod.endYear }}
+            offset={next => timelineTickOffset(chinaSliderPeriod, next)}
+            onSelect={next => {
+              setMapPlaying(false);
+              setYear(next);
+            }} />}
           <input
             aria-label="选择年份"
             type="range"
@@ -10630,7 +10716,7 @@ function App() {
                 setJourney(null);
                 focusReadingBlock({ featureId: "河南尹", year: 200 });
               }}
-              onResume={() => setSelectedChinaBlockId(null)} onExit={exitJourney} />
+              onResume={() => setSelectedChinaBlockId(null)} onExit={exitJourney} onFinish={finishBattle} />
           </Suspense>
         ) : page === "china" && (
           <><div className="region-toolbar">
@@ -10868,6 +10954,8 @@ function App() {
         )}
 
         {!inJourney && (page === "china" || page === "rome") && timelineDock}
+        {landing && <BattleLanding battle={landing} locale={locale} onNext={() => setYear(landing.end + 1)}
+          onReview={() => startJourney(landing.mode)} onPlace={id => setSelectedChinaBlockId(id)} />}
         {page === "home" && !allPeriodsOpen ? (
           <ThreeKingdomsHome initialYear={focusEntryYear} onYearChange={setFocusEntryYear} locale={locale} geography={focusGeography} anchors={focusMapAnchors}
             outlines={overviewOutlines(focusEntryYear, focusMapViewBox)}
@@ -13009,6 +13097,12 @@ function App() {
                   <MapPinned size={16} aria-hidden="true" />
                   {locale === "zh" ? "地图上下文" : "Map Context"}
                 </button>
+                {battleOfEvent(selectedEvent.id) && (
+                  <button type="button" onClick={() => startJourney(battleOfEvent(selectedEvent.id)!.mode)}>
+                    <Swords size={16} aria-hidden="true" />
+                    {locale === "zh" ? `推演 · ${battleOfEvent(selectedEvent.id)!.name.zh}` : `Play · ${battleOfEvent(selectedEvent.id)!.name.en}`}
+                  </button>
+                )}
                 {selectedEventPrimaryPlaceBlock && (
                   <button type="button" onClick={() => openChinaPlaceDetail(selectedEventPrimaryPlaceBlock.id)}>
                     <Compass size={16} aria-hidden="true" />
@@ -14496,6 +14590,12 @@ function App() {
               <ChinaRegionMap
                 journeyLayer={inJourney ? setJourneyLayer : undefined}
                 sealed={mapSealed}
+                battle={landing || !yearBattle ? undefined : {
+                  lon: yearBattle.site[0], lat: yearBattle.site[1],
+                  label: yearBattle.name[locale] + (locale === "zh" ? " · " : ": ") + (resumeLabel(yearBattle.mode, locale === "zh") ?? (locale === "zh" ? "进入推演" : "enter")),
+                  onEnter: () => startJourney(yearBattle.mode),
+                }}
+                changedHands={landing?.changes.flatMap(change => change.blocks)}
                 atlas={atlas}
                 affiliations={chinaAffiliations}
                 readingIds={readingIds}
@@ -14762,7 +14862,7 @@ function App() {
       </section>
 
       {showDetailPanel && (inJourney && !selectedChinaBlockId ? (
-        <aside className="detail-panel journey-panel" aria-label={journeyTitle(journey)} ref={setJourneyPanel} />
+        <aside className="detail-panel journey-panel" key="journey" aria-label={journeyTitle(journey)} ref={setJourneyPanel} />
       ) : page === "china" && isPublishedMapSelection ? (
         <aside className="detail-panel map-reading-detail" aria-label="区域与事件详情" onClickCapture={mapPlaying ? pauseForMapSource : undefined}>
           {selectedChinaAffiliation && <ProvinceAffiliation affiliation={selectedChinaAffiliation} year={year} showProvince={chinaMapColorMode === "province"} />}
@@ -14772,6 +14872,7 @@ function App() {
             onReturnToMap={returnToReadingBlock}
             yearChange={MapYearChangeNotice && <MapYearChangeNotice change={selectedYearChange} year={year} />}
             routeNavigation={<ReadingRouteNeighbors routes={readingRoutes} selected={selectedReadingStep} onSelect={visitReadingStep} />} /> : <div role={publishedContent.error ? "alert" : "status"}><h2>{selectedPlaceName ?? selectedChinaBlockId}</h2><p>{publishedContent.error ? "这段记载暂时无法载入，请重试。" : "正在载入记载…"}</p>{publishedContent.error && <button type="button" onClick={publishedContent.retry}>重新载入</button>}</div>}
+          {yearBattle && !landing && <BattleLine battle={yearBattle} locale={locale} onEnter={() => startJourney(yearBattle.mode)} />}
         </aside>
       ) : (
       <aside className="detail-panel" aria-label="区域与事件详情" onClickCapture={page === "china" && mapPlaying ? pauseForMapSource : undefined}>
@@ -14804,6 +14905,10 @@ function App() {
           </p>}
         </div>}
 
+        {yearBattle && !landing && (selectedChinaBlock
+          ? <BattleLine battle={yearBattle} locale={locale} onEnter={() => startJourney(yearBattle.mode)} />
+          : <BattleCard battle={yearBattle} year={year} locale={locale}
+              onEnter={() => startJourney(yearBattle.mode)} onLocate={() => locateBattle(yearBattle)} />)}
         {page === "china" && selectedChinaBlock && !showNortheastReading && <div id="china-map-local-notes" tabIndex={-1}>
           {MapYearChangeNotice && <MapYearChangeNotice change={selectedYearChange} year={year} />}
           {MapControlNotes && <MapControlNotes blockId={selectedChinaBlock.id} year={year} unresolved={selectedUnresolved} showActivityArea={chinaMapColorMode === "faction"} />}
@@ -15202,22 +15307,34 @@ function App() {
             </div>
           )}
           <div className="event-stack">
+            {listsYearFirst && filteredRegionEvents.length > 0 && selectedRegionFallbackLifeEvents.length > 0 && <>
+              <h4 className="event-year-heading">{locale === "zh" ? `${year} 年 · 人物` : `${year} CE · People`}</h4>
+              <LifeEventNotes items={selectedRegionFallbackLifeEvents} />
+            </>}
             {filteredRegionEvents.length ? (
-              visibleFilteredRegionEvents.map((event) => {
+              visibleFilteredRegionEvents.map((event, index) => {
                 const eventTitle = getEventDisplayTitle(event, locale);
+                const battle = battleOfEvent(event.id);
+                const inYear = isActiveInYear(event, year);
+                const opensGroup = listsYearFirst && (index === 0 || inYear !== isActiveInYear(visibleFilteredRegionEvents[index - 1], year));
+                const inYearCount = opensGroup && inYear ? filteredRegionEvents.filter((item) => isActiveInYear(item, year)).length : 0;
 
                 return (
+                  <Fragment key={event.id}>
+                  {opensGroup && <h4 className="event-year-heading">{inYear
+                    ? (locale === "zh" ? `${year} 年 · ${inYearCount} 件` : `${year} CE · ${inYearCount}`)
+                    : (locale === "zh" ? "前后几年" : "Nearby years")}</h4>}
                   <button
                     className={`event-card ${event.id === selectedEvent.id ? "selected" : ""}`}
-                    key={event.id}
                     type="button"
                     onClick={() => selectHistoricalEvent(event)}
                   >
                     <span className="event-year">{formatYearRange(event)}</span>
-                    <strong>{eventTitle.primary}</strong>
+                    <strong>{eventTitle.primary}{battle?.events[0] === event.id && <i className="battle-tag">{locale === "zh" ? "推演" : "Play"}</i>}</strong>
                     {eventTitle.secondary && <small>{eventTitle.secondary}</small>}
                     <span>{event.summary}</span>
                   </button>
+                  </Fragment>
                 );
               })
             ) : selectedRegionHiddenMediumEvents.length ? (
@@ -15225,19 +15342,7 @@ function App() {
                 {selectedRegionHiddenMediumEvents.length} 个更细事件已折叠，切换到更高事件密度后显示。
               </div>
             ) : selectedRegionFocusLifeEvents.length ? (
-              <div className="comparison-event-list event-stack-focus">
-                {selectedRegionFocusLifeEvents.map(({ inferred, lifeEvent, person }) => (
-                  <article className="comparison-event-item focus-note" key={lifeEvent.id}>
-                    <strong>
-                      {person.name}：{lifeEvent.title}
-                    </strong>
-                    <small>
-                      {inferred ? "延续上一阶段：" : ""}
-                      {lifeEvent.summary}
-                    </small>
-                  </article>
-                ))}
-              </div>
+              <LifeEventNotes items={selectedRegionFocusLifeEvents} />
             ) : (
               <div className="empty-state event-stack-note">
                 {selectedRegionEra.title}：{selectedRegionEra.summary}

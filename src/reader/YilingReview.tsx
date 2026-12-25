@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ChevronDown, RotateCcw } from "lucide-react";
 import { journeyEntry, journeys, type YilingSide } from "./liuBeiItinerary";
 import type { JourneyProps } from "./journeyShared";
+import { BackToYears } from "./BattleBar";
 import { parties } from "./redCliffs";
 import { Source } from "./CouncilFilm";
 import type { Answers } from "./weighing";
@@ -16,7 +17,7 @@ export function Party({ side, name = powers[side] }: { side: Move["party"]; name
 }
 
 /** The end of the campaign. It opens only after the last act is revealed. */
-export function YilingReview({ answers, onVisit, onBack, onRestart, onTravel, onReturn }: Pick<JourneyProps, "onTravel"> & {
+export function YilingReview({ answers, onVisit, onBack, onRestart, onTravel, onReturn, onFinish }: Pick<JourneyProps, "onTravel" | "onFinish"> & {
   answers: Answers; onVisit: (index: number, side: YilingSide) => void; onBack: () => void; onRestart: () => void; onReturn?: () => void;
 }) {
   const rows = recapRows(answers);
@@ -90,7 +91,8 @@ export function YilingReview({ answers, onVisit, onBack, onRestart, onTravel, on
         <ol>{accounts.map(({ text, id }) => <li key={text}><p>{text}</p><Source of={yilingSources[id]} /></li>)}</ol>
       </details>
     </section>
-    <button className="battle-next" type="button" onClick={onRestart}><RotateCcw />重新抉择</button>
+    <BackToYears mode="yiling" onFinish={onFinish} />
+    <button type="button" onClick={onRestart}><RotateCcw />重新抉择</button>
     {onReturn ? <button type="button" onClick={onReturn}><ArrowLeft />返回原行迹</button> :
       <section className="battle-walks"><h3>沿着人物行迹读下去</h3>
         {(["core", "sun-quan"] as const).map(mode => <button key={mode} type="button" onClick={() => onTravel(journeyEntry(mode, 222))}>

@@ -53,7 +53,7 @@ function OpenSeats({ index, own, answers, onSkip, onSide }: {
 const unplayed = Object.fromEntries(seatIds.map(id => [id, opening])) as Record<SeatId, Staging>;
 
 export default function JingzhouBattle(props: Props) {
-  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onReturn, onReveal } = props;
+  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onReturn, onReveal, onFinish } = props;
   const { index, side } = cursor;
   const last = index === acts.length - 1;
   const [own, setOwn] = useAnswers("jingzhou", "answers", questions);
@@ -239,13 +239,14 @@ export default function JingzhouBattle(props: Props) {
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={acts.map(item => item.title)} playing={playing} waiting={waiting}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
-      onPlay={play} onRestart={Object.keys(own).length ? restart : undefined} onResume={onResume} onReturn={onReturn} onExit={onExit} />
+      onPlay={play} onRestart={Object.keys(own).length ? restart : undefined} onResume={onResume} onReturn={onReturn} onExit={onExit}
+      onFinish={last && revealed ? onFinish : undefined} />
     {layer && !inspecting && createPortal(<JingzhouMap key={filming ? seat + panRun : index} cursor={cursor} layer={layer} project={project}
       revealed={revealed} film={filming ? { seat, shot, skipped: pan === 4 } : undefined} />, layer)}
     {layer && !inspecting && scene && <SceneOverMap layer={layer} scene={scene} locate={focus} />}
     {panel && !inspecting && createPortal(settled && reviewing ?
       <JingzhouRecap answers={answers} side={side} onSide={switchSide} onBack={() => setReviewing(false)}
-        onRestart={restart} onVisit={(i, actor) => go(i, false, actor)} onTravel={onTravel} onReturn={onReturn} />
+        onRestart={restart} onVisit={(i, actor) => go(i, false, actor)} onTravel={onTravel} onReturn={onReturn} onFinish={onFinish} />
     : filming ? film(seat)
     : <article className="journey-story battle-story" key={index}>
       <header aria-live="polite">

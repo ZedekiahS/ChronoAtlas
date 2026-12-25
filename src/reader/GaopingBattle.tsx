@@ -23,7 +23,7 @@ type Props = JourneyProps & {
 const unplayed = Object.fromEntries(filmIds.map(id => [id, fresh])) as Record<FilmId, Staging>;
 
 export default function GaopingBattle(props: Props) {
-  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onReturn, onReveal } = props;
+  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onReturn, onReveal, onFinish } = props;
   const { index, side } = cursor;
   const last = index === acts.length - 1;
   const [saved, setSaved] = useAnswers("gaoping", "answers", questions);
@@ -167,11 +167,13 @@ export default function GaopingBattle(props: Props) {
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={acts.map(act => act.title)} playing={false} waiting={waiting} modeAction={<></>}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)} onPlay={() => {}} onRestart={Object.keys(saved).length ? restart : undefined}
-      onResume={onResume} onReturn={onReturn} onExit={onExit} />
+      onResume={onResume} onReturn={onReturn} onExit={onExit}
+      onFinish={last && revealed ? onFinish : undefined} />
     {layer && !inspecting && createPortal(<GaopingMap scene={reviewing ? scenes.trial[4] : scene} side={films[id].side} layer={layer} project={project}
       arrived={!filming || shot > 0 || pan >= 2} after={revealed} />, layer)}
     {panel && !inspecting && createPortal(last && reviewing ?
-      <GaopingRecap answers={saved} onVisit={go} onBack={() => setReviewing(false)} onRestart={restart} onReturn={onReturn} />
+      <GaopingRecap answers={saved} onVisit={go} onBack={() => setReviewing(false)} onRestart={restart} onReturn={onReturn}
+        onFinish={onFinish} />
     : filming ? <GaopingFilm key={id} {...film} />
     : <article className="journey-story battle-story" key={index}>
       <header aria-live="polite">

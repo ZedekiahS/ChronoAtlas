@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ChevronDown, LocateFixed, RotateCcw } from "lucide-react";
 import { journeyEntry, journeys, mainRoutes, sides, type BattleSide } from "./liuBeiItinerary";
 import type { JourneyProps } from "./journeyShared";
+import { BackToYears } from "./BattleBar";
 import { jingzhouSources } from "./jingzhouSources";
 import { acts } from "./jingzhou";
 import { accounts, aftermath, heldTowns, ledger, recapRows, threads } from "./jingzhouReview";
@@ -30,8 +31,8 @@ function Decisions({ answers, onVisit }: { answers: Answers; onVisit: Visit }) {
 }
 
 /** The end of the campaign. It opens only after the last act is revealed. */
-export default function JingzhouRecap({ answers, side, onSide, onVisit, onBack, onRestart, onTravel, onReturn }:
-  Pick<JourneyProps, "onTravel"> & {
+export default function JingzhouRecap({ answers, side, onSide, onVisit, onBack, onRestart, onTravel, onReturn, onFinish }:
+  Pick<JourneyProps, "onTravel" | "onFinish"> & {
     answers: Answers; side: BattleSide; onSide: (side: BattleSide) => void; onVisit: Visit;
     onBack: () => void; onRestart: () => void; onReturn?: () => void;
   }) {
@@ -94,7 +95,8 @@ export default function JingzhouRecap({ answers, side, onSide, onVisit, onBack, 
         <Source of={jingzhouSources.revenge} />
       </details>
     </section>
-    <button className="battle-next" type="button" onClick={onRestart}><RotateCcw />重新抉择</button>
+    <BackToYears mode="jingzhou" onFinish={onFinish} />
+    <button type="button" onClick={onRestart}><RotateCcw />重新抉择</button>
     {onReturn ? <button type="button" onClick={onReturn}><ArrowLeft />返回原行迹</button> :
       <section className="battle-walks"><h3>沿着人物行迹读下去</h3>
         {mainRoutes.map(mode => <button key={mode} type="button" onClick={() => onTravel(journeyEntry(mode, 219))}>

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "note": "Events that the released database does not hold yet. The API adds each one whose id is missing, so any copy of the database shows them.",
+  "records": [
+    {
+      "importance": "major",
+      "event": {
+        "id": "china-249-gaoping-tombs",
+        "title": "高平陵之变",
+        "titleEn": "Coup at the Gaoping Tombs",
+        "summaryEn": "While Cao Fang and the regent Cao Shuang were visiting the Gaoping Tombs, Sima Yi closed the gates of Luoyang, seized the arsenal and had Cao Shuang dismissed. Cao Shuang gave up his command and was executed soon after.",
+        "startYear": 249,
+        "endYear": 249,
+        "region": "china",
+        "locationName": "洛阳",
+        "coordinates": [
+          112.62,
+          34.72
+        ],
+        "category": "politics",
+        "summary": "曹芳去祭拜高平陵，大将军曹爽兄弟随行。司马懿关闭洛阳城门，占了武库，奏请罢免曹爽。曹爽交出兵权，几天后以谋反罪被杀，曹魏朝政转入司马氏手中。",
+        "people": [
+          "司马懿",
+          "曹爽",
+          "曹芳",
+          "蒋济",
+          "高柔",
+          "王观",
+          "桓范"
+        ],
+        "personIds": [
+          "sima-yi",
+          "cao-shuang",
+          "cao-fang",
+          "jiang-ji",
+          "gao-rou",
+          "wang-guan"
+        ],
+        "polities": [
+          "曹魏"
+        ],
+        "relatedEvents": [
+          "china-220-cao-pi-founds-wei",
+          "china-265-jin-replaces-wei"
+        ],
+        "tags": [
+          "三国",
+          "曹魏",
+          "司马氏",
+          "政治更替"
+        ],
+        "confidence": "high",
+        "sources": [
+          "《三国志·魏书·曹爽传》",
+          "《三国志·魏书·齐王纪》",
+          "《晋书·宣帝纪》",
+          "《资治通鉴》卷七十五"
+        ],
+        "sourceRefs": [
+          {
+            "sourceId": "sanguozhi-wei-cao-shuang",
+            "locator": "十年正月"
+          },
+          {
+            "sourceId": "sanguozhi-wei-qi-wang",
+            "locator": "嘉平元年正月"
+          },
+          {
+            "sourceId": "zizhi-tongjian-75",
+            "locator": "嘉平元年"
+          }
+        ],
+        "detail": {
+          "overview": "嘉平元年正月，曹芳去祭拜高平陵，大将军曹爽兄弟都跟着出城。司马懿关闭洛阳城门，先占武库，再屯兵洛水浮桥，奏请罢免曹爽兄弟的兵权。曹爽交出兵权回到洛阳，几天后以谋反罪被杀。",
+          "background": [
+            "魏明帝临终前，把年幼的曹芳托付给曹爽和司马懿。曹爽听了丁谧的主意，把司马懿改任太傅，名号更尊，尚书奏事却先送到自己这里。",
+            "曹爽的弟弟们掌管禁兵，何晏、邓飏、丁谧做了尚书。司马懿和他意见不合，告病回家，不再过问政事。"
+          ],
+          "process": [
+            "正月甲午，曹芳祭拜高平陵，曹爽兄弟随行。陵在洛水南边的大石山，离城九十里。",
+            "司马懿先占武库，再出屯洛水浮桥，又派高柔接管曹爽的军营，王观接管曹羲的军营。",
+            "大司农桓范出城投奔曹爽，劝他带天子去许昌，召集四方兵马。曹爽兄弟没有听。",
+            "司马懿派人传话，说只免官而已，并指着洛水起誓。曹爽请天子下诏免去自己的官职，回到洛阳。"
+          ],
+          "result": [
+            "正月戊戌，有司奏请审问宦官张当。张当供出曹爽和何晏等人谋反。曹爽兄弟、何晏、桓范等人都被处死，夷三族。"
+          ],
+          "impact": [
+            "曹氏宗室丢了京城的兵权，朝政转入司马懿父子手中。",
+            "两年后，王凌谋划改立楚王曹彪，事情败露，在押送途中服毒自杀。"
+          ],
+          "sourceNotes": [
+            "经过主要依据《三国志·曹爽传》《三国志·齐王纪》和《晋书·宣帝纪》。桓范出城、指洛水起誓等细节，出自裴松之注引的《魏略》和《世语》。"
+          ],
+          "uncertainty": [
+            "说曹爽谋反，凭的是张当的口供。裴注引《殷基通语》，已经有人怀疑这个罪名。"
+          ]
+        },
+        "reviewedBy": "gaoping-sources-2026-12-24"
+      },
+      "evidence": [
+        {
+          "sourceId": "sanguozhi-wei-qi-wang",
+          "locator": "嘉平元年正月",
+          "work": "《三国志·齐王纪》",
+          "layer": "正文",
+          "excerpt": "嘉平元年春正月甲午，车驾谒高平陵。",
+          "url": "https://zh.wikisource.org/wiki/三國志/卷04",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-003:0003"
+        },
+        {
+          "sourceId": "sanguozhi-wei-cao-shuang",
+          "locator": "十年正月",
+          "work": "《三国志·曹爽传》",
+          "layer": "正文",
+          "excerpt": "宣王部勒兵马，先据武库，遂出屯洛水浮桥。",
+          "url": "https://zh.wikisource.org/wiki/三國志/卷09",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-008:0007"
+        },
+        {
+          "sourceId": "sanguozhi-wei-cao-shuang",
+          "locator": "十年正月",
+          "work": "《三国志·曹爽传》",
+          "layer": "正文",
+          "excerpt": "大司农沛国桓范闻兵起，不应太后召，矫诏开平昌门，拔取剑戟，略将门候，南奔爽。",
+          "url": "https://zh.wikisource.org/wiki/三國志/卷09",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-008:0007"
+        },
+        {
+          "sourceId": "sanguozhi-wei-cao-shuang",
+          "locator": "裴注引《世语》",
+          "work": "《三国志·曹爽传》",
+          "layer": "裴注引《世语》",
+          "excerpt": "宣王使许允、陈泰解语爽，蒋济亦与书达宣王之旨，又使爽所信殿中校尉尹大目谓爽，唯免官而已，以洛水为誓。",
+          "url": "https://zh.wikisource.org/wiki/三國志/卷09",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-008:0007"
+        },
+        {
+          "sourceId": "sanguozhi-wei-qi-wang",
+          "locator": "正月戊戌",
+          "work": "《三国志·齐王纪》",
+          "layer": "正文",
+          "excerpt": "戊戌，有司奏收黄门张当付廷尉，考实其辞，爽与谋不轨。",
+          "url": "https://zh.wikisource.org/wiki/三國志/卷04",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-003:0003"
+        },
+        {
+          "sourceId": "sanguozhi-wei-cao-shuang",
+          "locator": "十年正月",
+          "work": "《三国志·曹爽传》",
+          "layer": "正文",
+          "excerpt": "於是收爽、羲、训、晏、飏、谧、轨、胜、范、当等，皆伏诛，夷三族。",
+          "url": "https://zh.wikisource.org/wiki/三國志/卷09",
+          "passageId": "ctext:sgz:sanguozhi-guoxue123-008:0008"
+        }
+      ]
+    }
+  ]
+}
