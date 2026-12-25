@@ -384,7 +384,7 @@ export default function GuanduBattle(props: Props) {
     </dialog>}
     {layer && !inspecting && createPortal(<GuanduMap cursor={display} project={project} layer={layer}
       revealed={watching ? watchStep === 2 : readable} watchStep={watchStep} hideDispatch={offerFifth}
-      film={film && filming ? film : undefined} />, layer)}
+      film={film && filming ? film : undefined} locate={focus} />, layer)}
     {panel && !inspecting && createPortal(watching ?
       <WatchPanel frame={frame} playing={playing} fast={fast} onSeek={seek} onSpeed={() => setFast(!fast)}
         onToggle={() => frame === lastShot ? seek(0, true) : setPlaying(!playing)} onPause={pause} onReturn={() => seek(null)} /> :

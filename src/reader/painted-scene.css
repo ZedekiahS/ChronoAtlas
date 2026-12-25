@@ -1,0 +1,133 @@
+/* Keep the map sized for the way back, but don't leave its hundreds of
+   focusable targets behind the picture. */
+.map-mode-commandery:has(> .painted-scene:not([data-map])) > :not(.painted-scene) { visibility: hidden; }
+
+.painted-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  background: #cdbd93;
+  color: #2b2117;
+  &[data-map] { inset: auto 9px 74px auto; background: none; overflow: visible; }
+  & > button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    min-height: 36px;
+    padding: 5px 12px;
+    border: 1px solid #cfbe9188;
+    border-radius: 4px;
+    background: #17292be8;
+    color: #fff0c3;
+    font: 14px var(--atlas-type);
+    cursor: pointer;
+  }
+  &[data-map] > button { position: static; }
+  & > button:hover { background: #395155; }
+  & > button:focus-visible { outline: 2px solid #ffe2a1; outline-offset: 1px; }
+}
+
+/* The picture always covers the frame. The focus is held as near the middle
+   as the edges of the painting allow. */
+.painted-stage {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  & > * {
+    --w: calc(max(100cqw, 100cqh * 1200 / 760) * var(--zoom));
+    --h: calc(var(--w) * 760 / 1200);
+    --left: clamp(100cqw - var(--w), 50cqw - var(--fx) * var(--w), 0px);
+    --top: clamp(100cqh - var(--h), 50cqh - var(--fy) * var(--h), 0px);
+  }
+}
+.painted-ground {
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: var(--left);
+  top: var(--top);
+  & img { position: absolute; display: block; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; }
+  & .painted-sheet { inset: auto; }
+}
+.painted-routes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.painted-light { position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; }
+.painted-light[data-light="dusk"] { background: linear-gradient(#f0b98a, #d9b08e 60%, #b99a92); opacity: .62; }
+.painted-light[data-light="night"] { background: linear-gradient(#5f7fc4, #8aa0d2); opacity: .8; }
+.painted-light[data-light="dawn"] { background: linear-gradient(#f3c6a6, #c9b7bd 70%); opacity: .6; }
+.painted-light[data-light="rain"] { background: linear-gradient(#94a3a4, #d3dad0); opacity: .34; }
+
+/* Paper slips, edged with the color of their side. */
+.painted-slip {
+  --size: 14px;
+  --half: calc((var(--wide) * 1em + 22px) / 2);
+  position: absolute;
+  left: clamp(var(--half) + 5px, var(--left) + var(--x) * var(--w), 100cqw - var(--half) - 5px);
+  top: clamp(66px, var(--top) + var(--y) * var(--h), 100cqh - 58px);
+  transform: translate(-50%, -50%);
+  padding: 2px 8px 3px;
+  border: 1px solid #5b452a;
+  border-left: 5px solid var(--side, #5b452a);
+  border-radius: 2px;
+  background: #fbf1d6f2;
+  box-shadow: 0 1px 4px #2b211766;
+  font-size: var(--size);
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  & b { display: block; font: 700 1em/1.35 var(--journey-song); color: var(--side, #2b2117); }
+  & small { display: block; font: .84em/1.3 var(--atlas-type); color: #4a3a27; }
+  &[data-kind="route"] { background: #fbf1d6d9; border-left-width: 1px; border-style: dashed; }
+}
+.painted-title {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 12px 6px;
+  border: 1px solid #5b452a;
+  background: #fbf1d6f2;
+  box-shadow: 0 1px 4px #2b211766;
+  & strong { display: block; font: 700 17px/1.3 var(--journey-song); }
+  & small { font: 12px/1.3 var(--atlas-type); color: #5b4a34; }
+}
+.painted-note {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  margin: 0;
+  padding: 3px 9px;
+  background: #fbf1d6e6;
+  font: 12px/1.45 var(--atlas-type);
+  color: #4a3a27;
+}
+
+.journey-story .painted-figure { margin: 0; padding: 0; border: 0; }
+.painted-figure > div {
+  position: relative;
+  aspect-ratio: 1200 / 760;
+  overflow: hidden;
+  border: 1px solid var(--journey-border);
+  & img { position: absolute; display: block; inset: 0; width: 100%; height: 100%; max-width: none; }
+  & .painted-sheet { inset: auto; }
+}
+.journey-story .painted-figure figcaption { margin-top: 5px; font-size: 13px; color: var(--journey-dim); }
+/* Beside the panel the large picture is already in view. */
+@media (min-width: 1181px) { .painted-figure { display: none; } }
+
+@media (max-width: 600px) {
+  .painted-slip { --size: 13px; padding-inline: 5px; border-left-width: 4px; }
+  .painted-title { top: 7px; left: 7px; padding: 3px 9px 4px; }
+  .painted-title strong { font-size: 15px; }
+  .painted-scene:not([data-map]) > button { top: 7px; right: 7px; padding-inline: 9px; }
+  .painted-note { left: 7px; bottom: 7px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .painted-scene:not([data-map]) { animation: painted-in .7s ease-out; }
+  .painted-ground, .painted-slip { transition: left 1.6s ease-in-out, top 1.6s ease-in-out, width 1.6s ease-in-out, height 1.6s ease-in-out; }
+  .painted-scene .painted-sheet, .painted-light { animation: painted-in 1.1s .25s both; }
+  .painted-slip { animation: painted-in .6s .5s both; }
+  .painted-draw { stroke-dasharray: 1; animation: painted-draw 1.3s .4s ease-out both; }
+}
+@keyframes painted-in { from { opacity: 0; } }
+@keyframes painted-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

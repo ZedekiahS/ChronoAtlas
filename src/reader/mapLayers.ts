@@ -36,10 +36,25 @@ const riverLabelAt: Record<string, LonLat> = {
   wei: [107.9, 34.48], xiang: [112.6, 27.4], gan: [115.6, 27.4], liao: [122.7, 42.0], xi: [109.0, 23.7],
 };
 
+/** A curve through every surveyed point. Up close, straight segments read as a chart line and not as water. */
+function flowing(points: [number, number][]) {
+  const at = (x: number, y: number) => x.toFixed(3) + "," + y.toFixed(3);
+  return points.reduce((d, [x, y], i) => {
+    if (!i) return "M" + at(x, y);
+    const [a, b] = [points[i - 2] ?? points[i - 1], points[i - 1]];
+    const next = points[i + 1] ?? [x, y];
+    // Each handle stays shorter than its own segment, so uneven spacing cannot throw the line into a loop.
+    const reach = Math.hypot(x - b[0], y - b[1]) / 3;
+    const lean = ([p, q]: number[]) => { const size = Math.hypot(p, q); return size ? [p / size * reach, q / size * reach] : [0, 0]; };
+    const [out, back] = [lean([x - a[0], y - a[1]]), lean([next[0] - b[0], next[1] - b[1]])];
+    return d + "C" + at(b[0] + out[0], b[1] + out[1]) + " " + at(x - back[0], y - back[1]) + " " + at(x, y);
+  }, "");
+}
+
 export function riverPaths(project: Project) {
   return mapRivers.map(river => ({
     id: river.id, name: river.name, tier: river.tier,
-    d: river.lines.map(line => "M" + line.map(([lon, lat]) => project(lon, lat).map(value => value.toFixed(2)).join(",")).join("L")).join(""),
+    d: river.lines.map(line => flowing(line.map(([lon, lat]) => project(lon, lat)))).join(""),
     label: riverLabelAt[river.id] ? project(...riverLabelAt[river.id]) : undefined,
   }));
 }

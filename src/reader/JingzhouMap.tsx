@@ -5,6 +5,7 @@ import { marksFor, movesFor, places, type Mark } from "./jingzhou";
 import type { SeatId } from "./jingzhouSeat";
 import type { JourneyProps } from "./journeyShared";
 import { Arrow, BattleKey } from "./RedCliffsMap";
+import { plateWidth, usePlatesInView } from "./battlePlates";
 import "./jingzhou.css";
 
 type Project = JourneyProps["project"];
@@ -13,15 +14,17 @@ export type JingzhouFilm = { seat: SeatId; shot: number; skipped: boolean };
 function Town({ mark: { at, label, party, dock }, project }: { mark: Mark; project: Project }) {
   const [x, y] = project(...places[at]);
   const color = party ? parties[party].color : "#fff1ce";
-  const w = 16 + label.length * 13;
+  const w = plateWidth(label);
   const dx = dock === "left" ? -12 - w / 2 : dock === "right" ? 12 + w / 2 : 0;
   const dy = dock === "top" ? -25 : dock === "bottom" ? 25 : 0;
   return <g transform={`translate(${x} ${y})`} data-battle-place={at}>
     <g className="journey-sign">
       <circle r={5} fill={color} stroke="#211f19" strokeWidth={2} />
       <g transform={`translate(${dx} ${dy})`}>
-        <rect x={-w / 2} y={-12} width={w} height={24} rx="3" fill="#191b16" stroke={color} />
-        <text y={.5} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="700" fill={color}>{label}</text>
+        <g className="battle-plate">
+          <rect x={-w / 2} y={-12} width={w} height={24} rx="3" fill="#191b16" stroke={color} />
+          <text y={.5} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="700" fill={color}>{label}</text>
+        </g>
       </g>
     </g>
   </g>;
@@ -31,6 +34,7 @@ function Town({ mark: { at, label, party, dock }, project }: { mark: Mark; proje
 export default function JingzhouMap({ cursor: { index, side }, project, revealed, layer, film }: {
   cursor: JingzhouCursor; project: Project; revealed: boolean; layer: SVGGElement; film?: JingzhouFilm;
 }) {
+  usePlatesInView(layer);
   const legend = layer.ownerSVGElement?.parentElement?.querySelector(".cmd-legend");
   const marks = marksFor(index, film?.seat ?? null, revealed);
   const moves = movesFor(index, film?.seat ?? null, film?.shot ?? 0, revealed)

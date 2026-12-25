@@ -4,6 +4,7 @@ import { shuYears, type ShuCursor } from "./liuBeiItinerary";
 import type { JourneyProps } from "./journeyShared";
 import { marksOf, places, routesOf, type Mark, type Route } from "./shuFall";
 import { shuParties, type ShuParty } from "./shuSeats";
+import { plateWidth, usePlatesInView } from "./battlePlates";
 import "./red-cliffs-map.css";
 import "./shu-fall.css";
 
@@ -66,7 +67,7 @@ function Arrow({ move, project, active, unfold }: { move: Route; project: Projec
 function Sign({ at, label, party, dock, area, project }: Mark & { project: Project }) {
   const [x, y] = project(...places[at]);
   const color = party ? shuParties[party].color : "#fff1ce";
-  const w = 16 + [...label].reduce((sum, letter) => sum + (letter === " " || letter === "·" ? 6 : 13), 0);
+  const w = plateWidth(label);
   const dx = dock === "left" ? -12 - w / 2 : dock === "right" ? 12 + w / 2 : 0;
   const dy = dock === "top" ? -25 : dock === "bottom" ? 25 : 0;
   return <g transform={`translate(${x} ${y})`} data-battle-place={at}>
@@ -75,8 +76,10 @@ function Sign({ at, label, party, dock, area, project }: Mark & { project: Proje
     <g className="journey-sign">
       {!area && <circle r={5} fill={color} stroke="#211f19" strokeWidth={2} />}
       <g transform={`translate(${dx} ${dy})`}>
-        <rect x={-w / 2} y={-12} width={w} height={24} rx="3" fill="#191b16" stroke={color} />
-        <text y={.5} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="700" fill={color}>{label}</text>
+        <g className="battle-plate">
+          <rect x={-w / 2} y={-12} width={w} height={24} rx="3" fill="#191b16" stroke={color} />
+          <text y={.5} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="700" fill={color}>{label}</text>
+        </g>
       </g>
     </g>
   </g>;
@@ -85,6 +88,7 @@ function Sign({ at, label, party, dock, area, project }: Mark & { project: Proje
 export default function ShuMap({ cursor: { index, side }, party, project, revealed, layer, unfold, opening }: {
   cursor: ShuCursor; party: ShuParty; project: Project; revealed: boolean; layer: SVGGElement; unfold: boolean; opening: boolean;
 }) {
+  usePlatesInView(layer);
   const legend = layer.ownerSVGElement?.parentElement?.querySelector(".cmd-legend");
   const marks = marksOf(index, side, revealed);
   // Draw the reader's own side last where routes meet.

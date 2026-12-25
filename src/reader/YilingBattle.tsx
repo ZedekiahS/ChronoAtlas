@@ -14,6 +14,8 @@ import { REVEALED, acts, cursorAt, entriesFor, lastBeats, memoryOf, pendingForec
 import YilingMap from "./YilingMap";
 import { Party, YilingReview } from "./YilingReview";
 import { openSound, type Sound } from "./chaisangSound";
+import { PaintedFigure, SceneOverMap } from "./PaintedScene";
+import { campScenes } from "./battleScenes";
 import "./red-cliffs.css";
 import "./fire.css";
 import "./yiling.css";
@@ -77,25 +79,6 @@ function Film({ seat, memory, ...film }: { seat: Seat; memory: string | null } &
   </CouncilFilm>;
 }
 
-/** The camps along the hills and the fire, drawn without scale. */
-function Camps() {
-  const camps = [[36, 58], [76, 42], [116, 56], [156, 40], [196, 55], [236, 42], [276, 58], [312, 46]];
-  return <figure className="fire-river yiling-field">
-    <svg viewBox="0 0 360 150" role="img" aria-label="蜀军的营寨沿着山连成一线，吴军从江边放火进攻。">
-      <rect width="360" height="150" fill="#d8cda5" />
-      <path className="yiling-hill" d="M0 0h360v66q-24-22-48-4t-54-6t-48 8t-52-8t-52 10t-54-10t-52 8z" />
-      <path className="yiling-river" d="M-8 122q80-22 180-6t196-10" />
-      {camps.map(([x, y], i) => <g key={x} transform={`translate(${x} ${y})`}>
-        <path className="yiling-camp" d="M-9 7 0-8 9 7z" />
-        {i > 2 && <path className="yiling-flame" d="M0-22q9 8 5 15q-1 4-5 4t-5-4q-2-6 3-8q-1-4 2-7z" />}
-      </g>)}
-      {[156, 236, 312].map(x => <path key={x} className="yiling-attack" d={`M${x} 104V68m-6 9l6-9l6 9`} />)}
-      <text x="8" y="142">长江</text><text x="8" y="16">山岭</text>
-    </svg>
-    <figcaption>连营与火攻示意，不按比例，营数不按图计算</figcaption>
-  </figure>;
-}
-
 function Told({ title, fold, text, ids }: Passage) {
   const body = <>
     <Paragraphs text={text} />
@@ -128,7 +111,7 @@ function Reveal({ index, answers, onReplay, onEngage, seat }: {
       {recalls.map(({ id, seat: who, said, came }) => <p key={id}><b>{who}</b>　你估计，{said}。{came}</p>)}
       {pending.map(({ name, said, act: at }) => <p key={name}><b>{name}</b>　你估计，{said}。后来怎样，第 {at + 1} 幕再回头看。</p>)}
     </section>}
-    {index === 5 && <Camps />}
+    {index === 5 && <PaintedFigure scene={campScenes.fire} />}
     {act.reveal.map(passage => <Told key={passage.title ?? passage.fold} {...passage} />)}
     <h3>下令以前，你没有查问的事</h3>
     {act.seats.map(item => <LeftAside key={item.order.id} weighing={item.weighing} sources={sources} answers={answers} prefix={two ? item.name + " · " : ""} />)}
@@ -263,6 +246,10 @@ export default function YilingBattle(props: JourneyProps & {
   }}><Repeat2 />换到{other.name}的位子 · {other.title}<ArrowRight /></button>;
   const picked = redrafted ? undefined : saved[id];
 
+  // The opening shot travels over the map first, then the picture of the place comes up.
+  const scene = index !== 5 || reviewing ? null : revealed ? campScenes.fire
+    : filming && (shot > 0 || pan >= 2) ? campScenes.waiting(shot) : null;
+
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={acts.map(item => item.title)} playing={playing} waiting={waiting.length > 0}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={to => visit(to)}
@@ -274,6 +261,7 @@ export default function YilingBattle(props: JourneyProps & {
       onResume={onResume} onReturn={onReturn} onExit={onExit} />
     {layer && !inspecting && createPortal(<YilingMap key={id + panRun + revealed} cursor={cursor} project={project} layer={layer} revealed={revealed}
       opening={filming && shot === 0 ? pan === 4 ? "still" : "drawn" : null} />, layer)}
+    {layer && !inspecting && scene && <SceneOverMap layer={layer} scene={scene} locate={focus} />}
     {panel && !inspecting && createPortal(reviewing && last && revealed ?
       <YilingReview answers={saved} onBack={() => setReviewing(false)} onRestart={restart} onVisit={visit} onTravel={onTravel} onReturn={onReturn} />
     : filming ? <Film key={id} seat={seat} memory={memoryOf(seat, saved)} {...{ shot, beat, answers, replay, redrafted }} arrived={pan >= 2} sound={sound !== null}

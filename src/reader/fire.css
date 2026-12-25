@@ -1,27 +1,4 @@
-/* The two banks of the river, drawn in the panel. */
-.journey-story .fire-river { margin: 0; padding: 0; border: 0; }
-.journey-story .fire-river svg { display: block; width: 100%; height: auto; border: 1px solid var(--journey-border); }
-.fire-water { fill: #3f6470; }
-.fire-bank { fill: #8d7c56; }
-.fire-camp { fill: #5e3324; stroke: #f3dfb8; stroke-width: .8; }
-.fire-river text { font: 700 12px var(--journey-song); fill: #fff6df; paint-order: stroke; stroke: #2b2417; stroke-width: 2.5; }
-/* The same colors as the routes on the map. */
-.fire-north path { fill: #ff896a; stroke: #2b2417; }
-.fire-south path, .fire-boats path { fill: #59ebcd; stroke: #2b2417; }
-.fire-letter path { fill: none; stroke: #fff1ce; stroke-width: 1.6; }
-.fire-letter path:first-child { stroke-dasharray: 4 5; }
-.fire-letter path:nth-child(2) { fill: #a93822; }
-.fire-flames path { fill: #ffb531; stroke: #c33a14; stroke-width: 1.4; }
-.fire-wind path { fill: none; stroke: #fff6df; stroke-width: 2; }
-.journey-story .fire-river figcaption { margin-top: 5px; font-size: 13px; color: var(--journey-dim); }
 .journey-story .fire-longletter blockquote { font-size: 19px; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .fire-letter { animation: fire-cross 2.2s ease-out; }
-  .fire-boats { animation: fire-cross 3.2s ease-out; }
-  .fire-flames { animation: chaisang-in 1.2s 3s both; }
-}
-@keyframes fire-cross { from { transform: translateY(46px); opacity: .4; } }
 @media (max-width: 600px) {
   .journey-story .fire-longletter blockquote { font-size: 18px; }
 }
