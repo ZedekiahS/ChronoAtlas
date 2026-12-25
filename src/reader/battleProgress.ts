@@ -45,8 +45,9 @@ export function stillOffered(questions: readonly Question[], answers: Answers): 
   return Object.fromEntries(Object.entries(answers).filter(([id, label]) => questions.some(question =>
     question.id === id && (label === "skip" || question.options.some(option => option.label === label)))));
 }
-export function useAnswers(mode: BattleMode, part: "answers" | "notes", questions: readonly Question[]) {
-  return useKept<Answers>(mode, part, {}, kept => stillOffered(questions, kept));
+/** Answers that a walk brought along join the record, since the walk itself keeps nothing. */
+export function useAnswers(mode: BattleMode, part: "answers" | "notes", questions: readonly Question[], brought: Answers = {}) {
+  return useKept<Answers>(mode, part, stillOffered(questions, brought), kept => stillOffered(questions, { ...brought, ...kept }));
 }
 
 // pan: 0 holds the first frame, 1 moves, 2 has arrived, 3 is any later visit, 4 was skipped.

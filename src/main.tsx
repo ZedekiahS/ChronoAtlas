@@ -6252,7 +6252,10 @@ function App() {
     return () => window.removeEventListener("popstate", restore);
   }, []);
   useEffect(() => {
-    if (page !== "china") return;
+    if (page !== "china") {
+      shownJourney.current = null;
+      return;
+    }
     const peopleId = northeastPeopleId(selectedChinaBlockId, year, selectedPeopleId);
     const next = { year, block: selectedChinaBlockId, view: chinaMapView, faction: chinaMapFaction, trail: mapReadingTrail, colorMode: chinaMapColorMode, province: chinaMapProvince, mapMode: chinaMapMode, peopleId };
     const previous = mapLocationRef.current;

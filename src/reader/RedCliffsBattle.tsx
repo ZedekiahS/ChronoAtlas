@@ -105,9 +105,8 @@ export default function RedCliffsBattle(props: Props) {
   const { index, side } = cursor;
   const last = index === stages.length - 1;
   // The first play shares the walk's answers. A retry stands alone.
-  const [own, setOwn] = useAnswers("red-cliffs", "answers", questions);
   const [retried, setRetried] = useKept("red-cliffs", "retried", false);
-  const saved = retried ? own : { ...props.answers, ...own };
+  const [saved, setSaved] = useAnswers("red-cliffs", "answers", questions, retried ? {} : props.answers);
   const [recap, setReviewing] = useKept("red-cliffs", "reviewing", false);
   const reviewing = recap && last;
   const [replay, setReplay] = useState(false);
@@ -180,7 +179,7 @@ export default function RedCliffsBattle(props: Props) {
     if (bar.current && bar.current.getBoundingClientRect().top < 0) bar.current.scrollIntoView({ block: "start" });
   }
   function save(id: string, value: string) {
-    setOwn(prev => ({ ...prev, [id]: value }));
+    setSaved(prev => ({ ...prev, [id]: value }));
     if (!retried) onAnswer(id, value);
   }
   function startFilm() {
@@ -212,7 +211,7 @@ export default function RedCliffsBattle(props: Props) {
     setSound(sound ? null : openSound());
   }
   function restart() {
-    setOwn({});
+    setSaved({});
     setRetried(true);
     setStagings(unplayed);
     go(0, false, "liu");
@@ -332,7 +331,7 @@ export default function RedCliffsBattle(props: Props) {
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={stages.map(item => item.title)} playing={playing} waiting={waiting}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
-      onPlay={play} onRestart={Object.keys(own).length ? restart : undefined}
+      onPlay={play} onRestart={Object.keys(saved).length ? restart : undefined}
       onResume={onResume} onReturn={onReturn} onExit={onExit} />
     {layer && !inspecting && createPortal(<RedCliffsMap key={filming ? council + panRun : index} cursor={cursor} layer={layer} project={project} revealed={revealed}
       film={filming ? { council, shot, skipped: pan === 4, zhou } : undefined} />, layer)}

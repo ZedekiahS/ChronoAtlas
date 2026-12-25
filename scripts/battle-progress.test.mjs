@@ -15,7 +15,7 @@ import * as yiling from '../src/reader/yiling.ts';
 import * as gaoping from '../src/reader/gaoping.ts';
 import * as shuFall from '../src/reader/shuFall.ts';
 import { needsJourneyEntry } from '../src/reader/liuBeiItinerary.ts';
-import { keep, keepPlace, leftAt, opening, resettled, resumeLabel, stillOffered } from '../src/reader/battleProgress.ts';
+import { keep, keepPlace, leftAt, opening, resettled, resumeLabel, stillOffered, useAnswers } from '../src/reader/battleProgress.ts';
 
 /** Every question with labelled options, wherever it hides in the text of a battle. */
 function asked(value, found = new Map(), seen = new Set()) {
@@ -54,6 +54,20 @@ test('an answer that is no longer offered is asked again, and the others stay', 
   const questions = [{ id: 'order', options: [{ label: '出兵' }, { label: '守城' }] }, { id: 'probe', options: [{ label: '粮道' }] }];
   assert.deepEqual(stillOffered(questions, { order: '出战', probe: '粮道', gone: 'skip' }), { probe: '粮道' });
   assert.deepEqual(stillOffered(questions, { order: 'skip' }), { order: 'skip' });
+});
+
+test('answers brought from a walk join the record of the battle, and its own answers come first', () => {
+  const questions = [{ id: 'order', options: [{ label: '出兵' }, { label: '守城' }] }, { id: 'probe', options: [{ label: '粮道' }] }];
+  const opened = (mode, brought) => {
+    let answers;
+    renderToStaticMarkup(createElement(() => { [answers] = useAnswers(mode, 'answers', questions, brought); return null; }));
+    return answers;
+  };
+  const walked = { order: '出兵', probe: '粮道', 'other-stop': '过江' };
+  assert.deepEqual(opened('jingzhou', walked), { order: '出兵', probe: '粮道' });
+  keep('jingzhou', 'answers', { order: '守城' });
+  assert.deepEqual(opened('jingzhou', walked), { order: '守城', probe: '粮道' });
+  assert.deepEqual(opened('jingzhou'), { order: '守城' });
 });
 
 test('an interrupted opening starts again, a finished one is not repeated, and a new seat starts closed', () => {
