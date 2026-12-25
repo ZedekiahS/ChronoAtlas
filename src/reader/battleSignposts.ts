@@ -2,7 +2,11 @@ import type { Battle } from "./battleProgress.ts";
 
 type Text = { zh: string; en: string };
 /** Blocks that changed hands in the course of a battle, named by the town the records speak of. */
-type Change = { blocks: string[]; place: Text; to: Text };
+type Change = {
+  blocks: string[]; place: Text; to: Text;
+  /** Who holds the place at the end, by the map's own key. Given where the year map hatches it in the colour of the side that lost it. */
+  holder?: string;
+};
 export type BattleEntrance = {
   mode: Battle["mode"];
   name: Text;
@@ -29,7 +33,7 @@ export type BattleEntrance = {
 const people = (zh: string, en: string): Text => ({ zh, en });
 const caoCao = people("曹操", "Cao Cao"), liuBei = people("刘备", "Liu Bei"), sunQuan = people("孙权", "Sun Quan");
 const toWei = people("归魏", "to Wei"), toSun = people("归孙权", "to Sun Quan"), toLiu = people("归刘备", "to Liu Bei");
-const place = (zh: string, en: string, blocks: string[], to: Text): Change => ({ blocks, place: { zh, en }, to });
+const place = (zh: string, en: string, blocks: string[], to: Text, holder?: string): Change => ({ blocks, place: { zh, en }, to, holder });
 
 // The map page reads this before any battle is loaded, so nothing here may import one.
 export const battleEntrances: BattleEntrance[] = [
@@ -43,7 +47,7 @@ export const battleEntrances: BattleEntrance[] = [
     events: ["china-200-guandu", "china-200-cao-cao-raids-wuchao", "china-200-guan-yu-slays-yan-liang"],
     closing: people("曹操守住了官渡，袁绍退回河北。河北还在袁家手里。",
       "Cao Cao held Guandu and Yuan Shao withdrew. The north still belonged to the Yuan family."),
-    changes: [place("下邳", "Xiapi", ["下邳郡"], people("归曹操", "to Cao Cao"))],
+    changes: [place("下邳", "Xiapi", ["下邳郡"], people("归曹操", "to Cao Cao"), "曹操")],
   },
   {
     mode: "red-cliffs", name: people("赤壁", "Red Cliffs"), title: people("赤壁 · 三方推演", "Red Cliffs, from three sides"),
@@ -55,7 +59,7 @@ export const battleEntrances: BattleEntrance[] = [
     events: ["china-208-red-cliffs", "china-208-liu-cong-surrenders-jingzhou", "china-208-sun-liu-alliance-formed", "china-208-zhuge-liang-envoy-to-sun-quan"],
     closing: people("曹操退回北方，荆州分到了三家手里。", "Cao Cao withdrew north. Three powers now shared Jing Province."),
     changes: [
-      place("江陵", "Jiangling", ["南郡"], toSun), place("夷陵城", "The town of Yiling", ["宜都郡"], toSun),
+      place("江陵", "Jiangling", ["南郡"], toSun, "孙吴"), place("夷陵城", "The town of Yiling", ["宜都郡"], toSun),
       place("襄阳", "Xiangyang", ["襄阳郡"], people("归曹操", "to Cao Cao")),
       place("武陵、桂阳、零陵", "Wuling, Guiyang and Lingling", ["武陵郡", "桂阳郡", "零陵郡"], toLiu),
       // Part of Changsha soon went to Zhou Yu, so the map of 209 colours it for no one.
@@ -72,8 +76,8 @@ export const battleEntrances: BattleEntrance[] = [
     events: ["china-219-guan-yu-defeated-by-sun-quan", "china-219-hanzhong-and-jingzhou-crisis"],
     closing: people("樊城守住了。关羽丢了江陵，死在临沮。", "Fancheng held. Guan Yu lost Jiangling and was killed at Linju."),
     changes: [
-      place("江陵、公安", "Jiangling and Gong'an", ["南郡"], toSun), place("宜都", "Yidu", ["宜都郡"], toSun),
-      place("秭归", "Zigui", ["建平郡"], toSun),
+      place("江陵、公安", "Jiangling and Gong'an", ["南郡"], toSun, "孙吴"), place("宜都", "Yidu", ["宜都郡"], toSun, "孙吴"),
+      place("秭归", "Zigui", ["建平郡"], toSun, "孙吴"),
     ],
   },
   {
@@ -86,7 +90,7 @@ export const battleEntrances: BattleEntrance[] = [
     events: ["china-222-yiling", "china-222-lu-xun-fire-attack-yiling"],
     closing: people("刘备退到白帝城，吴蜀又讲和了。", "Liu Bei fell back to Baidi, and Wu and Shu made peace again."),
     changes: [
-      place("夷陵一带", "Around Yiling", ["宜都郡"], people("孙吴收回", "retaken by Wu")),
+      place("夷陵一带", "Around Yiling", ["宜都郡"], people("孙吴收回", "retaken by Wu"), "孙吴"),
       place("秭归", "Zigui", ["建平郡"], people("蜀汉占过，又退出", "held by Shu, then abandoned")),
     ],
   },
@@ -125,6 +129,10 @@ export const battleEntrances: BattleEntrance[] = [
 export const entranceOf = (mode: Battle["mode"]) => battleEntrances.find(battle => battle.mode === mode)!;
 /** No two battles share a year, so a year offers one or none. */
 export const battleInYear = (year: number) => battleEntrances.find(({ from, end }) => from <= year && year <= end);
+/** How long the yearly playback stays on a year, in milliseconds. In the year of a flag there is a card to read,
+    but a reader who presses play there wants to move on. */
+export const playbackDelay = (year: number, playedFrom: number | null) =>
+  year !== playedFrom && battleEntrances.some(battle => battle.year === year) ? 6000 : 1500;
 export const battleOfEvent = (eventId: string) => battleEntrances.find(({ events }) => events.includes(eventId));
 
 export function battleView({ view: [lon, lat, width] }: BattleEntrance, project: (lon: number, lat: number) => [number, number]) {
