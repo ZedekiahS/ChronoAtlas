@@ -9,6 +9,8 @@ import { shuParties } from "./shuSeats";
 import type { Answers } from "./weighing";
 import ShuMap from "./ShuMap";
 import ShuRecap from "./ShuRecap";
+import { SceneOverMap } from "./PaintedScene";
+import { shuOutcomes, shuScene } from "./shuScenes";
 import { ShuFilm, ShuReview, Side } from "./ShuFilm";
 import { openSound, type Sound } from "./chaisangSound";
 import "./red-cliffs.css";
@@ -166,6 +168,8 @@ export default function ShuBattle(props: Props) {
       </button>;
     })}
   </div>;
+  // The opening flight is over the map. The picture comes when it lands.
+  const scene = reviewing ? null : revealed ? shuOutcomes[index] : filming && (shot > 0 || pan >= 2) ? shuScene(side, shot, beat) : null;
   // After the side choice is remade, the earlier order no longer stands as the answer.
   const given = redrafted ? null : ordered(side, saved);
 
@@ -176,6 +180,7 @@ export default function ShuBattle(props: Props) {
       onResume={onResume} onExit={onExit} />
     {layer && !inspecting && createPortal(<ShuMap key={filming ? side + panRun : index} cursor={{ ...cursor, side }} party={seat.party} layer={layer} project={project}
       revealed={revealed} opening={!filming || shot === 0} unfold={filming && shot === 0 && pan !== 4} />, layer)}
+    {layer && !inspecting && scene && <SceneOverMap layer={layer} scene={scene} locate={focus} />}
     {panel && !inspecting && createPortal(last && reviewing && !waiting ?
       <ShuRecap answers={saved} onBack={() => setReviewing(false)} onRestart={restart} onVisit={(i, key) => go(i, key)} />
     : filming ? <ShuFilm key={side} of={side} shot={shot} beat={beat} arrived={pan >= 2} answers={answers} sound={sound !== null}

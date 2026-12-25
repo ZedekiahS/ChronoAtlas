@@ -425,6 +425,81 @@ export function kit({ W, H, S, seed, mirror = false }) {
     g.fillStyle = "#b8944f"; g.fill(); g.stroke();
     for (let k = -4; k <= 4; k++) line(x + k * w * .02, y - w * .92, x + k * w * .12, y - w * .48, .4, "#5b4626", .6);
   }
+  /** Bare rock between a crest and a foot line, standing in columns. `lit` is the side the light comes from, `haze` sets it further off. */
+  function cliff(crest, foot, { lit = -1, pines = 1, rim = pines, crown = 26, haze = 0 } = {}) {
+    const [top, low] = [curve(crest, 4), curve(foot, 4)];
+    const n = top.length - 1, phase = rnd(60);
+    top.forEach((p, i) => { p[1] += (noise(phase + i * .16, 2) - .5) * 30 + (noise(phase + i * .7, 8) - .5) * 11; });
+    const spot = (u, t) => {
+      const [x, y] = top[Math.round(Math.min(1, Math.max(0, u)) * n)], [a, b] = low[Math.round(Math.min(1, Math.max(0, u)) * (low.length - 1))];
+      return [x + (a - x) * t, y + (b - y) * t];
+    };
+    const steps = Array.from({ length: 27 }, (_, i) => i / 26);
+    const side = (u, seed) => steps.map(t => { const [x, y] = spot(u, t); return [x + (noise(phase + seed, t * 9) - .5) * 24 * Math.min(1, t * 8), y]; });
+    const edges = [side(0, 1), side(1, 5)];
+    const shape = [...top, ...edges[1].slice(1), ...[...low].reverse().slice(1), ...[...edges[0]].reverse().slice(1)];
+    const ys = shape.map(p => p[1]), xs = shape.map(p => p[0]);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], area = (x1 - x0) * (y1 - y0);
+    g.save(); poly(shape); g.clip();
+    let fill = g.createLinearGradient(0, y0, 0, y1);
+    fill.addColorStop(0, "#a79c7c"); fill.addColorStop(.6, "#b5a57e"); fill.addColorStop(1, "#cdbb8e");
+    g.fillStyle = fill; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+    // Columns, each with a pale face, a dark face and a cleft beside the next.
+    const cuts = [0];
+    while (cuts.at(-1) < 1) cuts.push(cuts.at(-1) + rnd(20, 62) / (x1 - x0));
+    const cleft = cuts.map((u, i) => steps.map(t => { const [x, y] = spot(u, t); return [x + (noise(phase + i * 7, t * 5) - .5) * 52 + (noise(phase + i * 3, t * 19) - .5) * 12, y]; }));
+    for (let i = 0; i < cleft.length - 1; i++) {
+      const [a, b] = lit < 0 ? [cleft[i], cleft[i + 1]] : [cleft[i + 1], cleft[i]], from = rnd(.1, .5), till = rnd(.5, 1.5);
+      // The dark face narrows downwards, and on some columns it dies out.
+      const mid = steps.map((t, k) => { const m = Math.min(1, from + t / till * (1 - from) + (noise(phase + i * 11, t * 11) - .5) * .4 * (1 - t * .5)); return [a[k][0] + (b[k][0] - a[k][0]) * m, a[k][1] + (b[k][1] - a[k][1]) * m]; });
+      g.globalAlpha = rnd(.12, .42); g.fillStyle = "#ead9ab"; poly([...a, ...[...mid].reverse()]); g.fill();
+      g.globalAlpha = rnd(.4, .72); g.fillStyle = ["#5f6a56", "#726c54", "#556455"][i % 3]; poly([...mid, ...[...b].reverse()]); g.fill(); g.globalAlpha = 1;
+      // The dark face is hatched down its length.
+      for (let k = 0; k < 46; k++) {
+        const r = Math.floor(rnd(24)), w = rnd(), x = mid[r][0] + (b[r][0] - mid[r][0]) * w, y = mid[r][1] + (b[r][1] - mid[r][1]) * w, len = rnd(8, 26);
+        brush([[x, y], [x + rnd(-2, 2), y + len * .5], [x + rnd(-3, 3), y + len]], rnd(.6, 1.8), "#2f362f", rnd(.2, .45), 1);
+      }
+      // Ledges step across the column.
+      for (let k = 0; k < 3; k++) {
+        const r = Math.floor(rnd(2, 24)), [p, q, m] = [a[r], b[r], mid[r]];
+        const way = [p, [(p[0] + m[0]) / 2, m[1] + rnd(0, 5)], [m[0], m[1] + rnd(3, 9)], [(q[0] + m[0]) / 2, m[1] + rnd(0, 4)], q];
+        brush(way.map(([x, y]) => [x, y - 2]), 3.2, "#f3e5bc", .5, 1); brush(way, rnd(1, 2), "#33342b", .6, 1);
+      }
+      brush(mid.slice(0, Math.floor(rnd(12, 26))), rnd(.8, 1.6), "#3a392e", .5, 1.4);
+      brush(b.slice(0, Math.floor(rnd(16, 27))), rnd(1.6, 3.4), "#26281f", .72, 1.6);
+    }
+    for (let k = 0; k < area / 130; k++) { const [x, y] = spot(rnd(), rnd() ** .8); wash(x, y, rnd(2, 7), rnd() < .5 ? "#3f4a3c" : "#e8d6a6", .22, rnd(1, 4)); }
+    for (let k = 0; k < low.length; k += 9) wash(low[k][0], low[k][1], 70, "#dccba3", .5, 34);
+    if (haze) { fill = g.createLinearGradient(0, y0, 0, y1); fill.addColorStop(0, "#d6cda9"); fill.addColorStop(1, "#e2d4ab"); g.globalAlpha = haze; g.fillStyle = fill; g.fillRect(x0, y0, x1 - x0, y1 - y0); }
+    g.restore();
+    for (const edge of edges) brush(edge, 1.8, "#2b2a22", .8 - haze, .8);
+    brush(top, 2.6, "#2b2a22", .9 - haze, .8);
+    g.save(); g.globalAlpha = 1;
+    for (let k = 0; k < n / 3 * rim; k++) { const [x, y] = spot(rnd(), 0); tree(x, y + rnd(1, 5), rnd(crown * .6, crown), true); }
+    for (let k = 0; k < n / 6 * pines; k++) { const [x, y] = spot(rnd(.03, .97), rnd(.1, .85)); tree(x, y, rnd(crown * .4, crown * .7), true); }
+    g.restore();
+  }
+  /** A plank road on posts let into the rock. */
+  function gallery(points, w = 9) {
+    const path = curve(points, 7);
+    path.forEach(([x, y], i) => { line(x, y + w * .3, x + rnd(-1, 1), y + w * 1.9, 1.5, "#4a3018"); if (i % 2) line(x, y + w * .5, x + 6, y + w * 1.7, .9, "#4a3018"); });
+    g.strokeStyle = "#3b2618"; g.lineWidth = w + 1.4; poly(path, false); g.stroke();
+    g.strokeStyle = "#c39e63"; g.lineWidth = w; g.stroke();
+    path.forEach(([x, y]) => line(x, y - w * .5, x + .5, y + w * .5, .8, "#5a3b22", .8));
+    for (const [x, y] of path.filter((_, i) => i % 3 === 0)) line(x, y + w * .4, x, y - w * .35, 1.1, "#3b2618");
+  }
+  /** Someone in a long robe, without arms. */
+  function person(x, y, color, { bundle = false, small = 1 } = {}) {
+    about(x, y, small, () => {
+      g.fillStyle = "#00000033"; g.beginPath(); g.ellipse(.6, 0, 2.2, .7, 0, 0, 7); g.fill();
+      g.fillStyle = color; g.beginPath(); g.moveTo(-2, 0); g.quadraticCurveTo(-1.5, -3.4, -1.1, -5.2); g.lineTo(1.1, -5.2); g.quadraticCurveTo(1.6, -3.2, 2.1, 0); g.closePath(); g.fill();
+      g.strokeStyle = "#1f150d"; g.lineWidth = .3; g.stroke();
+      line(-1, -3.6, 1.5, -3.4, .5, "#2a1e13", .7);
+      g.fillStyle = "#d7b58a"; g.beginPath(); g.arc(0, -6.1, .95, 0, 7); g.fill();
+      g.fillStyle = "#2a221b"; g.beginPath(); g.arc(0, -6.5, 1.05, Math.PI, 0); g.fill(); g.fillRect(-.4, -8, .8, 1.2);
+      if (bundle) { line(-3.6, -5.6, 3.4, -5, .5, "#4a3018"); g.fillStyle = "#a98c55"; g.beginPath(); g.arc(-3.4, -4.2, 1.5, 0, 7); g.arc(3.4, -3.7, 1.4, 0, 7); g.fill(); }
+    });
+  }
   function lookout(x, y, color, h = 26) {
     for (const d of [-1, 1]) line(x + d * h * .2, y, x + d * h * .12, y - h * .72, 1.5, "#3b2618", 1);
     for (const t of [.2, .42]) { line(x - h * .18, y - h * t, x + h * .15, y - h * (t + .2), .8, "#3b2618"); line(x + h * .18, y - h * t, x - h * .15, y - h * (t + .2), .8, "#3b2618"); }
@@ -444,6 +519,6 @@ export function kit({ W, H, S, seed, mirror = false }) {
   return {
     get g() { return g; }, W, H, ink, red, blue, green, gold, violet, files, keep, layer, sheet, rnd, noise, fbm, poly, brush, line, wash, curve,
     roof, hall, house, tree, leafy, ridge, river, water, road, field, paper, wallFace, crenels, gateTower, flag, soldier, troop, horse, tent, fire,
-    palisade, blaze, smoke, warship, cart, granary, lookout, scaled: about,
+    palisade, blaze, smoke, warship, cart, granary, lookout, cliff, gallery, person, scaled: about,
   };
 }

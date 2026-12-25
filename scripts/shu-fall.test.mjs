@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { registerHooks } from "node:module";
 import test from "node:test";
 import { shuSeatKeys, shuYears, journeyEntry, journeyQuery, journeyTitle, journeyYear, readJourney } from "../src/reader/liuBeiItinerary.ts";
 import { DEFAULT_MAP_VIEW, normalizeMapView } from "../src/reader/navigation.ts";
@@ -8,6 +9,10 @@ import { accounts, aftermath, haste, ledger, threads } from "../src/reader/shuRe
 import { REVEALED } from "../src/reader/shuSeats.ts";
 import { shuSources } from "../src/reader/shuSources.ts";
 import { checkTiesKeepSecrets, checkWeighing, openBeforeOrder, sheets } from "./lib/council-checks.mjs";
+
+// The pictures are files for the bundler. Here their paths are enough.
+registerHooks({ load: (url, context, next) => url.endsWith(".webp") ? { format: "module", shortCircuit: true, source: `export default ${JSON.stringify(url)}` } : next(url, context) });
+const { shuOutcomes, shuScene } = await import("../src/reader/shuScenes.ts");
 
 const keys = shuSeatKeys.flat();
 const lines = seat => seat.shots.flatMap(shot => shot.steps.flatMap(step => step.lines));
@@ -173,4 +178,21 @@ test("text a reader sees stays in plain sentences", () => {
 test("the shared map stays sealed until this battle reveals its act", () => {
   const main = readFileSync(new URL("../src/main.tsx", import.meta.url), "utf8");
   assert.match(main, /mapSealed = .*journey\.mode === "shu-fall".* && revealedAct !== journey\.index/);
+});
+
+test("no picture shows an outcome while a seat is still open", () => {
+  const pictures = scene => scene.sheets?.map(({ src }) => src.replace(/.*battles\//, "")) ?? [];
+  const open = keys.flatMap(key => [0, 1, 2, 3].flatMap(shot => Array.from({ length: lastBeat(key, shot) + 1 }, (_, beat) => ({ key, shot, beat, scene: shuScene(key, shot, beat) })))).filter(({ scene }) => scene);
+  const shown = new Set(open.flatMap(({ scene }) => pictures(scene)));
+  const outcome = ["yinping/bridges", "yinping/march", "yinping/roll", "mianzhu/charge", "chengdu/surrender", "chengdu/envoy", "chengdu/storm", "chengdu/blaze"].map(name => name + ".webp");
+  for (const name of outcome) assert.ok(!shown.has(name), name);
+  const revealed = new Set(Object.values(shuOutcomes).flatMap(pictures));
+  for (const name of outcome) assert.ok(revealed.has(name), name);
+  for (const { key, scene } of open) {
+    const text = [scene.title, scene.description, ...[...scene.labels, ...scene.routes ?? []].flatMap(({ text, note }) => [text, note ?? ""])].join("\n");
+    assert.doesNotMatch(text, /战死|投降|卫瓘|使者的车|官署|栈道|毡/, key);
+  }
+  // The wings are beaten back only once the story has sent them out.
+  assert.ok(!pictures(shuScene("deng-ai-mianzhu", 1, 0)).includes("mianzhu/wings.webp"));
+  assert.ok(pictures(shuScene("deng-ai-mianzhu", 1, 1)).includes("mianzhu/wings.webp"));
 });

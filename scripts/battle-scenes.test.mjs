@@ -5,7 +5,7 @@ import { placePlates, plateWidth } from "../src/reader/battlePlates.ts";
 import { mapRivers, riverPaths } from "../src/reader/mapLayers.ts";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
-const scenes = read("src/reader/battleScenes.ts");
+const scenes = read("src/reader/battleScenes.ts") + read("src/reader/shuScenes.ts");
 const painter = read("scripts/paint/battles.mjs");
 
 test("every painted layer is laid down on the box it was cut from", () => {
