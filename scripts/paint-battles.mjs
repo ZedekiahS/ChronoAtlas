@@ -1,5 +1,6 @@
 // Paints the battle plans shown over the map in the campaigns.
 //   node scripts/paint-battles.mjs [name ...]      names: river siege camps granaries flood
+//                                                 jiange yinping fucheng mianzhu chengdu
 // Needs Playwright with Chromium, only to repaint. The app loads the finished files.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";

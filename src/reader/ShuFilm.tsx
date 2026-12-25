@@ -7,6 +7,8 @@ import { REVEALED, shuParties, type Line, type Seat, type ShuParty } from "./shu
 import { shuSources, type ShuSource } from "./shuSources";
 import { foreseen, probed, type Answers } from "./weighing";
 import { Beat, CouncilFilm, Dossier, OpeningCaption, ReplayPan, Source, Voices, type FilmProps } from "./CouncilFilm";
+import { PaintedFigure } from "./PaintedScene";
+import { shuOutcomes } from "./shuScenes";
 import { LeftAside, Points, Quotes, WeighQuestions, WeighedOrder } from "./CouncilWeigh";
 
 const sources: Sources<ShuSource> = shuSources;
@@ -90,8 +92,10 @@ export function ShuReview({ index, of, answers, onReplay, onEngage }: {
 }) {
   const { seats: keys, blocks } = acts[index];
   const several = keys.length > 1;
+  const outcome = shuOutcomes[index];
   return <section className="chaisang-review" aria-label="这一幕的揭晓" onClickCapture={onEngage}>
     <div className="shu-review">{keys.map(key => <SeatReview key={key} of={key} answers={answers} />)}</div>
+    {outcome && <PaintedFigure scene={outcome} />}
     {blocks.map(({ title, lines }) => <Fragment key={title}>
       <h3>{title}</h3>
       {lines.map((line, i) => typeof line === "string" ? <p key={i}>{line}</p> : <details key={i}>
