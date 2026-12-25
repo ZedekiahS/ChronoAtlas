@@ -1,5 +1,6 @@
 import type { BattleSide } from "./liuBeiItinerary.ts";
 import type { Tab } from "./council.ts";
+import type { Question } from "./battleProgress.ts";
 import type { JingzhouSource as Id } from "./jingzhouSources.ts";
 import { REVEALED, type Seat, type SeatId } from "./jingzhouSeat.ts";
 import { capital, fan, seal } from "./jingzhouNorth.ts";
@@ -143,6 +144,11 @@ export const acts: Act[] = [
 
 export const seatsOf = (index: number) => seatIds.filter(id => seats[id].act === index);
 export const seatAt = (index: number, side: BattleSide) => seatsOf(index).find(id => seats[id].side === side) ?? null;
+/** Everything the reader can be asked in this battle. */
+export const questions: Question[] = seatIds.flatMap(id => {
+  const { options, weighing: { probe, forecast } } = seats[id];
+  return [{ id: orderId(id), options }, probe, forecast];
+});
 export const ordered = (seat: SeatId, answers: Answers) => Boolean(answers[orderId(seat)]);
 /** A seat that opens on the result of another one has to wait for that order. */
 export function blockedBy(seat: SeatId, answers: Answers): SeatId | null {

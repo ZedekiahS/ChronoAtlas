@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, DoorClosed, Flame, Globe2, Landmark, Mails, Map as MapIcon, Mountain, Route, Sailboat, ScrollText, Wheat } from "lucide-react";
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
 import { journeys, mainRoutes, type JourneyEntry } from "./liuBeiItinerary";
+import { resumeLabel } from "./battleProgress";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
 import AtlasOutlines, { type AtlasOutlinesData } from "./AtlasOutlines";
 import "./three-kingdoms-home.css";
@@ -112,7 +113,7 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
             <Wheat size={22} aria-hidden="true" />
             <span>
               <strong id="guandu-title">{zh ? "官渡 · 曹袁推演" : "Guandu"}</strong>
-              <small id="guandu-hint">{zh ? "200 年 · 粮道之争" : "200 CE · Two sides"}</small>
+              <small id="guandu-hint">{resumeLabel("guandu", zh) ?? (zh ? "200 年 · 粮道之争" : "200 CE · Two sides")}</small>
             </span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>
@@ -121,7 +122,7 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
             <Sailboat size={22} aria-hidden="true" />
             <span>
               <strong id="red-cliffs-title">{zh ? "赤壁 · 三方推演" : "Red Cliffs"}</strong>
-              <small id="red-cliffs-hint">{zh ? "208 年 · 长江攻守" : "208 CE · Three sides"}</small>
+              <small id="red-cliffs-hint">{resumeLabel("red-cliffs", zh) ?? (zh ? "208 年 · 长江攻守" : "208 CE · Three sides")}</small>
             </span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>
@@ -130,7 +131,7 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
             <Mails size={22} aria-hidden="true" />
             <span>
               <strong id="jingzhou-title">{zh ? "襄樊 · 三方推演" : "Fancheng"}</strong>
-              <small id="jingzhou-hint">{zh ? "219 年 · 荆州之争" : "219 CE · Three sides"}</small>
+              <small id="jingzhou-hint">{resumeLabel("jingzhou", zh) ?? (zh ? "219 年 · 荆州之争" : "219 CE · Three sides")}</small>
             </span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>
@@ -139,7 +140,7 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
             <Flame size={22} aria-hidden="true" />
             <span>
               <strong id="yiling-title">{zh ? "夷陵 · 吴蜀推演" : "Yiling"}</strong>
-              <small id="yiling-hint">{zh ? "221—222 年 · 山中相持" : "221–222 CE · Two sides"}</small>
+              <small id="yiling-hint">{resumeLabel("yiling", zh) ?? (zh ? "221—222 年 · 山中相持" : "221–222 CE · Two sides")}</small>
             </span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>
@@ -148,7 +149,7 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
             <DoorClosed size={22} aria-hidden="true" />
             <span>
               <strong id="gaoping-title">{zh ? "高平陵 · 两方推演" : "Gaoping Tombs"}</strong>
-              <small id="gaoping-hint">{zh ? "249 年 · 洛阳政变" : "249 CE · Two sides"}</small>
+              <small id="gaoping-hint">{resumeLabel("gaoping", zh) ?? (zh ? "249 年 · 洛阳政变" : "249 CE · Two sides")}</small>
             </span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>
@@ -157,7 +158,7 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
             <Mountain size={22} aria-hidden="true" />
             <span>
               <strong id="shu-fall-title">{zh ? "灭蜀之战 · 推演" : "Fall of Shu"}</strong>
-              <small id="shu-fall-hint">{zh ? "263 年 · 剑阁与阴平" : "263 CE · Two sides"}</small>
+              <small id="shu-fall-hint">{resumeLabel("shu-fall", zh) ?? (zh ? "263 年 · 剑阁与阴平" : "263 CE · Two sides")}</small>
             </span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>

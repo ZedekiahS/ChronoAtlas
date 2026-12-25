@@ -1,5 +1,6 @@
 import type { NeedingEntry } from "./weighing.ts";
 import type { Tab } from "./council.ts";
+import type { Question } from "./battleProgress.ts";
 import { shuSeatKeys, type ShuSeat } from "./liuBeiItinerary.ts";
 import { borderSeats } from "./shuActsBorder.ts";
 import { fallSeats } from "./shuActsFall.ts";
@@ -232,6 +233,8 @@ export function marksOf(index: number, seat: ShuSeat, revealed: boolean) {
   return acts[index].marks.filter(item => shown(item, seat, revealed));
 }
 
+/** Everything the reader can be asked in this battle. */
+export const questions: Question[] = Object.values(seats).flatMap(seat => [seat, seat.weighing.probe, seat.weighing.forecast]);
 export const waitingFor = (index: number, answers: Answers) => acts[index].seats.filter(key => !answers[seats[key].id]);
 /** The second seat opens on what the first one did, so it waits for that order. */
 export function blockedBy(key: ShuSeat, answers: Answers): ShuSeat | null {

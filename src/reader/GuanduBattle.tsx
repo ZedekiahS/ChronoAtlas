@@ -4,17 +4,18 @@ import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, EyeOff, LocateFixe
 import { guanduSides, type GuanduCursor, type GuanduSide } from "./liuBeiItinerary";
 import { useJourneyClock, type JourneyProps } from "./journeyShared";
 import BattleBar, { useBattleFrame } from "./BattleBar";
+import { opening, useAnswers, useKept, useStagings, type Staging } from "./battleProgress";
 import GuanduMap from "./GuanduMap";
 import { guanduColors, guanduFrame } from "./guanduMapData";
 import { commanders, guanduActs, guanduBriefing, guanduResult, guanduTitle, guanduWaits, hasUnseenGuanduHistory, orderGuandu, revealGuandu,
   type GuanduAnswers, type GuanduPick } from "./guandu";
 import { guanduSources } from "./guanduSources";
 import Source from "./GuanduEvidence";
-import { CouncilBriefing, CouncilReview, YuanCounsel, type Concern } from "./GuanduCouncil";
-import { FieldCounsel, XuYouReview, ZhangHeReview, type Inquiry } from "./GuanduPerspectives";
+import { CouncilBriefing, CouncilReview, YuanCounsel, uncertainties, type Concern } from "./GuanduCouncil";
+import { FieldCounsel, XuYouReview, ZhangHeReview, questions as inquiries, type Inquiry } from "./GuanduPerspectives";
 import { guanduWatch } from "./guanduWatch";
 import { FilmReview, GuanduFilm } from "./GuanduFilm";
-import { filmAt, filmIds, films, memoryOf, recallOf, weighingOf, type Film } from "./guanduFilms";
+import { filmAt, filmIds, films, memoryOf, questions, recallOf, weighingOf, type Film } from "./guanduFilms";
 import { openSound, type Sound } from "./chaisangSound";
 import type { Answers as Notes } from "./weighing";
 import "./red-cliffs.css";
@@ -96,9 +97,6 @@ function WatchPanel({ frame, playing, fast, onSeek, onToggle, onSpeed, onPause, 
   </article>;
 }
 
-// pan: 0 holds, 1 moves, 2 has arrived, 3 is any later visit, 4 was skipped.
-type Staging = { shot: number; pan: 0 | 1 | 2 | 3 | 4; beats: number[] };
-const opening: Staging = { shot: 0, pan: 0, beats: [0, 0, 0, 0] };
 const unplayed = Object.fromEntries(filmIds.map(id => [id, opening])) as Record<Film, Staging>;
 
 function Recap({ answers, notes, onVisit, onRestart, onBack, onReading, onReturn }:
@@ -150,13 +148,14 @@ function Recap({ answers, notes, onVisit, onRestart, onBack, onReading, onReturn
 export default function GuanduBattle(props: Props) {
   const { cursor, layer, inspecting, project, panel, onTravel, onExit, onResume, onReturn, onReading, onReveal } = props;
   const { index, side } = cursor;
-  const [concern, setConcern] = useState<Concern | null>(null);
-  const [inquiry, setInquiry] = useState<Inquiry | null>(null);
+  const last = index === guanduActs.length - 1;
+  const [concern, setConcern] = useKept<Concern | null>("guandu", "concern", null, kept => kept && kept in uncertainties ? kept : null);
+  const [inquiry, setInquiry] = useKept<Inquiry | null>("guandu", "inquiry", null, kept => kept && kept in inquiries ? kept : null);
   const watchNotice = useRef<HTMLDialogElement>(null);
-  const [answers, setAnswers] = useState<GuanduAnswers>({});
+  const [answers, setAnswers] = useKept<GuanduAnswers>("guandu", "answers", {});
   const [playing, setPlaying] = useState(false);
-  const [review, setReview] = useState(false);
-  const [startWithSixth, setStartWithSixth] = useState(false);
+  const [review, setReview] = useKept("guandu", "reviewing", false);
+  const [startWithSixth, setStartWithSixth] = useKept("guandu", "startWithSixth", false);
   const [focus, setFocus] = useState(0);
   const pause = useCallback(() => setPlaying(false), []);
   const bar = useRef<HTMLDivElement>(null);
@@ -165,14 +164,14 @@ export default function GuanduBattle(props: Props) {
   const [frame, setFrame] = useState<number | null>(null);
   const [fast, setFast] = useState(false);
   // What the reader looked into and expected in the first three acts. It never changes events.
-  const [saved, setSaved] = useState<Notes>({});
+  const [saved, setSaved] = useAnswers("guandu", "notes", questions);
   const [replay, setReplay] = useState(false);
   // Notes remade in a replay wait for a new order. Leaving without one drops them.
   const [drafts, setDrafts] = useState<Notes>({});
   const redrafted = replay && Object.entries(drafts).some(([id, label]) => saved[id] !== label);
   const notes = redrafted ? { ...saved, ...drafts } : saved;
-  const [stagings, setStagings] = useState(unplayed);
-  const [ungated, setUngated] = useState<Film[]>([]);
+  const [stagings, setStagings] = useStagings("guandu", unplayed);
+  const [ungated, setUngated] = useKept<Film[]>("guandu", "ungated", []);
   const [sound, setSound] = useState<Sound | null>(null);
   const watching = frame !== null;
   const stage = watching ? Math.floor(frame / 3) : index;
@@ -187,7 +186,6 @@ export default function GuanduBattle(props: Props) {
   const waitFor = film && open && !replay && !ungated.includes(film) ? guanduWaits(index, side, answers) : null;
   const filming = open && !waitFor;
   const { shot, pan, beats } = film ? stagings[film] : opening;
-  const last = index === guanduActs.length - 1;
   const reviewing = !watching && last && review && revealed;
   const titles = guanduActs.map((act, i) => watching ? act.title : guanduTitle(i, answers));
   const ready = Boolean(layer && panel);
@@ -365,8 +363,9 @@ export default function GuanduBattle(props: Props) {
         onClick={() => unseenHistory ? watchNotice.current?.showModal() : seek(0, true)}>
         <Play />观战模式
       </button>}
+      onRestart={!watching && (Object.keys(answers).length || Object.keys(saved).length) ? restart : undefined}
       onPlay={pause} onResume={onResume} onExit={onExit} onReturn={onReturn} />
-    <dialog className="guandu-notice" ref={watchNotice} aria-labelledby="guandu-watch-warning" aria-describedby="guandu-watch-text">
+    <dialog className="battle-notice" ref={watchNotice} aria-labelledby="guandu-watch-warning" aria-describedby="guandu-watch-text">
       <h3 id="guandu-watch-warning">观战会揭晓史实</h3>
       <p id="guandu-watch-text">还有军令未下。观战将从第一幕播放，也会揭晓尚未完成的战况。返回推演时保留你的选择。</p>
       <form method="dialog">
@@ -374,7 +373,7 @@ export default function GuanduBattle(props: Props) {
         <button type="button" onClick={() => { watchNotice.current?.close(); seek(0, true); }}>开始观战</button>
       </form>
     </dialog>
-    {!watching && unseenHistory && <dialog className="guandu-notice" ref={props.readingNotice} aria-labelledby="guandu-warning">
+    {!watching && unseenHistory && <dialog className="battle-notice" ref={props.readingNotice} aria-labelledby="guandu-warning">
       <h3 id="guandu-warning">官渡阅读包会揭晓战果</h3>
       <p>还有军令未下。现在打开阅读包会退出推演，提前揭晓战果。</p>
       <form method="dialog">

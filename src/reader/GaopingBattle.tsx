@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, Check, LocateFixed, ScrollText } from "lucide-re
 import { gaopingSides, type GaopingCursor, type GaopingSide } from "./liuBeiItinerary";
 import type { JourneyProps } from "./journeyShared";
 import BattleBar, { useBattleFrame } from "./BattleBar";
-import { actFilms, acts, blockedBy, filmAt, filmIds, films, lastBeat, opening, ordered, scenes, waitingIn, wideView, type FilmId } from "./gaoping";
+import { opening as fresh, useAnswers, useKept, useStagings, type Staging } from "./battleProgress";
+import { actFilms, acts, blockedBy, filmAt, filmIds, films, lastBeat, opening, ordered, questions, scenes, waitingIn, wideView, type FilmId } from "./gaoping";
 import type { Answers } from "./weighing";
 import { GaopingFilm } from "./GaopingFilms";
 import { ActReview, GaopingRecap, Party } from "./GaopingReview";
@@ -19,21 +20,19 @@ type Props = JourneyProps & {
   onReturn?: () => void;
 };
 
-// The same stages of the opening pan as in RedCliffsBattle:
-// 0 waits, 1 flies, 2 has arrived, 3 is any later visit, 4 was skipped.
-type Staging = { shot: number; pan: 0 | 1 | 2 | 3 | 4; beats: number[] };
-const fresh: Staging = { shot: 0, pan: 0, beats: [0, 0, 0, 0] };
 const unplayed = Object.fromEntries(filmIds.map(id => [id, fresh])) as Record<FilmId, Staging>;
 
 export default function GaopingBattle(props: Props) {
   const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onReturn, onReveal } = props;
   const { index, side } = cursor;
-  const [saved, setSaved] = useState<Answers>({});
+  const last = index === acts.length - 1;
+  const [saved, setSaved] = useAnswers("gaoping", "answers", questions);
   // Side choices remade in a replay wait for a new order, as in the other battles.
   const [drafts, setDrafts] = useState<Answers>({});
   const [replay, setReplay] = useState<FilmId | null>(null);
-  const [reviewing, setReviewing] = useState(false);
-  const [stagings, setStagings] = useState(unplayed);
+  const [recap, setReviewing] = useKept("gaoping", "reviewing", false);
+  const reviewing = recap && last;
+  const [stagings, setStagings] = useStagings("gaoping", unplayed);
   const [sound, setSound] = useState<Sound | null>(null);
   const [focus, setFocus] = useState(0);
   const bar = useRef<HTMLDivElement>(null);
@@ -48,7 +47,6 @@ export default function GaopingBattle(props: Props) {
   const waiting = waitingIn(index, saved).length > 0;
   const filming = replaying || !ordered(id, saved);
   const revealed = !waiting && !filming;
-  const last = index === acts.length - 1;
   const { shot, pan, beats } = stagings[id];
   const final = lastBeat(id, shot);
   // A replay shows every step at once, so both choices can be compared quickly.
@@ -168,7 +166,7 @@ export default function GaopingBattle(props: Props) {
 
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={acts.map(act => act.title)} playing={false} waiting={waiting} modeAction={<></>}
-      ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)} onPlay={() => {}}
+      ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)} onPlay={() => {}} onRestart={Object.keys(saved).length ? restart : undefined}
       onResume={onResume} onReturn={onReturn} onExit={onExit} />
     {layer && !inspecting && createPortal(<GaopingMap scene={reviewing ? scenes.trial[4] : scene} side={films[id].side} layer={layer} project={project}
       arrived={!filming || shot > 0 || pan >= 2} after={revealed} />, layer)}

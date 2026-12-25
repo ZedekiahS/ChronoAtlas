@@ -84,26 +84,30 @@ const mapNotes = [
   "史书记至南郡，未指明城邑。地图仍显示 208 年。"
 ];
 
-export default function PersonJourney(props: Props & { onReveal: (act: number | null) => void; onReading: () => void; readingNotice: React.RefObject<HTMLDialogElement | null> }) {
-  const { cursor, onTravel } = props;
+export default function PersonJourney(props: Props & {
+  /** Counts the moves through the browser history. Each one reopens a battle from what was kept. */
+  visit: number;
+  onReveal: (act: number | null) => void; onReading: () => void; readingNotice: React.RefObject<HTMLDialogElement | null>;
+}) {
+  const { cursor, onTravel, visit } = props;
   const [progress, setState] = useState(() => "side" in cursor ? begin() : begin(cursor.mode, cursor.index));
   const returnIndex = useRef<number | undefined>(undefined);
   const fromWalk = useRef(false);
   const onReturn = fromWalk.current ? () => onTravel(progress) : undefined;
   if (cursor.mode === "guandu") {
-    return <GuanduBattle {...props} cursor={cursor} onReturn={onReturn} />;
+    return <GuanduBattle {...props} key={visit} cursor={cursor} onReturn={onReturn} />;
   }
-  if (cursor.mode === "yiling") return <YilingBattle {...props} cursor={cursor} onReturn={onReturn} />;
+  if (cursor.mode === "yiling") return <YilingBattle {...props} key={visit} cursor={cursor} onReturn={onReturn} />;
   const onAnswer = (id: string, answer: string) => setState(prev => ({ ...prev, answers: { ...prev.answers, [id]: answer } }));
   if (cursor.mode === "jingzhou") {
-    return <JingzhouBattle {...props} cursor={cursor} answers={progress.answers} onAnswer={onAnswer} onReturn={onReturn} />;
+    return <JingzhouBattle {...props} key={visit} cursor={cursor} onReturn={onReturn} />;
   }
   if (cursor.mode === "gaoping") {
-    return <GaopingBattle {...props} cursor={cursor} onReturn={onReturn} />;
+    return <GaopingBattle {...props} key={visit} cursor={cursor} onReturn={onReturn} />;
   }
-  if (cursor.mode === "shu-fall") return <ShuBattle {...props} cursor={cursor} />;
+  if (cursor.mode === "shu-fall") return <ShuBattle {...props} key={visit} cursor={cursor} />;
   if (cursor.mode === "red-cliffs") {
-    return <RedCliffsBattle {...props} cursor={cursor} answers={progress.answers} onAnswer={onAnswer} onReturn={onReturn} />;
+    return <RedCliffsBattle {...props} key={visit} cursor={cursor} answers={progress.answers} onAnswer={onAnswer} onReturn={onReturn} />;
   }
   return <Walk {...props} state={{ ...progress, ...cursor }} setState={setState} returnIndex={returnIndex}
     onBattle={(state, battle) => {

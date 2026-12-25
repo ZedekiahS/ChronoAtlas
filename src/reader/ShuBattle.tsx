@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, Check, LocateFixed, Repeat2, ScrollText } from "
 import { shuSeatKeys, type ShuCursor, type ShuSeat } from "./liuBeiItinerary";
 import { useJourneyClock, type JourneyProps } from "./journeyShared";
 import BattleBar, { useBattleFrame } from "./BattleBar";
-import { acts, blockedBy, lastBeat, ordered, seats, waitingFor } from "./shuFall";
+import { opening, useAnswers, useKept, useStagings, type Staging } from "./battleProgress";
+import { acts, blockedBy, lastBeat, ordered, questions, seats, waitingFor } from "./shuFall";
 import { shuParties } from "./shuSeats";
 import type { Answers } from "./weighing";
 import ShuMap from "./ShuMap";
@@ -22,9 +23,6 @@ type Props = JourneyProps & {
   onReveal: (act: number | null) => void;
 };
 
-// pan: 0 holds the opening view, 1 moves, 2 has arrived, 3 is any later visit, 4 was skipped.
-type Staging = { shot: number; pan: 0 | 1 | 2 | 3 | 4; beats: number[] };
-const opening: Staging = { shot: 0, pan: 0, beats: [0, 0, 0, 0] };
 const unplayed = Object.fromEntries(shuSeatKeys.flat().map(key => [key, opening])) as Record<ShuSeat, Staging>;
 const titles = acts.map(({ title }) => title);
 
@@ -48,17 +46,19 @@ export default function ShuBattle(props: Props) {
   const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onReveal } = props;
   const { index } = cursor;
   const act = acts[index];
-  const [saved, setSaved] = useState<Answers>({});
+  const last = index === acts.length - 1;
+  const [saved, setSaved] = useAnswers("shu-fall", "answers", questions);
   // A link may name the second seat. The act still starts from the first.
   const side = blockedBy(cursor.side, saved) ?? cursor.side;
   const seat = seats[side];
-  const [reviewing, setReviewing] = useState(false);
+  const [recap, setReviewing] = useKept("shu-fall", "reviewing", false);
+  const reviewing = recap && last;
   const [replay, setReplay] = useState(false);
   // Side choices remade in a replay wait for a new order. Leaving without one drops them.
   const [drafts, setDrafts] = useState<Answers>({});
   const redrafted = replay && Object.entries(drafts).some(([id, label]) => saved[id] !== label);
   const answers = redrafted ? { ...saved, ...drafts } : saved;
-  const [stagings, setStagings] = useState(unplayed);
+  const [stagings, setStagings] = useStagings("shu-fall", unplayed);
   const [panRun, setPanRun] = useState(0);
   const [sound, setSound] = useState<Sound | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -69,7 +69,6 @@ export default function ShuBattle(props: Props) {
   const waiting = waitingFor(index, saved).length > 0;
   const filming = !saved[seat.id] || replay;
   const revealed = !waiting && !filming;
-  const last = index === acts.length - 1;
   const { shot, pan, beats } = stagings[side];
   const final = lastBeat(side, shot);
   // A replay shows every step at once, so both choices can be compared quickly.
@@ -177,7 +176,7 @@ export default function ShuBattle(props: Props) {
     <BattleBar bar={bar} cursor={cursor} titles={titles} playing={playing} waiting={waiting} year={act.time.slice(0, 3)}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
       onPlay={() => last ? go(0, undefined, true) : setPlaying(!playing)}
-      onResume={onResume} onExit={onExit} />
+      onRestart={Object.keys(saved).length ? restart : undefined} onResume={onResume} onExit={onExit} />
     {layer && !inspecting && createPortal(<ShuMap key={filming ? side + panRun : index} cursor={{ ...cursor, side }} party={seat.party} layer={layer} project={project}
       revealed={revealed} opening={!filming || shot === 0} unfold={filming && shot === 0 && pan !== 4} />, layer)}
     {layer && !inspecting && scene && <SceneOverMap layer={layer} scene={scene} locate={focus} />}
