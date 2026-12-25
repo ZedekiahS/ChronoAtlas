@@ -2,6 +2,7 @@ import type { Card, Citation, Figure, Tab, Tie } from "./council.ts";
 import { gaopingSources, type GaopingSource as S } from "./gaopingSources.ts";
 import { entriesHeard, foreseen, probed, type Answers, type NeedingEntry, type Weighing } from "./weighing.ts";
 import type { GaopingSide } from "./liuBeiItinerary.ts";
+import type { Question } from "./battleProgress.ts";
 
 // 高平陵之变, 248 to 249. Four acts and six seats. Each seat is a film of four shots.
 // In an act with two seats the second opens after the first, because it either
@@ -726,6 +727,8 @@ export const actFilms = (index: number) => acts[index].films as readonly FilmId[
 export function filmAt(index: number, side: GaopingSide): FilmId {
   return actFilms(index).find(id => films[id].side === side) ?? actFilms(index)[0];
 }
+/** Everything the reader can be asked in this battle. */
+export const questions: Question[] = filmIds.flatMap(id => [films[id].order, films[id].weighing.probe, films[id].weighing.forecast]);
 export const ordered = (id: FilmId, answers: Answers) => Boolean(answers[films[id].order.id]);
 export const waitingIn = (index: number, answers: Answers) => actFilms(index).filter(id => !ordered(id, answers));
 /** The second seat waits for the first. */

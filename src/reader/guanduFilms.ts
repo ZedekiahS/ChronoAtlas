@@ -2,6 +2,7 @@ import type { Card, Figure, Tab, Tie } from "./council.ts";
 import type { GuanduSide } from "./liuBeiItinerary.ts";
 import type { FilmSource } from "./guanduFilmSources.ts";
 import type { GuanduAnswers } from "./guandu.ts";
+import type { Question } from "./battleProgress.ts";
 import { entriesHeard, foreseen, probed, type Answers, type Matter as Finding, type NeedingEntry, type Weighing } from "./weighing.ts";
 
 // 官渡前三幕，五席各四个镜头。Acts one and three seat both commanders in turn:
@@ -405,6 +406,8 @@ export const weighings: Record<Film, Pair> = {
 };
 // Each seat has only the two matters its own probe names, and the shared parts look up no others.
 export const weighingOf = (film: Film) => weighings[film] as Weighing<Matter, FilmSource>;
+/** What the reader is asked beside the orders of the first three acts. */
+export const questions: Question[] = filmIds.flatMap(id => [weighingOf(id).probe, weighingOf(id).forecast]);
 
 type Item = NeedingEntry<Matter, FilmSource>;
 export const files: Record<Film, Item[]> = {
