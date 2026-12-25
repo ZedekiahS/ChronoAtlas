@@ -887,21 +887,66 @@ export const aftermath: { text: string; source: S }[] = [
   { text: "251 年，司马懿带兵突然赶到。王凌投降，在押送路上服毒自尽。", source: "poison" },
 ];
 
-// The schematic plate of Luoyang and its southern outskirts. Which marks each shot may show.
-export type Mark = "guards" | "armory" | "house" | "tombRoad" | "closed" | "march" | "bridgeCamp" | "southCamp" | "fan" | "luzhi" | "toXuchang" | "towers" | "messenger" | "sima";
+// The painted plan of Luoyang and its southern outskirts, 1200 by 768 of its own units.
+// scripts/paint-luoyang.mjs paints it. Its middle is pinned to `anchor` on the map.
+export type Mark = "guards" | "armory" | "house" | "tombRoad" | "train" | "closed" | "march" | "bridgeCamp" | "southCamp" | "fan" | "luzhi" | "toXuchang" | "towers" | "messenger" | "sima";
 export type View = [lon: number, lat: number, width: number];
+export const plan = { width: 1200, height: 768, scale: .02, anchor: [112.9, 34.3] } as const;
+/** The camera over a point of the plan. The width is in map units, and the map allows no closer look than 8. */
+function over(x: number, y: number, width: number): View {
+  const [lon, lat] = plan.anchor;
+  // The two factors undo cmdProject.
+  return [lon + (x - plan.width / 2) * plan.scale * .47, lat - (y - plan.height / 2) * plan.scale * .4875, width];
+}
 export const opening: View = [112.5, 34, 20];
-export const plateView: View = [112.9, 34.3, 8.8];
 export const wideView: View = [112.9, 33.9, 21];
+const city = over(570, 226, 8.8), outskirts = over(650, 440, 14);
+export type Light = "day" | "dusk" | "night" | "dawn" | "cold";
 /** `wide` pulls back to the real map, where 许昌 and the armies outside can be seen. */
-export type Scene = { wide?: true; marks: Mark[] };
+export type Scene = { wide?: true; view: View; light?: Light; marks: Mark[] };
 export const scenes: Record<FilmId, readonly [Scene, Scene, Scene, Scene, Scene]> = {
-  tomb: [{ marks: ["house"] }, { marks: ["house", "guards", "tombRoad"] }, { marks: ["house", "guards", "armory", "tombRoad"] }, { marks: ["house", "guards", "armory", "tombRoad"] }, { marks: ["house", "armory", "tombRoad"] }],
-  feign: [{ marks: ["house"] }, { marks: ["house", "guards"] }, { marks: ["house", "guards", "armory"] }, { marks: ["house", "guards", "armory", "tombRoad"] }, { marks: ["house", "armory", "tombRoad"] }],
-  gate: [{ marks: ["closed", "armory", "house", "march"] }, { marks: ["closed", "armory", "house"] }, { marks: ["closed", "armory", "house", "bridgeCamp"] }, { marks: ["closed", "armory", "bridgeCamp"] }, { marks: ["closed", "armory", "house", "bridgeCamp", "fan", "luzhi", "sima"] }],
-  bridge: [{ marks: ["closed", "armory", "bridgeCamp", "southCamp"] }, { marks: ["closed", "bridgeCamp", "southCamp", "fan"] }, { marks: ["closed", "armory", "bridgeCamp", "southCamp"] }, { marks: ["closed", "bridgeCamp", "southCamp"] }, { marks: ["closed", "bridgeCamp", "southCamp", "messenger"] }],
-  camp: [{ marks: ["closed", "bridgeCamp", "southCamp"] }, { marks: ["closed", "bridgeCamp", "southCamp", "fan", "luzhi"] }, { wide: true, marks: ["toXuchang"] }, { marks: ["closed", "bridgeCamp", "southCamp", "toXuchang"] }, { marks: ["closed", "bridgeCamp", "southCamp", "messenger"] }],
-  trial: [{ marks: ["house", "towers"] }, { marks: ["house", "towers"] }, { marks: ["house", "towers"] }, { marks: ["house", "towers"] }, { wide: true, marks: [] }],
+  tomb: [
+    { view: city, marks: ["house"] },
+    { view: outskirts, marks: ["house", "guards", "tombRoad"] },
+    { view: over(565, 270, 10), marks: ["house", "guards", "armory", "tombRoad"] },
+    { view: outskirts, marks: ["house", "guards", "armory", "tombRoad"] },
+    { view: over(660, 470, 11.5), marks: ["house", "train"] },
+  ],
+  feign: [
+    { view: city, light: "cold", marks: ["house"] },
+    { view: city, light: "cold", marks: ["house", "guards"] },
+    { view: over(565, 270, 10), light: "cold", marks: ["house", "guards", "armory"] },
+    { view: outskirts, light: "cold", marks: ["house", "guards", "armory", "tombRoad"] },
+    { view: over(660, 470, 11.5), marks: ["house", "train"] },
+  ],
+  gate: [
+    { view: over(570, 290, 9.6), marks: ["closed", "armory", "house", "march"] },
+    { view: city, marks: ["closed", "armory", "house"] },
+    { view: over(570, 306, 10), marks: ["closed", "armory", "house", "bridgeCamp"] },
+    { view: over(560, 400, 8.4), marks: ["closed", "armory", "bridgeCamp"] },
+    { view: over(570, 400, 12), marks: ["closed", "armory", "house", "bridgeCamp", "fan", "luzhi", "sima"] },
+  ],
+  bridge: [
+    { view: over(550, 440, 8.4), light: "dusk", marks: ["closed", "armory", "bridgeCamp", "southCamp"] },
+    { view: over(590, 520, 10.5), light: "dusk", marks: ["closed", "bridgeCamp", "southCamp", "fan"] },
+    { view: over(590, 520, 10.5), light: "night", marks: ["closed", "armory", "bridgeCamp", "southCamp"] },
+    { view: over(560, 500, 9), light: "night", marks: ["closed", "bridgeCamp", "southCamp"] },
+    { view: over(580, 540, 9.6), light: "night", marks: ["closed", "bridgeCamp", "southCamp", "messenger"] },
+  ],
+  camp: [
+    { view: over(605, 590, 8.4), light: "night", marks: ["closed", "bridgeCamp", "southCamp"] },
+    { view: over(575, 520, 10.5), light: "night", marks: ["closed", "bridgeCamp", "southCamp", "fan", "luzhi"] },
+    { wide: true, view: wideView, marks: ["toXuchang"] },
+    { view: over(648, 580, 9.6), light: "night", marks: ["closed", "bridgeCamp", "southCamp", "toXuchang"] },
+    { view: over(580, 540, 9.6), light: "dawn", marks: ["closed", "bridgeCamp", "southCamp", "messenger"] },
+  ],
+  trial: [
+    { view: city, light: "cold", marks: ["house", "towers"] },
+    { view: city, light: "cold", marks: ["house", "towers"] },
+    { view: over(565, 270, 10), light: "cold", marks: ["house", "towers"] },
+    { view: city, light: "cold", marks: ["house", "towers"] },
+    { wide: true, view: wideView, marks: [] },
+  ],
 };
 
 /** What a reveal tells. Each act stops short of the next one's order. */
@@ -1000,5 +1045,3 @@ export const reveals: readonly { title: string; paragraphs: string[]; ids: S[] }
 
 /** Where each forecast is taken up again. The gate's waits for the act that answers it. */
 export const recalledIn: Record<FilmId, number> = { tomb: 0, feign: 0, gate: 2, bridge: 2, camp: 3, trial: 3 };
-
-export const shotView = (id: FilmId, shot: number) => scenes[id][shot].wide ? wideView : plateView;

@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check, LocateFixed, ScrollText } from "lucide-re
 import { gaopingSides, type GaopingCursor, type GaopingSide } from "./liuBeiItinerary";
 import type { JourneyProps } from "./journeyShared";
 import BattleBar, { useBattleFrame } from "./BattleBar";
-import { actFilms, acts, blockedBy, filmAt, filmIds, films, lastBeat, opening, ordered, plateView, scenes, shotView, waitingIn, wideView, type FilmId } from "./gaoping";
+import { actFilms, acts, blockedBy, filmAt, filmIds, films, lastBeat, opening, ordered, scenes, waitingIn, wideView, type FilmId } from "./gaoping";
 import type { Answers } from "./weighing";
 import { GaopingFilm } from "./GaopingFilms";
 import { ActReview, GaopingRecap, Party } from "./GaopingReview";
@@ -125,7 +125,7 @@ export default function GaopingBattle(props: Props) {
     if (filming && shot === 0 && pan >= 2) sound?.cue("paper");
   }, [filming, id, shot, pan, sound]);
   const scene = scenes[id][filming ? shot : 4];
-  useBattleFrame(props, !filming ? reviewing || scene.wide ? wideView : plateView : shot === 0 && pan === 0 ? opening : shotView(id, shot),
+  useBattleFrame(props, reviewing ? wideView : filming && shot === 0 && pan === 0 ? opening : scene.view,
     index, focus, !filming || shot > 0 ? undefined : pan === 4 ? 0 : pan === 1 || pan === 2 ? 4400 : undefined);
   useLayoutEffect(() => {
     if (panel) panel.scrollTop = 0;
@@ -200,7 +200,7 @@ export default function GaopingBattle(props: Props) {
         </button>
       </>}
       <footer>
-        <small>城南示意图不按比例。洛水、浮桥、城门和武库的相对位置依史书和注文，太傅府的位置没有记载。选择后按史实展开。</small>
+        <small>洛阳城南是示意图，不按比例，房舍、田地和人马都是画出来的。洛水、浮桥、城门和武库的相对位置依史书和注文。太傅府在哪里、桓范和鲁芝从哪里渡河，没有记载。选择后按史实展开。</small>
       </footer>
     </article>, panel)}
   </>;

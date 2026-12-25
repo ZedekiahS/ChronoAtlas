@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { gaopingSources } from "../src/reader/gaopingSources.ts";
-import { REVEALED, accounts, actFilms, acts, aftermath, blockedBy, contrast, entriesFor, filmAt, filmIds, films, forecastRecall, lastBeat, ledger, memoryFor, opening, promiseRecall, recalledIn, reveals, scenes, shotView, threads, viewOf, waitingIn } from "../src/reader/gaoping.ts";
+import { REVEALED, accounts, actFilms, acts, aftermath, blockedBy, contrast, entriesFor, filmAt, filmIds, films, forecastRecall, lastBeat, ledger, memoryFor, opening, promiseRecall, recalledIn, reveals, scenes, threads, viewOf, waitingIn } from "../src/reader/gaoping.ts";
 import { gaopingSides, gaopingYears, journeyEntry, journeyQuery, journeyTitle, journeyYear, readJourney } from "../src/reader/liuBeiItinerary.ts";
 import { checkDossier, checkTiesKeepSecrets, checkWeighing, openBeforeOrder } from "./lib/council-checks.mjs";
 
@@ -53,6 +53,8 @@ test("each seat knows only what it could know on the day", () => {
   for (const [id, scene] of Object.entries(scenes)) {
     for (const [i, { marks }] of scene.entries()) {
       if (films[id].act === 0) assert.ok(!marks.some(mark => ["closed", "bridgeCamp", "southCamp", "march"].includes(mark)), id + i);
+      // The emperor sets out only once both seats have ordered.
+      if (i < REVEALED) assert.ok(!marks.includes("train"), id + i);
       if (id === "bridge" && i < 4) assert.ok(!marks.includes("toXuchang") && !marks.includes("messenger"));
       if (id === "gate" && i < 4) assert.ok(!marks.includes("fan") && !marks.includes("luzhi"));
     }
@@ -71,7 +73,7 @@ test("in every seat one matter is looked into, the other waits, and all of it cu
     const film = films[id];
     checkWeighing(film.weighing, film.files, (tab, stage, answers) => entriesFor(id, tab, stage, answers), REVEALED);
     checkTiesKeepSecrets(film, film.weighing);
-    checkDossier({ ...film, lastVoice: lastBeat(id, 1) }, id, REVEALED, { start: opening, frames: [0, 1, 2, 3].map(shot => shotView(id, shot)) });
+    checkDossier({ ...film, lastVoice: lastBeat(id, 1) }, id, REVEALED, { start: opening, frames: scenes[id].slice(0, REVEALED).map(({ view }) => view) });
     assert.equal(film.shots.length, REVEALED);
     for (const { reason } of film.order.options) assert.match(reason, /可/);
     for (const [, text] of film.freeze) assert.match(text, /可/);

@@ -7,7 +7,46 @@
 .gaoping-order strong { color: var(--journey-seal); }
 .gaoping-order + .gaoping-order { padding-top: 10px; border-top: 1px solid var(--journey-line); }
 
+/* The painted plan. Lengths in its own units are fifty times those of the map. */
+.gaoping-plan { opacity: 0; pointer-events: none; }
+.gaoping-plan[data-shown] { opacity: 1; }
+.gaoping-paper { fill: #e4d5ae; }
+.gaoping-light { fill: #fff; mix-blend-mode: multiply; }
+[data-light="cold"] > g > .gaoping-light { fill: #dbe3e6; }
+[data-light="dusk"] > g > .gaoping-light { fill: #f6d9b8; }
+[data-light="night"] > g > .gaoping-light { fill: #56659a; }
+[data-light="dawn"] > g > .gaoping-light { fill: #c3b4cf; }
+.gaoping-glows { opacity: 0; mix-blend-mode: screen; }
+[data-light="night"] > g > .gaoping-glows { opacity: .85; }
+[data-light="dawn"] > g > .gaoping-glows { opacity: .35; }
+
+.gaoping-map [data-tone="shuang"] { --slip: #9c3421; --slip-ink: #fff3dc; --slip-line: #e6b39a; }
+.gaoping-map [data-tone="yi"] { --slip: #265a8c; --slip-ink: #f3f8ff; --slip-line: #a9c8e6; }
+.gaoping-map [data-tone="plain"] { --slip: #f6ead0; --slip-ink: #35281a; --slip-line: #a58a57; }
+.gaoping-label rect, .gaoping-label circle { fill: var(--slip); stroke: #2b2014; }
+.gaoping-label .gaoping-slip-shade { fill: #1a120a66; stroke: none; }
+.gaoping-label path { fill: none; stroke: var(--slip-line); stroke-width: .7; }
+.gaoping-label text { fill: var(--slip-ink); font: 700 14px var(--journey-song); }
+.gaoping-name { font: 600 17px KaiTi, STKaiti, "Kaiti SC", var(--journey-song); letter-spacing: 3px; fill: #2f3d3a; stroke: #efe2be; stroke-width: 3px; paint-order: stroke; }
+[data-light="night"] .gaoping-name { fill: #dfe6f2; stroke: #26304f; }
+
+.gaoping-route path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.gaoping-route .gaoping-under { stroke: #fdf3da; stroke-width: calc(var(--journey-unit) * 425px); opacity: .85; }
+.gaoping-route .gaoping-line { stroke: var(--slip); stroke-width: calc(var(--journey-unit) * 215px); }
+.gaoping-route[data-tone="plain"] .gaoping-line { stroke: #54402a; }
+.gaoping-route[data-dashed] .gaoping-line { stroke-dasharray: calc(var(--journey-unit) * 300px) calc(var(--journey-unit) * 420px); }
+.gaoping-route .gaoping-draw { stroke: #fff; stroke-width: 40; stroke-dasharray: 1; }
+.gaoping-route .gaoping-tip path { fill: var(--slip); stroke: #fdf3da; stroke-width: 1.4; }
+.gaoping-route[data-tone="plain"] .gaoping-tip path { fill: #54402a; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .gaoping-plate { animation: chaisang-in .9s ease-out; }
-  .gaoping-route { animation: chaisang-in 1.2s .5s both; }
+  .gaoping-plan { transition: opacity 1.4s ease-out; }
+  .gaoping-light { transition: fill 1.6s; }
+  .gaoping-glows { transition: opacity 1.6s; }
+  .gaoping-sheet { animation: chaisang-in 1s ease-out; }
+  .gaoping-glows circle { animation: gaoping-flicker 2.3s ease-in-out infinite alternate; }
+  .gaoping-draw { animation: gaoping-draw 1.9s .7s ease-in-out both; }
+  .gaoping-tip { animation: chaisang-in .4s 2.3s both; }
 }
+@keyframes gaoping-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes gaoping-flicker { 0% { opacity: .72; } 45% { opacity: 1; } 100% { opacity: .82; } }
