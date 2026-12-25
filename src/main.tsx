@@ -5700,7 +5700,7 @@ function ChinaCommanderyPuzzleMap({
           <span className="handover">当地有据易手</span>
           {comparisonMode === "all" && <><span className="inferred">推定归属变化</span><span className="basis">依据或状态变化</span></>}
         </div>}
-        {changedHands && changedHands.size > 0 && <span className="map-legend-changes">金边 · 刚打完的这一仗里易手的地方{[...changedHands.values()].some(Boolean) && "，斜纹底色为易手后势力"}</span>}
+        {changedHands && changedHands.size > 0 && <span className="map-legend-changes">金边 · 这一仗里易手的地方{[...changedHands.values()].some(Boolean) && "，斜纹底色为易手后势力"}</span>}
         {showHandovers && (handoverSites.length ? <details className="map-handover-list">
             <summary>{year} 年 · {handoverSites.length} 个地块有易手记载</summary>
             <div>{handoverSites.map(({ block, name, place }) => <button type="button" key={block.id} onClick={() => onSelectBlock(block.id)}>

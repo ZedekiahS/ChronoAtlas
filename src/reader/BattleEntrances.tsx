@@ -59,9 +59,14 @@ export function BattleLanding({ battle, locale, onNext, onReview, onPlace }: {
   const played = leftAt(battle.mode)?.reviewing;
   const band = useRef<HTMLElement>(null);
   useEffect(() => {
-    band.current?.focus({ preventScroll: true });
+    if (!band.current) return;
+    band.current.focus({ preventScroll: true });
+    if (!window.matchMedia("(max-width: 720px)").matches) return;
     // On a phone the controls above would leave the map, with what changed hands, below the first screen.
-    if (window.matchMedia("(max-width: 720px)").matches) band.current?.scrollIntoView({ block: "start" });
+    // The band stops under the year rail, which sticks to the top of the screen.
+    const rail = document.querySelector<HTMLElement>(".map-timeline-dock");
+    const covered = rail ? (parseFloat(getComputedStyle(rail).top) || 0) + rail.offsetHeight : 0;
+    window.scrollBy(0, band.current.getBoundingClientRect().top - covered - 10);
   }, [battle]);
   return <section className="battle-landing" ref={band} tabIndex={-1} aria-label={zh ? battle.name.zh + "到此结束" : battle.name.en + " is over"}>
     <div>
