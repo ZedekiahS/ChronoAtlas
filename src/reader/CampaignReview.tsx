@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ChevronDown, LocateFixed, RotateCcw } from "lucide-react";
 import { journeyEntry, journeys, mainRoutes, sides, type BattleSide } from "./liuBeiItinerary";
 import type { JourneyProps } from "./journeyShared";
+import { BackToYears } from "./BattleBar";
 import { parties, recapDecisions, stages } from "./redCliffs";
 import { accounts, leftBehind, ledger, threads, viewOf } from "./campaign";
 import type { Answers } from "./weighing";
@@ -50,8 +51,8 @@ function Decisions({ answers, onVisit }: { answers: Answers; onVisit: Visit }) {
 }
 
 /** The end of the campaign. It opens only after the last act is revealed. */
-export function BattleRecap({ answers, side, onSide, onVisit, onBack, onRestart, onTravel, onReturn }:
-  Pick<JourneyProps, "onTravel"> & {
+export function BattleRecap({ answers, side, onSide, onVisit, onBack, onRestart, onTravel, onReturn, onFinish }:
+  Pick<JourneyProps, "onTravel" | "onFinish"> & {
     answers: Answers;
     onReturn?: () => void;
     side: BattleSide;
@@ -121,7 +122,8 @@ export function BattleRecap({ answers, side, onSide, onVisit, onBack, onRestart,
         <ol>{accounts.map(({ text, source }) => <li key={text}><p>{text}</p><Source of={source} /></li>)}</ol>
       </details>
     </section>
-    <button className="battle-next" type="button" onClick={onRestart}><RotateCcw />重新抉择</button>
+    <BackToYears mode="red-cliffs" onFinish={onFinish} />
+    <button type="button" onClick={onRestart}><RotateCcw />重新抉择</button>
     {onReturn ? <button type="button" onClick={onReturn}><ArrowLeft />返回原行迹</button> :
       <section className="battle-walks"><h3>沿着人物行迹读下去</h3>
         {mainRoutes.map(mode => <button key={mode} type="button" onClick={() => onTravel(journeyEntry(mode, 208))}>

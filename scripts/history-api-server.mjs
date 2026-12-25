@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { protectRequest } from "./lib/http-request-boundary.mjs";
 import { createReaderReleaseHandler, loadReaderReleases } from "./lib/reader-releases.mjs";
+import { loadEventSupplement } from "./lib/event-supplement.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readerReleaseHandler = (() => {
@@ -20,6 +21,7 @@ const readerReleaseHandler = (() => {
     };
   }
 })();
+const eventSupplement = loadEventSupplement(path.join(rootDir, "data/events-supplement.v1.json"));
 const dbPath = path.resolve(rootDir, process.env.HISTORY_DB_PATH ?? "db/chronoatlas.sqlite");
 const port = Number(process.env.HISTORY_API_PORT ?? 5174);
 const host = process.env.HISTORY_API_HOST ?? "127.0.0.1";
@@ -3270,7 +3272,7 @@ function frontendEvents(db, locale = "zh") {
     schemaVersion: 2,
     generatedFrom: "sqlite:future-schema",
     purpose: "frontend-events",
-    events: db.prepare(`
+    events: eventSupplement.events(db.prepare(`
       SELECT
         ev.*,
         COALESCE(evi.title, evizh.title, ev.title) AS localized_title,
@@ -3337,7 +3339,7 @@ function frontendEvents(db, locale = "zh") {
         titleEn: raw.titleEn ?? raw.eventLabel ?? row.localized_title ?? row.title,
         mapFeatureIds: featureEvents.all(row.id).map((item) => item.feature_id)
       };
-    })
+    }), locale)
   };
 }
 
@@ -3352,11 +3354,11 @@ function appRuntimeDataset(db, id, fallback) {
 }
 
 function frontendEventImportance(db) {
-  return appRuntimeDataset(db, "event-importance-180-280", {
+  return eventSupplement.importance(appRuntimeDataset(db, "event-importance-180-280", {
     model: "event-importance",
     defaultImportance: "minor",
     records: []
-  });
+  }));
 }
 
 function frontendRegions(db) {
@@ -5739,7 +5741,7 @@ async function route(request, response) {
         badRequest(response, "Missing event id");
         return;
       }
-      const detail = frontendEventEvidence(db, eventId, localeFromUrl(url));
+      const detail = frontendEventEvidence(db, eventId, localeFromUrl(url)) ?? eventSupplement.evidence(eventId, localeFromUrl(url));
       detail ? sendJson(response, 200, detail) : notFound(response);
       return;
     }
@@ -5750,7 +5752,7 @@ async function route(request, response) {
         badRequest(response, "Missing event id");
         return;
       }
-      const detail = frontendEvidenceGraphEvent(db, eventId, localeFromUrl(url));
+      const detail = frontendEvidenceGraphEvent(db, eventId, localeFromUrl(url)) ?? eventSupplement.graph(eventId, localeFromUrl(url));
       detail ? sendJson(response, 200, detail) : notFound(response);
       return;
     }

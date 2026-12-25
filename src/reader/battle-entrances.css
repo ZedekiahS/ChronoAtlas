@@ -1,0 +1,96 @@
+/* Where the battles touch the year map: flags, the card, the mark and the way back. */
+.battle-flags { position: absolute; inset: auto 0 100%; height: 0; z-index: 2; }
+.atlas-ruler .battle-flags { bottom: 9px; }
+.app-shell .battle-flags button {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  width: 24px;
+  height: 21px;
+  min-height: 0;
+  margin-left: -7px;
+  padding: 0 4px 0 2px;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+.battle-flags svg { width: 100%; height: 100%; overflow: visible; }
+.battle-flags path { fill: var(--atlas-accent); stroke: var(--atlas-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.battle-flags button:is([data-here], :hover, :focus-visible) { height: 26px; width: 29px; }
+.battle-flags button:not([data-here], :hover, :focus-visible) path:last-child { fill: color-mix(in srgb, var(--atlas-accent), var(--atlas-paper) 45%); }
+
+/* The other rail has a native slider, whose thumb travels inside the ends of the track. */
+.timeline-track > .battle-flags { position: relative; inset: auto; height: 23px; margin-inline: 7px; }
+
+.battle-card, .battle-landing {
+  border: 1px solid color-mix(in srgb, var(--atlas-accent), var(--atlas-paper) 45%);
+  border-left: 4px solid var(--atlas-accent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--atlas-accent) 9%, var(--atlas-paper));
+  color: var(--atlas-ink);
+}
+.battle-card { padding: 14px 16px 16px; margin-bottom: 20px; }
+.battle-card small { display: block; color: var(--atlas-accent); font-size: 13px; font-weight: 600; }
+.app-shell .battle-card h3 { margin: 4px 0 6px; font: 600 22px/1.35 var(--atlas-type); color: var(--atlas-ink); }
+.battle-card p { margin: 0 0 10px; font-size: 14px; line-height: 1.7; }
+.battle-card ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.battle-card li { padding: 2px 9px; border: 1px solid var(--atlas-rule); border-radius: 3px; font-size: 13px; }
+.battle-card > div, .battle-landing-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.app-shell :is(.battle-card, .battle-landing-actions) button, .app-shell .battle-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 13px;
+  border: 1px solid color-mix(in srgb, var(--atlas-ink), transparent 55%);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--atlas-ink);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+:is(.battle-card, .battle-landing, .battle-line) svg { flex: none; width: 16px; height: 16px; }
+.app-shell :is(.battle-card, .battle-landing-actions) .battle-enter { border-color: var(--atlas-ink); background: var(--atlas-ink); color: var(--atlas-paper); font-weight: 600; }
+.app-shell :is(.battle-card, .battle-landing-actions, .battle-changes) button:hover, .app-shell .battle-line:hover { border-color: var(--atlas-accent); color: var(--atlas-accent); }
+.app-shell :is(.battle-card, .battle-landing-actions) .battle-enter:hover { background: var(--atlas-accent); color: var(--atlas-paper); }
+.app-shell .battle-line { width: 100%; margin-top: 14px; border-color: var(--atlas-accent); color: var(--atlas-accent); }
+.battle-line span { flex: 1; text-align: left; font-weight: 600; }
+
+.event-year-heading { display: flex; justify-content: space-between; margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--atlas-muted); }
+.event-stack > .event-year-heading:not(:first-child) { margin-top: 10px; }
+.app-shell .battle-tag { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 3px; background: var(--atlas-accent); color: var(--atlas-paper); font: 600 12px/1.6 sans-serif; vertical-align: 2px; }
+
+.battle-landing { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 11px 15px; }
+.app-shell .battle-landing h3 { margin: 0 0 2px; font: 600 18px/1.4 var(--atlas-type); color: var(--atlas-accent); }
+.battle-landing p { margin: 0; font-size: 14px; line-height: 1.65; }
+.battle-landing .battle-changes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 5px; font-size: 13px; }
+.app-shell .battle-changes button { display: inline-flex; gap: 6px; padding: 2px 9px; border: 1px solid var(--atlas-rule); border-radius: 3px; background: var(--atlas-paper); color: inherit; font-size: 13px; cursor: pointer; }
+.battle-landing-actions { flex: none; }
+.battle-landing:focus { outline: none; }
+
+.map-battle { cursor: pointer; }
+.map-battle .field { fill: #a83d29; opacity: .3; }
+.map-battle .ring { fill: none; stroke: #fff5dc; stroke-width: 1.6; }
+.map-battle .spot { fill: #a83d29; stroke: #fff5dc; stroke-width: 1.6; }
+.map-battle .lead { fill: none; stroke: #fff5dc; stroke-width: 1.4; pointer-events: none; }
+.map-battle rect { fill: #a83d29; stroke: #fff5dc; stroke-width: 1.4; }
+.map-battle .flag { fill: #fff5dc; stroke: #fff5dc; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.map-battle text { fill: #fff; stroke: none; font: 600 14px/1 "Noto Serif CJK SC", "Songti SC", SimSun, serif; }
+.map-battle:is(:hover, :focus-visible) rect { fill: #7f2817; }
+.map-battle:focus { outline: none; }
+.map-battle:focus-visible rect { stroke-width: 3.5; }
+.map-legend-changes { padding: 4px 6px; color: #ffdb82; }
+
+@media (max-width: 720px) {
+  .battle-landing { display: block; }
+  .battle-landing-actions { margin-top: 10px; }
+  .app-shell .battle-landing-actions button { flex: 1; }
+}
+/* On a phone 219 and 222 stand eleven pixels apart. */
+@container (max-width: 490px) {
+  .app-shell .battle-flags button { width: 13px; height: 17px; margin-left: -4px; padding: 0 1px; }
+  .battle-flags button:is([data-here], :hover, :focus-visible) { width: 17px; height: 20px; }
+}

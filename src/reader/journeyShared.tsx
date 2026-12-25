@@ -13,6 +13,8 @@ export type JourneyProps = {
   onView: (view: string) => void;
   onResume: () => void;
   onExit: () => void;
+  /** Leaves a battle that has been played to its end, for the year in which it ended. */
+  onFinish: () => void;
 };
 
 export function Evidence({ refs, pack = false }: { refs: Reference[]; pack?: boolean }) {

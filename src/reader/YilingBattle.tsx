@@ -130,7 +130,7 @@ function Reveal({ index, answers, onReplay, onEngage, seat }: {
 export default function YilingBattle(props: JourneyProps & {
   cursor: YilingCursor; onReveal: (act: number | null) => void; onReturn?: () => void;
 }) {
-  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onReturn, onReveal } = props;
+  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onReturn, onReveal, onFinish } = props;
   const { index, side } = cursor;
   const last = index === acts.length - 1;
   const [saved, setSaved] = useAnswers("yiling", "answers", questions);
@@ -257,12 +257,14 @@ export default function YilingBattle(props: JourneyProps & {
         setPlaying(!playing);
       }}
       onRestart={Object.keys(saved).length ? restart : undefined}
-      onResume={onResume} onReturn={onReturn} onExit={onExit} />
+      onResume={onResume} onReturn={onReturn} onExit={onExit}
+      onFinish={last && revealed ? onFinish : undefined} />
     {layer && !inspecting && createPortal(<YilingMap key={id + panRun + revealed} cursor={cursor} project={project} layer={layer} revealed={revealed}
       opening={filming && shot === 0 ? pan === 4 ? "still" : "drawn" : null} />, layer)}
     {layer && !inspecting && scene && <SceneOverMap layer={layer} scene={scene} locate={focus} />}
     {panel && !inspecting && createPortal(reviewing && last && revealed ?
-      <YilingReview answers={saved} onBack={() => setReviewing(false)} onRestart={restart} onVisit={visit} onTravel={onTravel} onReturn={onReturn} />
+      <YilingReview answers={saved} onBack={() => setReviewing(false)} onRestart={restart} onVisit={visit} onTravel={onTravel} onReturn={onReturn}
+        onFinish={onFinish} />
     : filming ? <Film key={id} seat={seat} memory={memoryOf(seat, saved)} {...{ shot, beat, answers, replay, redrafted }} arrived={pan >= 2} sound={sound !== null}
       onSkipPan={() => stage({ pan: 4 })}
       onReplayPan={() => { stage(opening); setPanRun(run => run + 1); }}

@@ -101,7 +101,7 @@ function finalBeat(council: Council | null, shot: number, waited: boolean) {
 }
 
 export default function RedCliffsBattle(props: Props) {
-  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onAnswer, onReturn, onReveal } = props;
+  const { cursor, onTravel, layer, panel, inspecting, project, onResume, onExit, onAnswer, onReturn, onReveal, onFinish } = props;
   const { index, side } = cursor;
   const last = index === stages.length - 1;
   // The first play shares the walk's answers. A retry stands alone.
@@ -332,13 +332,14 @@ export default function RedCliffsBattle(props: Props) {
     <BattleBar bar={bar} cursor={cursor} titles={stages.map(item => item.title)} playing={playing} waiting={waiting}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
       onPlay={play} onRestart={Object.keys(saved).length ? restart : undefined}
-      onResume={onResume} onReturn={onReturn} onExit={onExit} />
+      onResume={onResume} onReturn={onReturn} onExit={onExit}
+      onFinish={last && revealed ? onFinish : undefined} />
     {layer && !inspecting && createPortal(<RedCliffsMap key={filming ? council + panRun : index} cursor={cursor} layer={layer} project={project} revealed={revealed}
       film={filming ? { council, shot, skipped: pan === 4, zhou } : undefined} />, layer)}
     {layer && !inspecting && scene && <SceneOverMap layer={layer} scene={scene} locate={focus} />}
     {panel && !inspecting && createPortal(last && reviewing ?
       <BattleRecap answers={answers} side={side} onSide={switchSide} onBack={() => setReviewing(false)}
-        onRestart={restart} onVisit={(i, actor) => go(i, false, actor)} onTravel={onTravel} onReturn={onReturn} />
+        onRestart={restart} onVisit={(i, actor) => go(i, false, actor)} onTravel={onTravel} onReturn={onReturn} onFinish={onFinish} />
     : filming ? playFilm(council)
     : <article className="journey-story battle-story" key={index}>
       <header aria-live="polite">

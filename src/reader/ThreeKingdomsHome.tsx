@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRi
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
 import { journeys, mainRoutes, type JourneyEntry } from "./liuBeiItinerary";
 import { resumeLabel } from "./battleProgress";
+import { BattleFlags } from "./BattleEntrances";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
 import AtlasOutlines, { type AtlasOutlinesData } from "./AtlasOutlines";
 import "./three-kingdoms-home.css";
@@ -43,7 +44,8 @@ const storyLeads: Record<number, { zh: string; en: string }> = {
 
 const chinaMilestones = focusMilestones.filter(mark => mark.year !== 235)
   .map(mark => mark.year === focusRange.end ? { year: mark.year, zh: "西晋", en: "Jin" } : mark);
-const progress = (year: number) => (year - focusRange.start) * 100 / (focusRange.end - focusRange.start) + "%";
+const share = (year: number) => (year - focusRange.start) * 100 / (focusRange.end - focusRange.start);
+const progress = (year: number) => share(year) + "%";
 
 export function YearRail({ year, locale, region, onSelect, onPause }: {
   year: number;
@@ -67,6 +69,7 @@ export function YearRail({ year, locale, region, onSelect, onPause }: {
         {milestones.map(mark => <i key={mark.year} style={{ left: progress(mark.year) }} />)}
         <input id="period-focus-year" type="range" aria-label={yearLabel}
           min={focusRange.start} max={focusRange.end} value={year} onChange={event => onSelect(Number(event.currentTarget.value))} />
+        {region === "china" && <BattleFlags year={year} locale={locale} range={focusRange} offset={share} onSelect={onSelect} />}
       </div>
       <div className="atlas-milestones">
         {milestones.map(mark => {

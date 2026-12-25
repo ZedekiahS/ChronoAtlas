@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ChevronDown, RotateCcw } from "lucide-react";
 import type { ShuSeat } from "./liuBeiItinerary";
+import { BackToYears } from "./BattleBar";
 import { acts, forecastRecall, ordered, seats, waitingFor } from "./shuFall";
 import { accounts, aftermath, haste, ledger, threads } from "./shuRecapData";
 import { shuSources, type ShuSource } from "./shuSources";
@@ -45,8 +46,8 @@ function Decisions({ answers, onVisit }: { answers: Answers; onVisit: Visit }) {
 }
 
 /** The end of the campaign. It opens only after the last act is revealed. */
-export default function ShuRecap({ answers, onVisit, onBack, onRestart }: {
-  answers: Answers; onVisit: Visit; onBack: () => void; onRestart: () => void;
+export default function ShuRecap({ answers, onVisit, onBack, onRestart, onFinish }: {
+  answers: Answers; onVisit: Visit; onBack: () => void; onRestart: () => void; onFinish: () => void;
 }) {
   const pauses = haste(answers);
   return <article className="journey-story battle-story battle-recap">
@@ -111,6 +112,7 @@ export default function ShuRecap({ answers, onVisit, onBack, onRestart }: {
         <ol>{aftermath.map(({ text, source }) => <li key={text}><p>{text}</p><Source of={shuSources[source]} /></li>)}</ol>
       </details>
     </section>
-    <button className="battle-next" type="button" onClick={onRestart}><RotateCcw />重新抉择</button>
+    <BackToYears mode="shu-fall" onFinish={onFinish} />
+    <button type="button" onClick={onRestart}><RotateCcw />重新抉择</button>
   </article>;
 }
