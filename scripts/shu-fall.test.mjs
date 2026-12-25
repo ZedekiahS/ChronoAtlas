@@ -5,7 +5,7 @@ import test from "node:test";
 import { shuSeatKeys, shuYears, journeyEntry, journeyQuery, journeyTitle, journeyYear, readJourney } from "../src/reader/liuBeiItinerary.ts";
 import { DEFAULT_MAP_VIEW, normalizeMapView } from "../src/reader/navigation.ts";
 import { acts, blockedBy, entriesFor, forecastRecall, lastBeat, marksOf, memoryFor, ordered, places, routesOf, seats, waitingFor } from "../src/reader/shuFall.ts";
-import { accounts, aftermath, haste, ledger, threads } from "../src/reader/shuRecap.ts";
+import { accounts, aftermath, haste, ledger, threads } from "../src/reader/shuRecapData.ts";
 import { REVEALED } from "../src/reader/shuSeats.ts";
 import { shuSources } from "../src/reader/shuSources.ts";
 import { checkTiesKeepSecrets, checkWeighing, openBeforeOrder, sheets } from "./lib/council-checks.mjs";

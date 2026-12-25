@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, ChevronDown, RotateCcw } from "lucide-react";
 import type { ShuSeat } from "./liuBeiItinerary";
 import { acts, forecastRecall, ordered, seats, waitingFor } from "./shuFall";
-import { accounts, aftermath, haste, ledger, threads } from "./shuRecap";
+import { accounts, aftermath, haste, ledger, threads } from "./shuRecapData";
 import { shuSources, type ShuSource } from "./shuSources";
 import type { Answers } from "./weighing";
 import { Source } from "./CouncilFilm";
