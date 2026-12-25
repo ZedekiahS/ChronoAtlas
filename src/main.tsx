@@ -5256,12 +5256,14 @@ function ChinaCommanderyPuzzleMap({
     () =>
       blocks.map(block => {
         const period = mapPeriodAt(block.id, year);
-        return { block, period, paint: mapDisplayPaint(period, year, block.id),
+        const paint = mapDisplayPaint(period, year, block.id);
+        const holder = paint.kind === "handover" && changedHands?.get(block.id);
+        return { block, period, paint: holder ? { ...paint, controllers: [holder] } : paint,
           frontier: colorMode === "faction" ? frontierAreaAt(block.id, year, period) : undefined,
           shared: period?.type === "shared" ? period : null,
           province: affiliations.get(block.id)!, control: singleMapControl(block.id, period) };
       }),
-    [atlas, affiliations, blocks, year, colorMode],
+    [atlas, affiliations, blocks, year, colorMode, changedHands],
   );
   const northeastBlock = colorMode === "faction" ? blockEntries.find(({ block, period }) =>
     period?.type === "unresolved" && isNortheastBlock(block.id, year))?.block : undefined;
@@ -5516,7 +5518,7 @@ function ChinaCommanderyPuzzleMap({
           {colorMode === "faction" && blockEntries.map(({ block, paint }) => paint.kind === "handover" &&
             <pattern id={`china-handover-${block.id}`} key={block.id} patternUnits="userSpaceOnUse"
               width={stripePeriod} height={stripePeriod} patternTransform="rotate(-45)">
-              <rect width={stripePeriod} height={stripePeriod} fill={getChinaControllerColor(controllerColorMap, changedHands?.get(block.id) ?? paint.controllers[0])} />
+              <rect width={stripePeriod} height={stripePeriod} fill={getChinaControllerColor(controllerColorMap, paint.controllers[0])} />
               <rect width={stripePeriod / 4} height={stripePeriod} fill="#352e28" />
               <rect width={stripePeriod / 8} height={stripePeriod} fill="#f7eaca" />
             </pattern>)}
@@ -6171,6 +6173,7 @@ function App() {
   const [landed, setLanded] = useState<BattleMode | null>(window.history.state?.landed ?? null);
   const inJourney = journey !== null && page === "china" && year === journeyYear(journey) && chinaMapMode === "political";
   const landing = landed && page === "china" && !inJourney && year === entranceOf(landed).end ? entranceOf(landed) : undefined;
+  const changedHands = useMemo(() => landing && new Map(landing.changes.flatMap(({ blocks, holder }) => blocks.map(id => [id, holder] as const))), [landing]);
   const yearBattle = page === "china" && !inJourney ? battleInYear(year) : undefined;
   useEffect(() => {
     if (landed && year !== entranceOf(landed).end) setLanded(null);
@@ -14599,7 +14602,7 @@ function App() {
                   label: yearBattle.name[locale] + (locale === "zh" ? " · " : ": ") + (resumeLabel(yearBattle.mode, locale === "zh") ?? (locale === "zh" ? "进入推演" : "enter")),
                   onEnter: () => startJourney(yearBattle.mode),
                 }}
-                changedHands={landing && new Map(landing.changes.flatMap(({ blocks, holder }) => blocks.map(id => [id, holder] as const)))}
+                changedHands={changedHands}
                 atlas={atlas}
                 affiliations={chinaAffiliations}
                 readingIds={readingIds}
