@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { tableFor } from "../src/reader/sandTable.ts";
+import { tableRoutes } from "../src/reader/tableRoutes.ts";
 import { guanduTables, hanzhongTables } from "../src/reader/northSandTables.ts";
 import { redCliffsTables, jingzhouTables, yilingTables } from "../src/reader/southSandTables.ts";
 import { gaopingTables, shuTables } from "../src/reader/lateSandTables.ts";
@@ -71,4 +72,61 @@ test("no opponent's seat, concealed fire ships or surprise night raid in a previ
   const yuan = JSON.stringify(tableFor(guanduTables[4], "yuan"));
   assert.doesNotMatch(yuan, /许攸|夜袭|夜出|烧粮|曹操亲/);
   assert.notEqual(tableFor(shuTables[1], "jiang-wei"), tableFor(shuTables[1], "zhuge-xu"));
+});
+
+test("a road keeps the same geometry across plans, travel directions, layers and comparisons", () => {
+  for (const table of tables) {
+    const roads = new Map();
+    for (const layer of ["path", "supplyPath"]) {
+      const compared = tableRoutes(table, layer);
+      assert.equal(new Set(compared.map(part => part.key)).size, compared.length, table.title);
+      table.plans.forEach((plan, pick) => {
+        const single = tableRoutes(table, layer, pick);
+        const path = plan[layer];
+        path.slice(1).forEach((to, i) => {
+          const from = path[i], key = [Math.min(from, to), Math.max(from, to)].join("-");
+          const direction = from < to ? "forward" : "reverse";
+          for (const batch of [single, compared]) {
+            const part = batch.find(leg => leg.key === key);
+            assert.ok(part?.[direction].includes(pick), table.title + plan.name + key);
+            const geometry = [part.d, part.mx, part.my, part.angle];
+            if (!roads.has(key)) roads.set(key, geometry);
+            assert.deepEqual(geometry, roads.get(key), table.title + plan.name + key);
+          }
+        });
+      });
+    }
+  }
+});
+
+test("shared supply appears once, with opposite traffic kept distinct", () => {
+  const [wagons] = tableRoutes(guanduTables[2].cao, "supplyPath");
+  assert.deepEqual(wagons.reverse, [0, 1]);
+  assert.deepEqual(wagons.forward, []);
+  const couriers = tableRoutes(hanzhongTables[5], "supplyPath");
+  assert.equal(couriers.length, 2);
+  for (const leg of couriers) {
+    assert.deepEqual(leg.forward, [0]);
+    assert.deepEqual(leg.reverse, [1]);
+  }
+});
+
+test("Baima relief and Chibi patrols stay on the bank, and upstream ships stay in the channel", () => {
+  // Check the southern bulge of SandTerrain's river (centre near y=200 at x=525).
+  function yAt(leg, x) {
+    const [ax, ay, , cy, bx, by] = leg.d.slice(1).split(/[Q ]/).map(Number);
+    const t = (x - ax) / (bx - ax);
+    return ay * (1-t)**2 + 2*cy*t*(1-t) + by*t*t;
+  }
+  const baima = tableFor(guanduTables[1], "cao");
+  for (const layer of ["path", "supplyPath"]) {
+    for (const leg of tableRoutes(baima, layer)) {
+      if (leg.to === 2) assert.ok(yAt(leg, 525) > 241);
+    }
+    const watch = tableRoutes(redCliffsTables[4].sun, layer).find(leg => leg.key === "0-4");
+    assert.ok(yAt(watch, 525) > 314);
+  }
+  for (const ship of tableRoutes(redCliffsTables[3].sun, "path")) {
+    assert.ok(Math.abs(yAt(ship, 525) - 200) < 40);
+  }
 });

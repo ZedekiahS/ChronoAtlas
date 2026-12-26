@@ -2,12 +2,14 @@ import { lazy, useState } from "react";
 import { ArrowRight, EyeOff, GitCompareArrows, Route, TriangleAlert, Truck } from "lucide-react";
 import { Mist, MistInk } from "./JietingTerrain";
 import { SandTerrain, SitePiece } from "./SandTerrain";
-import { tableFor, type Table, type TablePoint } from "./sandTable";
+import { tableFor, type Table } from "./sandTable";
+import { tableRoutes, type TableRoute } from "./tableRoutes";
 import { redCliffsTables, yilingTables, jingzhouTables } from "./southSandTables";
 import { guanduTables, hanzhongTables } from "./northSandTables";
 import { gaopingTables, shuTables } from "./lateSandTables";
 
 const ShuPassTable = lazy(() => import("./ShuPassTable"));
+const DingjunTable = lazy(() => import("./DingjunTable"));
 const campaigns = {
   "red-cliffs": redCliffsTables, jingzhou: jingzhouTables, yiling: yilingTables,
   guandu: guanduTables, hanzhong: hanzhongTables, gaoping: gaopingTables, "shu-fall": shuTables,
@@ -15,34 +17,22 @@ const campaigns = {
 const ink = ["#9e351c", "#274f86", "#694476", "#32674b"];
 const numerals = "甲乙丙丁";
 
-function Trail({ points, path, color, bend, dashed, track }: {
-  points: TablePoint[]; path: number[]; color: string; bend: number; dashed?: boolean; track?: boolean;
+function Trail({ leg, pick, supply, compare }: {
+  leg: TableRoute; pick: number; supply: boolean; compare: boolean;
 }) {
-  // Arrows go on the middle of each leg so that even a short route keeps its
-  // direction visible under the fixed-size city labels on a phone.
-  return <g strokeLinecap="round" strokeLinejoin="round">
-    {path.slice(1).map((to, i) => {
-      const a = points[path[i]], b = points[to];
-      const x = a[2] * 7.8, y = a[3] * 3.6;
-      const dx = (b[2] - a[2]) * 7.8, dy = (b[3] - a[3]) * 3.6;
-      const angle = Math.atan2(dy, dx);
-      // The feint at Yanjin and the relief of Baima both stay on the south bank.
-      const arc = a[0] === "延津" && b[0] === "白马" ? 1 : bend;
-      const offset = Math.min(Math.hypot(dx, dy) / 5, 32) * arc;
-      const mx = x + dx / 2 - offset * Math.sin(angle), my = y + dy / 2 + offset * Math.cos(angle);
-      const d = `M${x} ${y}Q${2 * mx - x - dx / 2} ${2 * my - y - dy / 2} ${x + dx} ${y + dy}`;
-      if (track) return <g key={i} fill="none" opacity=".7">
-        <path d={d} stroke="#ffefcd" strokeWidth="10"/>
-        <path d={d} stroke="#916c45" strokeWidth="1.5" strokeDasharray="9 4"/>
-      </g>;
-      return <g key={i}>
-        <path d={d} stroke="#fff5d8" strokeWidth={dashed ? 9 : 11} fill="none" />
-        <path d={d} stroke={color} strokeWidth={dashed ? 5 : 7} fill="none" strokeDasharray={dashed ? "10 9" : undefined}
-          className={dashed ? "bt-haul" : undefined}/>
-        <path transform={`translate(${mx} ${my}) rotate(${angle * 180 / Math.PI})`} d="M-12 -11L14 0L-12 11L-6 0Z"
-          fill={color} stroke="#fff5d8" strokeWidth="2"/>
-      </g>;
-    })}
+  const { d, mx, my, angle, forward, reverse } = leg;
+  const opposed = forward.length > 0 && reverse.length > 0;
+  const users = [...forward, ...reverse];
+  const color = (plans: number[]) => plans.length > 1 || (supply && !compare) ? "#005669" : ink[plans[0]];
+  return <g strokeLinecap="round" strokeLinejoin="round" opacity={users.includes(pick) ? 1 : .72}>
+    <path d={d} stroke="#fff5d8" strokeWidth={supply ? 9 : 11} fill="none" />
+    <path d={d} stroke={color(users)} strokeWidth={supply ? 5 : 7} fill="none" strokeDasharray={supply ? "10 9" : undefined}
+      className={supply && !opposed ? "bt-haul" : undefined} style={{animationDirection: reverse.length ? "reverse" : "normal"}}/>
+    <g transform={`translate(${mx} ${my}) rotate(${angle})`}>
+      {[forward, reverse].map((plans, i) => plans.length > 0 && <path key={i}
+        transform={`rotate(${180 * i}) translate(${opposed ? 12 : 0} 0)`} d="M-12 -11L14 0L-12 11L-6 0Z"
+        fill={color(plans)} stroke="#fff5d8" strokeWidth="2"/>)}
+    </g>
   </g>;
 }
 
@@ -57,6 +47,9 @@ function Board({ table }: { table: Table }) {
   const risk = mode === "risk";
   const supply = mode === "supply";
   const route = supply ? plan.supplyPath : plan.path;
+  const roads = tableRoutes(table, "path");
+  const trails = tableRoutes(table, supply ? "supplyPath" : "path", compare ? undefined : pick);
+  const shared = trails.find(leg => leg.forward.length + leg.reverse.length > 1);
   const target = risk ? plan.at : route[route.length - 1];
   const at = site ?? target;
   const [, , fx, fy] = points[plan.at];
@@ -75,7 +68,7 @@ function Board({ table }: { table: Table }) {
         <i style={{background:ink[i]}}>{numerals[i]}</i>{p.name}
       </button>)}
       <button type="button" className="bt-compare" aria-pressed={compare}
-        onClick={() => { setCompare(!compare); layer("move"); }}>
+        onClick={() => setCompare(!compare)}>
         <GitCompareArrows />{compare ? "单看" : "对照"}
       </button>
     </div>
@@ -86,16 +79,12 @@ function Board({ table }: { table: Table }) {
             <defs><MistInk /></defs>
             <SandTerrain table={table}/>
             {!["river", "fleet", "flood", "city"].includes(table.terrain) &&
-              plans.map((p,i) => <Trail key={i} points={points} path={p.path} color={ink[i]} bend={i % 2 ? -.9 : .9} track/>)}
+              roads.map(({key, d}) => <g key={key} fill="none" opacity=".7" strokeLinejoin="round">
+                <path d={d} stroke="#ffefcd" strokeWidth="10"/>
+                <path d={d} stroke="#916c45" strokeWidth="1.5" strokeDasharray="9 4"/>
+              </g>)}
             <Mist x={fx * 7.8} y={fy * 3.6} radius={risk ? 172 : 112} />
-            {compare && plans.map((other,i) => i !== pick && <g key={i} opacity=".72">
-              <Trail points={points} path={supply ? other.supplyPath : other.path} color={ink[i]} dashed={supply}
-                bend={(i % 2 === 0 ? .9 : -.9) * (supply ? -1 : 1)} />
-            </g>)}
-            <g opacity={supply ? .27 : 1}>
-              <Trail points={points} path={plan.path} color={ink[pick]} bend={pick % 2 === 0 ? .9 : -.9} />
-            </g>
-            {supply && <Trail points={points} path={route} color={compare ? ink[pick] : "#005669"} dashed bend={pick % 2 === 0 ? -1.25 : 1.25}/>}
+            {trails.map(leg => <Trail key={leg.key} leg={leg} pick={pick} supply={supply} compare={compare}/>)}
             {risk && <g transform={`translate(${fx * 7.8} ${fy * 3.6})`} fill="none" stroke="#ffdd7b">
               <ellipse rx="66" ry="48" strokeWidth="3" strokeDasharray="8 5"/><ellipse rx="73" ry="56" opacity=".6"/>
             </g>}
@@ -107,7 +96,8 @@ function Board({ table }: { table: Table }) {
           </button>)}
         </div>
         <div className="bt-key">
-          <span>{supply ? "虚线 · 接应" : "实线 · 调动"}</span><span>雾区 · 变数</span><span>地势与路线示意</span>
+          <span>{supply ? "虚线 · 接应" : "实线 · 调动"}</span><span>雾区 · 变数</span>
+          <span>{shared ? `青线 · ${[...shared.forward, ...shared.reverse].sort().map(i => numerals[i]).join("")}共路` : "地势与路线示意"}</span>
         </div>
         <p className="bt-place" aria-live="polite"><b>{points[at][0]}</b>{points[at][4]}</p>
       </div>
@@ -149,6 +139,7 @@ function Board({ table }: { table: Table }) {
 
 export default function BattleTable({ mode, index, side }: { mode: keyof typeof campaigns; index: number; side: string }) {
   const table = tableFor(campaigns[mode][index], side);
+  if (table && mode === "hanzhong" && index === 3 && side === "liu") return <DingjunTable table={table}/>;
   if (table && mode === "shu-fall" && index === 2 && side === "deng-ai") return <ShuPassTable table={table}/>;
   return table ? <Board table={table}/> : <p>请切换到本幕的下令席查看沙盘。</p>;
 }
