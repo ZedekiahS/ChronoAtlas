@@ -186,6 +186,11 @@ test("no picture shows an outcome while a seat is still open", () => {
   const shown = new Set(open.flatMap(({ scene }) => pictures(scene)));
   const outcome = ["yinping/bridges", "yinping/march", "yinping/roll", "mianzhu/charge", "chengdu/surrender", "chengdu/envoy", "chengdu/storm", "chengdu/blaze"].map(name => name + ".webp");
   for (const name of outcome) assert.ok(!shown.has(name), name);
+  // The interactive trial may sketch a temporary crossing, but never show
+  // the actual march, completed galleries or descent from the reveal.
+  const trial = readFileSync(new URL("../src/reader/ShuPassTable.tsx", import.meta.url), "utf8");
+  for (const name of outcome) assert.ok(!trial.includes(name), name);
+  assert.doesNotMatch(trial, /shuOutcomes|马邈|裹毡|投降|粮运将匮/);
   const revealed = new Set(Object.values(shuOutcomes).flatMap(pictures));
   for (const name of outcome) assert.ok(revealed.has(name), name);
   for (const { key, scene } of open) {

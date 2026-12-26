@@ -1,0 +1,102 @@
+.sp-toolbar, .sp-head, .sp-explain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sp-toolbar { justify-content: space-between; margin-bottom: 14px; }
+.sp-toolbar .bt-tools { width: min(40%, 365px); }
+.sp-toolbar .bt-tools button { white-space: nowrap; }
+.sp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sp-pair[data-single="true"] { grid-template-columns: 1fr; max-width: min(100%, max(690px, 96dvh)); margin-inline: auto; }
+.sp-panel {
+  border: 1px solid var(--journey-line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.sp-head {
+  padding: 5px 10px;
+  background: #173a36;
+  border-bottom: 2px solid #b59354;
+  color: #f9e9bf;
+  font: 700 19px/1.2 var(--journey-song);
+}
+.sp-head strong { color: inherit; }
+.sp-head b {
+  font-size: 15px;
+  padding: 3px 5px;
+  border: 1px solid #edd3a2;
+  border-radius: 3px;
+  color: #fff4d0;
+}
+.sp-head span { font-size: 14px; color: #e2d7bb; font-weight: 400; }
+.bt-dialog .sp-head button, .bt-dialog .sp-head button:hover:enabled {
+  margin-left: auto;
+  min-height: 34px;
+  border: 0;
+  background: none;
+  color: #ffedc8;
+  padding: 2px 4px;
+}
+.bt-dialog .sp-head button:hover:enabled { text-decoration: underline; }
+.sp-window { position: relative; aspect-ratio: 1.42; background: #d6c99e; overflow: hidden; }
+.sp-window svg.sp-art { display: block; width: 100%; height: 100%; }
+.sp-art image { filter: contrast(1.13) saturate(1.06); }
+.sp-window .sp-pointer { fill: none; stroke: #fff1ba; stroke-width: 3; filter: drop-shadow(0 1px 2px #301b0b); }
+.sp-window button.sp-point, .sp-window button.sp-point:hover:enabled {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  padding: 4px 9px;
+  min-height: 32px;
+  font: 700 16px/1.25 var(--journey-song);
+  color: #fff4d0;
+  background: #193731f7;
+  border: 1px solid #ffe4ac;
+  box-shadow: 0 2px 4px #17190970;
+  white-space: nowrap;
+  border-radius: 3px;
+}
+.sp-window button.sp-break { background: #832c18; }
+.sp-window button.sp-point:is([aria-pressed="true"],:hover) { color: #ffdd84; outline: 2px solid #ffdb83; }
+.sp-explain { padding: 12px; font-size: 15px; line-height: 1.6; min-height: 90px; }
+.sp-sheet p b { color: var(--journey-seal); margin-right: 8px; }
+.sp-sheet .bt-foot span { display: inline-block; margin-left: 1em; }
+.bt-dialog .sp-explain button {
+  flex: none;
+  min-height: 41px;
+  margin-left: auto;
+  padding: 5px 10px;
+  color: var(--journey-ink);
+  border: 1px solid var(--journey-ink);
+  font-weight: 700;
+}
+.bt-dialog .sp-explain button[aria-pressed="true"] { background: var(--journey-choice); }
+@media (prefers-reduced-motion: no-preference) {
+  .sp-art .sp-trail { animation: sp-advance 2s infinite linear; }
+  .sp-art .sp-reserves { animation: sp-arrive .75s ease-out; }
+  @keyframes sp-advance { to { stroke-dashoffset: -38; } }
+  @keyframes sp-arrive { from { transform: translateY(65px); opacity: .2; } }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .sp-toolbar .bt-tools { width: 340px; }
+  .sp-explain { flex-direction: column; align-items: start; gap: 6px; }
+  .sp-explain p { min-height: 3.2em; }
+  .sp-window button.sp-point, .sp-window button.sp-point:hover:enabled { font-size: 14px; padding-inline: 6px; }
+}
+@media (max-width: 1110px) {
+  .sp-sheet .bt-foot span { display: block; margin: 3px 0 0; }
+}
+@media (max-width: 760px) {
+  .sp-toolbar { align-items: stretch; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .sp-toolbar .bt-tools { width: 100%; }
+  .sp-pair { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .sp-head { padding: 2px 7px; gap: 8px; font-size: 17px; }
+  .sp-head span { font-size: 13px; }
+  .sp-explain { padding: 8px; font-size: 14px; line-height: 1.5; gap: 8px; }
+  .bt-dialog .sp-explain button { padding: 5px 7px; font-size: 13px; }
+  .sp-window button.sp-point, .sp-window button.sp-point:hover:enabled { font-size: 14px; padding-inline: 6px; }
+  .sp-pair[data-single="true"] .sp-window { aspect-ratio: 1.1; }
+}
+@media (max-width: 355px) {
+  .sp-window button.sp-point, .sp-window button.sp-point:hover:enabled { font-size: 12px; padding-inline: 4px; }
+  .sp-head span { display: none; }
+}

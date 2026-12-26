@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, useState } from "react";
 import { ArrowRight, EyeOff, GitCompareArrows, Route, TriangleAlert, Truck } from "lucide-react";
 import { Mist, MistInk } from "./JietingTerrain";
 import { SandTerrain, SitePiece } from "./SandTerrain";
@@ -7,6 +7,7 @@ import { redCliffsTables, yilingTables, jingzhouTables } from "./southSandTables
 import { guanduTables, hanzhongTables } from "./northSandTables";
 import { gaopingTables, shuTables } from "./lateSandTables";
 
+const ShuPassTable = lazy(() => import("./ShuPassTable"));
 const campaigns = {
   "red-cliffs": redCliffsTables, jingzhou: jingzhouTables, yiling: yilingTables,
   guandu: guanduTables, hanzhong: hanzhongTables, gaoping: gaopingTables, "shu-fall": shuTables,
@@ -148,5 +149,6 @@ function Board({ table }: { table: Table }) {
 
 export default function BattleTable({ mode, index, side }: { mode: keyof typeof campaigns; index: number; side: string }) {
   const table = tableFor(campaigns[mode][index], side);
+  if (table && mode === "shu-fall" && index === 2 && side === "deng-ai") return <ShuPassTable table={table}/>;
   return table ? <Board table={table}/> : <p>请切换到本幕的下令席查看沙盘。</p>;
 }
