@@ -1,0 +1,55 @@
+.yt-register { margin-top: 14px; color: var(--journey-ink); }
+.yt-register div, .yt-sheet .dj-detail b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.yt-register div { padding: 9px 0; border-top: 1px solid var(--journey-line); }
+.yt-register b { margin-left: auto; font-weight: 400; color: var(--journey-body); }
+.yt-register i { width: 32px; border-width: 3px 0 0; }
+.yt-sheet .dj-detail b { display: inline-flex; vertical-align: middle; margin-bottom: 3px; }
+.yt-sheet .dj-detail { margin-top: 6px; }
+.yt-sheet .dj-pair .yt-register { display: flex; gap: 10px; justify-content: space-between; margin-top: 6px; }
+.yt-sheet .dj-pair .yt-register div { padding: 4px 0; display: grid; grid-template-columns: auto 1fr; flex: 1; gap: 1px 6px; font-size: 14px; }
+.yt-sheet .dj-pair .yt-register b { grid-column: 1/-1; margin: 0; }
+.yt-sheet .dj-pair .yt-register svg { display: none; }
+.yt-sheet .dj-pair .yt-register i { width: 22px; }
+.yt-field .dj-place:first-of-type:not([aria-pressed="true"]):not(:hover) { background: #143935; }
+.yt-marker {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  background: #ffe19c;
+  border: 1px solid #654325;
+  border-radius: 3px;
+  box-shadow: 0 2px 5px #10180975;
+  font: 700 clamp(12px, 1.3vw, 15px)/1.6 var(--journey-song);
+  padding: 0 6px;
+  white-space: nowrap;
+  color: #422611;
+  pointer-events: none;
+}
+.yt-cross { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  /* On the second assault run both columns start at their original positions. */
+  .yt-replay { animation: yt-advance 1.4s ease-in-out; }
+  @keyframes yt-advance { from { offset-distance: var(--yt-start); } }
+  /* Exchange the troop symbol for a ferry on the water leg of the march. */
+  .yt-cross { animation: yt-ferry 1.4s ease-in-out; }
+  .yt-land { animation: yt-shore 1.4s ease-in-out; }
+  @keyframes yt-ferry { 0%, 18%, 76%, 100% { opacity: 0; } 22%, 72% { opacity: 1; } }
+  @keyframes yt-shore { 0%, 18%, 76%, 100% { opacity: 1; } 22%, 72% { opacity: 0; } }
+  .yt-marker { animation: yt-appear 1.4s ease-in-out; }
+  @keyframes yt-appear { 0%, 60% { opacity: 0; } }
+}
+@media (max-width: 880px) {
+  .yt-sheet .yt-register { margin-top: 7px; }
+  .yt-sheet .yt-register div { padding-block: 6px; }
+  .yt-sheet .dj-step .dj-play { min-height: 38px; }
+}
+@media (max-width: 420px) {
+  .yt-sheet .bt-heading h2 { font-size: 17px; }
+  .yt-sheet .dj-pair .yt-register div { font-size: 13px; }
+  .yt-sheet .dj-pair .yt-register i { width: 15px; }
+  .yt-sheet .dj-pair .yt-register { gap: 4px; }
+}

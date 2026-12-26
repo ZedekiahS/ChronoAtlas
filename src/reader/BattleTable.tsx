@@ -7,9 +7,11 @@ import { tableRoutes, type TableRoute } from "./tableRoutes";
 import { redCliffsTables, yilingTables, jingzhouTables } from "./southSandTables";
 import { guanduTables, hanzhongTables } from "./northSandTables";
 import { gaopingTables, shuTables } from "./lateSandTables";
+import { fieldFor } from "./yilingTerrain";
 
 const ShuPassTable = lazy(() => import("./ShuPassTable"));
 const DingjunTable = lazy(() => import("./DingjunTable"));
+const YilingTable = lazy(() => import("./YilingTable"));
 const campaigns = {
   "red-cliffs": redCliffsTables, jingzhou: jingzhouTables, yiling: yilingTables,
   guandu: guanduTables, hanzhong: hanzhongTables, gaoping: gaopingTables, "shu-fall": shuTables,
@@ -139,6 +141,8 @@ function Board({ table }: { table: Table }) {
 
 export default function BattleTable({ mode, index, side }: { mode: keyof typeof campaigns; index: number; side: string }) {
   const table = tableFor(campaigns[mode][index], side);
+  const field = mode === "yiling" && fieldFor(index, side);
+  if (table && field) return <YilingTable table={table} field={field}/>;
   if (table && mode === "hanzhong" && index === 3 && side === "liu") return <DingjunTable table={table}/>;
   if (table && mode === "shu-fall" && index === 2 && side === "deng-ai") return <ShuPassTable table={table}/>;
   return table ? <Board table={table}/> : <p>请切换到本幕的下令席查看沙盘。</p>;
