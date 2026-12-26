@@ -16,6 +16,7 @@ import "./liu-bei-journey.css";
 
 const ShuBattle = lazy(() => import("./ShuBattle"));
 const HanzhongBattle = lazy(() => import("./HanzhongBattle"));
+const QishanBattle = lazy(() => import("./QishanBattle"));
 
 function Route({ state, project }: { state: ReturnType<typeof mapPosition>; project: Props["project"] }) {
   const { stops, names } = itinerary(state.mode);
@@ -96,6 +97,7 @@ export default function PersonJourney(props: Props & {
   const fromWalk = useRef(false);
   const onReturn = fromWalk.current ? () => onTravel(progress) : undefined;
   if (cursor.mode === "hanzhong") return <HanzhongBattle {...props} key={visit} cursor={cursor} onReturn={onReturn} />;
+  if (cursor.mode === "qishan") return <QishanBattle {...props} key={visit} cursor={cursor} />;
   if (cursor.mode === "guandu") {
     return <GuanduBattle {...props} key={visit} cursor={cursor} onReturn={onReturn} />;
   }

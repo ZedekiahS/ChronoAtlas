@@ -57,7 +57,13 @@ test('a place still hatched for the side that lost it names its new holder, as t
     const { handoverPlace, handoverFrom } = at(end);
     assert.equal(Boolean(holder), Boolean(handoverPlace), `${mode}: ${place.zh} ${id}`);
     if (!holder) continue;
-    assert.notEqual(holder, handoverFrom, `${mode}: ${place.zh}`);
+    // In 228 these same three commanderies rallied to Shu and returned to Wei during one campaign.
+    if (mode === 'qishan') {
+      assert.equal(holder, '曹魏');
+      assert.equal(handoverFrom, '曹魏');
+      assert.deepEqual(at(227).controllers, [holder]);
+      assert.equal(entranceOf(mode).changes.find(c => c.blocks.includes(id)).to.zh, '响应后复归魏');
+    } else assert.notEqual(holder, handoverFrom, `${mode}: ${place.zh}`);
     const { controllers } = at(end + 1);
     if (controllers.length) assert.deepEqual(controllers, [holder], `${mode}: ${place.zh}`);
   }
@@ -77,10 +83,10 @@ test('the two closing-map filters separate the fighting around Fancheng from oth
   assert.equal(battleMapResult(undefined, mapYearChanges(table, 219)), undefined);
 });
 
-test('all seven closing maps count each annual transfer once, including campaigns that span years', () => {
+test('all eight closing maps count each annual transfer once, including campaigns that span years', () => {
   for (const [mode, total, overlap, other] of [
     ['guandu', 1, 1, 1], ['red-cliffs', 7, 1, 0], ['jingzhou', 3, 3, 4], ['hanzhong', 1, 1, 6],
-    ['yiling', 2, 1, 1], ['gaoping', 0, 0, 0], ['shu-fall', 22, 0, 1],
+    ['yiling', 2, 1, 1], ['qishan', 3, 3, 0], ['gaoping', 0, 0, 0], ['shu-fall', 22, 0, 1],
   ]) {
     const battle = entranceOf(mode);
     const result = resultFor(battle);

@@ -1,0 +1,14 @@
+/* On this stage the rings tell the story of the three districts, without
+   painting them as permanent conquests or showing the year's hatching. */
+#china-commandery-map:has(.qs-map) pattern[id^="china-handover-"] rect:not(:first-child) { display: none; }
+#china-commandery-map#china-commandery-map:has(.qs-map) .cmd[data-controllers~="曹魏"]:not(.active, .hovered, .range-selected, :hover, :focus) { filter: none; }
+
+/* Keep the close-up inside the 8-unit shot with room for both borders. */
+.qs-map .qs-terrain { transform: scale(min(1.65, .026 / var(--journey-unit))); }
+@media (prefers-reduced-motion: no-preference) {
+  .qs-map .qs-drum { animation: qs-rally 1.3s ease-out 3; }
+}
+@keyframes qs-rally {
+  from { transform: scale(.45); opacity: 1; }
+  to { transform: scale(1.35); opacity: 0; }
+}

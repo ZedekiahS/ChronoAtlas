@@ -1,4 +1,5 @@
 import type { ChinaMapLocation } from "./navigation";
+import type { QishanSide } from "./qishanTypes";
 
 // Keep the map URL usable before the narrative and source texts are loaded.
 // One year can contain several stops. Dates here are the map frame, e.g.
@@ -29,6 +30,9 @@ export const hanzhongYears = [215, 217, 218, 219, 219, 219];
 export const hanzhongSeats = ["cao", "liu", "liang", "liu", "cao", "liu"] as const;
 export type HanzhongCursor = { mode: "hanzhong"; index: number; side: typeof hanzhongSeats[number] };
 export const hanzhongAt = (index: number): HanzhongCursor => ({ mode: "hanzhong", index, side: hanzhongSeats[index] });
+export const qishanSeats: readonly QishanSide[][] = [["liang"], ["liang", "rui"], ["liang"], ["su", "ping"], ["he", "ping"], ["liang"]];
+export type QishanCursor = { mode: "qishan"; index: number; side: QishanSide };
+export const qishanAt = (index: number, side = qishanSeats[index][0]): QishanCursor => ({ mode: "qishan", index, side });
 // The first act opens before the new year of 249, when the emperor had not yet left the city.
 export const gaopingYears = [248, 249, 249, 249];
 export const gaopingSides = ["shuang", "yi"] as const;
@@ -45,8 +49,9 @@ export type ShuCursor = { mode: "shu-fall"; index: number; side: ShuSeat };
 export const battleActs = {
   guandu: 6, "red-cliffs": battleYears.length, jingzhou: 6, yiling: yilingYears.length,
   gaoping: gaopingYears.length, "shu-fall": shuYears.length, hanzhong: hanzhongYears.length,
+  qishan: qishanSeats.length,
 };
-export type MapJourney = JourneyCursor | BattleCursor | GuanduCursor | JingzhouCursor | YilingCursor | GaopingCursor | ShuCursor | HanzhongCursor;
+export type MapJourney = JourneyCursor | BattleCursor | GuanduCursor | JingzhouCursor | YilingCursor | GaopingCursor | ShuCursor | HanzhongCursor | QishanCursor;
 export type JourneyEntry = MainRoute | keyof typeof battleActs;
 
 export const journeys = {
@@ -65,6 +70,7 @@ export const journeys = {
 // The topic opens a complete biography. From the map, start at the first
 // recorded stop in that year, never interpolate a location between stops.
 export function journeyEntry(mode: JourneyEntry, year?: number): MapJourney {
+  if (mode === "qishan") return qishanAt(0);
   if (mode === "hanzhong") return hanzhongAt(year == null ? 0 : Math.max(0, hanzhongYears.indexOf(year)));
   if (mode === "guandu") return { mode, index: 0, side: "cao" };
   if (mode === "jingzhou") return { mode, index: 0, side: "liu" };
@@ -113,6 +119,7 @@ export function jingzhouFromWalk({ mode, index }: JourneyCursor): JingzhouCursor
 }
 
 export function journeyYear({ mode, index }: MapJourney) {
+  if (mode === "qishan") return 228;
   if (mode === "hanzhong") return hanzhongYears[index];
   if (mode === "yiling") return yilingYears[index];
   if (mode === "guandu") return 200;
@@ -123,6 +130,7 @@ export function journeyYear({ mode, index }: MapJourney) {
 }
 
 export function journeyTitle({ mode }: MapJourney) {
+  if (mode === "qishan") return "第一次北伐推演";
   if (mode === "hanzhong") return "汉中之战推演";
   if (mode === "guandu") return "官渡曹袁推演";
   if (mode === "yiling") return "夷陵吴蜀推演";
@@ -137,6 +145,10 @@ export function readJourney(params: URLSearchParams, location: Pick<ChinaMapLoca
   const journey = params.get("journey");
   const index = Number(params.get("stop") ?? 1) - 1;
   if (!Number.isInteger(index) || index < 0) return null;
+  if (journey === "qishan") {
+    const side = qishanSeats[index]?.find(key => key === (params.get("side") ?? qishanSeats[index][0]));
+    return side && location.year === 228 ? qishanAt(index, side) : null;
+  }
   if (journey === "hanzhong") {
     const side = hanzhongSeats[index];
     return side && (params.get("side") ?? side) === side && hanzhongYears[index] === location.year ? hanzhongAt(index) : null;

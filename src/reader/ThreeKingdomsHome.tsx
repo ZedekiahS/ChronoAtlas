@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRi
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
 import { battleActs, journeys, mainRoutes, type JourneyEntry } from "./liuBeiItinerary";
 import { resumeLabel } from "./battleProgress";
-import { topicCampaigns, battleInYear, hanzhongEntrance } from "./battleSignposts";
+import { topicCampaigns, topicBattleInYear, hanzhongEntrance } from "./battleSignposts";
 import { BattleFlags, LastBattle } from "./BattleEntrances";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
 import AtlasOutlines, { type AtlasOutlinesData } from "./AtlasOutlines";
@@ -41,6 +41,7 @@ const campaignTitles = {
   hanzhong: { icon: Route, title: "汉中之战", theme: "215–219 年 · 粮道与民力", en: "215–219 CE · The supply road" },
   jingzhou: { icon: Mails, title: "襄樊之战", theme: "219 年 · 荆州之争", en: "219 CE · Jing Province" },
   yiling: { icon: Flame, title: "夷陵之战", theme: "221–222 年 · 山中相持", en: "221–222 CE · Standoff" },
+  qishan: { icon: ScrollText, title: "第一次北伐", theme: "228 年 · 用人与临阵", en: "228 CE · Choosing a commander" },
   gaoping: { icon: DoorClosed, title: "高平陵之变", theme: "249 年 · 洛阳政变", en: "249 CE · A coup in Luoyang" },
   "shu-fall": { icon: Mountain, title: "灭蜀之战", theme: "263 年 · 剑阁与阴平", en: "263 CE · Mountain passes" },
 };
@@ -112,7 +113,7 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
     : zh ? "读" + featured?.zh : "Read " + featured?.en.replace(/^The /, "the ");
   const china = zh ? "进入中国地图" : "Open map of China";
   const rome = zh ? "进入罗马地图" : "Open map of Rome";
-  const current = battleInYear(year) ?? (year >= hanzhongEntrance.from && year <= hanzhongEntrance.end ? hanzhongEntrance : undefined);
+  const current = topicBattleInYear(year);
   const resume = current && resumeLabel(current.mode, zh);
   // A story can start before the battle or run through the following year's aftermath.
   const connection = current?.year === year ? (zh ? "当年战役" : "Battle of the year") : (zh ? "相关战役" : "Related battle");

@@ -3,6 +3,8 @@ import { ArrowRight, ChevronDown, RotateCcw } from "lucide-react";
 import type { ShuSeat } from "./liuBeiItinerary";
 import type { Sources } from "./council";
 import { acts, entriesFor, forecastRecall, lastBeat, memoryFor, ordered, seats } from "./shuFall";
+import { answersIn } from "./battleProgress";
+import { memorialEcho } from "./qishanMemory";
 import { REVEALED, shuParties, type Line, type Seat, type ShuParty } from "./shuSeats";
 import { shuSources, type ShuSource } from "./shuSources";
 import { foreseen, probed, type Answers } from "./weighing";
@@ -45,7 +47,7 @@ export function ShuFilm({ of, ...film }: FilmProps & { of: ShuSeat }) {
   const { shot, beat, arrived, answers, replay, order, onSkipPan, onReplayPan, onChoose, onShot } = film;
   const { weighing } = seat;
   const steps = shot < 3 ? seat.shots[shot].steps : [];
-  const memory = memoryFor(of, answers);
+  const memory = (of === "liu-shan" ? memorialEcho(answersIn("qishan")) : null) ?? memoryFor(of, answers);
   return <CouncilFilm film={film} dateline={seat.dateline} final={lastBeat(of, shot)}
     shots={[...seat.shots, { name: "下令", title: seat.order.title }]}
     nextLabels={seat.shots.map(({ next }) => next)}

@@ -140,7 +140,21 @@ export const hanzhongEntrance: BattleEntrance = {
     "Cao Cao withdrew to Chang’an and Liu Bei held Hanzhong. Another crisis followed in Jing Province that autumn."),
   changes: [place("汉中", "Hanzhong", ["汉中郡"], toLiu, "蜀汉")],
 };
-export const topicCampaigns = [...battleEntrances, hanzhongEntrance].sort((a, b) => a.year - b.year);
+const qishanEntrance: BattleEntrance = {
+  mode: "qishan", name: people("第一次北伐", "First Northern Expedition"),
+  title: people("诸葛亮第一次北伐 · 推演", "Zhuge Liang’s First Northern Expedition"),
+  year: 228, from: 228, end: 228,
+  question: people("从汉中出兵，消息来回要走山路。前军等不到你的回信，谁能替你临阵决断？",
+    "Beyond the mountains, orders take time. Who can lead the vanguard without waiting for your reply?"),
+  seats: [people("诸葛亮", "Zhuge Liang"), people("曹叡", "Cao Rui"), people("马谡", "Ma Su"), people("王平", "Wang Ping"), people("张郃", "Zhang He")],
+  site: [105.27, 34.25], view: [106.3, 34, 13], events: [],
+  closing: people("蜀军退回汉中。南安、天水、安定一度响应诸葛亮，后来都由魏军平定。",
+    "The Shu army withdrew to Hanzhong. Nan’an, Tianshui and Anding rallied to Zhuge Liang before Wei restored control."),
+  changes: [["南安", "Nan’an"], ["天水", "Tianshui"], ["安定", "Anding"]].map(([zh, en]) =>
+    place(zh, en, [zh + "郡"], people("响应后复归魏", "returned to Wei"), "曹魏")),
+};
+export const topicCampaigns = [...battleEntrances, hanzhongEntrance, qishanEntrance].sort((a, b) => a.year - b.year);
+export const topicBattleInYear = (year: number) => battleInYear(year) ?? topicCampaigns.find(({ from, end }) => from <= year && year <= end);
 export const entranceOf = (mode: Battle["mode"]) => topicCampaigns.find(battle => battle.mode === mode)!;
 /** A flag on the ordinary map offers one battle or none. */
 export const battleInYear = (year: number) => battleEntrances.find(({ from, end }) => from <= year && year <= end);

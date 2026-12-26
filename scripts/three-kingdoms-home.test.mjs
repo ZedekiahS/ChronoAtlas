@@ -49,7 +49,7 @@ test('the focused home pairs the selected year with two maps and keeps the full 
   } finally { await server.close(); }
 });
 
-test('the topic separates seven campaigns from three walks, sharing 219 between Hanzhong and Fan', async () => {
+test('the topic separates eight campaigns from three walks, sharing 219 between Hanzhong and Fan', async () => {
   const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null } });
   try {
     const { default: Home } = await server.ssrLoadModule('/src/reader/ThreeKingdomsHome.tsx');
@@ -60,7 +60,8 @@ test('the topic separates seven campaigns from three walks, sharing 219 between 
     assert.doesNotMatch(away, /当年战役|进入推演|上次推演/);
     const battles = away.split('aria-labelledby="battle-list-title"')[1].split('</section>')[0];
     const walks = away.split('aria-labelledby="walk-list-title"')[1].split('</section>')[0];
-    assert.equal(battles.match(/<button/g).length, 7);
+    assert.equal(battles.match(/<button/g).length, 8);
+    assert.match(render(228), /aria-current="true" aria-label="诸葛亮第一次北伐 · 推演"/);
     assert.ok(battles.includes('汉中之战'));
     for (const year of [215, 216, 217, 218]) assert.match(render(year), /aria-current="true" aria-label="汉中之战 · 推演"/);
     assert.match(render(219), /同年 · 汉中之战/);

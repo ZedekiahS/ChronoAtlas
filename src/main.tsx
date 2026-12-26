@@ -6208,7 +6208,7 @@ function App() {
   const [journeyPanel, setJourneyPanel] = useState<HTMLElement | null>(null);
   // Closed until the act itself says that its orders are given, also while its code still loads.
   const [revealedAct, setRevealedAct] = useState<number | null>(null);
-  const mapSealed = inJourney && (journey.mode === "hanzhong" || (journey.mode === "red-cliffs" || journey.mode === "yiling" || journey.mode === "jingzhou" || journey.mode === "gaoping" || journey.mode === "shu-fall" || journey.mode === "guandu" && journey.index < 3) && revealedAct !== journey.index);
+  const mapSealed = inJourney && (journey.mode === "qishan" || journey.mode === "hanzhong" || (journey.mode === "red-cliffs" || journey.mode === "yiling" || journey.mode === "jingzhou" || journey.mode === "gaoping" || journey.mode === "shu-fall" || journey.mode === "guandu" && journey.index < 3) && revealedAct !== journey.index);
   const guanduReadingNotice = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (!inJourney) {

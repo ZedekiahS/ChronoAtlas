@@ -40,6 +40,7 @@
 .period-focus :focus-visible { outline: 2px solid var(--atlas-accent); outline-offset: 3px; }
 .atlas-panorama[data-battle="guandu"] { --battle-scene: url("../assets/battles/granaries/ground.webp"); }
 .atlas-panorama[data-battle="hanzhong"] { --battle-scene: url("../assets/battles/jiange/ground.webp"); }
+.atlas-panorama[data-battle="qishan"] { --battle-scene: url("../assets/battles/yinping/ground.webp"); }
 .atlas-panorama[data-battle="jingzhou"] { --battle-scene: url("../assets/battles/flood/ground.webp"); }
 .atlas-panorama[data-battle="yiling"] { --battle-scene: url("../assets/battles/camps/ground.webp"); }
 .atlas-panorama[data-battle="gaoping"] { --battle-scene: url("../assets/luoyang/ground.webp"); }
