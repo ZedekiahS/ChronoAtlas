@@ -29,7 +29,7 @@ const base: Mark = { at: "hanzhong", label: "汉中", dock: "bottom", party: "li
 const city: Mark = { at: "changan", label: "长安", dock: "top", party: "cao" };
 const west: Mark = { at: "qishan", label: "祁山", dock: "left" };
 const east: Mark = { at: "jigu", label: "箕谷", dock: "right" };
-const mei: Mark = { at: "mei", label: "郿", dock: "top", party: "cao" };
+const mei: Mark = { at: "mei", label: "郿县", dock: "top", party: "cao" };
 const pass: Mark = { at: "jieting", label: "街亭约址", dock: "top" };
 const advance: Route = { from: "hanzhong", to: "qishan", bend: .45, party: "liu" };
 const diversion: Route = { ...advance, to: "jigu", bend: .26 };
@@ -40,7 +40,7 @@ function districts(restored: boolean): Mark[] {
   return [
     { at: "nanan", label: "南安", dock: "top", ...status },
     { at: "tianshui", label: "天水", dock: "left", ...status },
-    { at: "anding", label: "安定", dock: "right", ...status },
+    { at: "anding", label: "安定", dock: "top", ...status },
   ];
 }
 
@@ -56,27 +56,27 @@ function shot(index: number, step: number, seat: string, revealed: boolean, revi
   switch (index) {
     case 0:
       if (revealed) return {
-        frame: [106.62, 33.78, 9], marks: [base, { ...west, label: "祁山 · 主力", party: "liu" },
-          { ...east, label: "箕谷 · 疑军", party: "liu" }, mei],
+        frame: [107.1, 33.78, 10.6], marks: [base, { ...west, label: "祁山 · 主力", dock: "top", party: "liu" },
+          { ...east, label: "箕谷 · 疑军", party: "liu" }, mei, city],
         routes: [advance, diversion], caption: "主力攻祁山，疑军据箕谷 · 方向示意",
       };
       return {
-        frame: opening ? [107.10, 33.58, 10.2] : [107.15, 33.83, 10.75],
-        marks: [base, city, west, east, mei], routes: [], caption: "自汉中北望 · 地名示意",
+        frame: opening ? [107.04, 33.70, 10.8] : [107.08, 33.83, 10.9],
+        marks: [base, city, { ...west, dock: "top" }, east, mei], routes: [], caption: "自汉中北望 · 地名示意",
       };
     case 1:
       return {
         frame: seat === "rui" ? [106.66, 34.78, 12.45] : [106.32, 34.74, 10.6], marks: [
-          { ...west, dock: "bottom", party: "liu" }, { ...east, dock: "bottom" },
+          { ...west, dock: "bottom", party: "liu" }, { ...east, dock: "left" },
           revealed ? { ...mei, label: "郿 · 曹真" } : mei, ...districts(false),
           ...(seat === "rui" ? [city] : []),
         ],
-        routes: [], caption: revealed ? "曹真军郿，张郃迎击 · 底色示年初" : "三郡吏民响应 · 底色示年初",
+        routes: [], caption: revealed ? "曹真军郿，张郃迎击 · 圆环示三郡" : "圆环示三郡响应 · 不代表全郡易手",
       };
     case 2:
       return {
         frame: opening ? [106.4, 34.5, 9.8] : [106.48, 34.24, 8],
-        marks: [{ ...west, party: "liu", label: "祁山 · 主力" }, mei, base,
+        marks: [{ ...west, party: "liu", label: "祁山 · 主力", dock: "bottom" }, mei, base,
           { ...pass, label: revealed ? "街亭 · 马谡" : "街亭 · 前军", party: "liu" } ],
         routes: revealed ? [{ from: "qishan", to: "jieting", party: "liu", bend: .34 }] : [],
         caption: revealed ? "前军出迎 · 方向与街亭位置示意" : "前军与主力 · 街亭位置存疑",
@@ -99,14 +99,22 @@ function shot(index: number, step: number, seat: string, revealed: boolean, revi
   }
 }
 
-export function qishanScene(index: number, step: number, seat: string, revealed: boolean, reviewing: boolean, focus = ""): Scene {
+export function qishanScene(index: number, step: number, seat: string, revealed: boolean, reviewing: boolean, focus = "", overview = false): Scene {
   const scene = shot(index, step, seat, revealed, reviewing);
+  if (scene.detail && overview) {
+    return {
+      frame: [106.55, 34.12, 9.6],
+      marks: [base, { ...west, party: "liu" }, { ...east, party: "liu" }, mei, pass],
+      routes: [advance, diversion],
+      caption: "出师两路示意 · 街亭取陇城附近一说",
+    };
+  }
   if (!reviewing && !scene.detail && scene.marks.some(mark => mark.at === focus)) {
     scene.frame = [...locations[focus as Place], 8];
   }
   return scene;
 }
 
-export function qishanFrame(index: number, step: number, seat: string, revealed: boolean, reviewing: boolean, focus: string): Frame {
-  return qishanScene(index, step, seat, revealed, reviewing, focus).frame;
+export function qishanFrame(index: number, step: number, seat: string, revealed: boolean, reviewing: boolean, focus: string, overview = false): Frame {
+  return qishanScene(index, step, seat, revealed, reviewing, focus, overview).frame;
 }

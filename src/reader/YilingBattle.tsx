@@ -250,6 +250,7 @@ export default function YilingBattle(props: JourneyProps & {
 
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={acts.map(item => item.title)} playing={playing} waiting={waiting.length > 0}
+      tableSeat={!reviewing && { side, name: seat.name }}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={to => visit(to)}
       onPlay={() => {
         if (last) return go(cursorAt(0, "liu"), true);

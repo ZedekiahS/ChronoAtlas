@@ -1,0 +1,11 @@
+{
+  "bbox": [
+    100,
+    30,
+    113,
+    39
+  ],
+  "width": 2652,
+  "height": 1836,
+  "source": "Mapzen Terrain Tiles (AWS Terrarium), zoom 9. SRTM / GMTED2010 (USGS), ETOPO1 (NOAA)."
+}

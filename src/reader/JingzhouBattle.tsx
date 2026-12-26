@@ -238,6 +238,7 @@ export default function JingzhouBattle(props: Props) {
 
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={acts.map(item => item.title)} playing={playing} waiting={waiting}
+      tableSeat={!reviewing && !!seat && !blockedBy(seat, answers) && { side, name: seats[seat].name }}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
       onPlay={play} onRestart={Object.keys(own).length ? restart : undefined} onResume={onResume} onReturn={onReturn} onExit={onExit}
       onFinish={last && revealed ? onFinish : undefined} />

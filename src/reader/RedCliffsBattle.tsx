@@ -330,6 +330,7 @@ export default function RedCliffsBattle(props: Props) {
 
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={stages.map(item => item.title)} playing={playing} waiting={waiting}
+      tableSeat={!reviewing && !!council && { side, name: seat?.name ?? parties[side].name }}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
       onPlay={play} onRestart={Object.keys(saved).length ? restart : undefined}
       onResume={onResume} onReturn={onReturn} onExit={onExit}

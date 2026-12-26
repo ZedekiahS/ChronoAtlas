@@ -1,6 +1,7 @@
 // node --no-warnings scripts/check-guandu-sources.mjs [--db=db/chronoatlas.sqlite]
 import { hanzhongSources } from "../src/reader/hanzhong.ts";
 import { qishanSources } from "../src/reader/qishan.ts";
+import { groundSources } from "../src/reader/qishanGround.ts";
 import assert from "node:assert/strict";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -102,7 +103,7 @@ try {
     ["Dangyang and Changban", retreatSources], ["Siege of Jiangling", siegeSources],
     ["Yiling", yilingSources], ["Fan and Jing Province", jingzhouSources],
     ["Gaoping Tombs", gaopingSources], ["Conquest of Shu", shuSources], ["Hanzhong", hanzhongSources],
-    ["Qishan", qishanSources]]) {
+    ["Qishan", qishanSources], ["Qishan terrain", groundSources]]) {
     const used = new Set();
     for (const [key, { passageId, excerpt, layer, url }] of Object.entries(sources)) {
       const sourceId = passageId.split(":")[2];

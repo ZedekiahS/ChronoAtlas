@@ -1,14 +1,214 @@
-/* On this stage the rings tell the story of the three districts, without
-   painting them as permanent conquests or showing the year's hatching. */
-#china-commandery-map:has(.qs-map) pattern[id^="china-handover-"] rect:not(:first-child) { display: none; }
-#china-commandery-map#china-commandery-map:has(.qs-map) .cmd[data-controllers~="曹魏"]:not(.active, .hovered, .range-selected, :hover, :focus) { filter: none; }
-
-/* Keep the close-up inside the 8-unit shot with room for both borders. */
-.qs-map .qs-terrain { transform: scale(min(1.65, .026 / var(--journey-unit))); }
-@media (prefers-reduced-motion: no-preference) {
-  .qs-map .qs-drum { animation: qs-rally 1.3s ease-out 3; }
+/* Separate reading surface. Keep the annual SVG mounted at its return position,
+   but hide its controls, geography and keyboard targets while the table is open. */
+.map-mode-commandery:has(> .qs-map) > :not(.qs-map,.qi-book) { visibility: hidden; }
+.app-shell[data-page="china"][data-presentation-mode] .map-stage:has(.qs-map) {
+  height: max(490px, calc(100dvh - 213px));
+  max-height: none;
+  min-height: 0;
 }
-@keyframes qs-rally {
-  from { transform: scale(.45); opacity: 1; }
-  to { transform: scale(1.35); opacity: 0; }
+.app-shell[data-page="china"][data-presentation-mode] .map-frame.map-mode-commandery:has(.qs-map) {
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+.qs-map {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  background: #183532;
+  color: #fff6dc;
+  --qs-gilt: #f5d789;
+  --qs-ink: #132e2b;
+  font-family: var(--atlas-type, system-ui);
+  user-select: none;
+  text-align: left;
+  cursor: default;
+}
+.qs-map :is(.qs-header,.qs-orders,.qs-zoom,.qs-place) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #94b3a766;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: normal;
+  font: inherit;
+  white-space: nowrap;
+  padding: 4px 10px;
+  min-height: 34px;
+}
+.qs-map button:focus-visible { outline: 3px solid #ffe48d; outline-offset: 2px; }
+.qs-map button:disabled { opacity: .54; cursor: default; }
+.qs-map :is(.qs-header,.qs-orders,.qs-zoom) svg { width: 16px; height: 16px; stroke-width: 2; flex: none; }
+.qs-header, .qs-legend, .qs-orders > div { display: flex; align-items: center; }
+.qs-header { padding: 5px 12px; gap: 6px; font-size: 14px; background: #122d2b; }
+.qs-header b { margin-right: auto; display: flex; gap: 12px; align-items: center; font: 700 18px/1.3 var(--journey-song); }
+.qs-header small { font: 13px/1.4 var(--atlas-type, sans-serif); color: var(--qs-gilt); }
+.qs-body {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #d3c49d;
+  overflow: hidden;
+}
+.qs-window { position: relative; flex: 1; min-height: 0; }
+.qs-scroll { position: absolute; inset: 0; overflow: hidden; scrollbar-width: none; }
+.qs-scroll[data-zoom] { overflow: auto; cursor: grab; overscroll-behavior: contain; }
+.qs-scroll[data-zoom]:active { cursor: grabbing; }
+.qs-chart { position: relative; overflow: hidden; }
+.qs-chart > svg { position: absolute; inset: 0; display: block; }
+.qs-map .qs-place, .qs-map .qs-note {
+  position: absolute;
+  width: max-content;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  line-height: 1;
+}
+.qs-map .qs-place { width: 0; height: 0; --party: #ffe5a1; }
+.qs-place[data-army="cao"] { --party: #ffad87; }
+.qs-place[data-army="liu"] { --party: #ffce58; }
+.qs-map .qs-place > :is(div,button) {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  align-items: center;
+  transform: translate(-50%,-100%);
+  top: 11px;
+  gap: 2px;
+  background: transparent;
+  width: max-content;
+  min-height: 0;
+  border: none;
+  padding: 0;
+}
+.qs-map .qs-place button { pointer-events: auto; }
+.qs-place :is(div,button) span {
+  order: -1;
+  padding: 4px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--party);
+  background: #182e2af7;
+  color: var(--party);
+  font: 700 clamp(15px, 2.2cqw, 19px)/1.2 var(--journey-song);
+  box-shadow: 0 2px 4px #121a1740;
+}
+.qs-place [aria-pressed=true] span, .qs-place button:hover span {
+  color: #132c27;
+  background: #fff2c7;
+  border-color: #132c27;
+  box-shadow: 0 0 0 1px #fff2c7,0 2px 5px #181e18a3;
+}
+.qs-map .qs-place svg { width: 24px; height: 22px; stroke: #182e29; stroke-width: 1.75; fill: var(--party); filter: drop-shadow(0 1px 1px #fff5de); }
+.qs-place[data-army="cao"] svg { fill: #b63222; stroke: #fff1cb; }
+.qs-place circle:first-child { fill: #253731; stroke: var(--party); }
+.qs-place circle + circle { fill: var(--party); stroke: none; }
+.qs-map .qs-place[data-battle-place="hanzhong"] > *,
+.qs-map .qs-place[data-battle-place="jigu"] > *,
+.qs-map[data-stage="2"] .qs-place[data-battle-place="qishan"] > *,
+.qs-map[data-stage="3"] .qs-place[data-battle-place="qishan"] > *,
+.qs-map[data-stage="4"] .qs-place[data-battle-place="qishan"] > *,
+.qs-map[data-stage="5"] .qs-place[data-battle-place="qishan"] > * {
+  top: -11px;
+  transform: translate(-50%,0);
+  flex-direction: column-reverse;
+}
+.qs-map .qs-note {
+  font: 700 clamp(13px,1.85cqw,16px)/1.35 var(--journey-song);
+  padding: 3px 7px;
+  border-radius: 3px;
+  background: var(--qs-ink);
+  color: #fff3d2;
+  box-shadow: 0 0 0 1px #fff0c3c7,0 2px 5px #13251e4a;
+}
+.qs-map .qs-fog { background: #263139ed; border: 1px dashed #e7debf; box-shadow: 0 0 16px #2631399c; }
+.qs-map .qs-danger { background: #912b1e; }
+.qs-map .qs-land {
+  font-size: clamp(16px,2.8cqw,25px);
+  background: none;
+  color: #1d312b;
+  text-shadow: 0 1px 2px #ffefc8, 1px 0 2px #ffefc8, -1px 0 2px #ffefc8, 0 -1px 2px #ffefc8;
+  box-shadow: none;
+  letter-spacing: .14em;
+}
+.qs-compass { position: absolute; right: 10px; top: 9px; color: #213631; text-shadow: 0 0 3px #fff7cf,0 0 3px #fff7cf; font: 700 14px var(--journey-song); }
+.qs-compass::after { content: ""; display: block; margin: 2px 0; height: 25px; background: linear-gradient(90deg,#203935 50%, #ffecbd 50%); clip-path: polygon(50% 0,100% 100%,50% 72%,0 100%); }
+.qs-zoom { position: absolute; right: 10px; bottom: 9px; display: flex; gap: 3px; }
+.qs-map .qs-zoom button { color: #fff3d1; background: #142f2d; min-width: 36px; }
+.qs-legend { font-size: 13px; color: #e3e9db; padding: 6px 13px; gap: 6px 15px; flex-wrap: wrap; background: #213732; }
+.qs-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.qs-legend i { width: 22px; border-top: 3px solid #ffce58; }
+.qs-legend .qs-feint { border-top-style: dashed; }
+.qs-legend .qs-message { border-color: #c9dcce; border-top-style: dashed; }
+.qs-legend .qs-wei { border-color: #ff866c; }
+.qs-legend .qs-supply { border-color: #8ddcff; border-top-style: dotted; }
+.qs-legend .qs-risk { border-color: #ff866c; border-top-style: dashed; }
+.qs-legend .qs-scale { margin-left: auto; }
+.qs-scale i { width: clamp(45px,10cqw,90px); height: 8px; border: none; background: linear-gradient(to right,#e6d29b,#b7bd88,#5a7b6a,#d7cbad); }
+.qs-orders, .qs-caption { padding: 10px 14px; background: #112d2b; border-top: 1px solid #829d8459; }
+.qs-orders > div { gap: 6px; font: 700 17px/1.3 var(--journey-song); }
+.qs-map .qs-orders button { min-height: 39px; flex: 1; }
+.qs-map .qs-orders .qs-probe { color: #ffcca0; font-size: 15px; border-color: #da956a; }
+.qs-map .qs-orders .qs-probe[aria-pressed=true] { background: #713424; color: #fff2d5; }
+.qs-map :is(.qs-orders,.qs-header) button[aria-pressed=true] { background: var(--qs-gilt); color: var(--qs-ink); }
+.qs-map :is(.qs-orders,.qs-header) button:hover { border-color: #ffedc5; }
+.qs-orders p { margin: 8px 0 0; color: #fff6dc; font-size: 15px; line-height: 1.5; }
+.qs-orders p b { color: var(--qs-gilt); margin-right: 10px; font-size: 13px; }
+.qs-caption { font: 700 16px/1.5 var(--journey-song); }
+.qs-map[data-layer="supply"] .jt-waterway { filter: drop-shadow(0 0 5px #ffffe4); }
+.qs-map[data-layer="supply"] .jt-waterway > path:first-child { stroke-width: 13; }
+.qs-map[data-layer="supply"] .jt-waterway > path + path { stroke-width: 7; }
+@media (prefers-reduced-motion: no-preference) {
+  .qs-map[data-layer="supply"] .jt-trace { animation: jt-fetch 1.5s linear infinite; }
+  .qs-chart [data-stroke] { animation: qs-appear .35s both; }
+  .qs-chart [data-stroke="supply"] .qs-ink { animation: qs-carry 2.1s linear infinite; }
+  @keyframes qs-appear { from { opacity: .12; } }
+  @keyframes qs-carry { to { stroke-dashoffset: -32; } }
+}
+@media (width <= 1180px) {
+  .app-shell[data-page="china"][data-presentation-mode]:has(.journey-bar) .map-stage:has(.qs-map) {
+    min-height: 0;
+    height: clamp(478px,59dvh,622px);
+    max-height: none;
+    flex: none;
+  }
+}
+@container (width < 590px) {
+  .qs-map .qs-header { padding: 4px 7px; gap: 5px; }
+  .qs-map .qs-header b { gap: 6px; font-size: 15px; }
+  .qs-map .qs-header small { font-size: 12px; }
+  .qs-map :is(.qs-header,.qs-zoom,.qs-orders) button { padding: 3px 7px; gap: 3px; min-height: 40px; }
+  .qs-map .qs-zoom { right: 5px; bottom: 5px; gap: 2px; }
+  .qs-map .qs-zoom button { min-width: 38px; }
+  .qs-map .qs-place span { font-size: 14px; padding: 3px 5px; }
+  .qs-map .qs-note { font-size: 12px; padding: 2px 4px; }
+  .qs-map .qs-land { font-size: 16px; }
+  .qs-map .qs-legend { gap: 4px 9px; padding: 5px 7px; font-size: 12px; }
+  .qs-map .qs-legend i:not(.qs-scale i) { width: 15px; }
+  .qs-orders, .qs-caption { padding: 7px; }
+  .qs-orders > div { gap: 4px; font-size: 15px; }
+  .qs-map .qs-orders button { padding-inline: 3px; }
+  .qs-map .qs-orders .qs-probe { font-size: 13px; flex: 1.3; }
+  .qs-orders p { font-size: 14px; margin-top: 5px; min-height: 3em; }
+  .qs-map .qs-compass { font-size: 12px; right: 6px; }
+  .qs-map .qs-compass::after { height: 18px; }
+}
+@container (width < 420px) {
+  .qs-map .qs-header b { flex-direction: column; align-items: start; gap: 1px; }
+  .qs-map .qs-orders button { font-size: 14px; gap: 2px; }
+  .qs-map .qs-orders .qs-probe { font-size: 12px; }
+  .qs-map .qs-orders svg { width: 12px; }
+  .qs-map[data-stage="3"] .qs-orders svg { display: none; }
+  .qs-map[data-stage="6"] .qs-zoom { flex-direction: column; }
+}
+@container (width < 325px) {
+  .qs-map .qs-header svg { display: none; }
+  .qs-map .qs-header button { font-size: 13px; padding-inline: 5px; }
 }

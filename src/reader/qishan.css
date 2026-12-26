@@ -1,3 +1,53 @@
+.qi-story .qi-ground {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--journey-line);
+}
+.qi-ground-title, .qi-ground-title b { display: flex; align-items: center; gap: 6px; }
+.qi-ground-title { justify-content: space-between; color: var(--journey-seal); font-size: 14px; }
+.qi-ground-title b { letter-spacing: .12em; }
+.qi-ground-title b span { display: none; }
+.qi-ground-title button {
+  min-height: 36px;
+  padding: 4px 10px;
+  color: var(--journey-ink);
+  border: 1px solid var(--journey-border);
+  background: var(--journey-seat);
+}
+.qi-pins { display: flex; border-block: 1px solid var(--journey-border); }
+.qi-story .qi-pins button {
+  color: var(--journey-ink);
+  flex: 1;
+  font: 700 16px var(--journey-song);
+  padding: 0 2px;
+  white-space: nowrap;
+  min-height: 39px;
+}
+.qi-pins button + button { border-left: 1px solid var(--journey-line); }
+.qi-pins button[aria-pressed="true"] {
+  background: var(--journey-choice);
+  color: var(--journey-seal);
+  box-shadow: inset 0 -2px currentColor;
+}
+.qi-story .qi-ground p { font-size: 15px; line-height: 1.65; }
+.qi-ground p strong { font-size: 13px; color: var(--journey-seal); margin-right: .65em; }
+.qi-story .qi-ground details { border: 0; padding: 4px 0 0; }
+.qi-story .qi-ground summary { color: var(--journey-dim); font-size: 14px; padding: 3px 0; }
+.qi-story .journey-question .hz-order[aria-pressed=true] {
+  background: var(--journey-choice);
+  border-color: var(--journey-seal);
+  box-shadow: inset 3px 0 var(--journey-seal);
+}
+.qi-story .qi-how p { font-size: 14px; margin-top: 6px; }
+.qi-story .qi-how small { display: block; margin-top: 8px; }
+@media (max-width: 1180px) {
+  .qi-story .qi-pins button, .qi-ground-title button { min-height: 44px; }
+  /* On a stacked screen read the selected place straight under the map. */
+  .qi-story .qi-ground { order: -1; gap: 5px; }
+  .qi-ground-title b span { display: inline; letter-spacing: 0; }
+  .qi-story .qi-ground h3 { font-size: 17px; }
+}
 .qi-story .hz-ledger > button { grid-template-columns: minmax(4.5em, auto) 1fr; }
 .qi-story .hz-note > button, .qi-story .hz-roll > button, .qi-story .qi-unfold {
   justify-self: start;

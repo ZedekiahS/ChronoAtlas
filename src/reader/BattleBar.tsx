@@ -1,8 +1,11 @@
-import { useLayoutEffect, useRef, type RefObject } from "react";
-import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw, X } from "lucide-react";
+import { lazy, Suspense, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { ArrowLeft, ArrowRight, Map as MapIcon, Pause, Play, RotateCcw, X } from "lucide-react";
 import { journeyTitle, journeyYear, type JourneyCursor, type MapJourney } from "./liuBeiItinerary";
 import { fly, type JourneyProps } from "./journeyShared";
 import { entranceOf } from "./battleSignposts";
+import "./battle-table.css";
+
+const BattleTable = lazy(() => import("./BattleTable"));
 
 export function useBattleFrame({ layer, inspecting, onView, project }: JourneyProps,
   [lon, lat, width]: [number, number, number], index: number, focus: number, duration?: number) {
@@ -20,6 +23,8 @@ type Props = {
   year?: string;
   titles: string[];
   playing: boolean;
+  /** Use the unlocked command seat, which can differ from the address bar. */
+  tableSeat?: { side: string; name: string } | false;
   modeAction?: React.ReactNode;
   waiting: boolean;
   ready: boolean;
@@ -40,15 +45,19 @@ export function BackToYears({ mode, onFinish }: { mode: Props["cursor"]["mode"];
   return <button type="button" className="battle-next" onClick={onFinish}>回到年份地图 · {entranceOf(mode).end} 年<ArrowRight /></button>;
 }
 
-export default function BattleBar({ bar, cursor, titles, playing, waiting, ready, inspecting,
+export default function BattleBar({ bar, cursor, titles, playing, waiting, ready, inspecting, tableSeat,
   onPlay, onGo, onRestart, onResume, onExit, onReturn, onFinish, modeAction, year }: Props) {
   const notice = useRef<HTMLDialogElement>(null);
+  const board = useRef<HTMLDialogElement>(null);
+  const [opened, setOpened] = useState(false);
   const name = journeyTitle(cursor);
   const last = cursor.index === titles.length - 1;
   return <div className="journey-bar battle-bar" ref={bar}>
     <div className="journey-row">
       <h2><span>{year ?? journeyYear(cursor)} 年</span>{name}</h2>
       <div className="journey-actions">
+        {tableSeat && !inspecting && !playing && <button type="button" className="bt-open" aria-haspopup="dialog"
+          onClick={() => { setOpened(true); board.current?.showModal(); }}><MapIcon /><span>沙盘<span>预演</span></span></button>}
         {inspecting ? <button className="journey-primary" type="button" onClick={onResume}>返回战局</button>
           : modeAction ?? <button className="journey-primary" type="button" disabled={!ready || waiting}
               title={waiting ? "先作抉择或直接看史实" : "每幕八秒，遇到未作的抉择暂停"} onClick={onPlay}>
@@ -65,6 +74,15 @@ export default function BattleBar({ bar, cursor, titles, playing, waiting, ready
       <button type="button" key={i} aria-current={i === cursor.index ? "step" : undefined}
         className={i < cursor.index ? "passed" : ""} onClick={() => onGo(i)}>{title}</button>)}
     </nav>
+    {tableSeat && cursor.mode !== "qishan" && <dialog className="bt-dialog" ref={board} aria-label="军事沙盘" onClose={() => setOpened(false)}>
+      <div className="bt-top">
+        <span>{name.replace(/推演$/, "")} · 第{"一二三四五六七"[cursor.index]}幕 · {tableSeat.name}</span>
+        <button type="button" onClick={() => board.current?.close()}><X />回到推演</button>
+      </div>
+      {opened && <Suspense fallback={<p>正在铺开沙盘…</p>}>
+        <BattleTable key={cursor.mode + cursor.index + tableSeat.side} mode={cursor.mode} index={cursor.index} side={tableSeat.side} />
+      </Suspense>}
+    </dialog>}
     {onRestart && <dialog className="battle-notice" ref={notice} aria-labelledby="battle-restart-title" aria-describedby="battle-restart-text">
       <h3 id="battle-restart-title">从头开始这场推演？</h3>
       <p id="battle-restart-text">你下过的令、查问过的事和估计都会清掉，回到第一幕。</p>

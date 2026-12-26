@@ -148,6 +148,7 @@ export default function HanzhongBattle(props: Props) {
 
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={titles} playing={playing} waiting={!revealed}
+      tableSeat={!reviewing && { side: cursor.side, name: act.role }}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
       onPlay={() => last ? go(0, true) : setPlaying(!playing)}
       onRestart={Object.keys(saved).length ? restart : undefined} onResume={onResume} onExit={onExit}

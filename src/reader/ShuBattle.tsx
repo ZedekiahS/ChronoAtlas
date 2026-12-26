@@ -174,6 +174,7 @@ export default function ShuBattle(props: Props) {
 
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={titles} playing={playing} waiting={waiting} year={act.time.slice(0, 3)}
+      tableSeat={!reviewing && { side, name: seat.name }}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)}
       onPlay={() => last ? go(0, undefined, true) : setPlaying(!playing)}
       onRestart={Object.keys(saved).length ? restart : undefined} onResume={onResume} onExit={onExit}

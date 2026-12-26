@@ -1,0 +1,16 @@
+.qc-scene .jt-fog { padding: 2px 6px; border-radius: 2px; background: #20363282; }
+.qc-line { display: inline-flex; align-items: center; gap: 5px; }
+.qc-line i { width: 21px; border-width: 3px 0 0; box-shadow: 0 0 0 1px var(--jt-dim); }
+@media (prefers-reduced-motion: no-preference) {
+  .qc-grain { animation: qc-carry 2.1s linear infinite; }
+  .qc-order { animation: qc-signal 1.1s linear 3; }
+  @keyframes qc-carry { to { stroke-dashoffset: -48; } }
+  @keyframes qc-signal { to { stroke-dashoffset: -33; } }
+}
+@container (width < 390px) {
+  .qc-scene .jt-key { gap: 6px; }
+  .qc-line { gap: 3px; }
+  .qc-line i { width: 13px; }
+  .qc-scene .jt-field button { padding-inline: 4px; }
+  .qc-scene .jt-field > span { letter-spacing: normal; }
+}

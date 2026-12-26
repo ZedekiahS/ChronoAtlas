@@ -359,6 +359,7 @@ export default function GuanduBattle(props: Props) {
 
   return <>
     <BattleBar bar={bar} cursor={display} titles={titles} playing={playing} waiting={!revealed}
+      tableSeat={!watching && !reviewing && !offerFifth && !waitFor && !!decision && { side, name: commanders[side] }}
       ready={ready} inspecting={inspecting} onGo={watching ? to => seek(to * 3) : go}
       modeAction={watching ? <button type="button" className="journey-primary" onClick={() => seek(null)}>
         <ArrowLeft />返回推演

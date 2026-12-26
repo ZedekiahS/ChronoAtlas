@@ -166,6 +166,7 @@ export default function GaopingBattle(props: Props) {
 
   return <>
     <BattleBar bar={bar} cursor={cursor} titles={acts.map(act => act.title)} playing={false} waiting={waiting} modeAction={<></>}
+      tableSeat={!reviewing && { side: films[id].side, name: films[id].seat }}
       ready={Boolean(layer && panel)} inspecting={inspecting} onGo={i => go(i)} onPlay={() => {}} onRestart={Object.keys(saved).length ? restart : undefined}
       onResume={onResume} onReturn={onReturn} onExit={onExit}
       onFinish={last && revealed ? onFinish : undefined} />
