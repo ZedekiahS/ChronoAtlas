@@ -425,11 +425,6 @@
     & .main-map-location-search input[type="search"] { width: 100%; }
     & .main-map-location-search .main-map-year-select { width: 84px; }
     & .main-map-location-search > label { text-align: end; }
-    & .main-map-location-search:has(.journey-start) {
-      grid-template-columns: 1fr 1fr auto;
-      & input[type="search"] { grid-column: span 2; }
-      & :is(.journey-start, .map-playback, .map-more-filters > summary) { padding-inline: 5px; font-size: 13px; }
-    }
     & .map-more-filters > summary { width: 100%; justify-content: center; }
     & .timeline-dock .year-readout svg { display: none; }
     & .timeline-key-years button:not(.is-start):not(.is-end):not(.active) strong {
@@ -445,5 +440,35 @@
     & .timeline-key-years button:not(.is-start):not(.is-end):not(.active) { align-content: start; }
     & .timeline-key-years { height: 17px; }
     & .timeline-key-years button.active span { display: none; }
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell[data-page="china"][data-presentation-mode] .main-map-location-search:has(.battle-start) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    position: relative;
+    & > svg { position: absolute; left: 10px; top: 10px; pointer-events: none; }
+    & input[type="search"], & > label { grid-column: span 2; }
+    & input[type="search"] { width: 100%; max-width: none; min-width: 0; padding-left: 32px; }
+    & > label { text-align: end; }
+    & :is(.journey-start, .map-playback, .map-more-filters > summary) {
+      width: 100%;
+      min-width: 0;
+      min-height: 36px;
+      padding-inline: 2px;
+      font-size: clamp(12px, 3.3vw, 14px);
+      justify-content: center;
+    }
+    & .map-filter-append { display: none; }
+    & .map-more-filters > summary { gap: 2px; }
+    & .map-playback { white-space: normal; line-height: 1.2; }
+  }
+  @media (max-width: 350px) {
+    .app-shell[data-page="china"] .main-map-location-search:has(.battle-start) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      & > label, & input[type="search"] { grid-column: span 1; }
+    }
   }
 }

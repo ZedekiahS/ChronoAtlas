@@ -1,8 +1,12 @@
 import { useRef, useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Globe2, Map as MapIcon, ScrollText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Globe2, Map as MapIcon, ScrollText, Swords } from "lucide-react";
 import { focusPeriodForYear, type FocusRegion } from "./threeKingdomsPeriod";
 import { getOverviewTimelineEra, tickToYear, yearToTick, type OverviewPeriod, type OverviewRegionTimeline, type OverviewRegionTimelineEra, type OverviewGlobalAnchor } from "./worldTimeline";
 import AtlasOutlines, { type AtlasOutlinesData } from "./AtlasOutlines";
+import { LastBattle } from "./BattleEntrances";
+import { battleEntrances } from "./battleSignposts";
+import type { BattleMode } from "./battleProgress";
+import { mainRoutes } from "./liuBeiItinerary";
 import "./world-overview.css";
 
 type Props = {
@@ -25,6 +29,7 @@ type Props = {
   onSelectEra: (era: OverviewRegionTimelineEra) => void;
   onMap: (region: FocusRegion) => void;
   onTopic: () => void;
+  onBattle: (mode: BattleMode) => void;
   onCompare: (timeline: OverviewRegionTimeline, era: OverviewRegionTimelineEra) => void;
 };
 
@@ -107,6 +112,8 @@ export default function WorldOverview(props: Props) {
   const mapRegion = ready && hasMap(active.timeline.id, year) && (active.timeline.id === "china" || active.timeline.id === "rome")
     ? active.timeline.id : null;
   const { outlines } = props;
+  const inThreeKingdoms = mapRegion === "china" && year >= 184 && year <= 280;
+  const battle = inThreeKingdoms ? battleEntrances.find(item => item.year === year) : undefined;
   const destinations = ready ? regions.flatMap(({ timeline, era, pin }) => {
     if (!era) return [];
     const id = timeline.id;
@@ -141,9 +148,9 @@ export default function WorldOverview(props: Props) {
           {ready ? <>
             <div className="world-chapter">
               <span>{shortName(active.timeline)}</span>
-              <strong>{active.era?.title ?? noRegion}</strong>
+              <strong>{active.era?.title ?? noRegion}{battle && (zh ? ` · ${year} 年${battle.name.zh}` : ` · ${battle.name.en}, ${year} CE`)}</strong>
             </div>
-            <p>{active.phase?.[1] ?? active.era?.summary ?? period.title}</p>
+            <p>{battle?.question[locale] ?? active.phase?.[1] ?? active.era?.summary ?? period.title}</p>
             <div className="world-actions">
               {mapRegion && <button type="button" onClick={() => onMap(mapRegion)}>
                 <MapIcon size={17} />{mapRegion === "china" ? (zh ? "进入中国地图" : "Map of China") : (zh ? "进入罗马地图" : "Map of Rome")}
@@ -152,6 +159,12 @@ export default function WorldOverview(props: Props) {
                 {zh ? "同年各地" : "Compare regions"}<ArrowRight size={16} />
               </button>
             </div>
+            {inThreeKingdoms && <div className="world-play">
+              <button type="button" onClick={onTopic}><Swords size={16} aria-hidden="true" />
+                {zh ? `${battleEntrances.length} 场战役推演 · ${mainRoutes.length} 条人物行迹` : `${battleEntrances.length} battles · ${mainRoutes.length} journeys`}<ArrowRight size={15} />
+              </button>
+              <LastBattle locale={locale} onResume={props.onBattle} />
+            </div>}
           </> : <p role="status">{status === "loading" ? (zh ? "正在读取世界时间轴…" : "Loading the world timeline…")
             : (zh ? "世界时间轴暂不可用，请刷新重试。" : "Timeline unavailable. Refresh to try again.")}</p>}
         </div>

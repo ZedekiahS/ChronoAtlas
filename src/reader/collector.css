@@ -236,7 +236,7 @@
     z-index: -1;
   }
   & .atlas-panorama::before {
-    background: var(--panorama) center 55% / cover no-repeat var(--wash, transparent);
+    background: var(--battle-scene, var(--panorama)) center 55% / cover no-repeat var(--wash, transparent);
     background-blend-mode: multiply;
     mask-image: linear-gradient(90deg, transparent, #0003 30%, black 65%);
   }
@@ -255,8 +255,7 @@
     font-family: var(--atlas-type);
     &:hover { background: #473524; }
   }
-  & .period-focus .atlas-year-story { color: #f5d494; }
-  & .period-focus .atlas-year-story:hover { color: #fff3d9; }
+  & .period-focus .atlas-seats { color: #f5d494; }
   & .period-focus-map { background: #10232b; }
   & .atlas-cover::after {
     background: linear-gradient(0deg, #100b08ed, #180f0c57 42%, transparent 75%);
@@ -275,7 +274,6 @@
     & .atlas-cover strong { font: bold 19px/1.3 var(--atlas-type); letter-spacing: 0; }
     & .atlas-cover-year { font-size: 13px; }
     & .atlas-cover svg { right: 10px; bottom: 16px; width: 14px; }
-    & .period-focus .atlas-year-story { background: #16110ed9; }
   }
   @media (max-width: 560px) {
     & .atlas-panorama::before {

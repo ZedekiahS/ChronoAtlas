@@ -5,19 +5,59 @@
 }
 .period-focus button, .atlas-map-rail button { border: 0; background: none; color: inherit; padding: 0; }
 .period-focus :is(h2, h3, p) { margin: 0; }
+.atlas-topic-head, .atlas-play { width: var(--atlas-content); margin-inline: auto; }
+.atlas-topic-head, .atlas-topic-name, .atlas-map-links, .atlas-map-links button {
+  display: flex;
+  align-items: center;
+}
+.atlas-topic-head {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding-block: 14px;
+}
+.period-focus .atlas-topic-name {
+  margin: 0;
+  color: var(--atlas-ink);
+  font: 700 clamp(22px, 2vw, 34px)/1.2 var(--atlas-type);
+  gap: 16px;
+}
+.atlas-topic-name small {
+  padding-left: 15px;
+  border-left: 1px solid var(--atlas-rule);
+  font: 500 15px/1.3 Georgia, var(--atlas-type);
+  color: var(--atlas-muted);
+}
+.atlas-map-links { gap: 18px; }
+.atlas-map-links button {
+  min-height: 38px;
+  font-size: 15px;
+  font-weight: 600;
+  gap: 7px;
+}
+.atlas-map-links svg { width: 18px; }
+.atlas-map-links button:hover { color: var(--atlas-accent); }
+.period-focus :focus-visible { outline: 2px solid var(--atlas-accent); outline-offset: 3px; }
+.atlas-panorama[data-battle="guandu"] { --battle-scene: url("../assets/battles/granaries/ground.webp"); }
+.atlas-panorama[data-battle="jingzhou"] { --battle-scene: url("../assets/battles/flood/ground.webp"); }
+.atlas-panorama[data-battle="yiling"] { --battle-scene: url("../assets/battles/camps/ground.webp"); }
+.atlas-panorama[data-battle="gaoping"] { --battle-scene: url("../assets/luoyang/ground.webp"); }
+.atlas-panorama[data-battle="shu-fall"] { --battle-scene: url("../assets/battles/jiange/ground.webp"); }
 .atlas-panorama {
+  --artwork: var(--battle-scene, url("../assets/yangtze-fleet.webp"));
   position: relative;
   display: grid;
   align-items: center;
-  min-height: clamp(360px, 30.5vw, 600px);
+  min-height: clamp(320px, 25.8vw, 465px);
   color: var(--ink);
-  background: linear-gradient(90deg, #faf4e9cf, #fcf7eb8f 25%, transparent 57%),
-    url("../assets/yangtze-fleet.webp") center 48% / cover no-repeat, #f6e6cc;
+  background: linear-gradient(90deg, #faf4e9f5, #fcf7ebd9 30%, transparent 61%),
+    var(--artwork) center 48% / cover no-repeat, #f6e6cc;
 }
 .period-focus-entry {
   width: var(--atlas-content);
   margin: auto;
-  padding: 32px 0;
+  padding: 27px 0;
+  position: relative;
 }
 .atlas-era {
   display: flex;
@@ -37,7 +77,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  font: 500 clamp(70px, 6.6vw, 126px)/1.24 "STXingkai", "STKaiti", KaiTi, "Kaiti SC", var(--atlas-type);
+  font: 500 clamp(54px, 5.5vw, 94px)/1.24 "STXingkai", "STKaiti", KaiTi, "Kaiti SC", var(--atlas-type);
   margin: 8px 0 11px -.04em;
   color: var(--ink);
   letter-spacing: .045em;
@@ -53,12 +93,19 @@
   transform: rotate(-3deg);
 }
 .period-focus-entry p {
-  max-width: min(34vw, 27em);
+  max-width: min(39vw, 26em);
   color: #3c4137;
   font: 500 clamp(16px, 1.2vw, 21px)/1.9 "Songti SC", "STSong", SimSun, serif;
   letter-spacing: .025em;
-  text-wrap: balance;
-  min-height: 3.8em;
+  text-wrap: pretty;
+}
+.atlas-seats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #654131;
+  font-size: 14px;
 }
 .atlas-entrances { display: flex; align-items: center; gap: 15px; margin-top: 18px; }
 .atlas-entrances button {
@@ -78,57 +125,63 @@
 .atlas-entrances .atlas-primary { background: #173f3c; border-color: #173f3c; color: #fffcf4; }
 .atlas-entrances button:hover { background: #fffdf2; }
 .atlas-entrances .atlas-primary:hover { background: #235953; }
+.atlas-play {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(270px, 1fr);
+  gap: clamp(26px, 4vw, 64px);
+  padding-block: 28px;
+  border-bottom: 1px solid var(--atlas-rule);
+}
+.atlas-play .atlas-section-title {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--atlas-rule);
+  margin-bottom: 0;
+}
+.atlas-play .atlas-section-title span { font-size: 14px; color: var(--atlas-muted); }
 .atlas-battles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(100%, 448px);
-  margin-top: 12px;
-  gap: 10px;
+  column-gap: clamp(14px, 2.3vw, 46px);
 }
-.period-focus .atlas-battle-entry {
+.atlas-battles .atlas-battle-entry, .atlas-walks button {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(10px, 1.1vw, 18px);
   align-items: center;
-  gap: 8px;
-  padding: 9px 11px;
-  border: 1px solid color-mix(in srgb, var(--atlas-accent) 60%, transparent);
-  border-left: 3px solid var(--atlas-accent);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--atlas-paper) 94%, var(--atlas-accent));
-  color: var(--atlas-accent);
+  width: 100%;
+  min-height: 71px;
+  border-bottom: 1px solid var(--atlas-rule);
+  padding: 10px 12px;
   text-align: left;
 }
-.atlas-battle-entry strong { font: 700 17px/1.3 var(--atlas-type); }
-.atlas-battle-entry small {
-  display: block;
-  margin-top: 2px;
-  color: var(--atlas-ink);
-  font-size: 13px;
-  line-height: 1.5;
-  text-wrap: balance;
+.atlas-battles .atlas-battle-entry:nth-last-child(-n+2), .atlas-walks button:last-child { border-bottom-color: transparent; }
+.atlas-play strong { font: 700 18px/1.35 var(--atlas-type); }
+.atlas-battle-entry time { margin-left: 8px; color: var(--atlas-muted); font-size: 13px; }
+.atlas-play small { display: block; font-size: 13px; line-height: 1.6; color: var(--atlas-muted); }
+.atlas-play button > svg:first-child { color: var(--atlas-accent); stroke-width: 1.5; }
+.atlas-play button > svg:last-child { color: var(--atlas-muted); }
+.atlas-battle-entry[aria-current] {
+  box-shadow: inset 3px 0 var(--atlas-accent);
+  color: var(--atlas-accent);
+  background: color-mix(in srgb, var(--atlas-accent) 7%, transparent);
 }
-.period-focus .atlas-battle-entry:hover {
-  background: var(--atlas-paper);
-  border-color: var(--atlas-accent);
+.atlas-play button:hover {
+  background: color-mix(in srgb, var(--atlas-ink) 7%, transparent);
+  color: var(--atlas-accent);
 }
-.atlas-featured { min-height: 36px; display: flex; flex-wrap: wrap; column-gap: 18px; }
-.atlas-walks { display: flex; align-items: stretch; gap: 16px; }
-.atlas-walks button { white-space: nowrap; }
-.period-focus .atlas-year-story {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 10px;
-  color: #863d26;
-  font-size: 14px;
-  font-weight: 600;
+.atlas-walks strong { font: 600 22px/1.2 KaiTi, var(--atlas-type); }
+.atlas-walks button > span {
+  padding-left: 16px;
+  border-left: 1px solid var(--atlas-rule);
+  font: 500 15px/1.55 var(--atlas-type);
 }
-.period-focus .atlas-year-story:hover { text-decoration: underline; text-underline-offset: 4px; }
+.atlas-walks small { font-family: Georgia, var(--atlas-type); }
+.atlas-battle-entry time + small { color: var(--atlas-accent); font-weight: 600; }
 .period-focus:lang(en) .period-focus-entry h2 {
-  font: 500 clamp(43px, 4.5vw, 86px)/1.1 Georgia, serif;
+  font: 500 clamp(37px, 4vw, 70px)/1.1 Georgia, serif;
   letter-spacing: -.06em;
 }
-.period-focus:lang(en) .period-focus-entry p { font-family: Georgia, serif; line-height: 1.55; min-height: 4.65em; }
+.period-focus:lang(en) .period-focus-entry p { font-family: Georgia, serif; line-height: 1.55; max-width: min(42vw, 27em); }
 .atlas-rail-band {
   background-color: color-mix(in srgb, var(--atlas-paper) 90%, #dabe8a);
   border-block: 1px solid var(--atlas-rule);
@@ -137,6 +190,7 @@
   width: var(--atlas-content);
   margin-inline: auto;
 }
+.atlas-rail-band .atlas-year-rail { min-height: 90px; padding-block: 10px; }
 .atlas-year-rail {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -312,9 +366,9 @@
 .atlas-cover.yiling { --scene: left bottom; }
 .atlas-cover.shu { --scene: right bottom; }
 .atlas-cover:hover::before { transform: scale(1.045); }
-.atlas-cover-year { font: 500 14px Georgia, var(--atlas-type); letter-spacing: .055em; }
+.atlas-cover-year { display: flex; gap: 6px; align-items: center; font: 500 14px Georgia, var(--atlas-type); letter-spacing: .055em; }
 .atlas-cover strong { margin-top: 6px; font: 600 clamp(21px, 1.85vw, 34px)/1.2 var(--atlas-type); letter-spacing: .05em; }
-.atlas-cover svg { position: absolute; right: 16px; bottom: 19px; }
+.atlas-cover > svg { position: absolute; right: 16px; bottom: 19px; }
 .atlas-more-stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 20px; }
 .atlas-more-stories button {
   display: flex;
@@ -366,8 +420,19 @@
 .atlas-regions p { color: var(--atlas-muted); line-height: 1.75; margin: 6px 0 18px; font-size: 15px; }
 .atlas-regions summary, .atlas-regions a { cursor: pointer; font-size: 14px; color: var(--atlas-accent); }
 .atlas-regions a { display: block; margin-top: 8px; }
+@media (min-width: 1001px) {
+  [data-presentation-mode="simple"] .atlas-panorama[data-battle]:not([data-battle="red-cliffs"]) {
+    background: linear-gradient(90deg, #faf4e9 31%, #faf4e9e6 39%, transparent 60%),
+      var(--artwork) right center / 69% auto no-repeat, #faf4e9;
+  }
+}
 @media (max-width: 1000px) {
   .atlas-panorama { background-position: center, 57% center; }
+  .atlas-play { grid-template-columns: 1fr; padding-block: 20px; gap: 20px; }
+  .atlas-walks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .atlas-walks button { padding-inline: 3px; gap: 8px; border-bottom: 0; }
+  .atlas-walks button > span { padding-left: 10px; }
+  .atlas-topic-head .last-battle { order: 3; width: 100%; justify-content: center; }
   .period-focus-entry p { max-width: 42vw; }
   .atlas-year-rail { gap: 30px; }
   .atlas-covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -380,35 +445,52 @@
   .atlas-rail-date { justify-content: center; gap: 20px; }
   .atlas-panorama {
     background: linear-gradient(90deg, #faf2e5ef, #faf2e5c9 40%, transparent 93%),
-      url("../assets/yangtze-fleet.webp") 66% center / cover no-repeat;
+      var(--artwork) 66% center / cover no-repeat;
   }
-  .period-focus-entry p { max-width: min(65vw, 390px); }
+  .atlas-topic-head { padding-block: 8px; gap: 2px 10px; }
+  .atlas-topic-name small { display: none; }
+  .atlas-map-links { gap: 12px; }
+  .atlas-map-links button { font-size: 13px; gap: 4px; }
+  .atlas-map-links button svg { width: 15px; }
+  .atlas-walks { grid-template-columns: 1fr; gap: 0; }
+  .atlas-walks button { gap: 18px; padding-inline: 10px; }
+  .atlas-walks button > span { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+  .atlas-walks button + button { border-top: 1px solid var(--atlas-rule); }
+  .period-focus-entry p, .period-focus:lang(en) .period-focus-entry p { max-width: min(62vw, 390px); }
+  .atlas-seats { max-width: min(65vw, 390px); line-height: 1.5; }
+  .atlas-seats svg { flex: none; }
   .atlas-milestones button span { font-size: 11px; }
 }
 @media (max-width: 560px) {
   .atlas-panorama {
     align-items: start;
-    min-height: 435px;
-    background: linear-gradient(#fbf1e0 42%, #fbf1e0b5 51%, #fbf1e000 70%), url("../assets/yangtze-fleet.webp") 88% bottom / auto 58% no-repeat, #fbf1e0;
+    min-height: 330px;
+    background: linear-gradient(102deg, #fbf1e0fa 18%, #fbf1e0e6 50%, #fbf1e040 86%),
+      var(--artwork) 82% center / cover no-repeat, #fbf1e0;
   }
-  .period-focus-entry { margin-block: 0; padding: 25px 0 0; }
+  .period-focus-entry { padding: 23px 0; }
+  .atlas-seats { max-width: 85%; margin-top: 10px; font-size: 13px; }
   .atlas-era { gap: 9px; font-size: 13px; }
   .atlas-era::before, .atlas-era::after { width: 26px; }
   .period-focus .period-focus-entry h2 { font-size: clamp(48px, 13.5vw, 74px); line-height: 1.18; margin-block: 5px 10px; }
   .period-focus-entry h2 span { font-size: 12px; }
-  .period-focus-entry p { font-size: 15px; max-width: 100%; line-height: 1.65; min-height: 3.3em; }
-  .atlas-entrances { margin-top: 16px; gap: 10px; }
+  .period-focus:lang(zh) .atlas-panorama:not([data-battle]) h2 { font-size: min(10vw, 46px); }
+  .atlas-battle-entry time { white-space: nowrap; }
+  .period-focus-entry p, .period-focus:lang(en) .period-focus-entry p { font-size: 15px; max-width: 78%; line-height: 1.7; }
+  .atlas-entrances { margin-top: 16px; gap: 8px; flex-wrap: wrap; }
   .atlas-entrances button { font-size: 14px; min-height: 40px; gap: 6px; padding-inline: 14px; }
   .atlas-entrances button svg { width: 16px; }
-  .atlas-battles { margin-top: 9px; gap: 7px; }
-  .period-focus .atlas-battle-entry { grid-template-columns: auto 1fr; gap: 6px; padding-inline: 8px; }
+  .atlas-play .atlas-section-title { margin: 0; gap: 4px; flex-wrap: wrap; }
+  .atlas-play .atlas-section-title span { font-size: 12px; }
+  .atlas-battles { column-gap: 10px; }
+  .atlas-battles .atlas-battle-entry { grid-template-columns: auto 1fr; gap: 6px; padding-inline: 6px; }
   .atlas-battle-entry > svg:first-child { width: 17px; }
   .atlas-battle-entry > svg:last-child { display: none; }
-  .atlas-battle-entry strong { font-size: 15px; }
-  .atlas-battle-entry small { font-size: 12px; }
-  .period-focus .atlas-year-story { margin-top: 8px; padding: 6px 9px; border-radius: 4px; background: #fff6e6eb; }
-  .atlas-featured, .atlas-walks { column-gap: 5px; }
-  .atlas-featured .atlas-year-story { padding-inline: 6px; font-size: 13px; min-height: 35px; gap: 4px; }
+  .atlas-battle-entry strong { font-size: 16px; }
+  .atlas-battle-entry small, .atlas-battle-entry time { font-size: 12px; }
+  .atlas-battle-entry time { margin-left: 4px; }
+  .atlas-walks button { min-height: 54px; }
+  .atlas-walks strong { font-size: 18px; }
   .atlas-milestones { height: 50px; }
   .atlas-milestones b { font-size: 13px; }
   .atlas-cover-year { font-size: 12px; }
@@ -422,14 +504,14 @@
   .atlas-section-title > button { font-size: 13px; }
   .atlas-stories, .atlas-parallel { padding-block: 20px; }
   .atlas-rail-date label { font-size: 14px; }
-  .period-focus:lang(en) .atlas-panorama { min-height: 470px; }
+  .period-focus:lang(en) .atlas-panorama { min-height: 340px; }
   .period-focus:lang(en) .period-focus-entry h2 { font-size: 40px; }
   .period-focus:lang(en) .atlas-entrances button { padding-inline: 10px; font-size: 13px; }
   .period-focus:lang(en) .atlas-cover strong { font-size: 15px; letter-spacing: normal; }
   .period-focus:lang(en) .atlas-cover svg { display: none; }
 }
 @media (max-width: 380px) {
-  .period-focus .atlas-battle-entry { grid-template-columns: 1fr; padding-inline: 4px; text-align: center; }
+  .atlas-battles .atlas-battle-entry { grid-template-columns: 1fr; padding-inline: 6px; }
   .atlas-battle-entry > svg:first-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

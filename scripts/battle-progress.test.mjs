@@ -117,10 +117,59 @@ test('the topic takes a battle up again where the reader left it', async () => {
     const { default: Home } = await server.ssrLoadModule('/src/reader/ThreeKingdomsHome.tsx');
     const html = renderToStaticMarkup(createElement(Home, { initialYear: 222, locale: 'zh', geography: null,
       anchors: { china: {}, rome: {} }, readingLinks: null, onOpenReading() {}, onOpen() {}, onBrowseAll() {}, onJourney() {} }));
+    assert.match(html, /上次推演<strong>夷陵<\/strong><span>继续第 3 幕 \/ 共 7 幕<\/span>/);
     assert.match(html, /<small id="yiling-hint">接着第 3 幕<\/small>/);
     assert.match(html, /<small id="red-cliffs-hint">208 年 · 长江攻守<\/small>/);
   } finally {
     await server.close();
     delete globalThis.window;
   }
+});
+
+test('the most recent playable battle survives reload, changing seats, reviewing and restarting', async t => {
+  const stored = new Map();
+  globalThis.window = { localStorage: { getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value) } };
+  t.after(() => { delete globalThis.window; });
+  const play = await import('../src/reader/battleProgress.ts?play');
+  const guandu = { mode: 'guandu', index: 1, side: 'cao' };
+  const yiling = { mode: 'yiling', index: 6, side: 'sun' };
+  play.keepPlace(guandu);
+  assert.equal(play.latestBattleProgress(), null);
+  play.keep('guandu', 'notes', { forecast: 'skip' });
+  play.keepPlace(yiling);
+  play.keep('yiling', 'answers', {});
+  play.keep('yiling', 'stagings', { opening });
+  play.keepPlace({ mode: 'core', index: 0 });
+  assert.deepEqual(play.latestBattleProgress(), { mode: 'guandu', cursor: guandu, reviewing: false });
+
+  play.keep('yiling', 'answers', { order: 'skip' });
+  play.keep('yiling', 'reviewing', true);
+  const again = await import('../src/reader/battleProgress.ts?again');
+  assert.deepEqual(again.latestBattleProgress(), { mode: 'yiling', cursor: yiling, reviewing: true });
+  again.keepPlace({ ...guandu, side: 'yuan' });
+  assert.equal(again.latestBattleProgress().cursor.side, 'yuan');
+  again.keep('guandu', 'notes', {});
+  assert.deepEqual(again.latestBattleProgress(), { mode: 'yiling', cursor: yiling, reviewing: true });
+  again.keep('yiling', 'answers', {});
+  assert.equal(again.latestBattleProgress(), null);
+});
+
+test('an older save can be resumed without guessing the order of several old saves', async t => {
+  const stored = new Map();
+  globalThis.window = { localStorage: { getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value) } };
+  t.after(() => { delete globalThis.window; });
+  const save = cursor => JSON.stringify({ cursor, answers: { order: 'skip' } });
+  const shu = { mode: 'shu-fall', side: 'deng-ai', index: 2 };
+  stored.set('chronoatlas-battle-guandu', 'null');
+  stored.set('chronoatlas-battle-jingzhou', save({ ...shu, mode: 'unknown' }));
+  stored.set('chronoatlas-battle-shu-fall', save(shu));
+  const single = await import('../src/reader/battleProgress.ts?single');
+  assert.deepEqual(single.latestBattleProgress(), { mode: 'shu-fall', cursor: shu, reviewing: false });
+  stored.set('chronoatlas-battle-guandu', save({ mode: 'guandu', index: 0, side: 'cao' }));
+  const multiple = await import('../src/reader/battleProgress.ts?multiple');
+  assert.equal(multiple.latestBattleProgress(), null);
+  assert.equal(multiple.resumeLabel('guandu'), '接着第 1 幕');
+  assert.equal(multiple.resumeLabel('shu-fall'), '接着第 3 幕');
+  multiple.keepPlace(multiple.leftAt('shu-fall').cursor);
+  assert.equal(multiple.latestBattleProgress().mode, 'shu-fall');
 });

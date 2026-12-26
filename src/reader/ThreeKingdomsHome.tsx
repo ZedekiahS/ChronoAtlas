@@ -1,9 +1,10 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, DoorClosed, Flame, Globe2, Landmark, Mails, Map as MapIcon, Mountain, Route, Sailboat, ScrollText, Wheat } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, DoorClosed, Flame, Globe2, Landmark, Mails, Map as MapIcon, Mountain, Route, Sailboat, ScrollText, Swords, Users, Wheat } from "lucide-react";
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
-import { journeys, mainRoutes, type JourneyEntry } from "./liuBeiItinerary";
+import { battleActs, journeys, mainRoutes, type JourneyEntry } from "./liuBeiItinerary";
 import { resumeLabel } from "./battleProgress";
-import { BattleFlags } from "./BattleEntrances";
+import { battleEntrances, battleInYear } from "./battleSignposts";
+import { BattleFlags, LastBattle } from "./BattleEntrances";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
 import AtlasOutlines, { type AtlasOutlinesData } from "./AtlasOutlines";
 import "./three-kingdoms-home.css";
@@ -32,14 +33,24 @@ const stories = [
   { year: 219, block: "襄阳郡", zh: "樊城与江陵", en: "Fan and Jiangling" },
 ];
 
+// Only the opening dilemma belongs beside the play button. Historical outcomes
+// stay in the readings and in the comparison with Rome below.
+const campaignTitles = {
+  guandu: { icon: Wheat, title: "官渡之战", theme: "200 年 · 粮道之争", en: "200 CE · Supply lines" },
+  "red-cliffs": { icon: Sailboat, title: "赤壁之战", theme: "208 年 · 长江攻守", en: "208 CE · The Yangtze" },
+  jingzhou: { icon: Mails, title: "襄樊之战", theme: "219 年 · 荆州之争", en: "219 CE · Jing Province" },
+  yiling: { icon: Flame, title: "夷陵之战", theme: "221–222 年 · 山中相持", en: "221–222 CE · Standoff" },
+  gaoping: { icon: DoorClosed, title: "高平陵之变", theme: "249 年 · 洛阳政变", en: "249 CE · A coup in Luoyang" },
+  "shu-fall": { icon: Mountain, title: "灭蜀之战", theme: "263 年 · 剑阁与阴平", en: "263 CE · Mountain passes" },
+};
+const walkRoutes = {
+  core: ["涿郡", "白帝城", "Liu Bei"],
+  "cao-cao": ["己吾", "洛阳", "Cao Cao"],
+  "sun-quan": ["吴县", "建业", "Sun Quan"],
+};
 const storyLeads: Record<number, { zh: string; en: string }> = {
   199: { zh: "刘备夺取下邳，次年曹操东征。沿着下邳城的两次易手，追踪关羽的去向。", en: "Liu Bei took Xiapi. Follow Guan Yu through two changes of control as Cao Cao marched east the next year." },
-  200: { zh: "曹操与袁绍在官渡相持。两军营垒相望，谁的粮道先撑不住？", en: "Cao Cao and Yuan Shao face each other at Guandu. Whose supply lines will hold out longer?" },
-  208: { zh: "曹操率军南下，孙刘联军在赤壁迎战。沿长江上溯，看战局如何转向江陵。", en: "Cao Cao marched south to face Sun Quan and Liu Bei. Follow the fighting upriver from Red Cliffs to Jiangling." },
   214: { zh: "孙权攻克皖城。城池已经易手，为何不能把整个庐江郡都涂成孙氏的颜色？", en: "Sun Quan took Wancheng. Why is the capture of one city insufficient to assign all of Lujiang to him?" },
-  219: { zh: "关羽在前线围攻樊城，后方的公安与江陵却相继易手。荆州的局势就此逆转。", en: "While Guan Yu besieged Fan, he lost Gong’an and Jiangling behind him. Control of Jing Province shifted." },
-  222: { zh: "从秭归到猇亭，刘备沿江东进。夷陵一败，蜀军沿着怎样的路线退回鱼复？", en: "Liu Bei advanced along the Yangtze to Xiaoting. Trace the retreat to Yufu after the defeat at Yiling." },
-  263: { zh: "钟会受阻于剑阁，邓艾却从阴平绕进蜀地。沿着两路魏军的行程，看成都如何失守。", en: "Zhong Hui stalled at Jiange. Deng Ai took a detour through Yinping. Follow the two armies to the fall of Chengdu." },
 };
 
 const chinaMilestones = focusMilestones.filter(mark => mark.year !== 235)
@@ -100,89 +111,88 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
     : zh ? "读" + featured?.zh : "Read " + featured?.en.replace(/^The /, "the ");
   const china = zh ? "进入中国地图" : "Open map of China";
   const rome = zh ? "进入罗马地图" : "Open map of Rome";
+  const current = battleInYear(year);
+  const resume = current && resumeLabel(current.mode, zh);
+  // A story can start before the battle or run through the following year's aftermath.
+  const connection = current?.year === year ? (zh ? "当年战役" : "Battle of the year") : (zh ? "相关战役" : "Related battle");
+  const periodName = year > 280 ? (zh ? "西晋初年" : "Western Jin") : (zh ? "汉末三国" : "Three Kingdoms");
+  const heading = current ? (zh ? campaignTitles[current.mode].title : current.name.en)
+    : featured?.[locale] ?? chinaTitle;
   return <section className="period-focus" lang={zh ? "zh-CN" : "en"} aria-label={zh ? `${rangeLabel} 年中罗对照` : `China and Rome, ${rangeLabel} CE`}>
-    <div className="atlas-panorama">
+    <div className="atlas-topic-head">
+      <div className="atlas-topic-name">{periodName}<small>{zh ? `公元 ${rangeLabel} 年` : `${rangeLabel} CE`}</small></div>
+      <LastBattle locale={locale} onResume={onJourney} />
+      <div className="atlas-map-links">
+        <button type="button" aria-label={china} onClick={() => onOpen("china", year)}><MapIcon />{zh ? "中国地图" : "China"}</button>
+        <button type="button" aria-label={rome} onClick={() => onOpen("rome", year)}><Landmark />{zh ? "同期罗马" : "Rome"}</button>
+      </div>
+    </div>
+    <div className="atlas-panorama" data-battle={current?.mode}>
       <section className="period-focus-entry china">
-        <div className="atlas-era">{zh ? "公元 " + rangeLabel + " 年" : rangeLabel + " CE"}</div>
-        <h2>{zh ? (year > 280 ? "西晋初年" : "汉末三国") : (year > 280 ? "Western Jin" : "Three Kingdoms")}{zh && <span aria-hidden="true">舆图</span>}</h2>
-        <p>{storyLeads[year]?.[locale] ?? chinaSummary}</p>
+        <div className="atlas-era">
+          {zh ? `公元 ${year} 年` : `${year} CE`}
+          {current && (zh ? ` · ${connection} · 共 ${battleActs[current.mode]} 幕` : ` · ${connection} · ${battleActs[current.mode]} acts`)}
+        </div>
+        <h2>{heading}{zh && <span aria-hidden="true">{current ? "推演" : "舆图"}</span>}</h2>
+        <p>{current?.question[locale] ?? storyLeads[year]?.[locale] ?? chinaSummary}</p>
+        {current && <div className="atlas-seats"><Users size={16} aria-hidden="true" />
+          {current.seats.map(person => person[locale]).join(zh ? "、" : ", ")}
+        </div>}
         <div className="atlas-entrances">
-          <button type="button" className="atlas-primary" onClick={() => onOpen("china", year)}><MapIcon />{china}</button>
-          <button type="button" aria-label={rome} onClick={() => onOpen("rome", year)}><Landmark />{zh ? "同期罗马" : "Explore Rome"}</button>
-        </div>
-        <div className="atlas-battles" role="group" aria-label={zh ? "战役推演" : "Battle scenarios"}>
-          <button type="button" className="atlas-battle-entry" onClick={() => onJourney("guandu")}
-            aria-labelledby="guandu-title" aria-describedby="guandu-hint">
-            <Wheat size={22} aria-hidden="true" />
-            <span>
-              <strong id="guandu-title">{zh ? "官渡 · 曹袁推演" : "Guandu"}</strong>
-              <small id="guandu-hint">{resumeLabel("guandu", zh) ?? (zh ? "200 年 · 粮道之争" : "200 CE · Two sides")}</small>
-            </span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-          <button type="button" className="atlas-battle-entry" onClick={() => onJourney("red-cliffs")}
-            aria-labelledby="red-cliffs-title" aria-describedby="red-cliffs-hint">
-            <Sailboat size={22} aria-hidden="true" />
-            <span>
-              <strong id="red-cliffs-title">{zh ? "赤壁 · 三方推演" : "Red Cliffs"}</strong>
-              <small id="red-cliffs-hint">{resumeLabel("red-cliffs", zh) ?? (zh ? "208 年 · 长江攻守" : "208 CE · Three sides")}</small>
-            </span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-          <button type="button" className="atlas-battle-entry" onClick={() => onJourney("jingzhou")}
-            aria-labelledby="jingzhou-title" aria-describedby="jingzhou-hint">
-            <Mails size={22} aria-hidden="true" />
-            <span>
-              <strong id="jingzhou-title">{zh ? "襄樊 · 三方推演" : "Fancheng"}</strong>
-              <small id="jingzhou-hint">{resumeLabel("jingzhou", zh) ?? (zh ? "219 年 · 荆州之争" : "219 CE · Three sides")}</small>
-            </span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-          <button type="button" className="atlas-battle-entry" onClick={() => onJourney("yiling")}
-            aria-labelledby="yiling-title" aria-describedby="yiling-hint">
-            <Flame size={22} aria-hidden="true" />
-            <span>
-              <strong id="yiling-title">{zh ? "夷陵 · 吴蜀推演" : "Yiling"}</strong>
-              <small id="yiling-hint">{resumeLabel("yiling", zh) ?? (zh ? "221—222 年 · 山中相持" : "221–222 CE · Two sides")}</small>
-            </span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-          <button type="button" className="atlas-battle-entry" onClick={() => onJourney("gaoping")}
-            aria-labelledby="gaoping-title" aria-describedby="gaoping-hint">
-            <DoorClosed size={22} aria-hidden="true" />
-            <span>
-              <strong id="gaoping-title">{zh ? "高平陵 · 两方推演" : "Gaoping Tombs"}</strong>
-              <small id="gaoping-hint">{resumeLabel("gaoping", zh) ?? (zh ? "249 年 · 洛阳政变" : "249 CE · Two sides")}</small>
-            </span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-          <button type="button" className="atlas-battle-entry" onClick={() => onJourney("shu-fall")}
-            aria-labelledby="shu-fall-title" aria-describedby="shu-fall-hint">
-            <Mountain size={22} aria-hidden="true" />
-            <span>
-              <strong id="shu-fall-title">{zh ? "灭蜀之战 · 推演" : "Fall of Shu"}</strong>
-              <small id="shu-fall-hint">{resumeLabel("shu-fall", zh) ?? (zh ? "263 年 · 剑阁与阴平" : "263 CE · Two sides")}</small>
-            </span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-        </div>
-        <div className="atlas-featured">
-          <div className="atlas-walks" role="group" aria-label={zh ? "人物行迹" : "Journeys"}>
-            {mainRoutes.map(mode => <button type="button" key={mode} className="atlas-year-story" onClick={() => onJourney(mode)}
-              title={zh ? { core: "涿郡到白帝城", "cao-cao": "己吾到洛阳", "sun-quan": "吴县到建业" }[mode]
-                : journeys[mode].years[0] + "–" + journeys[mode].years.at(-1) + " CE"}>
-              {mode === "core" && <Route size={16} />}
-              {zh ? journeys[mode].name + "行迹" : { core: "Liu Bei", "cao-cao": "Cao Cao", "sun-quan": "Sun Quan" }[mode]}
-            </button>)}
-          </div>
-          {featured && <button type="button" className="atlas-year-story" onClick={() => onOpenReading(featured.link)}>
-            <BookOpen size={16} />{bookLabel}<ArrowRight size={15} />
-          </button>}
+          {current
+            ? <button type="button" className="atlas-primary" onClick={() => onJourney(current.mode)}>
+                <Swords />{resume ?? (zh ? "进入推演" : "Play battle")}
+              </button>
+            : <button type="button" className="atlas-primary" onClick={() => onOpen("china", year)}>
+                <MapIcon />{zh ? `看 ${year} 年地图` : `Map of ${year} CE`}
+              </button>}
+          {featured && <button type="button" onClick={() => onOpenReading(featured.link)}><BookOpen />{bookLabel}</button>}
         </div>
       </section>
     </div>
     <div className="atlas-rail-band">
       <YearRail year={year} locale={locale} onSelect={onYearChange} />
+    </div>
+    <div className="atlas-play">
+      <section aria-labelledby="battle-list-title">
+        <div className="atlas-section-title"><h2 id="battle-list-title"><Swords />{zh ? "战役推演" : "Battles"}</h2>
+          <span>{zh ? "换位思考，亲自下令" : "Weigh the choices and give orders"}</span>
+        </div>
+        <div className="atlas-battles">
+          {battleEntrances.map(battle => {
+            const { mode } = battle;
+            const { icon: Icon, title, theme, en } = campaignTitles[mode];
+            const label = resumeLabel(mode, zh);
+            return <button key={mode} type="button" className="atlas-battle-entry"
+              aria-current={current === battle || undefined} aria-label={battle.title[locale]}
+              aria-describedby={mode + "-hint"} onClick={() => onJourney(mode)}>
+              <Icon size={23} aria-hidden="true" />
+              <span>
+                <strong className="battle-title">{zh ? title : battle.name.en}</strong>
+                {label && <time>{battle.year}{zh ? " 年" : " CE"}</time>}
+                <small id={mode + "-hint"}>{label ?? (zh ? theme : en)}</small>
+              </span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>;
+          })}
+        </div>
+      </section>
+      <section aria-labelledby="walk-list-title">
+        <div className="atlas-section-title"><h2 id="walk-list-title"><Route />{zh ? "人物行迹" : "Journeys"}</h2>
+          <span>{zh ? "跟随人物，逐站探索" : "Follow a life across the map"}</span>
+        </div>
+        <div className="atlas-walks">
+          {mainRoutes.map(mode => {
+            const { name, years } = journeys[mode];
+            const [from, to, english] = walkRoutes[mode];
+            return <button key={mode} type="button" onClick={() => onJourney(mode)} aria-label={zh ? name + "行迹" : english}>
+              <strong>{zh ? name : english}</strong>
+              <span>{zh ? `${from} 至 ${to}` : `${years.length} stops`}<small>{years[0]}–{years.at(-1)}{zh ? " 年" : " CE"}</small></span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>;
+          })}
+        </div>
+      </section>
     </div>
 
     {readings.length > 0 && <section className="atlas-stories">
@@ -195,7 +205,7 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
       <div className="atlas-covers">
         {readings.filter(item => item.image).map(item => <button type="button" key={item.block}
           className={`atlas-cover ${item.image}`} onClick={() => onOpenReading(item.link)}>
-          <span className="atlas-cover-year">{zh ? `公元 ${item.year} 年` : `${item.year} CE`}</span>
+          <span className="atlas-cover-year"><BookOpen size={15} />{zh ? `阅读 · ${item.year} 年` : `Read · ${item.year} CE`}</span>
           <strong>{item[locale]}</strong><ArrowUpRight size={19} />
         </button>)}
       </div>

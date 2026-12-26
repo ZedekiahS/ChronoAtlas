@@ -63,9 +63,9 @@ import { yellowTurbanAccounts, yellowTurbanActivities, yellowTurbanGroups, yello
 import type { DisplayedControl, MapControlStatus } from "./reader/publishedMapControl";
 import type { MapYearChange } from "./reader/mapControlAnnual";
 import type { MapColorMode } from "./reader/provinces";
-import { battleActs, battleYears, gaopingYears, journeyEntry, journeyQuery, journeys, journeyTitle, journeyYear, mainRoutes, needsJourneyEntry, readJourney, yilingYears, type JourneyEntry, type MapJourney } from "./reader/liuBeiItinerary";
+import { battleActs, journeyEntry, journeyQuery, journeys, journeyTitle, journeyYear, mainRoutes, needsJourneyEntry, readJourney, type JourneyEntry, type MapJourney } from "./reader/liuBeiItinerary";
 import { keep, keepPlace, leftAt, resumeLabel, type BattleMode } from "./reader/battleProgress";
-import { battleInYear, battleMapResult, battleOfEvent, battleResultKeys, battleView, entranceOf, playbackDelay, type BattleMapResult } from "./reader/battleSignposts";
+import { battleEntrances, battleInYear, battleMapResult, battleOfEvent, battleResultKeys, battleView, entranceOf, playbackDelay, type BattleMapResult } from "./reader/battleSignposts";
 import { yearFirst } from "./reader/yearEvents";
 import { BattleCard, BattleFlags, BattleLanding, BattleLine, BattleMark, type MapBattle } from "./reader/BattleEntrances";
 import { chinaMapTimelinePeriods, stepTimelineYear, timelinePeriodForYear, timelineRange, timelineTickOffset } from "./reader/timelinePeriods";
@@ -6223,7 +6223,7 @@ function App() {
     setJourney("side" in cursor ? cursor : { mode: cursor.mode, index: cursor.index });
   }
   function resumeNote(mode: JourneyEntry) {
-    const label = resumeLabel(mode);
+    const label = resumeLabel(mode, locale === "zh");
     return label ? " · " + label : "";
   }
   function startJourney(mode: JourneyEntry) {
@@ -10791,28 +10791,34 @@ function App() {
               if (next < yearMin || next > yearMax) syncDetailPeriodToRegion("china", next);
               else setYear(next);
             }} />
-            {year >= journeys.core.years[0] && year <= 264 &&
-              <select className="journey-start" aria-label="人物行迹" value="" onFocus={() => setMapPlaying(false)}
-                onChange={event => startJourney(event.currentTarget.value as JourneyEntry)}>
-                <option value="" disabled hidden>人物行迹</option>
-                {year === 200 && <option value="guandu">官渡 · 曹袁推演{resumeNote("guandu")}</option>}
-                {year === 219 && <option value="jingzhou">襄樊与荆州 · 三方推演{resumeNote("jingzhou")}</option>}
-                {battleYears.includes(year) && <option value="red-cliffs">赤壁 · 三方推演{resumeNote("red-cliffs")}</option>}
-                {yilingYears.includes(year) && <option value="yiling">夷陵 · 吴蜀推演{resumeNote("yiling")}</option>}
-                {gaopingYears.includes(year) && <option value="gaoping">高平陵 · 两方推演{resumeNote("gaoping")}</option>}
-                {year >= 262 && year <= 264 && <option value="shu-fall">灭蜀之战 · 推演{resumeNote("shu-fall")}</option>}
+            {year >= journeys.core.years[0] && year <= 280 && <>
+              <select className="journey-start" aria-label={locale === "zh" ? "人物行迹" : "Journeys"} value=""
+                onFocus={() => setMapPlaying(false)} onChange={event => startJourney(event.currentTarget.value as JourneyEntry)}>
+                <option value="" disabled hidden>{locale === "zh" ? "人物行迹" : "Journeys"}</option>
                 {mainRoutes.map(mode => {
                   const entry = journeyEntry(mode, year);
                   const start = journeyYear(entry);
                   return <option key={mode} value={mode}>{journeys[mode].name}行迹 · {start} 年{start === year ? "" : "起"}</option>;
                 })}
-              </select>}
+              </select>
+              <select className="journey-start battle-start" aria-label={locale === "zh" ? "战役推演" : "Battles"} value=""
+                onFocus={() => setMapPlaying(false)} onChange={event => startJourney(event.currentTarget.value as BattleMode)}>
+                <option value="" disabled hidden>{locale === "zh" ? "战役推演" : "Battles"}</option>
+                {battleEntrances.map(battle =>
+                  <option key={battle.mode} value={battle.mode}>
+                    {battle === yearBattle && (battle.year === year
+                      ? (locale === "zh" ? "当年 · " : "This year · ")
+                      : (locale === "zh" ? "相关 · " : "Related · "))}
+                    {battle.year} · {battle.title[locale]}{resumeNote(battle.mode)}
+                  </option>)}
+              </select>
+            </>}
             {canPlayMap && <button type="button" className="map-playback" disabled={!mapPlaying && chinaControlDbStatus !== "ready"}
               onClick={toggleMapPlayback}>{mapPlaying ? "暂停播放" : year === playbackEnd ? `从 ${playbackStart} 年重播` : "逐年播放"}</button>}
             {(readingRoutes.length > 0 || ((chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220)) && (
               <details className="map-more-filters">
                 <summary>
-                  {readingRoutes.length > 0 ? "阅读路线" : "黄巾部众"}{readingRoutes.length > 0 && (chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220 ? " · 部众" : ""}
+                  {readingRoutes.length > 0 ? "阅读路线" : "黄巾部众"}{readingRoutes.length > 0 && (chinaMapMode === "political" || chinaMapMode === "commandery") && year >= 184 && year <= 220 ? <span className="map-filter-append"> · 部众</span> : null}
                   {readingRoutes.some(route => route.steps.some(step => stepKey(step) === selectedReadingStep)) && <span className="map-more-badge" aria-label="已选站点" />}
                 </summary>
                 <div className="map-more-filters-panel">
@@ -11001,7 +11007,7 @@ function App() {
             timelineId={overviewTimelineId} geography={overviewGeography} outlines={overviewOutlines(overviewYear)}
             position={timeline => overviewPin(activeOverviewPeriod, timeline)}
             hasMap={hasOverviewMap} onSelectYear={setOverviewYear} onSelectRegion={setOverviewTimelineId}
-            onSelectEra={focusOverviewTimelineEra} onMap={openRegionFromNav} onTopic={() => openHome(false)}
+            onSelectEra={focusOverviewTimelineEra} onMap={openRegionFromNav} onTopic={() => openHome(false)} onBattle={startJourney}
             onCompare={(timeline, era) => { window.scrollTo(0, 0); enterOverviewEra(timeline, era, overviewYear); }} />
         ) : page === "learning" ? (
           <section className="learning-stage" aria-label={locale === "zh" ? "190-310 学习模式" : "190-310 learning mode"}>

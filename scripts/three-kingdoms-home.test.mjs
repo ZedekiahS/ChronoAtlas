@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { focusPeriodForYear, focusRange, focusYears } from '../src/reader/threeKingdomsPeriod.ts';
 import { loadReaderReleases } from './lib/reader-releases.mjs';
+import { battleEntrances } from '../src/reader/battleSignposts.ts';
 
 test('the comparison covers 193 through 284, including imperial succession after the fall of Wu', () => {
   assert.deepEqual(focusRange, { start: 193, end: 284 });
@@ -44,6 +45,35 @@ test('the focused home pairs the selected year with two maps and keeps the full 
       assert.match(renderYear(284), locale === 'zh' ? /戴克里先即位/ : /Diocletian&#x27;s accession/);
       for (const expected of locale === 'zh' ? ['晋灭吴','普罗布斯','全部时期','进入中国地图','进入罗马地图'] : ['Jin conquers Wu','Probus','All periods','Open map of China','Open map of Rome']) assert.ok(html.includes(expected), expected);
       assert.match(html, /<details[^>]*><summary>[^<]*[\s\S]*293/);
+    }
+  } finally { await server.close(); }
+});
+
+test('the topic separates the six campaigns from the three walks and spotlights only the battle of the selected year', async () => {
+  const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null } });
+  try {
+    const { default: Home } = await server.ssrLoadModule('/src/reader/ThreeKingdomsHome.tsx');
+    const render = initialYear => renderToStaticMarkup(createElement(Home, { initialYear, locale: 'zh', readingLinks: null,
+      geography: null, anchors: { china: {}, rome: {} } }));
+    const away = render(214);
+    assert.match(away, /看 214 年地图/);
+    assert.doesNotMatch(away, /当年战役|进入推演|上次推演/);
+    const battles = away.split('aria-labelledby="battle-list-title"')[1].split('</section>')[0];
+    const walks = away.split('aria-labelledby="walk-list-title"')[1].split('</section>')[0];
+    assert.equal(battles.match(/<button/g).length, 6);
+    assert.equal(walks.match(/<button/g).length, 3);
+    for (const name of ['刘备', '孙权', '曹操']) assert.ok(walks.includes(name + '行迹'));
+    for (const battle of battleEntrances) {
+      assert.ok(battles.includes(battle.title.zh));
+      for (let year = battle.from; year <= battle.end; year++) {
+        const page = render(year);
+        const focus = page.split('<section class="period-focus-entry china">')[1].split('</section>')[0];
+        assert.ok(focus.includes(year === battle.year ? '当年战役' : '相关战役'));
+        assert.ok(focus.includes('进入推演') && focus.includes(battle.question.zh), String(year));
+        assert.ok(!focus.includes(battle.closing.zh));
+        assert.equal(page.match(/aria-current="true"/g)?.length, 1);
+        assert.ok(page.includes('aria-current="true" aria-label="' + battle.title.zh + '"'));
+      }
     }
   } finally { await server.close(); }
 });

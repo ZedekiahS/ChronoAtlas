@@ -1,24 +1,46 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Flag, MapPinned, RotateCcw } from "lucide-react";
-import { battleEntrances, type BattleEntrance } from "./battleSignposts";
-import { leftAt, resumeLabel } from "./battleProgress";
+import { ArrowRight, Bookmark, Flag, MapPinned, RotateCcw } from "lucide-react";
+import { battleEntrances, entranceOf, type BattleEntrance } from "./battleSignposts";
+import { latestBattleProgress, leftAt, resumeLabel, type BattleMode } from "./battleProgress";
+import { battleActs } from "./liuBeiItinerary";
 import "./battle-entrances.css";
 
 type Locale = "zh" | "en";
 
-/** One small flag for each battle on a year rail. It moves the year and opens nothing. */
+export function LastBattle({ locale, onResume }: { locale: Locale; onResume: (mode: BattleMode) => void }) {
+  const latest = latestBattleProgress();
+  if (!latest) return null;
+  const zh = locale === "zh";
+  const { mode, cursor, reviewing } = latest;
+  const act = cursor.index + 1;
+  return <button className="last-battle" type="button" onClick={() => onResume(mode)}>
+    <Bookmark size={16} aria-hidden="true" />
+    {zh ? "上次推演" : "Last played"}
+    <strong>{entranceOf(mode).name[locale]}</strong>
+    <span>{reviewing ? (zh ? "回到复盘" : "Review") : zh
+      ? `继续第 ${act} 幕 / 共 ${battleActs[mode]} 幕` : `Resume act ${act} of ${battleActs[mode]}`}</span>
+    <ArrowRight size={15} aria-hidden="true" />
+  </button>;
+}
+
+/** The tick sits at the exact year. Its button gets its own space even when two years are close. */
 export function BattleFlags({ year, locale, offset, range, onSelect }: {
   year: number; locale: Locale; range: { start: number; end: number };
   /** The distance from the left end of the rail, in percent. */
   offset: (year: number) => number;
   onSelect: (year: number) => void;
 }) {
-  return <div className="battle-flags" role="group" aria-label={locale === "zh" ? "可以推演的战役" : "Battles to play"}>
-    {battleEntrances.filter(battle => range.start <= battle.year && battle.year <= range.end).map(battle => {
+  const battles = battleEntrances.filter(battle => range.start <= battle.year && battle.year <= range.end);
+  if (!battles.length) return null;
+  return <div className="battle-flags" lang={locale} role="group" aria-label={locale === "zh" ? "可以推演的战役" : "Battles to play"}>
+    {battles.map(battle => {
       const label = locale === "zh" ? `${battle.year} 年 · ${battle.name.zh}，可以推演` : `${battle.year} CE · ${battle.name.en}, playable`;
-      return <button type="button" key={battle.mode} style={{ left: offset(battle.year) + "%" }} title={label} aria-label={label}
-        data-here={battle.from <= year && year <= battle.end || undefined} onClick={() => onSelect(battle.year)}>
+      return <button type="button" key={battle.mode} title={label} aria-label={label}
+        aria-current={battle.from <= year && year <= battle.end || undefined} onClick={() => onSelect(battle.year)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 23V2" /><path d="M6 3h14l-4 5 4 5H6z" /></svg>
+        <span>{battle.year}</span>
+        <strong>{battle.name[locale]}</strong>
+        <span className="battle-tick" aria-hidden="true" style={{ left: offset(battle.year) + "%" }} />
       </button>;
     })}
   </div>;

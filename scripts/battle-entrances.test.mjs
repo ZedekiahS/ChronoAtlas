@@ -164,6 +164,12 @@ test('flags stand on the rail of China, and a card asks without telling how the 
     const noop = () => undefined;
     const rail = range => renderToStaticMarkup(createElement(BattleFlags, { year: 208, locale: 'zh', range, offset: () => 10, onSelect: noop }));
     assert.equal(rail({ start: 184, end: 280 }).match(/<button/g).length, 6);
+    const flags = rail({ start: 193, end: 284 });
+    assert.equal(flags.match(/aria-current="true"/g)?.length, 1);
+    assert.doesNotMatch(flags, /<button[^>]*style="left:/);
+    for (const battle of battleEntrances) {
+      assert.ok(flags.includes('<span>' + battle.year + '</span><strong>' + battle.name.zh + '</strong>'));
+    }
     assert.doesNotMatch(rail({ start: 280, end: 317 }), /<button/);
     for (const battle of battleEntrances) {
       const card = renderToStaticMarkup(createElement(BattleCard, { battle, year: battle.year, locale: 'zh', onEnter: noop, onLocate: noop }));

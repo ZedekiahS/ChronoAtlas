@@ -1,27 +1,89 @@
 /* Where the battles touch the year map: flags, the card, the mark and the way back. */
-.battle-flags { position: absolute; inset: auto 0 100%; height: 0; z-index: 2; }
-.atlas-ruler .battle-flags { bottom: 9px; }
-.app-shell .battle-flags button {
-  position: absolute;
-  bottom: 0;
-  display: block;
-  width: 24px;
-  height: 21px;
-  min-height: 0;
-  margin-left: -7px;
-  padding: 0 4px 0 2px;
-  border: 0;
-  background: none;
-  line-height: 0;
-  cursor: pointer;
+.app-shell button.last-battle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  min-height: 40px;
+  border: 1px solid var(--atlas-rule);
+  border-radius: 4px;
+  font-size: 14px;
+  color: var(--atlas-ink);
+  background: color-mix(in srgb, var(--atlas-accent) 6%, transparent);
 }
-.battle-flags svg { width: 100%; height: 100%; overflow: visible; }
-.battle-flags path { fill: var(--atlas-accent); stroke: var(--atlas-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.battle-flags button:is([data-here], :hover, :focus-visible) { height: 26px; width: 29px; }
-.battle-flags button:not([data-here], :hover, :focus-visible) path:last-child { fill: color-mix(in srgb, var(--atlas-accent), var(--atlas-paper) 45%); }
-
-/* The other rail has a native slider, whose thumb travels inside the ends of the track. */
-.timeline-track > .battle-flags { position: relative; inset: auto; height: 23px; margin-inline: 7px; }
+.last-battle svg { flex: none; }
+.last-battle strong { font: 700 16px/1.35 var(--atlas-type); }
+.atlas-topic-head .last-battle :is(svg, strong) { color: var(--atlas-accent); }
+.app-shell .atlas-topic-head .last-battle:hover { border-color: var(--atlas-accent); }
+@media (max-width: 560px) {
+  .app-shell button.last-battle { gap: 5px; font-size: 13px; padding-inline: 7px; }
+}
+.battle-flags {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+/* Keep the shortcuts clear of the draggable area on both kinds of map rail. */
+.atlas-map-rail .atlas-ruler:has(> .battle-flags) { height: auto; padding-block: 4px 16px; }
+.timeline-track > .battle-flags { margin: 0 7px 5px; }
+/* Move the arrows up beside the year, leaving the whole phone width for the six targets. */
+@media (max-width: 760px) {
+  .app-shell[data-page="china"] .timeline-dock.map-timeline-dock:has(.battle-flags) {
+    grid-template-columns: 36px auto minmax(0, 1fr) 36px;
+    row-gap: 3px;
+    & .year-control { display: contents; }
+    & > .icon-button:last-child { grid-area: 1 / 4; }
+    & .timeline-track { grid-area: 2 / 1 / 3 / -1; }
+    & .year-readout svg { display: none; }
+  }
+}
+.app-shell .battle-flags button {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--atlas-rule) 32%, transparent);
+  color: var(--atlas-ink);
+  font: 600 12px/1.2 Georgia, serif;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.battle-flags strong { font: 600 13px/1.2 var(--atlas-type); }
+.battle-flags svg { width: 14px; height: 14px; color: var(--atlas-accent); }
+.battle-flags path { fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.app-shell .battle-flags button:is(:hover, :focus-visible, [aria-current]) {
+  background: color-mix(in srgb, var(--atlas-accent) 14%, transparent);
+  color: var(--atlas-accent);
+  box-shadow: inset 0 -2px currentColor;
+}
+.battle-tick { position: absolute; bottom: -7px; width: 1px; height: 5px; background: var(--atlas-accent); pointer-events: none; }
+@container (max-width: 650px) {
+  .app-shell .battle-flags button {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+    align-content: center;
+    gap: 1px;
+    min-height: 44px;
+    font-size: 11px;
+  }
+  .battle-flags svg { width: 12px; height: 12px; }
+  .battle-flags strong { grid-column: 1 / -1; font-size: 12px; }
+}
+@container (max-width: 420px) {
+  .app-shell .battle-flags:lang(en) button { flex-basis: 30%; }
+}
+@container (max-width: 230px) {
+  .app-shell .battle-flags button { flex-basis: 30%; }
+  .app-shell .battle-flags:lang(en) button { flex-basis: 45%; }
+}
 
 .battle-card, .battle-landing {
   border: 1px solid color-mix(in srgb, var(--atlas-accent), var(--atlas-paper) 45%);
@@ -150,9 +212,4 @@
   .battle-landing { display: block; }
   .battle-landing-actions { margin-top: 10px; }
   .app-shell .battle-landing-actions button { flex: 1; }
-}
-/* On a phone 219 and 222 stand eleven pixels apart. */
-@container (max-width: 490px) {
-  .app-shell .battle-flags button { width: 13px; height: 17px; margin-left: -4px; padding: 0 1px; }
-  .battle-flags button:is([data-here], :hover, :focus-visible) { width: 17px; height: 20px; }
 }

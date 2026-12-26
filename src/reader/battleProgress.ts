@@ -1,5 +1,5 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
-import { journeyQuery, journeyYear, readJourney, type JourneyCursor, type JourneyEntry, type MapJourney } from "./liuBeiItinerary.ts";
+import { battleActs, journeyQuery, journeyYear, readJourney, type JourneyCursor, type JourneyEntry, type MapJourney } from "./liuBeiItinerary.ts";
 import type { Answers } from "./weighing.ts";
 
 // What a reader has done in a battle outlives a refresh, the Back button and a
@@ -11,20 +11,34 @@ type Kept = Record<string, unknown>;
 
 const KEY = "chronoatlas-battle-";
 const records = new Map<JourneyEntry, Kept>();
+const modes = Object.keys(battleActs) as BattleMode[];
 
 function recordOf(mode: JourneyEntry): Kept {
   let record = records.get(mode);
   if (!record) {
-    try { record = JSON.parse(window.localStorage.getItem(KEY + mode) ?? "{}") as Kept; } catch { record = {}; }
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(KEY + mode) ?? "{}");
+      record = saved && typeof saved === "object" && !Array.isArray(saved) ? saved as Kept : {};
+    } catch { record = {}; }
     records.set(mode, record);
   }
   return record;
+}
+
+function playOrder(mode: BattleMode) {
+  const order = recordOf(mode).playOrder;
+  return typeof order === "number" && Number.isSafeInteger(order) && order > 0 ? order : 0;
 }
 
 export function keep(mode: BattleMode, part: string, value: unknown) {
   const record = recordOf(mode);
   if (record[part] === value) return;
   record[part] = value;
+  // Rank resumes, not opening animations. Store the order beside each save so
+  // starting a battle over exposes the previous one without a separate index.
+  if (["cursor", "answers", "notes", "reviewing"].includes(part) && leftAt(mode)) {
+    record.playOrder = 1 + Math.max(...modes.map(playOrder));
+  }
   // Without storage the record still lasts until the page is closed.
   try { window.localStorage.setItem(KEY + mode, JSON.stringify(record)); } catch { /* private mode */ }
 }
@@ -75,11 +89,28 @@ export function keepPlace(cursor: MapJourney) {
 }
 /** The place to take up again, or null when nothing has been answered in the battle yet. A walk keeps nothing. */
 export function leftAt(mode: JourneyEntry): { cursor: Battle; reviewing: boolean } | null {
-  const { cursor, answers, notes, reviewing } = recordOf(mode);
-  if (!cursor || ![answers, notes].some(part => part && Object.keys(part).length)) return null;
-  const year = journeyYear(cursor as Battle);
-  const known = year ? readJourney(new URLSearchParams(journeyQuery(cursor as Battle)), { year }) : null;
+  const { answers, notes, reviewing, cursor: saved } = recordOf(mode);
+  const cursor = saved as Battle | undefined;
+  if (cursor?.mode !== mode || !Number.isInteger(cursor.index) || typeof cursor.side !== "string") return null;
+  if (![answers, notes].some(part => part && typeof part === "object" && Object.keys(part).length)) return null;
+  const year = journeyYear(cursor);
+  const known = year ? readJourney(new URLSearchParams(journeyQuery(cursor)), { year }) : null;
   return known && "side" in known ? { cursor: known, reviewing: Boolean(reviewing) } : null;
+}
+
+/** A single older save is unambiguous. Multiple unranked saves stay on their own cards. */
+export function latestBattleProgress() {
+  let latest: { mode: BattleMode; cursor: Battle; reviewing: boolean } | null = null;
+  let highest = -1;
+  for (const mode of modes) {
+    const place = leftAt(mode);
+    if (!place) continue;
+    const order = playOrder(mode);
+    if (order < highest) continue;
+    latest = order === highest ? null : { mode, ...place };
+    highest = order;
+  }
+  return latest;
 }
 export function resumeLabel(mode: JourneyEntry, zh = true): string | null {
   const left = leftAt(mode);

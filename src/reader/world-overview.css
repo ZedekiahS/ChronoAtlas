@@ -83,6 +83,25 @@
   margin-top: 11px;
   text-wrap: balance;
 }
+.world-play {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0 12px;
+  margin-top: 10px;
+}
+.world-play > button, .app-shell .world-play button.last-battle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #f9dda5;
+  font-size: 14px;
+}
+.world-play > button:hover, .app-shell .world-play button.last-battle:hover { color: #fff; }
 .world-actions { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-top: 23px; }
 .world-actions button {
   font-size: 15px;
