@@ -127,8 +127,22 @@ export const battleEntrances: BattleEntrance[] = [
   },
 ];
 
-export const entranceOf = (mode: Battle["mode"]) => battleEntrances.find(battle => battle.mode === mode)!;
-/** No two battles share a year, so a year offers one or none. */
+// The six flags of the ordinary map have their own playback stops. A topic
+// can also tell a parallel story in the same year without replacing its flag.
+export const hanzhongEntrance: BattleEntrance = {
+  mode: "hanzhong", name: people("汉中", "Hanzhong"), title: people("汉中之战 · 推演", "The Hanzhong campaign"),
+  year: 215, from: 215, end: 219,
+  question: people("曹操已进南郑。往南是蜀道，身后是秦岭。前线催兵，谁来运粮，谁留在田里？",
+    "Cao Cao has entered Nanzheng. How much work can the households of Shu spare for a frontier in the mountains?"),
+  seats: [caoCao, liuBei, people("诸葛亮", "Zhuge Liang")],
+  site: [107.03, 33.07], view: [106.7, 32.7, 15], events: [],
+  closing: people("曹操退回长安，刘备取得汉中。再往东看，同年秋天的荆州还有一场危局。",
+    "Cao Cao withdrew to Chang’an and Liu Bei held Hanzhong. Another crisis followed in Jing Province that autumn."),
+  changes: [place("汉中", "Hanzhong", ["汉中郡"], toLiu, "蜀汉")],
+};
+export const topicCampaigns = [...battleEntrances, hanzhongEntrance].sort((a, b) => a.year - b.year);
+export const entranceOf = (mode: Battle["mode"]) => topicCampaigns.find(battle => battle.mode === mode)!;
+/** A flag on the ordinary map offers one battle or none. */
 export const battleInYear = (year: number) => battleEntrances.find(({ from, end }) => from <= year && year <= end);
 /** How long the yearly playback stays on a year, in milliseconds. In the year of a flag there is a card to read,
     but a reader who presses play there wants to move on. */

@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronLeft, ChevronRi
 import { readerLinkForBlock, type ReaderMapLink } from "./navigation.ts";
 import { battleActs, journeys, mainRoutes, type JourneyEntry } from "./liuBeiItinerary";
 import { resumeLabel } from "./battleProgress";
-import { battleEntrances, battleInYear } from "./battleSignposts";
+import { topicCampaigns, battleInYear, hanzhongEntrance } from "./battleSignposts";
 import { BattleFlags, LastBattle } from "./BattleEntrances";
 import { focusMilestones, focusRange, focusPeriodForYear, romeMilestones, type FocusRegion } from "./threeKingdomsPeriod";
 import AtlasOutlines, { type AtlasOutlinesData } from "./AtlasOutlines";
@@ -38,6 +38,7 @@ const stories = [
 const campaignTitles = {
   guandu: { icon: Wheat, title: "官渡之战", theme: "200 年 · 粮道之争", en: "200 CE · Supply lines" },
   "red-cliffs": { icon: Sailboat, title: "赤壁之战", theme: "208 年 · 长江攻守", en: "208 CE · The Yangtze" },
+  hanzhong: { icon: Route, title: "汉中之战", theme: "215–219 年 · 粮道与民力", en: "215–219 CE · The supply road" },
   jingzhou: { icon: Mails, title: "襄樊之战", theme: "219 年 · 荆州之争", en: "219 CE · Jing Province" },
   yiling: { icon: Flame, title: "夷陵之战", theme: "221–222 年 · 山中相持", en: "221–222 CE · Standoff" },
   gaoping: { icon: DoorClosed, title: "高平陵之变", theme: "249 年 · 洛阳政变", en: "249 CE · A coup in Luoyang" },
@@ -111,7 +112,7 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
     : zh ? "读" + featured?.zh : "Read " + featured?.en.replace(/^The /, "the ");
   const china = zh ? "进入中国地图" : "Open map of China";
   const rome = zh ? "进入罗马地图" : "Open map of Rome";
-  const current = battleInYear(year);
+  const current = battleInYear(year) ?? (year >= hanzhongEntrance.from && year <= hanzhongEntrance.end ? hanzhongEntrance : undefined);
   const resume = current && resumeLabel(current.mode, zh);
   // A story can start before the battle or run through the following year's aftermath.
   const connection = current?.year === year ? (zh ? "当年战役" : "Battle of the year") : (zh ? "相关战役" : "Related battle");
@@ -146,6 +147,9 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
             : <button type="button" className="atlas-primary" onClick={() => onOpen("china", year)}>
                 <MapIcon />{zh ? `看 ${year} 年地图` : `Map of ${year} CE`}
               </button>}
+          {year === hanzhongEntrance.end && <button type="button" onClick={() => onJourney("hanzhong")}>
+            <Route />{zh ? "同年 · 汉中之战" : "Also in 219 · Hanzhong"}
+          </button>}
           {featured && <button type="button" onClick={() => onOpenReading(featured.link)}><BookOpen />{bookLabel}</button>}
         </div>
       </section>
@@ -159,7 +163,7 @@ export default function ThreeKingdomsHome({ initialYear, locale, geography, outl
           <span>{zh ? "换位思考，亲自下令" : "Weigh the choices and give orders"}</span>
         </div>
         <div className="atlas-battles">
-          {battleEntrances.map(battle => {
+          {topicCampaigns.map(battle => {
             const { mode } = battle;
             const { icon: Icon, title, theme, en } = campaignTitles[mode];
             const label = resumeLabel(mode, zh);

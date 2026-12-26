@@ -45,7 +45,7 @@ test("overview offers the featured topic, the period chooser and only the select
         paths: { china: "M70 10H90V30H70Z", rome: "M10 10H30V30H10Z", "central-asia": "M40 10H60V30H40Z" } },
     }));
     const home = render(208, "china");
-    assert.match(home, /6 场战役推演 · 3 条人物行迹/);
+    assert.match(home, /7 场战役推演 · 3 条人物行迹/);
     assert.doesNotMatch(render(208, "rome"), /战役推演/);
     assert.doesNotMatch(render(687, "china"), /战役推演/);
     assert.match(home, /世界总览/);

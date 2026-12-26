@@ -25,6 +25,10 @@ export const yilingSeats: readonly YilingSide[][] = [["liu"], ["sun"], ["liu"], 
 export type YilingCursor = { mode: "yiling"; index: number; side: YilingSide };
 // 襄樊与荆州. All six acts fall within one year.
 export type JingzhouCursor = { mode: "jingzhou"; index: number; side: BattleSide };
+export const hanzhongYears = [215, 217, 218, 219, 219, 219];
+export const hanzhongSeats = ["cao", "liu", "liang", "liu", "cao", "liu"] as const;
+export type HanzhongCursor = { mode: "hanzhong"; index: number; side: typeof hanzhongSeats[number] };
+export const hanzhongAt = (index: number): HanzhongCursor => ({ mode: "hanzhong", index, side: hanzhongSeats[index] });
 // The first act opens before the new year of 249, when the emperor had not yet left the city.
 export const gaopingYears = [248, 249, 249, 249];
 export const gaopingSides = ["shuang", "yi"] as const;
@@ -40,10 +44,10 @@ export type ShuSeat = typeof shuSeatKeys[number][number];
 export type ShuCursor = { mode: "shu-fall"; index: number; side: ShuSeat };
 export const battleActs = {
   guandu: 6, "red-cliffs": battleYears.length, jingzhou: 6, yiling: yilingYears.length,
-  gaoping: gaopingYears.length, "shu-fall": shuYears.length,
+  gaoping: gaopingYears.length, "shu-fall": shuYears.length, hanzhong: hanzhongYears.length,
 };
-export type MapJourney = JourneyCursor | BattleCursor | GuanduCursor | JingzhouCursor | YilingCursor | GaopingCursor | ShuCursor;
-export type JourneyEntry = MainRoute | "red-cliffs" | "guandu" | "jingzhou" | "yiling" | "gaoping" | "shu-fall";
+export type MapJourney = JourneyCursor | BattleCursor | GuanduCursor | JingzhouCursor | YilingCursor | GaopingCursor | ShuCursor | HanzhongCursor;
+export type JourneyEntry = MainRoute | keyof typeof battleActs;
 
 export const journeys = {
   core: { name: "刘备", slug: "liu-bei-core", years: coreYears },
@@ -61,6 +65,7 @@ export const journeys = {
 // The topic opens a complete biography. From the map, start at the first
 // recorded stop in that year, never interpolate a location between stops.
 export function journeyEntry(mode: JourneyEntry, year?: number): MapJourney {
+  if (mode === "hanzhong") return hanzhongAt(year == null ? 0 : Math.max(0, hanzhongYears.indexOf(year)));
   if (mode === "guandu") return { mode, index: 0, side: "cao" };
   if (mode === "jingzhou") return { mode, index: 0, side: "liu" };
   if (mode === "gaoping") return { mode, index: year == null ? 0 : Math.max(0, gaopingYears.indexOf(year)), side: "shuang" };
@@ -89,6 +94,15 @@ export function yilingFromWalk(cursor: JourneyCursor): YilingCursor | null {
   return { mode: "yiling", index, side };
 }
 
+// Dingjun is the spring battle, not the autumn investiture. Cao Cao has a
+// second link at his last Hanzhong stop because his account continues at Fan.
+export function hanzhongFromWalk({ mode, index }: JourneyCursor): HanzhongCursor | null {
+  if (mode === "core" && index === 15) return hanzhongAt(3);
+  if (mode === "cao-cao" && index === 16) return hanzhongAt(0);
+  if (mode === "cao-cao" && index === 18) return hanzhongAt(4);
+  return null;
+}
+
 // 襄樊 begins in the autumn of 219. Liu Bei's walk reaches it at Mianyang, where he became king, and not at
 // Dingjun in the spring. Sun Quan takes his seat in the fourth act, where he decides about the alliance.
 export function jingzhouFromWalk({ mode, index }: JourneyCursor): JingzhouCursor | null {
@@ -99,6 +113,7 @@ export function jingzhouFromWalk({ mode, index }: JourneyCursor): JingzhouCursor
 }
 
 export function journeyYear({ mode, index }: MapJourney) {
+  if (mode === "hanzhong") return hanzhongYears[index];
   if (mode === "yiling") return yilingYears[index];
   if (mode === "guandu") return 200;
   if (mode === "jingzhou") return 219;
@@ -108,6 +123,7 @@ export function journeyYear({ mode, index }: MapJourney) {
 }
 
 export function journeyTitle({ mode }: MapJourney) {
+  if (mode === "hanzhong") return "汉中之战推演";
   if (mode === "guandu") return "官渡曹袁推演";
   if (mode === "yiling") return "夷陵吴蜀推演";
   if (mode === "jingzhou") return "襄樊荆州三方推演";
@@ -121,6 +137,10 @@ export function readJourney(params: URLSearchParams, location: Pick<ChinaMapLoca
   const journey = params.get("journey");
   const index = Number(params.get("stop") ?? 1) - 1;
   if (!Number.isInteger(index) || index < 0) return null;
+  if (journey === "hanzhong") {
+    const side = hanzhongSeats[index];
+    return side && (params.get("side") ?? side) === side && hanzhongYears[index] === location.year ? hanzhongAt(index) : null;
+  }
   if (journey === "guandu") {
     const side = guanduSides.find(key => key === (params.get("side") ?? "cao"));
     return side && index < battleActs.guandu && location.year === 200 ? { mode: journey, index, side } : null;

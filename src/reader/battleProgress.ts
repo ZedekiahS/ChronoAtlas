@@ -1,6 +1,7 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { battleActs, journeyQuery, journeyYear, readJourney, type JourneyCursor, type JourneyEntry, type MapJourney } from "./liuBeiItinerary.ts";
 import type { Answers } from "./weighing.ts";
+import type { GuanduAnswers } from "./guandu.ts";
 
 // What a reader has done in a battle outlives a refresh, the Back button and a
 // closed tab. It stays in this browser. The map page reads it before any
@@ -120,6 +121,8 @@ export function resumeLabel(mode: JourneyEntry, zh = true): string | null {
 }
 
 /** The answers given in another battle, for a line that remembers them. */
-export function answersIn(mode: BattleMode): Answers {
-  return (recordOf(mode).answers as Answers | undefined) ?? {};
+export function answersIn(mode: "guandu"): GuanduAnswers;
+export function answersIn(mode: Exclude<BattleMode, "guandu">): Answers;
+export function answersIn(mode: BattleMode): Answers | GuanduAnswers {
+  return (recordOf(mode).answers as Answers | GuanduAnswers | undefined) ?? {};
 }

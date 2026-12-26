@@ -58,7 +58,7 @@ export default function JingzhouBattle(props: Props) {
   const last = index === acts.length - 1;
   const [own, setOwn] = useAnswers("jingzhou", "answers", questions);
   // One seat remembers what was ordered ten years earlier at 赤壁.
-  const saved = { ...answersIn("red-cliffs"), ...own };
+  const saved: Answers = { ...answersIn("red-cliffs"), "hanzhong-rank": answersIn("hanzhong").rank, ...own };
   const [recap, setReviewing] = useKept("jingzhou", "reviewing", false);
   const reviewing = recap && last;
   const [replay, setReplay] = useState(false);
@@ -259,6 +259,7 @@ export default function JingzhouBattle(props: Props) {
         <button type="button" disabled={last && waiting} onClick={next}>{last ? "战局复盘" : "下一幕"}<ArrowRight /></button>
       </div>
       {partySwitch}
+      {index === 0 && memoryFor("seal", answers) && <p className="battle-memory">{memoryFor("seal", answers)}</p>}
       {act.brief[side] && <p aria-live="polite">{act.brief[side]}</p>}
       {waiting && <OpenSeats index={index} own={seat} answers={answers} onSkip={skip} onSide={switchSide} />}
       {!waiting && <section className="battle-effects" aria-live="polite">

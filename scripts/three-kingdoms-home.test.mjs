@@ -49,7 +49,7 @@ test('the focused home pairs the selected year with two maps and keeps the full 
   } finally { await server.close(); }
 });
 
-test('the topic separates the six campaigns from the three walks and spotlights only the battle of the selected year', async () => {
+test('the topic separates seven campaigns from three walks, sharing 219 between Hanzhong and Fan', async () => {
   const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null } });
   try {
     const { default: Home } = await server.ssrLoadModule('/src/reader/ThreeKingdomsHome.tsx');
@@ -60,7 +60,10 @@ test('the topic separates the six campaigns from the three walks and spotlights 
     assert.doesNotMatch(away, /当年战役|进入推演|上次推演/);
     const battles = away.split('aria-labelledby="battle-list-title"')[1].split('</section>')[0];
     const walks = away.split('aria-labelledby="walk-list-title"')[1].split('</section>')[0];
-    assert.equal(battles.match(/<button/g).length, 6);
+    assert.equal(battles.match(/<button/g).length, 7);
+    assert.ok(battles.includes('汉中之战'));
+    for (const year of [215, 216, 217, 218]) assert.match(render(year), /aria-current="true" aria-label="汉中之战 · 推演"/);
+    assert.match(render(219), /同年 · 汉中之战/);
     assert.equal(walks.match(/<button/g).length, 3);
     for (const name of ['刘备', '孙权', '曹操']) assert.ok(walks.includes(name + '行迹'));
     for (const battle of battleEntrances) {

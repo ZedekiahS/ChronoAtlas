@@ -4,7 +4,7 @@ import { focusPeriodForYear, type FocusRegion } from "./threeKingdomsPeriod";
 import { getOverviewTimelineEra, tickToYear, yearToTick, type OverviewPeriod, type OverviewRegionTimeline, type OverviewRegionTimelineEra, type OverviewGlobalAnchor } from "./worldTimeline";
 import AtlasOutlines, { type AtlasOutlinesData } from "./AtlasOutlines";
 import { LastBattle } from "./BattleEntrances";
-import { battleEntrances } from "./battleSignposts";
+import { topicCampaigns } from "./battleSignposts";
 import type { BattleMode } from "./battleProgress";
 import { mainRoutes } from "./liuBeiItinerary";
 import "./world-overview.css";
@@ -113,7 +113,7 @@ export default function WorldOverview(props: Props) {
     ? active.timeline.id : null;
   const { outlines } = props;
   const inThreeKingdoms = mapRegion === "china" && year >= 184 && year <= 280;
-  const battle = inThreeKingdoms ? battleEntrances.find(item => item.year === year) : undefined;
+  const battle = inThreeKingdoms ? topicCampaigns.find(item => item.year === year) : undefined;
   const destinations = ready ? regions.flatMap(({ timeline, era, pin }) => {
     if (!era) return [];
     const id = timeline.id;
@@ -161,7 +161,7 @@ export default function WorldOverview(props: Props) {
             </div>
             {inThreeKingdoms && <div className="world-play">
               <button type="button" onClick={onTopic}><Swords size={16} aria-hidden="true" />
-                {zh ? `${battleEntrances.length} 场战役推演 · ${mainRoutes.length} 条人物行迹` : `${battleEntrances.length} battles · ${mainRoutes.length} journeys`}<ArrowRight size={15} />
+                {zh ? `${topicCampaigns.length} 场战役推演 · ${mainRoutes.length} 条人物行迹` : `${topicCampaigns.length} battles · ${mainRoutes.length} journeys`}<ArrowRight size={15} />
               </button>
               <LastBattle locale={locale} onResume={props.onBattle} />
             </div>}

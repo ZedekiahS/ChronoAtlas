@@ -1,0 +1,14 @@
+/* Keep the other transfers of 219 off this stage, even on a direct link. */
+#china-commandery-map:has(.hz-map) pattern[id^="china-handover-"] rect:not(:first-child) { display: none; }
+
+/* Enlarge the crossing with the camera but cap lettering on big screens.
+   At the 8-unit close-up the sketch spans at most 6.66 units. */
+.hz-map .hz-crossing { transform: scale(min(1.6, .026 / var(--journey-unit))); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hz-map .hz-cross { animation: hz-crossing .85s ease-out; }
+  .hz-map [data-route="letter"] .hz-dashes,
+  .hz-map [data-route="relay"] .hz-dashes { animation: hz-supply 2.4s linear 2; }
+}
+@keyframes hz-crossing { from { stroke-dasharray: 0 110; } to { stroke-dasharray: 110 110; } }
+@keyframes hz-supply { to { stroke-dashoffset: -60; } }

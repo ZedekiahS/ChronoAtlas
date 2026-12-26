@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, LocateFixed, Pause, Play, Repeat2, Swords, X } from "lucide-react";
 import { advance, answerAt, begin, camera, companions, court, follow, isLiu, itinerary, mapPosition, resumeJourney, routeThrough, scene, switchRoute, visit,
   type Progress } from "./liuBei208";
-import { guanduFromWalk, jingzhouFromWalk, journeys, journeyYear, mainRoutes, yilingFromWalk, type BattleCursor, type GuanduCursor, type JingzhouCursor, type YilingCursor } from "./liuBeiItinerary";
+import { guanduFromWalk, hanzhongFromWalk, jingzhouFromWalk, journeys, journeyYear, mainRoutes, yilingFromWalk, type BattleCursor, type GuanduCursor, type HanzhongCursor, type JingzhouCursor, type YilingCursor } from "./liuBeiItinerary";
 import { mapPlaces } from "./mapLayers";
 import { Evidence, fly, useJourneyClock, type JourneyProps as Props } from "./journeyShared";
 import { battleEntry } from "./redCliffs";
@@ -15,6 +15,7 @@ import GaopingBattle from "./GaopingBattle";
 import "./liu-bei-journey.css";
 
 const ShuBattle = lazy(() => import("./ShuBattle"));
+const HanzhongBattle = lazy(() => import("./HanzhongBattle"));
 
 function Route({ state, project }: { state: ReturnType<typeof mapPosition>; project: Props["project"] }) {
   const { stops, names } = itinerary(state.mode);
@@ -94,6 +95,7 @@ export default function PersonJourney(props: Props & {
   const returnIndex = useRef<number | undefined>(undefined);
   const fromWalk = useRef(false);
   const onReturn = fromWalk.current ? () => onTravel(progress) : undefined;
+  if (cursor.mode === "hanzhong") return <HanzhongBattle {...props} key={visit} cursor={cursor} onReturn={onReturn} />;
   if (cursor.mode === "guandu") {
     return <GuanduBattle {...props} key={visit} cursor={cursor} onReturn={onReturn} />;
   }
@@ -121,7 +123,7 @@ function Walk(props: Props & {
   state: Progress;
   setState: React.Dispatch<React.SetStateAction<Progress>>;
   returnIndex: React.RefObject<number | undefined>;
-  onBattle: (state: Progress, battle: BattleCursor | GuanduCursor | YilingCursor | JingzhouCursor) => void;
+  onBattle: (state: Progress, battle: BattleCursor | GuanduCursor | HanzhongCursor | YilingCursor | JingzhouCursor) => void;
 }) {
   const { state, setState, returnIndex, onTravel, layer, panel, inspecting, project, onView, onResume, onExit } = props;
   const { index, mode, atCourt, playing, focus, returnTo } = state;
@@ -133,6 +135,7 @@ function Walk(props: Props & {
   const owner = journeys[mode].name;
   const links = companions(state);
   const battle = guanduFromWalk(state) ?? yilingFromWalk(state) ?? jingzhouFromWalk(state) ?? battleEntry(state);
+  const hanzhong = hanzhongFromWalk(state);
   const chaisang = perspective?.id === court.id;
   const rail = useRef<HTMLElement>(null);
   function move(next: Progress) {
@@ -240,6 +243,9 @@ function Walk(props: Props & {
           : itinerary(returnTo.mode).names[returnTo.index]}
       </button>}
       <p>{perspective?.situation ?? stop.situation}</p>
+      {hanzhong && <button type="button" className="battle-link" onClick={() => props.onBattle(state, hanzhong)}>
+        <Swords /><span>汉中之战 · 第 {hanzhong.index + 1} 幕<small>{hanzhong.index === 0 ? "曹操进了南郑，还要往南走吗？" : hanzhong.index === 3 ? "站在定军山上，等一个出击的时机" : "阳平相持，留军还是撤回关中？"}</small></span><ArrowRight />
+      </button>}
       {battle && <button type="button" className="battle-link" onClick={() => props.onBattle(state, battle)}>
         <Swords />{battle.mode === "guandu"
           ? <span>官渡 · 曹袁推演<small>从徐州到乌巢，换到曹操或袁绍一方</small></span>

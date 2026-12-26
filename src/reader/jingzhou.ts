@@ -182,6 +182,11 @@ const RED_CLIFFS_CITY = "red-cliffs-ren-niujin";
 /** One line at the top of a seat, when an earlier choice of the reader bears on it. */
 export function memoryFor(seat: SeatId, answers: Answers): string | null {
   switch (seat) {
+    case "seal": {
+      const order = answers["hanzhong-rank"];
+      if (order !== "擢黄忠为后将军" && order !== "暂留征西将军，先向关羽说明") return null;
+      return "在汉中，你替刘备选了「" + order + "」。现在你是接印的关羽。使者传来的任命仍按史实。";
+    }
     case "fan": {
       const before = answers[RED_CLIFFS_CITY];
       return before && before !== "skip" ? `十年前在江陵城头，你也坐过曹仁的位子，选了「${before}」。` : null;

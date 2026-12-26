@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { loadEventSupplement } from './lib/event-supplement.mjs';
-import { battleEntrances, battleInYear, battleMapResult, battleOfEvent, battleResultKeys, battleView, entranceOf, playbackDelay } from '../src/reader/battleSignposts.ts';
+import { topicCampaigns, battleEntrances, battleInYear, battleMapResult, battleOfEvent, battleResultKeys, battleView, entranceOf, playbackDelay } from '../src/reader/battleSignposts.ts';
 import { mapYearChanges } from '../src/reader/compiledMapControl.ts';
 import { battleActs, jingzhouFromWalk, journeyEntry, journeyQuery, journeyYear, mainRoutes, readJourney } from '../src/reader/liuBeiItinerary.ts';
 import { gaopingSources } from '../src/reader/gaopingSources.ts';
@@ -17,8 +17,9 @@ const table = read('../data/generated/china-map-control-annual.v1.json');
 const annual = table.blocks;
 const project = (lon, lat) => [(lon - 89) / 47 * 100, (55 - lat) / 39 * 80];
 
-test('every battle has one flag, opens on its first act and ends in the year of its last', () => {
-  assert.deepEqual(battleEntrances.map(battle => battle.mode).sort(), Object.keys(battleActs).sort());
+test('each map battle has one flag, opens on its first act and ends in the year of its last', () => {
+  assert.deepEqual(battleEntrances.map(battle => battle.mode), ['guandu', 'red-cliffs', 'jingzhou', 'yiling', 'gaoping', 'shu-fall']);
+  assert.deepEqual(topicCampaigns.map(battle => battle.mode).sort(), Object.keys(battleActs).sort());
   for (const battle of battleEntrances) {
     const { mode, from, year, end } = battle;
     const first = journeyEntry(mode);
@@ -39,7 +40,7 @@ test('every battle has one flag, opens on its first act and ends in the year of 
 });
 
 test('a place counts as won or lost only where the yearly map records a change during the battle', () => {
-  for (const { mode, from, end, changes } of battleEntrances) for (const { blocks, place } of changes) for (const id of blocks) {
+  for (const { mode, from, end, changes } of topicCampaigns) for (const { blocks, place } of changes) for (const id of blocks) {
     const periods = annual[id]?.periods;
     assert.ok(periods, `${mode}: ${id}`);
     const at = year => periods.find(period => period.startYear <= year && year <= period.endYear);
@@ -51,7 +52,7 @@ test('a place counts as won or lost only where the yearly map records a change d
 });
 
 test('a place still hatched for the side that lost it names its new holder, as the next settled year does', () => {
-  for (const { mode, end, changes } of battleEntrances) for (const { blocks, place, holder } of changes) for (const id of blocks) {
+  for (const { mode, end, changes } of topicCampaigns) for (const { blocks, place, holder } of changes) for (const id of blocks) {
     const at = year => annual[id].periods.find(period => period.startYear <= year && year <= period.endYear);
     const { handoverPlace, handoverFrom } = at(end);
     assert.equal(Boolean(holder), Boolean(handoverPlace), `${mode}: ${place.zh} ${id}`);
@@ -76,9 +77,9 @@ test('the two closing-map filters separate the fighting around Fancheng from oth
   assert.equal(battleMapResult(undefined, mapYearChanges(table, 219)), undefined);
 });
 
-test('all six closing maps count each annual transfer once, including campaigns that span years', () => {
+test('all seven closing maps count each annual transfer once, including campaigns that span years', () => {
   for (const [mode, total, overlap, other] of [
-    ['guandu', 1, 1, 1], ['red-cliffs', 7, 1, 0], ['jingzhou', 3, 3, 4],
+    ['guandu', 1, 1, 1], ['red-cliffs', 7, 1, 0], ['jingzhou', 3, 3, 4], ['hanzhong', 1, 1, 6],
     ['yiling', 2, 1, 1], ['gaoping', 0, 0, 0], ['shu-fall', 22, 0, 1],
   ]) {
     const battle = entranceOf(mode);

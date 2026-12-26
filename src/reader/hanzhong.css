@@ -1,0 +1,90 @@
+.journey-story.hz-story {
+  gap: 15px;
+  --hz-wash: color-mix(in srgb, var(--journey-seat) 65%, transparent);
+}
+.hz-story :is(.hz-intro, .hz-note, .hz-result, .hz-roll) { display: grid; gap: 8px; }
+.hz-story .hz-stages, .hz-story .hz-foot {
+  display: flex;
+  justify-content: space-between;
+  border-block: 1px solid var(--journey-line);
+}
+.hz-story .hz-stages button {
+  flex: 1;
+  min-height: 38px;
+  font-size: 14px;
+  letter-spacing: .16em;
+  color: var(--journey-dim);
+}
+.hz-story .hz-stages [aria-current] {
+  font-weight: 700;
+  color: var(--journey-seal);
+  box-shadow: inset 0 -2px currentColor;
+}
+.hz-story .hz-intro h3, .hz-story .hz-note h3 { color: var(--journey-seal); }
+.hz-story p.hz-memory {
+  font-size: 14px;
+  color: var(--journey-dim);
+  border-left: 2px solid var(--journey-border);
+  padding-left: 12px;
+}
+.hz-story .hz-note {
+  padding: 12px 15px;
+  background: var(--hz-wash);
+  border-inline-start: 3px solid var(--journey-seal);
+}
+.hz-story .hz-ledger {
+  background: var(--hz-wash);
+  border-block: 1px solid var(--journey-border);
+}
+.hz-story .hz-ledger > * {
+  display: grid;
+  grid-template-columns: 17px auto 1fr;
+  align-items: center;
+  justify-items: start;
+  width: 100%;
+  padding: 10px 12px;
+  gap: 9px;
+  color: var(--journey-ink);
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+}
+.hz-story .hz-ledger b { font: 700 16px var(--journey-song); }
+.hz-story .hz-ledger span { color: var(--journey-body); }
+.hz-story .hz-ledger > * + * { border-top: 1px solid var(--journey-line); }
+.hz-story .hz-ledger button { min-height: 46px; }
+.hz-story .hz-ledger button[aria-pressed="true"] {
+  color: var(--journey-seal);
+  background: var(--journey-choice);
+  box-shadow: inset 3px 0 currentColor;
+}
+.hz-story .hz-reports > section + section { margin-top: 12px; }
+.hz-story .hz-reports > section > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.hz-story .hz-reports button, .hz-story .hz-reports strong {
+  padding: 3px 0;
+  font: 700 17px/1.45 var(--journey-song);
+  color: var(--journey-ink);
+  text-align: left;
+}
+.hz-story .hz-reports button[aria-pressed="true"], .hz-story .hz-reports svg { color: var(--journey-seal); }
+.hz-story .hz-reports small { flex: none; }
+.hz-story .hz-reports p { font-size: 15px; line-height: 1.7; }
+.hz-story .hz-order b { font: 700 17px var(--journey-song); }
+.hz-story .hz-order small { display: block; font-weight: 400; font-size: 14px; margin-top: 5px; }
+.hz-story .hz-archive a { color: var(--journey-ink); font-size: 13px; }
+.hz-story .hz-archive a svg { width: 12px; height: 12px; margin-left: 5px; }
+.hz-story .hz-foot { border: 0; }
+.hz-story .hz-foot button { padding: 3px; font-size: 14px; color: var(--journey-dim); }
+.hz-story .hz-roll details { border-top: 0; }
+.hz-story .hz-roll p { font-size: 15px; }
+.hz-story .hz-roll b { color: var(--journey-seal); }
+@media (max-width: 540px) {
+  .hz-story .hz-ledger > * { padding-inline: 8px; gap: 6px; }
+  .hz-story .hz-reports button { font-size: 16px; }
+  .hz-story .hz-stages button { min-height: 42px; }
+}

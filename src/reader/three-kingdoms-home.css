@@ -39,6 +39,7 @@
 .atlas-map-links button:hover { color: var(--atlas-accent); }
 .period-focus :focus-visible { outline: 2px solid var(--atlas-accent); outline-offset: 3px; }
 .atlas-panorama[data-battle="guandu"] { --battle-scene: url("../assets/battles/granaries/ground.webp"); }
+.atlas-panorama[data-battle="hanzhong"] { --battle-scene: url("../assets/battles/jiange/ground.webp"); }
 .atlas-panorama[data-battle="jingzhou"] { --battle-scene: url("../assets/battles/flood/ground.webp"); }
 .atlas-panorama[data-battle="yiling"] { --battle-scene: url("../assets/battles/camps/ground.webp"); }
 .atlas-panorama[data-battle="gaoping"] { --battle-scene: url("../assets/luoyang/ground.webp"); }
@@ -107,7 +108,7 @@
   color: #654131;
   font-size: 14px;
 }
-.atlas-entrances { display: flex; align-items: center; gap: 15px; margin-top: 18px; }
+.atlas-entrances { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
 .atlas-entrances button {
   display: inline-flex;
   align-items: center;
@@ -154,7 +155,8 @@
   padding: 10px 12px;
   text-align: left;
 }
-.atlas-battles .atlas-battle-entry:nth-last-child(-n+2), .atlas-walks button:last-child { border-bottom-color: transparent; }
+.atlas-battles .atlas-battle-entry:last-child, .atlas-walks button:last-child { border-bottom-color: transparent; }
+.atlas-battles .atlas-battle-entry:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .atlas-play strong { font: 700 18px/1.35 var(--atlas-type); }
 .atlas-battle-entry time { margin-left: 8px; color: var(--atlas-muted); font-size: 13px; }
 .atlas-play small { display: block; font-size: 13px; line-height: 1.6; color: var(--atlas-muted); }
