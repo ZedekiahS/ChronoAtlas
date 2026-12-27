@@ -13,6 +13,7 @@ const ShuPassTable = lazy(() => import("./ShuPassTable"));
 const ShuTerrainTable = lazy(() => import("./ShuTerrainTable"));
 const DingjunTable = lazy(() => import("./DingjunTable"));
 const YilingTable = lazy(() => import("./YilingTable"));
+const JingzhouTable = lazy(() => import("./JingzhouTable"));
 const campaigns = {
   "red-cliffs": redCliffsTables, jingzhou: jingzhouTables, yiling: yilingTables,
   guandu: guanduTables, hanzhong: hanzhongTables, gaoping: gaopingTables, "shu-fall": shuTables,
@@ -144,6 +145,9 @@ export default function BattleTable({ mode, index, side }: { mode: keyof typeof 
   const table = tableFor(campaigns[mode][index], side);
   const field = mode === "yiling" && fieldFor(index, side);
   if (table && field) return <YilingTable table={table} field={field}/>;
+  if (table && mode === "jingzhou") {
+    return <JingzhouTable index={index} side={side} table={table}><Board table={table}/></JingzhouTable>;
+  }
   if (table && mode === "hanzhong" && index === 3 && side === "liu") return <DingjunTable table={table}/>;
   if (table && mode === "shu-fall" && index === 2 && side === "deng-ai") return <ShuPassTable table={table}/>;
   if (table && mode === "shu-fall" && [1,3,4].includes(index)) {

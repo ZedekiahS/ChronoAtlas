@@ -1,0 +1,36 @@
+.jz-river {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  font: bold 16px/1.4 var(--journey-song);
+  white-space: nowrap;
+  letter-spacing: .13em;
+  padding: 0 6px;
+  color: #ebfff4;
+  background: #063f49ce;
+  border-radius: 4px;
+}
+.jz-sheet .jz-order { margin-top: 9px; }
+.jz-order b { padding-right: 8px; color: var(--journey-ink); }
+.jz-record {
+  margin-top: 12px;
+  border-top: 1px solid var(--journey-line);
+  font-size: 14px;
+  color: var(--journey-body);
+}
+.jz-record summary { cursor: pointer; padding: 10px 0 2px; color: var(--journey-ink); }
+.jz-record a { color: var(--journey-seal); }
+.jz-record p { margin-top: 8px; }
+.jz-sheet .bt-foot { margin-top: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .jz-sheet[data-stage="2"] .jz-ferry .dj-march { transition-duration: .7s; }
+  .jz-arrival .dj-march { animation: jz-disembark 1.1s .7s backwards ease-in-out; }
+  @keyframes jz-disembark {
+    from { offset-distance: 0%; opacity: 0; }
+    12% { opacity: 1; }
+  }
+}
+@media (max-width: 720px) {
+  .jz-river { font-size: 12px; padding: 0 3px; letter-spacing: 0; }
+  .jz-sheet .bt-plans button { padding-inline: 4px; }
+}
