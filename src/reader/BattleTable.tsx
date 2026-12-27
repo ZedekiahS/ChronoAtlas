@@ -10,6 +10,7 @@ import { gaopingTables, shuTables } from "./lateSandTables";
 import { fieldFor } from "./yilingTerrain";
 
 const ShuPassTable = lazy(() => import("./ShuPassTable"));
+const ShuTerrainTable = lazy(() => import("./ShuTerrainTable"));
 const DingjunTable = lazy(() => import("./DingjunTable"));
 const YilingTable = lazy(() => import("./YilingTable"));
 const campaigns = {
@@ -145,5 +146,8 @@ export default function BattleTable({ mode, index, side }: { mode: keyof typeof 
   if (table && field) return <YilingTable table={table} field={field}/>;
   if (table && mode === "hanzhong" && index === 3 && side === "liu") return <DingjunTable table={table}/>;
   if (table && mode === "shu-fall" && index === 2 && side === "deng-ai") return <ShuPassTable table={table}/>;
+  if (table && mode === "shu-fall" && [1,3,4].includes(index)) {
+    return <ShuTerrainTable key={side} table={table} index={index} side={side}/>;
+  }
   return table ? <Board table={table}/> : <p>请切换到本幕的下令席查看沙盘。</p>;
 }

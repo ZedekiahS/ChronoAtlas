@@ -1,0 +1,63 @@
+.shu-register, .shu-register span, .shu-alternatives {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.shu-register {
+  flex-wrap: wrap;
+  border-block: 1px solid var(--journey-line);
+  gap: 6px 14px;
+  padding: 10px 0;
+  margin-top: 12px;
+  color: var(--journey-ink);
+  font-weight: 600;
+  font-size: 14px;
+}
+.shu-register i { width: 24px; border-width: 4px 0 0; }
+[data-presentation-mode="collector"] .shu-register i { filter: brightness(1.8) saturate(.85); }
+.shu-sheet .dj-detail { border-top: 0; padding-top: 8px; }
+.shu-alternatives { margin: 8px 0; justify-content: center; }
+.shu-alternatives button { flex: 1; max-width: 230px; min-height: 36px; padding: 4px; }
+.shu-alternatives button[aria-pressed="true"] {
+  color: var(--journey-seal);
+  border-color: currentColor;
+  background: var(--journey-choice);
+  font-weight: 700;
+}
+.bt-dialog .shu-pin { margin-bottom: 8px; color: var(--journey-dim); font-size: 14px; }
+.shu-officer {
+  position: absolute;
+  left: 52%;
+  top: 10%;
+  transform: translate(-50%,-50%);
+  padding: 1px 7px;
+  color: #fff4cb;
+  background: #922d1a;
+  border: 1px solid #ffe6b3;
+  border-radius: 3px;
+  font: 700 clamp(12px,1.2vw,16px)/1.5 var(--journey-song);
+  pointer-events: none;
+}
+.shu-officer + .shu-officer { top: 91%; }
+@media (prefers-reduced-motion: no-preference) {
+  .shu-turn { animation: shu-turn 1.4s ease-in-out; }
+  @keyframes shu-turn { from { offset-distance: 0%; } }
+}
+@media (max-width: 1050px) {
+  .shu-sheet .dj-head:has([data-count="4"]) { flex-direction: column; align-items: stretch; }
+  .shu-sheet .dj-head:has([data-count="4"]) .bt-heading { justify-content: space-between; }
+  .shu-sheet .dj-head .bt-plans button { padding-inline: 6px; }
+}
+@media (max-width: 880px) {
+  .shu-sheet .dj-head { flex-direction: column; align-items: stretch; }
+  .shu-sheet .dj-head .bt-heading { justify-content: space-between; }
+  .shu-register { gap: 4px 10px; margin-top: 8px; padding: 6px 0; font-size: 13px; }
+  .shu-register i { width: 18px; }
+  .shu-sheet .dj-detail { padding-top: 2px; }
+}
+@media (max-width: 460px) {
+  .shu-field button.dj-place, .shu-field button.dj-place:hover:enabled {
+    font-size: 12px; padding-inline: 3px; min-height: 26px;
+  }
+  .shu-sheet .dj-step .dj-play, .shu-sheet .shu-alternatives button { padding-inline: 3px; font-size: 13px; }
+}
