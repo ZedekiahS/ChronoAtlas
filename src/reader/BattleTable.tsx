@@ -16,6 +16,8 @@ const YilingTable = lazy(() => import("./YilingTable"));
 const JingzhouTable = lazy(() => import("./JingzhouTable"));
 const ChibiTable = lazy(() => import("./ChibiTable"));
 const XieguTable = lazy(() => import("./XieguField"));
+const BaimaTable = lazy(() => import("./BaimaField"));
+const WuchaoTable = lazy(() => import("./WuchaoTable"));
 const YanjinTable = lazy(() => import("./YanjinField"));
 const GaopingTable = lazy(() => import("./GaopingField"));
 const campaigns = {
@@ -157,7 +159,11 @@ export default function BattleTable({ mode, index, side }: { mode: keyof typeof 
   }
   if (table && mode === "hanzhong" && index === 3 && side === "liu") return <DingjunTable table={table}/>;
   if (table && mode === "hanzhong" && index === 4 && side === "cao") return <XieguTable table={table}/>;
-  if (table && mode === "guandu" && index === 2) return <YanjinTable seat={side} table={table}/>;
+  if (table && mode === "guandu") {
+    if (index === 1) return <BaimaTable table={table}/>;
+    if (index === 2) return <YanjinTable seat={side} table={table}/>;
+    if (index === 4 || index === 5) return <WuchaoTable index={index} seat={side} table={table}/>;
+  }
   if (table && mode === "gaoping" && (index === 1 || index === 2)) {
     return <GaopingTable seat={index === 1 ? "fan" : side} table={table}/>;
   }

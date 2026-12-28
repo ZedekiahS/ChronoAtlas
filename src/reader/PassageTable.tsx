@@ -54,7 +54,7 @@ export default function PassageTable({seat,table,scenario,Field}:{
   </div>;
   const settings = <div className="cb-switches">
     <Pair title={condition} options={options} value={pressure} change={v=>{vary(v);select(null);}}/>
-    {scenario.reserve && <Pair title="接应" options={scenario.reserve} value={reserve} change={v=>{store(v);select(null);}}/>}
+    {scenario.reserve && <Pair title={scenario.reserveTitle ?? "接应"} options={scenario.reserve} value={reserve} change={v=>{store(v);select(null);}}/>}
   </div>;
   const key = <div className="pt-key">{legend.map(([color,label])=>
     <span key={label}><i style={{borderColor:color}}/>{label}</span>)}</div>;

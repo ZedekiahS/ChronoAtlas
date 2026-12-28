@@ -15,6 +15,7 @@ export type Passage = {
   condition: string;
   options: [string, string];
   reserve?: [string, string];
+  reserveTitle?: string;
   sources: { work: string; layer: string; excerpt: string; url: string }[];
   note: string;
   legend: [string, string][];
